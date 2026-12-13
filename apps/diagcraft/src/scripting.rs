@@ -13,7 +13,7 @@ use craft::keymap::CommandRef;
 use craft::theme::TypeRole;
 use craft::theme::variant::Tone;
 use craft::ui::buttons::Button;
-use craft::ui::contract::{Bind, LeastWidth, Props as _, Show as _, ShowContainer as _, Sizing};
+use craft::ui::contract::{Bind, Props as _, Show as _, ShowContainer as _, Sizing};
 use craft::ui::display::Text;
 use craft::ui::layout_components::{Row, Stack};
 use craft::ui::primitives::SubmitKey;
@@ -241,7 +241,7 @@ impl Scripting {
         let history = &self.history;
         let _ = Panel::new(tr("Script Console"))
             .titled()
-            .sizing(Sizing::RoleWidth(LeastWidth::DockColumn))
+            .sizing(Sizing::Fill)
             .footer(|ui, _| {
                 let _ = Stack::new().sizing(Sizing::FillWidth).show(ui, |ui, _| {
                     let field = TextField::new("Rhai", Bind::bound(input))

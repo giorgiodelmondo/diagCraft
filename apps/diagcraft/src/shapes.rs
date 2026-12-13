@@ -1,38 +1,38 @@
-//! The Shapes panel: the symbol libraries of the catalog in library and category groups, or the
-//! ranked results of a search across them, as tiles whose thumbnails are built the first time they
-//! show. A symbol is placed by dragging its tile onto the canvas, by a double click or Enter (in the
-//! middle of the view), or, when it is parametric, with Place with Parameters from its context menu.
+//! The Shapes panel: the symbol libraries of the catalog as a tree of libraries, their categories
+//! and their symbols, or the ranked results of a search across them, each symbol with a thumbnail
+//! built the first time it shows. A symbol is placed by dragging its row onto the canvas, by a
+//! double click or Enter (in the middle of the view), or, when it is parametric, with Place with
+//! Parameters from its context menu.
 
 use crate::i18n::{tr, trf};
-use craft::behavior::{SelectionChange, keyed};
+use craft::behavior::{DisplayOrder, ItemSource, SelectionChange};
 use craft::ui::contract::{
-    Bind, CollectionEvent, LeastWidth, ListDrag, Props as _, SelectMode, Show as _, ShowCollection as _,
-    ShowContainer as _, Sizing,
+    Bind, CollectionEvent, ListDrag, Props as _, SelectMode, Show as _, ShowCollection as _, ShowContainer as _, Sizing,
 };
-use craft::ui::layout_components::Stack;
-use craft::ui::list::ThumbAspect;
+use craft::ui::list::{List, ListRow, OpenSet, ThumbSize};
 use craft::ui::menu::{Menu, MenuItem};
 use craft::ui::patterns::form_dialogs::{DialogFields, FieldValue, Param, ParamDialog, ParamKind};
 use craft::ui::runtime::env::Label;
+use craft::ui::sections::Panel;
 use craft::ui::text::TextField;
-use craft::ui::tile_grid::{ColumnRule, GridEvent, GridZoom, Tile, TileGrid, TileGroup};
 use diagcraft_library::{Catalog, Style, Symbol, instantiate};
 use diagcraft_model::kurbo::{Affine, BezPath, PathEl, Rect, Shape as _};
 use egui::{Color32, Pos2, Ui};
 use serde_json::{Map, Value};
-use std::collections::{HashMap, HashSet};
+use std::borrow::Cow;
+use std::collections::HashMap;
 use std::sync::Arc;
 
-/// The payload of a tile dragged out of the panel: the symbol's id.
+/// The payload of a symbol dragged out of the panel: the symbol's id.
 #[derive(Clone, Debug)]
 pub struct SymbolDrag(pub String);
 
-/// The tiles' size, as a factor of the grid's default.
-const TILE_ZOOM: f64 = 0.5;
 /// The most search results listed.
 const MAX_RESULTS: usize = 200;
-/// Group header keys start here, above every tile key.
-const GROUP_KEYS: usize = usize::MAX / 2;
+/// The row key prefixes of a library, a category and a symbol.
+const LIB: &str = "lib:";
+const CAT: &str = "cat:";
+const SYM: &str = "sym:";
 /// Room kept round a thumbnail's drawing, as a share of the picture's side.
 const THUMB_MARGIN: f64 = 0.1;
 /// The width of a thumbnail's lines, points.
@@ -60,18 +60,63 @@ struct ThumbText {
     text: String,
 }
 
-/// One tile.
-struct Entry {
-    id: String,
-    name: String,
+/// One row of the tree: a library, a category or a symbol.
+struct Row {
+    /// [`LIB`], [`CAT`] or [`SYM`] and the id.
+    key: String,
+    label: String,
+    depth: usize,
+    /// A library's or category's: whether it is open.
+    group: Option<bool>,
 }
+
+impl Row {
+    fn symbol(s: &Symbol, depth: usize) -> Row {
+        Row { key: format!("{SYM}{}", s.id), label: s.name.clone(), depth, group: None }
+    }
+}
+
+/// The shown rows as the tree's display order.
+struct Rows<'a>(&'a [Row]);
+
+impl DisplayOrder<String> for Rows<'_> {
+    fn len(&self) -> usize {
+        self.0.len()
+    }
+
+    fn key(&self, at: usize) -> String {
+        self.0.get(at).map(|r| r.key.clone()).unwrap_or_default()
+    }
+
+    fn index_of(&self, key: &String) -> Option<usize> {
+        self.0.iter().position(|r| &r.key == key)
+    }
+
+    fn depth(&self, at: usize) -> usize {
+        self.0.get(at).map_or(0, |r| r.depth)
+    }
+
+    fn has_children(&self, at: usize) -> bool {
+        self.0.get(at).is_some_and(|r| r.group.is_some())
+    }
+
+    fn open(&self, at: usize) -> bool {
+        self.0.get(at).and_then(|r| r.group).unwrap_or(false)
+    }
+
+    fn text(&self, at: usize) -> Option<Cow<'_, str>> {
+        self.0.get(at).map(|r| Cow::Borrowed(r.label.as_str()))
+    }
+}
+
+impl ItemSource<String> for Rows<'_> {}
 
 /// The panel's state.
 pub struct Shapes {
     pub catalog: Catalog,
     query: String,
-    /// Closed groups: library ids, and `library/category` ids.
-    closed: HashSet<String>,
+    /// The open libraries and categories, by row key.
+    open: OpenSet<String>,
     /// Thumbnails by symbol id; `None` when the symbol could not be drawn.
     thumbs: HashMap<String, Option<Arc<Thumb>>>,
     selected: Option<String>,
@@ -88,7 +133,7 @@ impl Shapes {
         Shapes {
             catalog,
             query: String::new(),
-            closed: HashSet::new(),
+            open: OpenSet::new(),
             thumbs: HashMap::new(),
             selected: None,
             menu_for: None,
@@ -104,38 +149,36 @@ impl Shapes {
         self.menu_for = None;
     }
 
-    /// The tiles and their groups this pass.
-    fn entries(&self) -> (Vec<Entry>, Vec<TileGroup<usize>>, Vec<String>) {
-        let mut entries = Vec::new();
-        let mut groups = Vec::new();
-        let mut group_ids = Vec::new();
-        let entry = |s: &Symbol| Entry { id: s.id.clone(), name: s.name.clone() };
+    /// The rows shown this pass: the libraries, their open categories and the symbols of the open
+    /// ones; or, while a search is typed, its results.
+    fn rows(&self) -> Vec<Row> {
+        let mut rows = Vec::new();
         if !self.query.trim().is_empty() {
-            entries.extend(self.catalog.search(&self.query, MAX_RESULTS).iter().map(|hit| entry(hit.symbol)));
-            return (entries, groups, group_ids);
+            for hit in self.catalog.search(&self.query, MAX_RESULTS) {
+                rows.push(Row::symbol(hit.symbol, 0));
+            }
+            return rows;
         }
         for lib in self.catalog.libraries() {
-            let open = !self.closed.contains(&lib.id);
-            let key = GROUP_KEYS + groups.len();
+            let key = format!("{LIB}{}", lib.id);
+            let open = self.open.is_open(&key);
             let count: usize = lib.categories.iter().map(|c| c.symbol_ids.len()).sum();
-            groups.push(TileGroup::new(key, entries.len(), 0, lib.name.clone()).open(open).detail(count.to_string()));
-            group_ids.push(lib.id.clone());
+            rows.push(Row { key, label: format!("{} ({count})", lib.name), depth: 0, group: Some(open) });
             if !open {
                 continue;
             }
             for cat in &lib.categories {
-                let id = format!("{}/{}", lib.id, cat.id);
                 let symbols = self.catalog.symbols_in(&lib.id, &cat.id);
-                let key = GROUP_KEYS + groups.len();
-                let group = TileGroup::new(key, entries.len(), symbols.len(), cat.name.clone())
-                    .depth(1)
-                    .open(!self.closed.contains(&id));
-                groups.push(group);
-                group_ids.push(id);
-                entries.extend(symbols.into_iter().map(entry));
+                let key = format!("{CAT}{}/{}", lib.id, cat.id);
+                let open = self.open.is_open(&key);
+                let label = format!("{} ({})", cat.name, symbols.len());
+                rows.push(Row { key, label, depth: 1, group: Some(open) });
+                if open {
+                    rows.extend(symbols.into_iter().map(|s| Row::symbol(s, 2)));
+                }
             }
         }
-        (entries, groups, group_ids)
+        rows
     }
 
     /// The thumbnail of symbol `id`, built on first use.
@@ -152,10 +195,11 @@ impl Shapes {
     /// Shows the panel. The action asked for this pass, if any.
     pub fn show(&mut self, ui: &mut Ui) -> Option<ShapesAction> {
         let mut action = None;
-        let _ = TextField::search(Label::from(tr("Search symbols")), Bind::bound(&mut self.query))
-            .placeholder(tr("Search symbols"))
-            .show(ui);
-        let _ = Stack::new().sizing(Sizing::RoleWidth(LeastWidth::DockColumn)).show(ui, |ui, _| {
+        let _ = Panel::new(tr("Shapes")).sizing(Sizing::Fill).show(ui, |ui, _| {
+            let _ = TextField::search(Label::from(tr("Search symbols")), Bind::bound(&mut self.query))
+                .placeholder(tr("Search symbols"))
+                .sizing(Sizing::FillWidth)
+                .show(ui);
             action = self.panel(ui);
         });
         action
@@ -163,68 +207,61 @@ impl Shapes {
 
     fn panel(&mut self, ui: &mut Ui) -> Option<ShapesAction> {
         let mut action = None;
-        let (entries, groups, group_ids) = self.entries();
-        let ids: Arc<Vec<String>> = Arc::new(entries.iter().map(|e| e.id.clone()).collect());
-        let keys: Vec<usize> = (0..entries.len()).collect();
-        let source = keyed(&keys, |k: &usize| *k);
-        let selection = self.selected.as_ref().and_then(|id| ids.iter().position(|i| i == id)).map_or_else(
+        let rows = self.rows();
+        let by_key: HashMap<&str, &Row> = rows.iter().map(|r| (r.key.as_str(), r)).collect();
+        let ink = ui.visuals().text_color();
+        let selection = self.selected.as_ref().map(|id| format!("{SYM}{id}")).map_or_else(
             || craft::behavior::Selection::new(Vec::new(), None, None),
             craft::behavior::Selection::single,
         );
-        let ink = ui.visuals().text_color();
-        let payload_ids = ids.clone();
-        let grid = TileGrid::<usize>::new(tr("Symbols"))
-            .groups(&groups)
-            .column_rule(ColumnRule::FillRow)
-            .zoom(GridZoom::Fixed(TILE_ZOOM))
-            .sizing(Sizing::Fill)
+        let list = List::<String>::new(tr("Symbols"))
+            .tree(true)
             .select(SelectMode::Single)
+            .type_ahead(true)
             .selection(Bind::given(selection))
             .empty(tr("No symbols"))
-            .drag_payload(move |drag: &ListDrag<usize>| payload_ids.get(drag.grabbed).map(|id| SymbolDrag(id.clone())));
-        let out = {
-            {
-                grid.show_items(ui, &source, &mut |key, _| {
-                    let Some(e) = entries.get(*key) else { return Tile::new("") };
-                    let tile = Tile::new(e.name.clone());
-                    match self.thumb(&e.id) {
-                        Some(thumb) => {
-                            tile.thumb(ThumbAspect::SQUARE, move |cx, rect| paint_thumb(&cx.painter, rect, &thumb, ink))
-                        }
-                        None => tile,
-                    }
-                })
+            .can_drag(|key: &String| key.starts_with(SYM))
+            .drag_payload(|drag: &ListDrag<String>| drag.grabbed.strip_prefix(SYM).map(|id| SymbolDrag(id.to_owned())));
+        let out = list.show_items(ui, &Rows(&rows), &mut |key, _| {
+            let Some(row) = by_key.get(key.as_str()) else { return ListRow::spacer() };
+            let item = ListRow::new(row.label.clone()).depth(row.depth);
+            if let Some(open) = row.group {
+                return item.group(open);
             }
-        };
-        for event in out.events {
-            if let GridEvent::GroupOpen { group, open } = event
-                && let Some(id) = group_ids.get(group)
-            {
-                if open {
-                    self.closed.remove(id);
-                } else {
-                    self.closed.insert(id.clone());
+            match key.strip_prefix(SYM).and_then(|id| self.thumb(id)) {
+                Some(thumb) => {
+                    item.thumb(ThumbSize::Medium, move |cx, rect| paint_thumb(&cx.painter, rect, &thumb, ink))
                 }
+                None => item,
             }
-        }
-        for event in out.response.events {
+        });
+        let groups: Vec<String> = rows.iter().filter(|r| r.group.is_some()).map(|r| r.key.clone()).collect();
+        for event in out.events {
             match event {
+                CollectionEvent::Open(change) => self.open.apply(&change.key, change.open, change.all, groups.iter()),
                 CollectionEvent::Selection { change: SelectionChange::Set(keys), .. } => {
-                    self.selected = keys.last().and_then(|k| ids.get(*k)).cloned();
+                    if let Some(id) = keys.last().and_then(|k| k.strip_prefix(SYM)) {
+                        self.selected = Some(id.to_owned());
+                    }
                 }
                 CollectionEvent::Selection { change: SelectionChange::Clear, .. } => self.selected = None,
                 CollectionEvent::Activate(key) => {
-                    if let Some(id) = ids.get(key) {
-                        action = Some(ShapesAction::Place { id: id.clone(), params: Map::new() });
+                    if let Some(id) = key.strip_prefix(SYM) {
+                        action = Some(ShapesAction::Place { id: id.to_owned(), params: Map::new() });
+                    } else if let Some(row) = by_key.get(key.as_str()) {
+                        // a library or category opens and closes from the keyboard and with a double click
+                        self.open.set(&key, !row.group.unwrap_or(false));
                     }
                 }
-                CollectionEvent::ContextMenu(request) => self.menu_for = ids.get(request.key).cloned(),
+                CollectionEvent::ContextMenu(request) => {
+                    self.menu_for = request.key.strip_prefix(SYM).map(str::to_owned);
+                }
                 _ => {}
             }
         }
         if let Some(id) = self.menu_for.clone() {
             let parametric = self.catalog.find(&id).is_some_and(Symbol::is_parametric);
-            Menu::context(tr("Symbol"), &out.response.response).show(ui, |ui, _| {
+            Menu::context(tr("Symbol"), &out.response).show(ui, |ui, _| {
                 if MenuItem::new(tr("Place")).show(ui).ran {
                     action = Some(ShapesAction::Place { id: id.clone(), params: Map::new() });
                 }

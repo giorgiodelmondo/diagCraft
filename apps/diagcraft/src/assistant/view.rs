@@ -6,7 +6,7 @@ use craft::theme::TypeRole;
 use craft::theme::variant::Tone as UiTone;
 use craft::ui::buttons::Button;
 use craft::ui::choice::{Segmented, Switch};
-use craft::ui::contract::{Bind, Entry, LeastWidth, Props as _, Show as _, ShowContainer as _, Sizing};
+use craft::ui::contract::{Bind, Entry, Props as _, Show as _, ShowContainer as _, Sizing};
 use craft::ui::display::{Divider, Elide, Text};
 use craft::ui::layout_components::{Row, Stack};
 use craft::ui::pickers::Select;
@@ -95,7 +95,7 @@ pub fn show(
     let mut show_settings = p.show_settings;
     let mut drafts = Drafts { key: std::mem::take(&mut p.key_input), custom: std::mem::take(&mut p.custom_input) };
     {
-        let mut panel = Panel::new(tr("Assistant")).titled().sizing(Sizing::RoleWidth(LeastWidth::DockColumn));
+        let mut panel = Panel::new(tr("Assistant")).titled().sizing(Sizing::Fill);
         if usable {
             panel = panel.footer(|ui, _| {
                 footer(ui, &mut input, &mut show_settings, Bar { state, busy, connected, banner }, &mut footer_out);

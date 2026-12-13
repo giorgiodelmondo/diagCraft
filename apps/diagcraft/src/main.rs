@@ -22,6 +22,7 @@ mod schematic;
 mod script_keys;
 mod scripting;
 mod shapes;
+mod side;
 mod toolbar;
 mod waveedit;
 mod wavesource;

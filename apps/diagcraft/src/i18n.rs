@@ -62,16 +62,18 @@ pub fn apply(choice: &str) {
 }
 
 /// The interface preferences kept in `ui.json`.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct UiPrefs {
     /// [`AUTO`] or a language code.
     pub language: String,
+    /// The side panels' widths by panel key, points; a panel without one has its default width.
+    pub panel_widths: std::collections::BTreeMap<String, f32>,
 }
 
 impl Default for UiPrefs {
     fn default() -> Self {
-        UiPrefs { language: AUTO.to_owned() }
+        UiPrefs { language: AUTO.to_owned(), panel_widths: std::collections::BTreeMap::new() }
     }
 }
 

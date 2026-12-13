@@ -30,18 +30,18 @@ use crate::waveedit::{WaveEditing, WaveTool};
 use craft::behavior::DropOperation;
 use craft::behavior::geometry::quad::{BoxAllow, BoxRules, BoxState, ScaleRule};
 use craft::behavior::geometry::snap::{SnapOptions, SnapSuspend, SnapTargets};
-use craft::behavior::kurbo::{BezPath, Ellipse, Line, Point, Rect, Shape as _, Vec2};
+use craft::behavior::kurbo::{Affine, BezPath, Ellipse, Line, Point, Rect, Shape as _, Vec2};
 use craft::behavior::{CancelReason, CanvasView, Cursor, CursorIcon, EditEvent, Mixed, RulerUnits, Ticks};
 use craft::draw::ui::transform::{RotateZone, TransformBox};
 use craft::theme::variant::Tone;
 use craft::ui::canvas::{
-    Canvas, CanvasTool, Momentary, NavigationOptions, PageFrame, Pasteboard, RulerText, Rulers, Snap, ToolAction,
-    ToolClaims, ToolContext, ToolHost, ToolHostResponse, ToolKey, ToolPath, ToolPointer, ViewTarget, canvas_space,
-    tool_pass,
+    Canvas, CanvasScrollbars, CanvasTool, Momentary, NavigationOptions, PageFrame, Pasteboard, RulerText, Rulers, Snap,
+    ToolAction, ToolClaims, ToolContext, ToolHost, ToolHostResponse, ToolKey, ToolPath, ToolPointer, ViewTarget,
+    canvas_space, tool_pass,
 };
 use craft::ui::canvas_controls::{SelectionOutline, line_run, path_runs};
 use craft::ui::contract::{Bind, Props as _, Show as _, ShowContainer as _};
-use craft::ui::primitives::{Draw, HandleShape, fill_polygon};
+use craft::ui::primitives::{Draw, HandleShape, PaintShape, StrokeWidth, fill_polygon};
 use craft::ui::runtime::drag::{self, DropMark, DropTarget, DropZone};
 use craft::ui::runtime::env::UnitKind;
 use craft::ui::runtime::focus::FocusRequest;
@@ -76,6 +76,12 @@ const VERTEX_PX: f32 = 8.0;
 const GRID_LINE_PX: f32 = 1.0;
 /// The smallest in-place text editor, points: room for a word on two lines.
 const TEXT_EDITOR_MIN: [f32; 2] = [120.0, 28.0];
+/// The side of the text handle, points.
+const TEXT_HANDLE_PX: f32 = 8.0;
+/// The text handle's yellow, a VSDX editor's control handle.
+const TEXT_HANDLE_FILL: Color = Color::rgb(255, 214, 0);
+/// The edge of the text handle and of the box of the text it moves.
+const TEXT_HANDLE_EDGE: Color = Color::rgb(90, 70, 0);
 
 /// A drawing tool's gesture in progress, in page millimetres.
 #[derive(Debug, Default)]
@@ -109,10 +115,10 @@ pub struct TextEdit {
 }
 
 impl TextEdit {
-    /// An edit of `id`'s text, or `None` for a shape that has no text box (a group, a connector).
+    /// An edit of `id`'s text (a connector's label), or `None` for a group, which has no text.
     pub fn open(editor: &Editor, id: ShapeId) -> Option<TextEdit> {
         let s = editor.page()?.shape(id)?;
-        (!s.is_group() && !s.is_connector()).then(|| TextEdit { id, text: s.text.clone(), fresh: true })
+        (!s.is_group()).then(|| TextEdit { id, text: s.text.clone(), fresh: true })
     }
 }
 
@@ -140,6 +146,12 @@ pub struct CanvasState {
     pub wire: crate::wire::WireDraft,
     /// The waveform edited in place (the Pointer's double click on a waveform).
     pub wave: Option<WaveEditing>,
+    /// The pointer was over the scroll bars, or dragging one, last pass.
+    bars_over: bool,
+    /// The press now held began on the scroll bars: the tools leave it alone.
+    bars_grab: bool,
+    /// The pointer is over the selected shape's text handle.
+    text_hot: bool,
 }
 
 /// How the canvas is shown this pass.
@@ -173,6 +185,9 @@ impl Default for CanvasState {
             draft: Draft::default(),
             held_box: None,
             text_edit: None,
+            bars_over: false,
+            bars_grab: false,
+            text_hot: false,
             scene_hides: None,
             ruler_zero: Point::ZERO,
             arrows: Arrows::default(),
@@ -236,6 +251,15 @@ pub fn show(
         Some(step) => canvas.snap(grid_snap(page_rect, step)),
         None => canvas,
     };
+    // the scroll bars are shown after the canvas, so their pointer is last pass's
+    let (pressed, down) = ui.input(|i| (i.pointer.any_pressed(), i.pointer.any_down()));
+    if pressed {
+        state.bars_grab = state.bars_over;
+    } else if !down {
+        state.bars_grab = false;
+    }
+    let bars_take = state.bars_grab || (state.bars_over && !down);
+    let mut shown_view = None;
     canvas.show(ui, |ui, body| {
         let _ = Pasteboard::new(tr("Pasteboard"), &pages).show_at(ui, body.rect);
         // (not while the box's own drag runs: that would cancel it)
@@ -250,7 +274,7 @@ pub fn show(
         } else if state.held_box.take().is_some() {
             editor.cancel_preview();
         }
-        if let Some(pass) = tool_pass(&body.env) {
+        if let Some(pass) = tool_pass(&body.env).filter(|_| !bars_take) {
             let host = ToolHost::new().momentary(&mut state.momentary);
             if look.tool != Tool::Pointer || !look.auto_connect {
                 state.arrows.clear();
@@ -261,6 +285,7 @@ pub fn show(
                 let mut tool = PointerTool {
                     editor: &mut *editor,
                     text_edit: &mut state.text_edit,
+                    text_hot: &mut state.text_hot,
                     wave: &mut state.wave,
                     arrows: &mut state.arrows,
                     auto_connect: look.auto_connect,
@@ -290,6 +315,7 @@ pub fn show(
             });
         }
         let Some(space) = canvas_space(&body.env) else { return };
+        shown_view = Some(space.view);
         if let Some(request) = reported.as_ref().and_then(|r| r.context.as_ref()).filter(|_| editing_wave) {
             crate::waveedit::open_menu(editor, &mut state.wave, request.at, &space.view);
         }
@@ -359,6 +385,16 @@ pub fn show(
     });
     if let Some(next) = reported.and_then(|r| r.view) {
         state.view = next;
+    }
+    if let Some(shown) = shown_view {
+        let mut moved = shown;
+        let bars = CanvasScrollbars::new(tr("Scroll bars"), Bind::bound(&mut moved), extent)
+            .overscroll(true)
+            .show_at(ui, shown.rect);
+        state.bars_over = bars.over;
+        if moved != shown {
+            state.view = moved;
+        }
     }
     to_pointer
 }
@@ -435,11 +471,10 @@ fn grid(view: &CanvasView, page: Rect, step: f64, out: &mut Vec<egui::Shape>) {
 /// text, Escape drops it.
 fn text_field(ui: &mut Ui, view: &CanvasView, editor: &mut Editor, edit: &mut Option<TextEdit>) {
     let Some(t) = edit.as_mut() else { return };
-    let Some(shape) = editor.page().and_then(|p| p.shape(t.id)) else {
+    let Some(b) = editor.text_edit_box(t.id) else {
         *edit = None;
         return;
     };
-    let b = shape.box_bounds();
     let (a, c) = (view.to_screen(Point::new(b.x0, b.y0)), view.to_screen(Point::new(b.x1, b.y1)));
     let rect = egui::Rect::from_two_pos(a, c);
     let rect = egui::Rect::from_center_size(rect.center(), rect.size().max(TEXT_EDITOR_MIN.into()));
@@ -454,7 +489,8 @@ fn text_field(ui: &mut Ui, view: &CanvasView, editor: &mut Editor, edit: &mut Op
     } else if out.submitted || out.text_lost_focus {
         let (id, text) = (t.id, std::mem::take(&mut t.text));
         *edit = None;
-        editor.set_text(id, &text);
+        // the Enter that ended the edit leaves no empty last line
+        editor.set_text(id, text.trim_end_matches(['\n', '\r']));
     }
 }
 
@@ -674,6 +710,8 @@ fn rotate(v: Vec2, degrees: f64) -> Vec2 {
 struct PointerTool<'a> {
     editor: &'a mut Editor,
     text_edit: &'a mut Option<TextEdit>,
+    /// The pointer is over the text handle.
+    text_hot: &'a mut bool,
     wave: &'a mut Option<WaveEditing>,
     arrows: &'a mut Arrows,
     auto_connect: bool,
@@ -706,7 +744,8 @@ impl CanvasTool for PointerTool<'_> {
                 *self.wave = Some(editing);
                 return ToolAction::Done;
             }
-            // a double click on a shape edits its text
+            // a double click on a shape, or on a connector's label, edits its text
+            let picked = picked.or_else(|| self.editor.connector_label_at(at.point));
             if let Some(id) = picked
                 && let Some(edit) = TextEdit::open(self.editor, id)
             {
@@ -740,6 +779,11 @@ impl CanvasTool for PointerTool<'_> {
     fn hover(&mut self, pointer: &ToolPointer, cx: &mut ToolContext<'_>) {
         if let Some(at) = Self::at(pointer, cx) {
             self.editor.hover(at);
+            let hot = self.text_edit.is_none() && self.editor.text_handle_at(&at);
+            if hot != *self.text_hot {
+                *self.text_hot = hot;
+                cx.request_repaint();
+            }
             if let Some(space) = cx.space().filter(|_| self.auto_connect) {
                 let before = (self.arrows.shape, self.arrows.hot);
                 self.arrows.hover(&space.view, self.editor, &at, pointer.pos);
@@ -789,6 +833,9 @@ impl CanvasTool for PointerTool<'_> {
             cx.marching_ants(&corners, true);
         }
         vertex_handles(draw, cx, &space.view, self.editor);
+        if self.text_edit.is_none() {
+            text_handle(draw, &space.view, self.editor);
+        }
         paint_feedback(draw, &space.view, self.editor);
         paint_segment_handles(draw, cx, &space.view, self.editor);
         self.arrows.paint(draw, &space.view, self.editor);
@@ -799,6 +846,8 @@ impl CanvasTool for PointerTool<'_> {
             Cursor::System(if horizontal { CursorIcon::ResizeVertical } else { CursorIcon::ResizeHorizontal })
         } else if self.arrows.hot.is_some() {
             Cursor::System(CursorIcon::PointingHand)
+        } else if self.editor.is_moving_text() || *self.text_hot {
+            Cursor::System(CursorIcon::Move)
         } else if self.editor.vertex_drag().is_some() || self.editor.hovered_vertex().is_some() {
             Cursor::System(CursorIcon::Crosshair)
         } else if self.editor.is_copying() {
@@ -813,6 +862,23 @@ impl CanvasTool for PointerTool<'_> {
     fn command_form(&self) -> ToolPath {
         ToolPath::Command(tr("the Arrange and Edit menu commands"))
     }
+}
+
+/// The text handle of the selected shape (a VSDX editor's yellow control handle), and the box of
+/// the text while the handle moves it.
+fn text_handle(draw: &Draw<'_>, view: &CanvasView, editor: &Editor) {
+    let edge = DataColor(color32(TEXT_HANDLE_EDGE));
+    if let Some((rect, angle)) = editor.text_drag_box() {
+        let turn = Affine::rotate_about(angle.to_radians(), rect.center());
+        let corners = [(rect.x0, rect.y0), (rect.x1, rect.y0), (rect.x1, rect.y1), (rect.x0, rect.y1)]
+            .map(|(x, y)| view.to_screen(turn * Point::new(x, y)));
+        draw.stroke(&PaintShape::Polygon(corners.to_vec()), StrokeWidth::Thin, edge);
+    }
+    let Some((_, at)) = editor.text_handle() else { return };
+    let side = egui::vec2(TEXT_HANDLE_PX, TEXT_HANDLE_PX);
+    let square = PaintShape::Rect(egui::Rect::from_center_size(view.to_screen(at), side), egui::CornerRadius::ZERO);
+    draw.data_fill(&square, DataColor(color32(TEXT_HANDLE_FILL)));
+    draw.stroke(&square, StrokeWidth::Thin, edge);
 }
 
 /// The vertices (squares) and arc bow handles (diamonds) of the vertex-edited shape; the one under

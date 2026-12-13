@@ -9,6 +9,7 @@ use crate::inspector;
 use crate::palette::Palette;
 use crate::recovery::{Autosaved, Recovered, Recovery};
 use crate::shapes::{Shapes, ShapesAction};
+use crate::side::Edge;
 use craft::behavior::IconId;
 use craft::behavior::edit_history::Step as HistoryStep;
 use craft::ui::bars::{Bar, BarKind};
@@ -41,6 +42,8 @@ use std::time::Instant;
 
 /// The grid step, mm.
 const GRID_STEP: f64 = 5.0;
+/// A side panel's width until the user drags it, points.
+const SIDE_WIDTH: f32 = 280.0;
 /// Screen points per millimetre at 100 % zoom (96 points per inch).
 const POINTS_PER_MM: f64 = 96.0 / 25.4;
 
@@ -705,6 +708,45 @@ impl DiagCraft {
         s
     }
 
+    /// The side panels shown, by key, in the order they show.
+    fn shown_sides(&self) -> Vec<&'static str> {
+        [
+            ("shapes", self.show_shapes),
+            ("schematic", self.show_schematic),
+            ("wavesource", self.show_wave_source),
+            ("assistant", self.show_assistant),
+            ("console", self.show_console),
+            ("inspector", self.show_inspector),
+        ]
+        .into_iter()
+        .filter_map(|(key, shown)| shown.then_some(key))
+        .collect()
+    }
+
+    /// Shows the side panel `key` with `add` in it, at the width the user gave it as far as the
+    /// panels shown with it leave room for the drawing; keeps the width the user drags its inner
+    /// edge to.
+    fn side(&mut self, ui: &mut Ui, key: &str, edge: Edge, scroll: bool, add: impl FnOnce(&mut Ui, &mut Self)) {
+        let shown = self.shown_sides();
+        let wanted: Vec<f32> =
+            shown.iter().map(|k| self.ui_prefs.panel_widths.get(*k).copied().unwrap_or(SIDE_WIDTH)).collect();
+        let fitted = crate::side::fit_widths(&wanted, ui.ctx().content_rect().width());
+        let width = shown.iter().position(|k| *k == key).and_then(|at| fitted.get(at).copied()).unwrap_or(SIDE_WIDTH);
+        let resized = crate::side::panel(ui, key, width, edge, scroll, |ui| add(ui, self));
+        if let Some(width) = resized.width {
+            self.ui_prefs.panel_widths.insert(key.to_owned(), width);
+        }
+        if resized.reset {
+            self.ui_prefs.panel_widths.remove(key);
+        }
+        if resized.released
+            && let Some(dir) = diagcraft_agents::settings_dir()
+            && let Err(error) = crate::i18n::save(&dir, &self.ui_prefs)
+        {
+            self.status = Some(error);
+        }
+    }
+
     /// Shows the interface in `choice` ([`crate::i18n::AUTO`] or a language code) and keeps it.
     fn set_language(&mut self, choice: &str) {
         crate::i18n::apply(choice);
@@ -940,47 +982,61 @@ impl ShellApp for DiagCraft {
                 Slot::new("shapes").visible(self.show_shapes).size(SlotSize::Content),
                 |_| None,
                 |ui, _, app: &mut DiagCraft| {
-                    app.shapes.style = document_style(app.editor.session.document());
-                    if let Some(ShapesAction::Place { id, params }) = app.shapes.show(ui) {
-                        app.place_symbol(&id, &params, None);
-                    }
+                    app.side(ui, "shapes", Edge::Start, false, |ui, app| {
+                        app.shapes.style = document_style(app.editor.session.document());
+                        if let Some(ShapesAction::Place { id, params }) = app.shapes.show(ui) {
+                            app.place_symbol(&id, &params, None);
+                        }
+                    });
                 },
             )
             .end(
                 Slot::new("schematic").visible(self.show_schematic).size(SlotSize::Content),
                 |_| None,
-                |ui, _, app: &mut DiagCraft| app.schematic.panel(ui, &mut app.editor),
+                |ui, _, app: &mut DiagCraft| {
+                    app.side(ui, "schematic", Edge::End, false, |ui, app| app.schematic.panel(ui, &mut app.editor));
+                },
             )
             .end(
                 Slot::new("wavesource").visible(self.show_wave_source).size(SlotSize::Content),
                 |_| None,
-                |ui, _, app: &mut DiagCraft| app.wave_source_panel(ui),
+                |ui, _, app: &mut DiagCraft| {
+                    app.side(ui, "wavesource", Edge::End, false, |ui, app| app.wave_source_panel(ui))
+                },
             )
             .end(
                 Slot::new("assistant").visible(self.show_assistant).size(SlotSize::Content),
                 |_| None,
                 |ui, _, app: &mut DiagCraft| {
-                    let (allowed, can_allow) = (app.agents.allowed(), !app.agents.launcher_decides());
-                    if app.assistant.panel(ui, &mut app.editor, allowed, can_allow) {
-                        app.status = Some(app.agents.set_own_consent(true));
-                    }
+                    app.side(ui, "assistant", Edge::End, false, |ui, app| {
+                        let (allowed, can_allow) = (app.agents.allowed(), !app.agents.launcher_decides());
+                        if app.assistant.panel(ui, &mut app.editor, allowed, can_allow) {
+                            app.status = Some(app.agents.set_own_consent(true));
+                        }
+                    });
                 },
             )
             .end(
                 Slot::new("console").visible(self.show_console).size(SlotSize::Content),
                 |_| None,
                 |ui, _, app: &mut DiagCraft| {
-                    let runs = !app.assistant.busy();
-                    if app.scripting.panel(ui, &mut app.editor, runs) == Some(crate::scripting::ConsoleAction::RunFile)
-                    {
-                        app.files.ask_run_script();
-                    }
+                    app.side(ui, "console", Edge::End, false, |ui, app| {
+                        let runs = !app.assistant.busy();
+                        let action = app.scripting.panel(ui, &mut app.editor, runs);
+                        if action == Some(crate::scripting::ConsoleAction::RunFile) {
+                            app.files.ask_run_script();
+                        }
+                    });
                 },
             )
             .end(
                 Slot::new("inspector").visible(self.show_inspector).size(SlotSize::Content),
                 |_| None,
-                |ui, _, app: &mut DiagCraft| inspector::show(ui, &mut app.editor, &mut app.rename_page),
+                |ui, _, app: &mut DiagCraft| {
+                    app.side(ui, "inspector", Edge::End, false, |ui, app| {
+                        inspector::show(ui, &mut app.editor, &mut app.rename_page);
+                    });
+                },
             )
             .body_label(tr("Diagram"))
             .body(body)

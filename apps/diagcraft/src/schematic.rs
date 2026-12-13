@@ -10,7 +10,7 @@ use craft::behavior::{CanvasView, Selection, SelectionChange};
 use craft::ui::buttons::Button;
 use craft::ui::choice::Segmented;
 use craft::ui::contract::{
-    Bind, CollectionEvent, Entry, LeastWidth, Props as _, Show as _, ShowCollection as _, ShowContainer as _, Sizing,
+    Bind, CollectionEvent, Entry, Props as _, Show as _, ShowCollection as _, ShowContainer as _, Sizing,
     WordSetCx as _,
 };
 use craft::ui::layout_components::Stack;
@@ -206,7 +206,7 @@ impl Schematic {
         let mut pick = None;
         let tab = self.tab;
         let _ = Stack::new()
-            .sizing(Sizing::RoleWidth(LeastWidth::DockColumn))
+            .sizing(Sizing::Fill)
             .header(|ui, _| {
                 pick = Segmented::new(tr("Schematic"), Bind::given(tab), &tabs).show(ui).value().copied();
             })

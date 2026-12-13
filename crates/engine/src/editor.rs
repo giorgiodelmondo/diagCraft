@@ -111,6 +111,15 @@ pub(crate) enum Gesture {
         current: Point,
         additive: bool,
     },
+    /// Dragging the text handle of the selected shape.
+    TextBlock {
+        id: ShapeId,
+        /// The text's centre at the press.
+        start: Point,
+        press: Point,
+        /// How far the text has moved.
+        current: Vec2,
+    },
 }
 
 /// Selection state, the current page and the Pointer tool's gesture over a [`Session`].
@@ -281,7 +290,7 @@ impl Editor {
     /// Primary button pressed with the Pointer tool.
     pub fn press(&mut self, at: PointerAt) {
         self.cancel();
-        if self.press_end(at) || self.press_segment(at) || self.press_vertex(at) {
+        if self.press_text_block(at) || self.press_end(at) || self.press_segment(at) || self.press_vertex(at) {
             return;
         }
         let add_vertex = if at.mods.ctrl { self.segment_under(at) } else { None };
@@ -348,6 +357,7 @@ impl Editor {
             Gesture::Vertex { .. } => self.drag_vertex(at),
             Gesture::Connect { .. } | Gesture::EndDrag { .. } => self.drag_connect(at),
             Gesture::Segment { .. } => self.drag_segment(at),
+            Gesture::TextBlock { .. } => self.drag_text_block(at),
             Gesture::Move { press, started, pending_toggle, anchor, add_vertex, .. } => {
                 if !*started {
                     if (at.point - *press).hypot() < at.drag_threshold {
@@ -404,6 +414,7 @@ impl Editor {
             Gesture::Segment { .. } => {
                 self.session.commit_preview("Move Segment");
             }
+            Gesture::TextBlock { .. } => self.release_text_block(),
             Gesture::Move {
                 started,
                 pending_toggle,

@@ -22,6 +22,7 @@ pub mod pages;
 mod router;
 mod segments;
 mod session;
+mod textblock;
 pub mod transform;
 mod vertex;
 pub mod wave;

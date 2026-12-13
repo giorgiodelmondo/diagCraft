@@ -279,3 +279,35 @@ fn an_unselected_connectors_end_can_be_dragged() {
     assert_eq!(moved.ends[1].target, Some(c));
     assert_eq!(e.session.undo_text(), Some("Move Connector End"));
 }
+
+#[test]
+fn a_connectors_label_moves_by_its_text_handle() {
+    let (mut e, ids) = editor_with(|p| {
+        let a = add_rect(p, (20.0, 20.0), (20.0, 10.0));
+        let b = add_rect(p, (120.0, 20.0), (20.0, 10.0));
+        let c = add_connector(p, a, b);
+        vec![a, b, c]
+    });
+    let conn = ids[2];
+    e.set_selection(&[conn]);
+    // no text: no handle, and the label is typed in a box on the path
+    assert!(e.text_handle().is_none());
+    let new_box = e.text_edit_box(conn).unwrap();
+    assert!(near(new_box.center().y, 20.0), "{new_box:?}");
+    assert!(e.set_text(conn, "VLAN 10"));
+    let (id, start) = e.text_handle().unwrap();
+    assert_eq!(id, conn);
+    assert_eq!(e.connector_label_at(start), Some(conn));
+    e.press(at(start.x, start.y));
+    assert!(e.is_moving_text());
+    e.drag(at(start.x + 10.0, start.y + 5.0));
+    e.release(at(start.x + 10.0, start.y + 5.0));
+    assert_eq!(e.session.undo_text(), Some("Move Text"));
+    let (_, moved) = e.text_handle().unwrap();
+    assert!(near(moved.x, start.x + 10.0) && near(moved.y, start.y + 5.0), "{moved:?}");
+    // the connector stays where it was
+    assert_eq!(e.selection(), vec![conn]);
+    e.undo();
+    let (_, back) = e.text_handle().unwrap();
+    assert!(near(back.x, start.x) && near(back.y, start.y), "{back:?}");
+}

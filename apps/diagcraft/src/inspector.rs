@@ -26,8 +26,6 @@ use diagcraft_model::{CellValue, Color, names};
 use diagcraft_scene::style::{ARROW_STYLES, LINE_PATTERNS};
 use egui::Ui;
 
-/// The Inspector's width, points.
-pub const WIDTH: f32 = 280.0;
 /// The room kept clear at the Inspector's left and right edges, points.
 pub const PADDING: f32 = 8.0;
 
@@ -222,8 +220,7 @@ fn kind_name(kind: diagcraft_model::ShapeKind) -> &'static str {
 /// Shows the Inspector of the editor's selection or page.
 /// `rename` puts the focus in the page's Name field (with nothing selected), once.
 pub fn show(ui: &mut Ui, editor: &mut Editor, rename: &mut bool) {
-    let room = egui::Rect::from_min_size(ui.max_rect().min, egui::vec2(WIDTH, ui.max_rect().height()));
-    ui.allocate_rect(room, egui::Sense::hover());
+    let room = ui.max_rect();
     let _ = ui.scope_builder(egui::UiBuilder::new().max_rect(room.shrink2(egui::vec2(PADDING, 0.0))), |ui| {
         panel(ui, editor, rename);
     });

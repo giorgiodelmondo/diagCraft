@@ -11,7 +11,7 @@
 use crate::i18n::{tr, trf};
 use craft::theme::variant::Tone;
 use craft::ui::buttons::Button;
-use craft::ui::contract::{Bind, LeastWidth, Props as _, Show as _, ShowContainer as _, Sizing};
+use craft::ui::contract::{Bind, Props as _, Show as _, ShowContainer as _, Sizing};
 use craft::ui::display::Text;
 use craft::ui::layout_components::{Row, Stack};
 use craft::ui::primitives::{ColorRange, RangeInk};
@@ -171,7 +171,7 @@ impl WaveSource {
         let mut clicked = None;
         let before = self.text.clone();
         let _ = Stack::new()
-            .sizing(Sizing::RoleWidth(LeastWidth::DockColumn))
+            .sizing(Sizing::Fill)
             .header(|ui, _| {
                 Text::new(if has { tr("WaveJSON Source") } else { tr("WaveJSON Source: select a waveform") }).show(ui);
             })
