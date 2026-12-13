@@ -811,6 +811,7 @@ name = "craft"
 version = "0.1.0"
 source = "git+https://github.com/storytold/craft-libs?rev=8817e4234047604ed3db2234e12f2150462241e0#8817e4234047604ed3db2234e12f2150462241e0"
 dependencies = [
+ "craft-atomic",
  "craft-audio",
  "craft-automation",
  "craft-behavior",
@@ -819,6 +820,7 @@ dependencies = [
  "craft-dialogs",
  "craft-draw",
  "craft-font-manager",
+ "craft-format",
  "craft-host",
  "craft-i18n",
  "craft-imaging",
@@ -1152,6 +1154,16 @@ dependencies = [
 name = "craft-fonts-build"
 version = "0.1.0"
 source = "git+https://github.com/storytold/craft-libs?rev=8817e4234047604ed3db2234e12f2150462241e0#8817e4234047604ed3db2234e12f2150462241e0"
+
+[[package]]
+name = "craft-format"
+version = "0.1.0"
+source = "git+https://github.com/storytold/craft-libs?rev=8817e4234047604ed3db2234e12f2150462241e0#8817e4234047604ed3db2234e12f2150462241e0"
+dependencies = [
+ "craft-zip",
+ "serde_json",
+ "sha2 0.10.9",
+]
 
 [[package]]
 name = "craft-geom"
@@ -1840,6 +1852,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "craft-zip"
+version = "0.1.0"
+source = "git+https://github.com/storytold/craft-libs?rev=8817e4234047604ed3db2234e12f2150462241e0#8817e4234047604ed3db2234e12f2150462241e0"
+dependencies = [
+ "flate2",
+ "thiserror 2.0.21",
+ "zip",
+]
+
+[[package]]
 name = "crc32fast"
 version = "1.5.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1974,10 +1996,41 @@ dependencies = [
 ]
 
 [[package]]
+name = "diagcraft-engine"
+version = "0.1.0"
+dependencies = [
+ "diagcraft-model",
+]
+
+[[package]]
+name = "diagcraft-formula"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "diagcraft-model",
+ "quick-xml 0.41.0",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "diagcraft-io"
+version = "0.1.0"
+dependencies = [
+ "craft",
+ "diagcraft-model",
+ "serde_json",
+ "thiserror 2.0.21",
+ "uuid",
+]
+
+[[package]]
 name = "diagcraft-model"
 version = "0.1.0"
 dependencies = [
+ "kurbo",
  "serde",
+ "serde_json",
  "uuid",
 ]
 

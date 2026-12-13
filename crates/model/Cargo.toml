@@ -1,6 +1,6 @@
 [package]
 name = "diagcraft-model"
-description = "DiagCraft document model: documents, pages, shapes and their cells. Pure, no UI, wasm-safe."
+description = "DiagCraft document model: documents, pages, shapes, cells, geometry and glue. Pure, no UI, wasm-safe."
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -19,5 +19,7 @@ path = "tests/it/main.rs"
 workspace = true
 
 [dependencies]
+kurbo = { workspace = true }
 serde = { workspace = true }
+serde_json = { workspace = true }
 uuid = { workspace = true }

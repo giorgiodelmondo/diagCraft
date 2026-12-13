@@ -1,49 +1,82 @@
-use crate::A4_LANDSCAPE;
-use crate::shape::{Shape, ShapeId};
-use serde::{Deserialize, Serialize};
-use uuid::Uuid;
+use crate::PassThrough;
+use crate::page::{Page, PageId};
+use kurbo::Rect;
 
-/// A page's stable identity.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-pub struct PageId(pub Uuid);
-
-/// A page: its size and its shapes in Z order (first is lowest).
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-pub struct Page {
-    /// The identity.
-    pub id: PageId,
-    /// The name shown on its tab.
-    pub name: String,
-    /// Width and height in millimetres.
-    pub size: [f64; 2],
-    /// Whether the page grows and shrinks by whole tiles to cover its content.
-    pub auto_size: bool,
-    /// The shapes, lowest first.
-    #[serde(default)]
-    pub shapes: Vec<Shape>,
-}
-
-impl Page {
-    /// An empty A4 landscape page named `name`, with Auto Size on.
-    pub fn new(name: impl Into<String>) -> Self {
-        Page { id: PageId(Uuid::new_v4()), name: name.into(), size: A4_LANDSCAPE, auto_size: true, shapes: Vec::new() }
-    }
-
-    /// The shape with `id`.
-    pub fn shape(&self, id: ShapeId) -> Option<&Shape> {
-        self.shapes.iter().find(|shape| shape.id == id)
-    }
-}
-
-/// A diagram document: its pages, in order.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+/// A diagram document: pages in order and document-level pass-through data.
+///
+/// Pure data: undo, recalculation and change notification belong to the engine.
+#[derive(Clone, Debug, PartialEq)]
 pub struct Document {
-    /// The pages; never empty.
+    /// The pages; a document holds at least one.
     pub pages: Vec<Page>,
+    /// Opaque data kept from imported files (Visio package parts such as the theme).
+    pub pass_through: PassThrough,
 }
 
 impl Default for Document {
+    /// One empty page named `Page-1`.
     fn default() -> Self {
-        Document { pages: vec![Page::new("Page-1")] }
+        Document { pages: vec![Page::new("Page-1")], pass_through: PassThrough::new() }
+    }
+}
+
+impl Document {
+    /// A document with no pages (for readers that add them).
+    pub fn empty() -> Self {
+        Document { pages: Vec::new(), pass_through: PassThrough::new() }
+    }
+
+    /// The name a new page gets: `Page-N` with N one past the page count.
+    pub fn next_page_name(&self) -> String {
+        format!("Page-{}", self.pages.len() + 1)
+    }
+
+    /// Appends a new empty page with the next default name and returns its index.
+    pub fn add_page(&mut self) -> usize {
+        let page = Page::new(self.next_page_name());
+        self.pages.push(page);
+        self.pages.len() - 1
+    }
+
+    pub fn page_index(&self, id: PageId) -> Option<usize> {
+        self.pages.iter().position(|p| p.id == id)
+    }
+
+    /// Inserts `page` at `index` (appends when out of range) and returns where it went.
+    pub fn insert_page(&mut self, page: Page, index: Option<usize>) -> usize {
+        match index {
+            Some(i) if i <= self.pages.len() => {
+                self.pages.insert(i, page);
+                i
+            }
+            _ => {
+                self.pages.push(page);
+                self.pages.len() - 1
+            }
+        }
+    }
+
+    /// Removes page `index`.
+    pub fn take_page(&mut self, index: usize) -> Option<Page> {
+        (index < self.pages.len()).then(|| self.pages.remove(index))
+    }
+
+    /// Moves page `from` to `to`; false when either is out of range.
+    pub fn move_page(&mut self, from: usize, to: usize) -> bool {
+        if from >= self.pages.len() || to >= self.pages.len() {
+            return false;
+        }
+        let page = self.pages.remove(from);
+        self.pages.insert(to, page);
+        true
+    }
+
+    /// Re-applies Auto Size to every page; returns whether a page rectangle changed.
+    pub fn update_auto_size(&mut self, extra: &dyn Fn(&crate::Shape) -> Option<Rect>) -> bool {
+        let mut any = false;
+        for page in &mut self.pages {
+            any |= page.update_auto_size(extra);
+        }
+        any
     }
 }

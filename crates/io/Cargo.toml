@@ -1,0 +1,26 @@
+[package]
+name = "diagcraft-io"
+description = "DiagCraft native files: the versioned .diagcraft format, the lDiagrams .ldgt import and the shapes clipboard payload"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autotests = false
+
+[lib]
+test = false
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+craft = { workspace = true, features = ["format", "atomic"] }
+diagcraft-model = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+uuid = { workspace = true }

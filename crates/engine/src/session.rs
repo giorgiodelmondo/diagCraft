@@ -1,0 +1,211 @@
+//! The editing session: the document, snapshot undo/redo and the saved state.
+//!
+//! Every change goes through [`Session::edit`] (or [`Session::edit_page`]): the document before
+//! and after is kept as one undo step, the same approach as lDiagrams' `PageEdit`, but over the
+//! whole document so page commands need no special cases. An edit that changes nothing leaves no
+//! step.
+
+use diagcraft_model::kurbo::Rect;
+use diagcraft_model::{Document, Page, Shape};
+
+/// One undo step.
+#[derive(Clone, Debug)]
+struct Step {
+    label: String,
+    before: Document,
+    after: Document,
+    /// The edit continues while this key repeats (a drag); `None` never merges.
+    merge: Option<String>,
+    /// The revision the document has after this step.
+    revision: u64,
+}
+
+/// Extra page-coordinate bounds a shape covers beyond its box (text, labels), for Auto Size.
+pub type ExtraBounds = fn(&Shape) -> Option<Rect>;
+
+fn no_extra(_: &Shape) -> Option<Rect> {
+    None
+}
+
+/// A document being edited.
+pub struct Session {
+    doc: Document,
+    undo: Vec<Step>,
+    redo: Vec<Step>,
+    limit: usize,
+    /// Bumped on every change, undo and redo; compared with `saved` for the modified flag.
+    revision: u64,
+    saved: Option<u64>,
+    /// The revision before the oldest undo step.
+    base_revision: u64,
+    next_revision: u64,
+    extra_bounds: ExtraBounds,
+}
+
+impl Default for Session {
+    fn default() -> Self {
+        Session::new(Document::default())
+    }
+}
+
+impl Session {
+    /// The default undo depth.
+    pub const DEFAULT_LIMIT: usize = 500;
+
+    /// A session over `doc`, unmodified.
+    pub fn new(doc: Document) -> Self {
+        Session {
+            doc,
+            undo: Vec::new(),
+            redo: Vec::new(),
+            limit: Self::DEFAULT_LIMIT,
+            revision: 0,
+            saved: Some(0),
+            base_revision: 0,
+            next_revision: 1,
+            extra_bounds: no_extra,
+        }
+    }
+
+    /// Sets the Auto Size extra bounds (text extents come from the scene).
+    pub fn set_extra_bounds(&mut self, extra: ExtraBounds) {
+        self.extra_bounds = extra;
+    }
+
+    /// Sets the undo depth (at least 1); older steps are dropped.
+    pub fn set_limit(&mut self, limit: usize) {
+        self.limit = limit.max(1);
+        self.trim();
+    }
+
+    pub fn document(&self) -> &Document {
+        &self.doc
+    }
+
+    /// Changes the document as one undo step labelled `label`. Auto Size is re-applied after `f`.
+    pub fn edit<R>(&mut self, label: &str, f: impl FnOnce(&mut Document) -> R) -> R {
+        self.edit_inner(label, None, f)
+    }
+
+    /// Like [`Session::edit`], but consecutive edits with the same `key` become one step (a drag,
+    /// typing into a field). [`Session::end_merge`] closes the step.
+    pub fn edit_merged<R>(&mut self, label: &str, key: &str, f: impl FnOnce(&mut Document) -> R) -> R {
+        self.edit_inner(label, Some(key), f)
+    }
+
+    /// Ends merging: the next edit starts a new step even with the same key.
+    pub fn end_merge(&mut self) {
+        if let Some(step) = self.undo.last_mut() {
+            step.merge = None;
+        }
+    }
+
+    /// Changes page `index` as one undo step; `None` when there is no such page.
+    pub fn edit_page<R>(&mut self, label: &str, index: usize, f: impl FnOnce(&mut Page) -> R) -> Option<R> {
+        if index >= self.doc.pages.len() {
+            return None;
+        }
+        Some(self.edit(label, |doc| f(&mut doc.pages[index])))
+    }
+
+    fn edit_inner<R>(&mut self, label: &str, merge: Option<&str>, f: impl FnOnce(&mut Document) -> R) -> R {
+        let before = self.doc.clone();
+        let result = f(&mut self.doc);
+        self.doc.update_auto_size(&self.extra_bounds);
+        if self.doc == before {
+            return result;
+        }
+        let mergeable = merge.is_some()
+            && self.redo.is_empty()
+            && self.undo.last().is_some_and(|s| s.merge.as_deref() == merge && s.label == label);
+        let revision = self.bump();
+        match self.undo.last_mut().filter(|_| mergeable) {
+            Some(step) => {
+                step.after = self.doc.clone();
+                step.revision = revision;
+            }
+            None => {
+                self.undo.push(Step {
+                    label: label.to_owned(),
+                    before,
+                    after: self.doc.clone(),
+                    merge: merge.map(str::to_owned),
+                    revision,
+                });
+                self.trim();
+            }
+        }
+        self.redo.clear();
+        result
+    }
+
+    fn bump(&mut self) -> u64 {
+        self.revision = self.next_revision;
+        self.next_revision += 1;
+        self.revision
+    }
+
+    fn trim(&mut self) {
+        let excess = self.undo.len().saturating_sub(self.limit);
+        if let Some(last) = self.undo.drain(..excess).next_back() {
+            self.base_revision = last.revision;
+        }
+    }
+
+    /// Undoes the last step; false when there is none.
+    pub fn undo(&mut self) -> bool {
+        let Some(mut step) = self.undo.pop() else { return false };
+        step.merge = None;
+        self.doc = step.before.clone();
+        self.revision = self.undo.last().map_or(self.base_revision, |s| s.revision);
+        self.redo.push(step);
+        true
+    }
+
+    /// Redoes the last undone step; false when there is none.
+    pub fn redo(&mut self) -> bool {
+        let Some(step) = self.redo.pop() else { return false };
+        self.doc = step.after.clone();
+        self.revision = step.revision;
+        self.undo.push(step);
+        true
+    }
+
+    pub fn can_undo(&self) -> bool {
+        !self.undo.is_empty()
+    }
+
+    pub fn can_redo(&self) -> bool {
+        !self.redo.is_empty()
+    }
+
+    /// The label of the step Undo would revert.
+    pub fn undo_text(&self) -> Option<&str> {
+        self.undo.last().map(|s| s.label.as_str())
+    }
+
+    /// The label of the step Redo would apply.
+    pub fn redo_text(&self) -> Option<&str> {
+        self.redo.last().map(|s| s.label.as_str())
+    }
+
+    /// Undo steps available.
+    pub fn undo_count(&self) -> usize {
+        self.undo.len()
+    }
+
+    /// Whether the document differs from the last saved (or opened) state.
+    pub fn is_modified(&self) -> bool {
+        self.saved != Some(self.revision)
+    }
+
+    /// Marks the current state as saved.
+    pub fn mark_saved(&mut self) {
+        self.saved = Some(self.revision);
+    }
+
+    /// Replaces the document (open, revert): history cleared, unmodified.
+    pub fn reset(&mut self, doc: Document) {
+        *self = Session { limit: self.limit, extra_bounds: self.extra_bounds, ..Session::new(doc) };
+    }
+}

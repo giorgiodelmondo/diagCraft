@@ -12,12 +12,16 @@ publish = false
 [workspace.dependencies]
 # Internal crates
 diagcraft-model = { path = "crates/model" }
+diagcraft-formula = { path = "crates/formula" }
+diagcraft-io = { path = "crates/io" }
+diagcraft-engine = { path = "crates/engine" }
 
 # The Craft framework: one dependency, one pin (docs/versioning.md in craft-libs).
 # Move the rev only in a dedicated change, together with the egui/winit patches below
 # (they must equal craft::egui_fork::{REV, WINIT_REV}; `cargo xtask gate` checks it).
 craft = { git = "https://github.com/storytold/craft-libs", rev = "8817e4234047604ed3db2234e12f2150462241e0", default-features = false }
 
+kurbo = "0.13"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["float_roundtrip"] }
 thiserror = "2"
