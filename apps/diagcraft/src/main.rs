@@ -4,6 +4,8 @@
 
 mod app;
 mod canvas;
+mod commands;
+mod files;
 
 use craft::behavior::placement::Defaults;
 use craft::ui::shell::app::{AppSpec, run};
@@ -20,7 +22,7 @@ fn main() -> std::process::ExitCode {
     let spec = AppSpec::new(APP_ID, APP_NAME, Defaults::new(WINDOW, WINDOW_MIN));
     let document = match std::env::args_os().nth(1).map(std::path::PathBuf::from) {
         Some(path) => match diagcraft_io::file::open(&path) {
-            Ok(document) => Some(document),
+            Ok(document) => Some((document, path)),
             Err(error) => {
                 log::error!("{}: {error}", path.display());
                 None

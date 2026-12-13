@@ -76,13 +76,15 @@ enum Gesture {
 /// Selection state, the current page and the Pointer tool's gesture over a [`Session`].
 pub struct Editor {
     pub session: Session,
-    page: usize,
-    selection: Vec<ShapeId>,
-    entered_group: Option<ShapeId>,
+    pub(crate) page: usize,
+    pub(crate) selection: Vec<ShapeId>,
+    pub(crate) entered_group: Option<ShapeId>,
     gesture: Gesture,
     /// The grid step moves snap to, mm; `None` = free.
     pub grid: Option<f64>,
     routes: Routes<'static>,
+    /// Repeated pastes of the same clipboard step by 5 mm each.
+    pub(crate) paste: (String, i32),
 }
 
 impl Default for Editor {
@@ -101,6 +103,7 @@ impl Editor {
             gesture: Gesture::None,
             grid: None,
             routes: &straight_route,
+            paste: (String::new(), 0),
         }
     }
 

@@ -1,32 +1,284 @@
-//! The app state the shell drives.
+//! The app state the shell drives: the open document's editor, the canvas, the file and its dialogs,
+//! the menus, the status bar and the command handling.
 
-use crate::canvas::{self, CanvasState};
-use craft::behavior::edit_history::Step;
-use craft::ui::contract::BodyCx;
-use craft::ui::runtime::commands::{Commands as _, EditCommands};
+use crate::canvas::{self, CanvasState, Look};
+use crate::commands::{DiagCommand, Tool};
+use crate::files::{After, Files, Step};
+use craft::behavior::edit_history::Step as HistoryStep;
+use craft::ui::bars::{Bar, BarKind};
+use craft::ui::canvas::ViewCommands;
+use craft::ui::contract::{BodyCx, Props as _, Show as _, ShowContainer as _};
+use craft::ui::display::{Divider, Text};
+use craft::ui::menu::{MenuBar, MenuItem, MenuTitle};
+use craft::ui::runtime::commands::{ClipItem, ClipboardHandle, Commands as _, EditCommands};
 use craft::ui::runtime::env::{RootEnv, WindowKey};
 use craft::ui::runtime::frame::{FrameInput, FrameOutput};
-use craft::ui::shell::AppShell;
+use craft::ui::runtime::windows::{WindowAction, WindowHost};
 use craft::ui::shell::app::ShellApp;
 use craft::ui::shell::embed::CloseDecision;
+use craft::ui::shell::{AppShell, Title, TitleBar};
+use diagcraft_engine::edit::{Align, Axis, ZOrder};
 use diagcraft_engine::{Editor, Session};
-use diagcraft_model::Document;
-use egui::Ui;
+use diagcraft_io::clipboard;
+use diagcraft_model::{Document, Shape, ShapeId};
+use egui::{Context, Ui, ViewportId};
+use std::path::PathBuf;
 
-/// The running app: its environment, the open document's editor and the canvas state.
+/// The grid step, mm.
+const GRID_STEP: f64 = 5.0;
+/// Screen points per millimetre at 100 % zoom (96 points per inch).
+const POINTS_PER_MM: f64 = 96.0 / 25.4;
+
+/// The running app.
 pub struct DiagCraft {
     env: RootEnv,
     editor: Editor,
     canvas: CanvasState,
+    files: Files,
+    tool: Tool,
+    show_grid: bool,
+    snap: bool,
+    /// The Format Painter's source: its format goes to the next shapes selected.
+    painter: Option<ShapeId>,
+    /// The status bar's message.
+    status: Option<String>,
+    /// The last shapes payload copied. The shell's `run` installs egui's clipboard, which carries
+    /// text and images only, so shapes stay here too; Paste prefers the system clipboard's.
+    clip: Option<Vec<u8>>,
+    /// The user agreed to close the window (saved or discarded the changes).
+    may_close: bool,
+    /// Close the window on the next `logic`.
+    close_now: bool,
 }
 
 impl DiagCraft {
-    /// The app over `document`, or one new, empty document.
-    pub fn new(document: Option<Document>) -> Self {
-        let mut editor = Editor::new(Session::new(document.unwrap_or_default()));
-        editor.grid = Some(5.0);
-        DiagCraft { env: RootEnv::default(), editor, canvas: CanvasState::default() }
+    /// The app over `document` read from its path, or one new, empty document.
+    pub fn new(document: Option<(Document, PathBuf)>) -> Self {
+        let (document, path) = match document {
+            Some((document, path)) => (document, Some(path)),
+            None => (Document::default(), None),
+        };
+        DiagCraft {
+            env: RootEnv::default(),
+            editor: editor_over(document, true),
+            canvas: CanvasState::default(),
+            files: Files::new(path),
+            tool: Tool::Pointer,
+            show_grid: true,
+            snap: true,
+            painter: None,
+            status: None,
+            clip: None,
+            may_close: false,
+            close_now: false,
+        }
     }
+
+    fn modified(&self) -> bool {
+        self.editor.session.is_modified()
+    }
+
+    fn window_title(&self) -> String {
+        let mark = if self.modified() { "• " } else { "" };
+        format!("{mark}{} — {}", self.files.display_name(), crate::APP_NAME)
+    }
+
+    fn page_count(&self) -> usize {
+        self.editor.session.document().pages.len()
+    }
+
+    /// Runs `then` now, or after asking about the unsaved changes.
+    fn guard(&mut self, then: After) {
+        if self.modified() {
+            self.files.ask_unsaved(then);
+        } else {
+            self.after(then);
+        }
+    }
+
+    fn after(&mut self, then: After) {
+        match then {
+            After::Nothing => {}
+            After::New => {
+                self.replace(Document::default(), None);
+                self.status = Some("New drawing".into());
+            }
+            After::Open => self.files.ask_open(),
+            After::Close => {
+                self.may_close = true;
+                self.close_now = true;
+            }
+        }
+    }
+
+    fn replace(&mut self, document: Document, path: Option<PathBuf>) {
+        self.editor = editor_over(document, self.snap);
+        self.canvas = CanvasState::default();
+        self.files.path = path;
+        self.painter = None;
+    }
+
+    fn open(&mut self, path: PathBuf) {
+        match diagcraft_io::file::open(&path) {
+            Ok(document) => {
+                self.status = Some(format!("Opened {}", path.display()));
+                self.replace(document, Some(path));
+            }
+            Err(error) => self.files.tell_error("Open", format!("{}: {error}", path.display())),
+        }
+    }
+
+    /// Saves to the document's own file, or asks for one (a new or an imported drawing).
+    fn save(&mut self, then: After) {
+        match self.files.path.clone() {
+            Some(path) if self.files.saves_in_place() => self.save_to(path, then),
+            _ => self.files.ask_save_as(then),
+        }
+    }
+
+    fn save_to(&mut self, path: PathBuf, then: After) {
+        match diagcraft_io::file::save(self.editor.session.document(), &path) {
+            Ok(()) => {
+                self.editor.session.mark_saved();
+                self.status = Some(format!("Saved {}", path.display()));
+                self.files.path = Some(path);
+                self.after(then);
+            }
+            Err(error) => self.files.tell_error("Save", format!("{}: {error}", path.display())),
+        }
+    }
+
+    fn answer(&mut self, step: Step) {
+        match step {
+            Step::Open(path) => self.open(path),
+            Step::SaveTo(path, then) => self.save_to(path, then),
+            Step::Save(then) => self.save(then),
+            Step::Continue(then) => self.after(then),
+            Step::Failed(why) => self.status = Some(why),
+        }
+    }
+
+    fn set_tool(&mut self, tool: Tool) {
+        if tool != self.tool {
+            self.canvas.draft.clear();
+            self.tool = tool;
+        }
+    }
+
+    fn command(&mut self, command: DiagCommand) {
+        let pages = self.page_count();
+        let page = self.editor.page_index();
+        let editor = &mut self.editor;
+        match command {
+            DiagCommand::New => self.guard(After::New),
+            DiagCommand::Open => self.guard(After::Open),
+            DiagCommand::Save => self.save(After::Nothing),
+            DiagCommand::SaveAs => self.files.ask_save_as(After::Nothing),
+            DiagCommand::Duplicate => {
+                editor.duplicate_selection();
+            }
+            DiagCommand::Group => {
+                editor.group_selection();
+            }
+            DiagCommand::Ungroup => {
+                editor.ungroup_selection();
+            }
+            DiagCommand::BringToFront => editor.order_selection(ZOrder::BringToFront),
+            DiagCommand::SendToBack => editor.order_selection(ZOrder::SendToBack),
+            DiagCommand::BringForward => editor.order_selection(ZOrder::BringForward),
+            DiagCommand::SendBackward => editor.order_selection(ZOrder::SendBackward),
+            DiagCommand::AlignLeft => editor.align_selection(Align::Left, false),
+            DiagCommand::AlignCenter => editor.align_selection(Align::Center, false),
+            DiagCommand::AlignRight => editor.align_selection(Align::Right, false),
+            DiagCommand::AlignTop => editor.align_selection(Align::Top, false),
+            DiagCommand::AlignMiddle => editor.align_selection(Align::Middle, false),
+            DiagCommand::AlignBottom => editor.align_selection(Align::Bottom, false),
+            DiagCommand::DistributeHorizontally => editor.distribute_selection(Axis::Horizontal),
+            DiagCommand::DistributeVertically => editor.distribute_selection(Axis::Vertical),
+            DiagCommand::RotateRight => editor.rotate_selection(90.0),
+            DiagCommand::RotateLeft => editor.rotate_selection(-90.0),
+            DiagCommand::FlipHorizontal => editor.flip_selection(Axis::Horizontal),
+            DiagCommand::FlipVertical => editor.flip_selection(Axis::Vertical),
+            DiagCommand::FormatPainter => match editor.selection().as_slice() {
+                [source] => {
+                    self.painter = Some(*source);
+                    self.status = Some("Format Painter: select the shapes to format".into());
+                }
+                _ => self.status = Some("Format Painter: select one shape to copy its format".into()),
+            },
+            DiagCommand::InsertPage => editor.add_page(),
+            DiagCommand::DuplicatePage => editor.duplicate_page(),
+            DiagCommand::DeletePage => {
+                editor.delete_page();
+            }
+            DiagCommand::MovePageLeft if page > 0 => editor.move_page(page, page - 1),
+            DiagCommand::MovePageRight if page + 1 < pages => editor.move_page(page, page + 1),
+            DiagCommand::PreviousPage if page > 0 => editor.set_page(page - 1),
+            DiagCommand::NextPage if page + 1 < pages => editor.set_page(page + 1),
+            DiagCommand::Grid => self.show_grid = !self.show_grid,
+            DiagCommand::SnapToGrid => {
+                self.snap = !self.snap;
+                editor.grid = self.snap.then_some(GRID_STEP);
+            }
+            _ => {}
+        }
+    }
+
+    fn edit_command(&mut self, ctx: &Context, command: EditCommands) {
+        match command {
+            EditCommands::Cut | EditCommands::Copy => {
+                let shapes = self.editor.copy_selection(command == EditCommands::Cut, signature);
+                if shapes.is_empty() {
+                    return;
+                }
+                let bytes = clipboard::write(&shapes);
+                // egui's clipboard refuses the shapes type; the copy kept in `clip` still pastes
+                let _ = ClipboardHandle::of(ctx).offer(&[ClipItem::custom(clipboard::MIME_TYPE, bytes.clone())]);
+                self.clip = Some(bytes);
+            }
+            EditCommands::Paste => {
+                let system = ClipboardHandle::of(ctx).read(&[clipboard::MIME_TYPE, clipboard::LDIAGRAMS_MIME_TYPE]);
+                let Some(bytes) = system.ok().flatten().map(|flavor| flavor.data).or_else(|| self.clip.clone()) else {
+                    self.status = Some("Paste: the clipboard holds no shapes".into());
+                    return;
+                };
+                match clipboard::read(&bytes) {
+                    Ok(shapes) => {
+                        let signature = String::from_utf8_lossy(&bytes).into_owned();
+                        self.editor.paste(shapes, &signature, None);
+                    }
+                    Err(error) => self.status = Some(format!("Paste: {error}")),
+                }
+            }
+            EditCommands::SelectAll => self.editor.select_all(),
+            EditCommands::Delete => self.editor.delete_selection(),
+            _ => {}
+        }
+    }
+
+    /// The Format Painter's second step: once other shapes are selected, they take the source's
+    /// format.
+    fn paint_format(&mut self) {
+        let Some(source) = self.painter else { return };
+        let selection = self.editor.selection();
+        if selection.is_empty() || selection == [source] {
+            return;
+        }
+        self.painter = None;
+        self.editor.apply_format_from(source);
+        self.status = Some("Format applied".into());
+    }
+}
+
+/// The clipboard signature of `shapes`: their payload.
+fn signature(shapes: &[Shape]) -> String {
+    String::from_utf8_lossy(&clipboard::write(shapes)).into_owned()
+}
+
+fn editor_over(document: Document, snap: bool) -> Editor {
+    let mut editor = Editor::new(Session::new(document));
+    editor.grid = snap.then_some(GRID_STEP);
+    editor
 }
 
 impl ShellApp for DiagCraft {
@@ -34,36 +286,187 @@ impl ShellApp for DiagCraft {
         FrameInput::new(self.env.clone())
     }
 
+    fn logic(&mut self, ctx: &Context) {
+        self.files.pump(ctx);
+        for step in self.files.take_answers() {
+            self.answer(step);
+        }
+        if std::mem::take(&mut self.close_now) {
+            WindowHost::of(ctx).act(ViewportId::ROOT, WindowAction::Close);
+        }
+    }
+
     fn ui(&mut self, ui: &mut Ui) {
-        AppShell::new(WindowKey::main()).window_title(crate::APP_NAME).body_label("Diagram").body(body).show(ui, self);
+        let title = self.window_title();
+        AppShell::new(WindowKey::main())
+            .window_title(title)
+            .title_bar(|_| None, |ui, _, app: &mut DiagCraft| title_bar(ui, app))
+            .status(true, |_| None, |ui, _, app: &mut DiagCraft| status_bar(ui, app))
+            .body_label("Diagram")
+            .body(body)
+            .show(ui, self);
     }
 
     fn output(&mut self, _output: FrameOutput) {}
 
     fn close_requested(&mut self) -> CloseDecision {
-        CloseDecision::Close
+        if self.may_close || !self.modified() {
+            return CloseDecision::Close;
+        }
+        if !self.files.is_open() {
+            self.files.ask_unsaved(After::Close);
+        }
+        CloseDecision::Hold
     }
+}
+
+fn title_bar(ui: &mut Ui, app: &DiagCraft) {
+    let name = app.files.display_name();
+    let title = if app.modified() { Title::unsaved(name) } else { Title::new(name) };
+    let editor = &app.editor;
+    let selected = editor.selection().len();
+    let pages = app.page_count();
+    let page = editor.page_index();
+    TitleBar::new().show_titled(
+        ui,
+        title,
+        |ui, _| {
+            let titles = vec![
+                MenuTitle::new("&File", |ui| {
+                    for command in [DiagCommand::New, DiagCommand::Open, DiagCommand::Save, DiagCommand::SaveAs] {
+                        MenuItem::command(command).show(ui);
+                    }
+                }),
+                MenuTitle::new("&Edit", |ui| {
+                    MenuItem::command(EditCommands::Undo).enabled(editor.session.can_undo()).show(ui);
+                    MenuItem::command(EditCommands::Redo).enabled(editor.session.can_redo()).show(ui);
+                    Divider::horizontal().show(ui);
+                    MenuItem::command(EditCommands::Cut).enabled(selected > 0).show(ui);
+                    MenuItem::command(EditCommands::Copy).enabled(selected > 0).show(ui);
+                    MenuItem::command(EditCommands::Paste).show(ui);
+                    MenuItem::command(DiagCommand::Duplicate).enabled(selected > 0).show(ui);
+                    MenuItem::command(EditCommands::Delete).enabled(selected > 0).show(ui);
+                    Divider::horizontal().show(ui);
+                    MenuItem::command(EditCommands::SelectAll).show(ui);
+                    MenuItem::command(DiagCommand::FormatPainter)
+                        .enabled(selected == 1)
+                        .check(app.painter.is_some())
+                        .show(ui);
+                }),
+                MenuTitle::new("&Arrange", |ui| {
+                    MenuItem::command(DiagCommand::Group).enabled(selected > 1).show(ui);
+                    MenuItem::command(DiagCommand::Ungroup).enabled(selected > 0).show(ui);
+                    Divider::horizontal().show(ui);
+                    for command in [
+                        DiagCommand::BringToFront,
+                        DiagCommand::BringForward,
+                        DiagCommand::SendBackward,
+                        DiagCommand::SendToBack,
+                    ] {
+                        MenuItem::command(command).enabled(selected > 0).show(ui);
+                    }
+                    Divider::horizontal().show(ui);
+                    for command in [
+                        DiagCommand::AlignLeft,
+                        DiagCommand::AlignCenter,
+                        DiagCommand::AlignRight,
+                        DiagCommand::AlignTop,
+                        DiagCommand::AlignMiddle,
+                        DiagCommand::AlignBottom,
+                    ] {
+                        MenuItem::command(command).enabled(selected > 1).show(ui);
+                    }
+                    for command in [DiagCommand::DistributeHorizontally, DiagCommand::DistributeVertically] {
+                        MenuItem::command(command).enabled(selected > 2).show(ui);
+                    }
+                    Divider::horizontal().show(ui);
+                    for command in [
+                        DiagCommand::RotateRight,
+                        DiagCommand::RotateLeft,
+                        DiagCommand::FlipHorizontal,
+                        DiagCommand::FlipVertical,
+                    ] {
+                        MenuItem::command(command).enabled(selected > 0).show(ui);
+                    }
+                }),
+                MenuTitle::new("&Page", |ui| {
+                    MenuItem::command(DiagCommand::InsertPage).show(ui);
+                    MenuItem::command(DiagCommand::DuplicatePage).show(ui);
+                    MenuItem::command(DiagCommand::DeletePage).enabled(pages > 1).show(ui);
+                    Divider::horizontal().show(ui);
+                    MenuItem::command(DiagCommand::MovePageLeft).enabled(page > 0).show(ui);
+                    MenuItem::command(DiagCommand::MovePageRight).enabled(page + 1 < pages).show(ui);
+                    Divider::horizontal().show(ui);
+                    MenuItem::command(DiagCommand::PreviousPage).enabled(page > 0).show(ui);
+                    MenuItem::command(DiagCommand::NextPage).enabled(page + 1 < pages).show(ui);
+                }),
+                MenuTitle::new("&View", |ui| {
+                    for command in [ViewCommands::FitOnScreen, ViewCommands::ZoomIn, ViewCommands::ZoomOut] {
+                        MenuItem::command(command).show(ui);
+                    }
+                    Divider::horizontal().show(ui);
+                    MenuItem::command(DiagCommand::Grid).check(app.show_grid).show(ui);
+                    MenuItem::command(DiagCommand::SnapToGrid).check(app.snap).show(ui);
+                }),
+                MenuTitle::new("&Tools", |ui| {
+                    for tool in Tool::ALL {
+                        MenuItem::command(tool).check(app.tool == tool).show(ui);
+                    }
+                }),
+            ];
+            MenuBar::new("Main menu", titles).show(ui);
+        },
+        |_, _| {},
+    );
+}
+
+fn status_bar(ui: &mut Ui, app: &DiagCraft) {
+    let editor = &app.editor;
+    let page_name = editor.page().map(|p| p.name.clone()).unwrap_or_default();
+    let page = format!("Page {} of {}: {page_name}", editor.page_index() + 1, app.page_count());
+    let selected = editor.selection().len();
+    let selection = if selected == 0 { "No selection".to_owned() } else { format!("{selected} selected") };
+    let zoom = format!("{:.0}%", app.canvas.view.zoom / POINTS_PER_MM * 100.0);
+    let _ = Bar::new("Status", BarKind::Status).show(ui, |ui, _| {
+        Text::new(page.clone()).show(ui);
+        Divider::vertical().show(ui);
+        Text::new(app.tool.name()).show(ui);
+        Divider::vertical().show(ui);
+        Text::new(selection.clone()).show(ui);
+        Divider::vertical().show(ui);
+        Text::new(zoom.clone()).show(ui);
+        if let Some(message) = &app.status {
+            Divider::vertical().show(ui);
+            Text::new(message.clone()).show(ui);
+        }
+    });
 }
 
 fn body(ui: &mut Ui, cx: &mut BodyCx<'_>, app: &mut DiagCraft) {
     let (can_undo, can_redo) = (app.editor.session.can_undo(), app.editor.session.can_redo());
     while let Some(step) = cx.take_step(can_undo, can_redo) {
         match step {
-            Step::Undo => {
+            HistoryStep::Undo => {
                 app.editor.undo();
             }
-            Step::Redo => {
+            HistoryStep::Redo => {
                 app.editor.redo();
             }
             _ => {}
         }
     }
     while let Some((command, _)) = cx.take_command::<EditCommands>() {
-        match command {
-            EditCommands::SelectAll => app.editor.select_all(),
-            EditCommands::Delete => app.editor.delete_selection(),
-            _ => {}
-        }
+        app.edit_command(ui.ctx(), command);
     }
-    canvas::show(ui, &mut app.editor, &mut app.canvas);
+    while let Some((command, _)) = cx.take_command::<DiagCommand>() {
+        app.command(command);
+    }
+    while let Some((tool, _)) = cx.take_command::<Tool>() {
+        app.set_tool(tool);
+    }
+    let look = Look { tool: app.tool, grid: app.show_grid.then_some(GRID_STEP) };
+    if canvas::show(ui, &mut app.editor, &mut app.canvas, look) {
+        app.set_tool(Tool::Pointer);
+    }
+    app.paint_format();
 }

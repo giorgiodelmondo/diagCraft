@@ -1,0 +1,272 @@
+//! The Edit, Arrange, Insert and Page commands on the editor's selection and page: each is one undo
+//! step, and the selection follows the result. Ported from lDiagrams ui/EditActions.cpp and
+//! ui/Canvas.cpp (placeShape).
+
+use crate::edit::{self, Align, Axis, ZOrder};
+use crate::{Editor, pages};
+use diagcraft_model::kurbo::{Point, Rect, Size, Vec2};
+use diagcraft_model::{CellValue, Shape, ShapeId, ShapeKind};
+
+/// The offset of repeated pastes and duplicates, mm.
+pub const PASTE_STEP: f64 = 5.0;
+
+/// The size a click with a shape tool gives.
+pub fn default_shape_size(kind: ShapeKind) -> Size {
+    match kind {
+        ShapeKind::Text => Size::new(30.0, 10.0),
+        ShapeKind::Ellipse => Size::new(24.0, 24.0),
+        _ => Size::new(30.0, 20.0),
+    }
+}
+
+impl Editor {
+    /// `p` on the grid when snapping is on ([`Editor::grid`]), else `p`.
+    pub fn snap_point(&self, p: Point) -> Point {
+        match self.grid {
+            Some(step) if step > 0.0 => Point::new((p.x / step).round() * step, (p.y / step).round() * step),
+            _ => p,
+        }
+    }
+
+    /// Adds `shapes` on top of the shown page as one step labelled `label` and selects the top-level
+    /// ones. Inside an entered group they join it.
+    pub fn add_shapes(&mut self, label: &str, mut shapes: Vec<Shape>) -> Vec<ShapeId> {
+        if shapes.is_empty() {
+            return Vec::new();
+        }
+        let entered = self.entered_group;
+        if let Some(g) = entered {
+            let ids: Vec<ShapeId> = shapes.iter().map(|s| s.id).collect();
+            for s in shapes.iter_mut().filter(|s| s.parent_group_id().is_none_or(|p| !ids.contains(&p))) {
+                s.set_value(diagcraft_model::names::GROUP_ID, g.to_string());
+            }
+        }
+        let ids = self
+            .edit_page(label, |p| {
+                let top = edit::insert_shapes(p, shapes);
+                edit::fit_parent_groups(p, &top);
+                top
+            })
+            .unwrap_or_default();
+        self.selection = ids.clone();
+        ids
+    }
+
+    /// A shape tool's click: a shape of the default size centred on `center` (snapped to the grid).
+    /// Text shapes say "Text".
+    pub fn place_shape(&mut self, kind: ShapeKind, center: Point) -> Option<ShapeId> {
+        let mut s = Shape::create(kind, self.snap_point(center), default_shape_size(kind));
+        if kind == ShapeKind::Text {
+            s.text = "Text".to_owned();
+        }
+        self.add_shapes(&format!("Add {}", kind.name()), vec![s]).first().copied()
+    }
+
+    /// A shape tool's drag: a shape filling `rect` (corners snapped to the grid); a rectangle
+    /// smaller than 1 mm on a side is a click at its centre.
+    pub fn draw_shape(&mut self, kind: ShapeKind, rect: Rect) -> Option<ShapeId> {
+        let r = Rect::from_points(self.snap_point(rect.origin()), self.snap_point(Point::new(rect.x1, rect.y1)));
+        if r.width() < 1.0 || r.height() < 1.0 {
+            return self.place_shape(kind, rect.center());
+        }
+        let mut s = Shape::create(kind, r.center(), r.size());
+        if kind == ShapeKind::Text {
+            s.text = "Text".to_owned();
+        }
+        self.add_shapes(&format!("Add {}", kind.name()), vec![s]).first().copied()
+    }
+
+    // --- clipboard ---------------------------------------------------------------------------
+
+    /// Detached copies of the selection for the clipboard (connectors between selected shapes come
+    /// along). Resets the paste offset for `signature` (the serialized payload): the first paste lands
+    /// 5 mm away, a cut's first paste in place.
+    pub fn copy_selection(&mut self, cut: bool, signature: impl FnOnce(&[Shape]) -> String) -> Vec<Shape> {
+        let ids = self.selection();
+        let Some(page) = self.page() else { return Vec::new() };
+        if ids.is_empty() {
+            return Vec::new();
+        }
+        let shapes = edit::copy_shapes(page, &ids);
+        self.paste = (signature(&shapes), if cut { -1 } else { 0 });
+        if cut {
+            self.delete_selection();
+        }
+        shapes
+    }
+
+    /// Pastes clipboard shapes: at `at` (centred, whole mm) or, repeated, 5 mm further each time.
+    pub fn paste(&mut self, shapes: Vec<Shape>, signature: &str, at: Option<Point>) -> Vec<ShapeId> {
+        let mut shapes = edit::with_new_ids(shapes, None);
+        let Some(bounds) = edit::detached_bounds(&shapes) else { return Vec::new() };
+        let delta = match at {
+            Some(c) => {
+                self.paste = (signature.to_owned(), 0);
+                Vec2::new((c.x - bounds.center().x).round(), (c.y - bounds.center().y).round())
+            }
+            None => {
+                if self.paste.0 != signature {
+                    self.paste = (signature.to_owned(), 0);
+                }
+                self.paste.1 += 1;
+                Vec2::new(PASTE_STEP, PASTE_STEP) * f64::from(self.paste.1.max(0))
+            }
+        };
+        edit::offset_shapes(&mut shapes, delta);
+        self.entered_group = None;
+        self.add_shapes("Paste", shapes)
+    }
+
+    /// Duplicate (Ctrl+D): copies 5 mm away; inside an entered group they stay members of it.
+    pub fn duplicate_selection(&mut self) -> Vec<ShapeId> {
+        let ids = self.selection();
+        if ids.is_empty() {
+            return Vec::new();
+        }
+        let entered = self.entered_group;
+        let copies = self
+            .edit_page("Duplicate", |p| edit::duplicate_shapes(p, &ids, Vec2::new(PASTE_STEP, PASTE_STEP), entered))
+            .unwrap_or_default();
+        self.selection = copies.clone();
+        copies
+    }
+
+    // --- arrange -----------------------------------------------------------------------------
+
+    /// Groups the selection; the group becomes the selection.
+    pub fn group_selection(&mut self) -> Option<ShapeId> {
+        let ids = self.selection();
+        if ids.len() < 2 {
+            return None;
+        }
+        let g = self.edit_page("Group", |p| edit::group(p, &ids)).flatten()?;
+        self.selection = vec![g];
+        Some(g)
+    }
+
+    /// Ungroups the selected groups; their members become the selection.
+    pub fn ungroup_selection(&mut self) -> Vec<ShapeId> {
+        let Some(page) = self.page() else { return Vec::new() };
+        let groups: Vec<ShapeId> =
+            self.selection().into_iter().filter(|id| page.shape(*id).is_some_and(Shape::is_group)).collect();
+        if groups.is_empty() {
+            return Vec::new();
+        }
+        if self.entered_group.is_some_and(|g| groups.contains(&g)) {
+            self.entered_group = None;
+        }
+        let released = self.edit_page("Ungroup", |p| edit::ungroup(p, &groups)).unwrap_or_default();
+        self.selection = released.clone();
+        released
+    }
+
+    fn arrange(&mut self, label: &str, min: usize, f: impl FnOnce(&mut diagcraft_model::Page, &[ShapeId])) {
+        let ids = self.selection();
+        if ids.len() >= min {
+            self.edit_page(label, |p| f(p, &ids));
+        }
+    }
+
+    /// Aligns the selection to its bounds (or to the first selected shape with `to_first`).
+    pub fn align_selection(&mut self, how: Align, to_first: bool) {
+        let anchor = to_first.then(|| self.selection().first().copied()).flatten();
+        self.arrange("Align", 2, |p, ids| edit::align(p, ids, how, anchor));
+    }
+
+    pub fn distribute_selection(&mut self, axis: Axis) {
+        self.arrange("Distribute", 3, |p, ids| edit::distribute(p, ids, axis));
+    }
+
+    pub fn order_selection(&mut self, op: ZOrder) {
+        let label = match op {
+            ZOrder::BringToFront => "Bring to Front",
+            ZOrder::SendToBack => "Send to Back",
+            ZOrder::BringForward => "Bring Forward",
+            ZOrder::SendBackward => "Send Backward",
+        };
+        self.arrange(label, 1, |p, ids| edit::zorder(p, ids, op));
+    }
+
+    /// Rotates the selection by `degrees` clockwise about its centre.
+    pub fn rotate_selection(&mut self, degrees: f64) {
+        self.arrange("Rotate", 1, |p, ids| edit::rotate(p, ids, degrees, None));
+    }
+
+    pub fn flip_selection(&mut self, axis: Axis) {
+        let label = if axis == Axis::Horizontal { "Flip Horizontal" } else { "Flip Vertical" };
+        self.arrange(label, 1, |p, ids| edit::flip(p, ids, axis));
+    }
+
+    /// Sets a cell on the selection (and the members of selected groups); `None` removes it.
+    pub fn set_cell(&mut self, label: &str, name: &str, value: Option<CellValue>) {
+        self.arrange(label, 1, |p, ids| edit::set_cell(p, ids, name, value));
+    }
+
+    /// Copies the format of `source` onto the selection (Format Painter).
+    pub fn apply_format_from(&mut self, source: ShapeId) {
+        let Some(src) = self.page().and_then(|p| p.shape(source)).cloned() else { return };
+        self.arrange("Format Painter", 1, |p, ids| edit::apply_format(p, &src, ids));
+    }
+
+    // --- pages -------------------------------------------------------------------------------
+
+    /// Adds a page after the shown one and shows it.
+    pub fn add_page(&mut self) {
+        let at = self.page_index() + 1;
+        self.cancel();
+        let index = self.session.edit("Add Page", |d| {
+            let page = diagcraft_model::Page::new(d.next_page_name());
+            d.insert_page(page, Some(at))
+        });
+        self.set_page(index);
+    }
+
+    /// Duplicates the shown page after it and shows the copy.
+    pub fn duplicate_page(&mut self) {
+        let at = self.page_index();
+        self.cancel();
+        let index = self.session.edit("Duplicate Page", |d| {
+            pages::duplicate_page(d, at, None).map(|copy| d.insert_page(copy, Some(at + 1)))
+        });
+        if let Some(index) = index {
+            self.set_page(index);
+        }
+    }
+
+    /// Deletes the shown page unless it is the last one.
+    pub fn delete_page(&mut self) -> bool {
+        let at = self.page_index();
+        self.cancel();
+        let removed = self.session.edit("Delete Page", |d| pages::remove_page(d, at));
+        if removed {
+            self.page = usize::MAX; // force the change below
+            self.set_page(at.saturating_sub(1).min(self.session.document().pages.len().saturating_sub(1)));
+        }
+        removed
+    }
+
+    /// Renames page `index`.
+    pub fn rename_page(&mut self, index: usize, name: &str) {
+        let name = name.trim();
+        if !name.is_empty() {
+            self.cancel();
+            self.session.edit("Rename Page", |d| pages::rename_page(d, index, name));
+        }
+    }
+
+    /// Moves page `from` to `to`, keeping it shown when it was.
+    pub fn move_page(&mut self, from: usize, to: usize) {
+        let shown = self.page_index();
+        self.cancel();
+        if self.session.edit("Move Page", |d| d.move_page(from, to)) && shown == from {
+            self.page = to;
+        }
+    }
+
+    /// Page Setup of the shown page.
+    pub fn page_setup(&mut self, setup: pages::PageSetup) {
+        let at = self.page_index();
+        self.cancel();
+        self.session.edit("Page Setup", |d| pages::page_setup(d, at, setup));
+    }
+}

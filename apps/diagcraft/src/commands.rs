@@ -1,0 +1,142 @@
+//! The app's commands: menu rows, shortcuts and command palette entries, one place each.
+
+use craft::ui::contract::CommandSet;
+
+/// File, Edit, Arrange and Page commands.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, CommandSet)]
+#[command(prefix = "diag")]
+#[non_exhaustive]
+pub enum DiagCommand {
+    #[command(label = "New Drawing", default = "Cmd+N")]
+    New,
+    #[command(label = "Open…", default = "Cmd+O")]
+    Open,
+    #[command(label = "Save", default = "Cmd+S")]
+    Save,
+    #[command(label = "Save As…", default = "Cmd+Shift+S")]
+    SaveAs,
+    #[command(label = "Duplicate", default = "Cmd+D")]
+    Duplicate,
+    #[command(label = "Group", default = "Cmd+G")]
+    Group,
+    #[command(label = "Ungroup", default = "Cmd+Shift+G")]
+    Ungroup,
+    #[command(label = "Bring to Front", default = "Cmd+Shift+F")]
+    BringToFront,
+    #[command(label = "Send to Back", default = "Cmd+Shift+B")]
+    SendToBack,
+    #[command(label = "Bring Forward")]
+    BringForward,
+    #[command(label = "Send Backward")]
+    SendBackward,
+    #[command(label = "Align Left")]
+    AlignLeft,
+    #[command(label = "Align Center")]
+    AlignCenter,
+    #[command(label = "Align Right")]
+    AlignRight,
+    #[command(label = "Align Top")]
+    AlignTop,
+    #[command(label = "Align Middle")]
+    AlignMiddle,
+    #[command(label = "Align Bottom")]
+    AlignBottom,
+    #[command(label = "Distribute Horizontally")]
+    DistributeHorizontally,
+    #[command(label = "Distribute Vertically")]
+    DistributeVertically,
+    #[command(label = "Rotate Right 90°", default = "Cmd+R")]
+    RotateRight,
+    #[command(label = "Rotate Left 90°", default = "Cmd+L")]
+    RotateLeft,
+    #[command(label = "Flip Horizontal", default = "Cmd+H")]
+    FlipHorizontal,
+    #[command(label = "Flip Vertical", default = "Cmd+J")]
+    FlipVertical,
+    #[command(label = "Format Painter", default = "Cmd+Shift+P")]
+    FormatPainter,
+    #[command(label = "Insert Page")]
+    InsertPage,
+    #[command(label = "Duplicate Page")]
+    DuplicatePage,
+    #[command(label = "Delete Page")]
+    DeletePage,
+    #[command(label = "Move Page Left")]
+    MovePageLeft,
+    #[command(label = "Move Page Right")]
+    MovePageRight,
+    #[command(label = "Previous Page", default = "Cmd+PageUp")]
+    PreviousPage,
+    #[command(label = "Next Page", default = "Cmd+PageDown")]
+    NextPage,
+    #[command(label = "Grid", kind = "toggle")]
+    Grid,
+    #[command(label = "Snap to Grid", kind = "toggle")]
+    SnapToGrid,
+}
+
+/// The canvas tools.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, CommandSet)]
+#[command(prefix = "diagTool")]
+#[non_exhaustive]
+pub enum Tool {
+    #[command(label = "Pointer", kind = "tool", group = "tools", default = "V")]
+    Pointer,
+    #[command(label = "Rectangle", kind = "tool", group = "tools", default = "R")]
+    Rectangle,
+    #[command(label = "Ellipse", kind = "tool", group = "tools", default = "E")]
+    Ellipse,
+    #[command(label = "Diamond", kind = "tool", group = "tools", default = "D")]
+    Diamond,
+    #[command(label = "Text", kind = "tool", group = "tools", default = "T")]
+    Text,
+    #[command(label = "Line", kind = "tool", group = "tools", default = "Cmd+6")]
+    Line,
+    #[command(label = "Polyline", kind = "tool", group = "tools", default = "Cmd+4")]
+    Polyline,
+    #[command(label = "Arc", kind = "tool", group = "tools", default = "Cmd+7")]
+    Arc,
+    #[command(label = "Freeform", kind = "tool", group = "tools", default = "Cmd+5")]
+    Freeform,
+}
+
+impl Tool {
+    /// The tool's name for the status bar.
+    pub fn name(self) -> &'static str {
+        match self {
+            Tool::Pointer => "Pointer",
+            Tool::Rectangle => "Rectangle",
+            Tool::Ellipse => "Ellipse",
+            Tool::Diamond => "Diamond",
+            Tool::Text => "Text",
+            Tool::Line => "Line",
+            Tool::Polyline => "Polyline",
+            Tool::Arc => "Arc",
+            Tool::Freeform => "Freeform",
+        }
+    }
+
+    /// The shape kind a box tool places.
+    pub fn shape_kind(self) -> Option<diagcraft_model::ShapeKind> {
+        use diagcraft_model::ShapeKind;
+        match self {
+            Tool::Rectangle => Some(ShapeKind::Rectangle),
+            Tool::Ellipse => Some(ShapeKind::Ellipse),
+            Tool::Diamond => Some(ShapeKind::Diamond),
+            Tool::Text => Some(ShapeKind::Text),
+            _ => None,
+        }
+    }
+
+    pub const ALL: [Tool; 9] = [
+        Tool::Pointer,
+        Tool::Rectangle,
+        Tool::Ellipse,
+        Tool::Diamond,
+        Tool::Text,
+        Tool::Line,
+        Tool::Polyline,
+        Tool::Arc,
+        Tool::Freeform,
+    ];
+}

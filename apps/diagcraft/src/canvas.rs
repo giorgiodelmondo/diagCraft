@@ -1,10 +1,22 @@
-//! The diagram canvas: the page on a pasteboard, the scene drawn in page millimetres, the Pointer
-//! tool on the canvas's tool host, and the selection.
+//! The diagram canvas: the page on a pasteboard, the grid, the scene drawn in page millimetres, the
+//! tools on the canvas's tool host, and the selection.
 //!
-//! The editing behaviour lives in `diagcraft_engine::Editor`; [`PointerTool`] only maps the host's
-//! pointer and keys onto it, so it can be rebuilt every pass around the editor.
+//! The editing behaviour lives in `diagcraft_engine::Editor` and `diagcraft_model::drawing`;
+//! [`PointerTool`] and [`DrawTool`] only map the host's pointer and keys onto them, so they are
+//! rebuilt every pass around the editor and the [`Draft`].
+//!
+//! Drawing tools (ported from lDiagrams ui/CanvasDraw.cpp):
+//!  * Rectangle, Ellipse, Diamond, Text: a click places a shape of the default size, a drag draws one.
+//!  * Line: press-drag-release; Shift constrains to 45° steps.
+//!  * Polyline: click the points; double-click or Enter finishes, Backspace removes the last point,
+//!    clicking the first point again closes a filled polygon.
+//!  * Arc: drag from one end to the other: a quarter circle (Ctrl bulges to the other side).
+//!  * Freeform: press and draw; the stroke is smoothed and simplified into a polyline.
+//!
+//! A drawing tool stays active after a shape is drawn; Escape returns to the Pointer.
 
-use craft::behavior::kurbo::{BezPath, Point, Vec2};
+use crate::commands::Tool;
+use craft::behavior::kurbo::{BezPath, Ellipse, Line, Point, Rect, Shape as _, Vec2};
 use craft::behavior::{CancelReason, CanvasView, Cursor, CursorIcon};
 use craft::ui::canvas::{
     Canvas, CanvasTool, Momentary, NavigationOptions, PageFrame, Pasteboard, ToolAction, ToolClaims, ToolContext,
@@ -16,7 +28,7 @@ use craft::ui::primitives::{Draw, fill_polygon};
 use craft::ui::style::DataColor;
 use diagcraft_engine::{Editor, Mods, PointerAt};
 use diagcraft_model::text::{HAlign, PT_TO_MM, VAlign};
-use diagcraft_model::{Color, Page};
+use diagcraft_model::{Color, Page, Shape, drawing};
 use diagcraft_scene::{Options, Prim, Scene, Stroke, TextBlock};
 use egui::epaint::TextShape;
 use egui::text::{LayoutJob, TextFormat};
@@ -26,6 +38,36 @@ use egui::{Color32, FontId, Pos2, Ui};
 const FIT_CEILING: f64 = 20.0;
 /// Text smaller than this on screen (points) is not drawn.
 const MIN_TEXT_POINTS: f32 = 3.0;
+/// Grid lines closer than this on screen (points) are thinned out.
+const GRID_MIN_PX: f64 = 8.0;
+/// A polyline click this close (points) to the first point closes it.
+const CLOSE_PX: f64 = 8.0;
+/// Points closer than this on screen (points) are not added to a polyline or a stroke.
+const POINT_PX: f64 = 2.0;
+/// A press and release closer than this (points) is a click, not a drag.
+const CLICK_PX: f64 = 3.0;
+
+/// A drawing tool's gesture in progress, in page millimetres.
+#[derive(Debug, Default)]
+pub struct Draft {
+    /// The points so far: the press point, a polyline's clicked points, a freeform stroke.
+    points: Vec<Point>,
+    /// Where the next point would go.
+    cursor: Point,
+    /// Ctrl is down: an arc bulges to the other side.
+    flip: bool,
+}
+
+impl Draft {
+    pub fn is_active(&self) -> bool {
+        !self.points.is_empty()
+    }
+
+    pub fn clear(&mut self) {
+        self.points.clear();
+        self.flip = false;
+    }
+}
 
 /// What the canvas keeps between passes.
 pub struct CanvasState {
@@ -33,6 +75,16 @@ pub struct CanvasState {
     momentary: Momentary,
     /// The scene of the shown page and the session generation and page it was built for.
     scene: Option<(u64, usize, Scene)>,
+    /// The drawing tool's gesture.
+    pub draft: Draft,
+}
+
+/// How the canvas is shown this pass.
+#[derive(Clone, Copy, Debug)]
+pub struct Look {
+    pub tool: Tool,
+    /// The grid's step (mm), when it is shown.
+    pub grid: Option<f64>,
 }
 
 impl Default for CanvasState {
@@ -42,6 +94,7 @@ impl Default for CanvasState {
             view: CanvasView::new(egui::Rect::NOTHING, Point::new(148.5, 105.0), 1.0),
             momentary: Momentary::new(NavigationOptions::default()),
             scene: None,
+            draft: Draft::default(),
         }
     }
 }
@@ -52,9 +105,11 @@ pub fn color32(c: Color) -> Color32 {
     Color32::from(craft::theme::Srgba::new(f(c.r), f(c.g), f(c.b), f(c.a)))
 }
 
-/// Shows the canvas of the editor's current page.
-pub fn show(ui: &mut Ui, editor: &mut Editor, state: &mut CanvasState) {
-    let Some(page) = editor.page() else { return };
+/// Shows the canvas of the editor's current page. Returns true when a drawing tool asks to go back
+/// to the Pointer (Escape with no gesture in progress).
+pub fn show(ui: &mut Ui, editor: &mut Editor, state: &mut CanvasState, look: Look) -> bool {
+    let mut to_pointer = false;
+    let Some(page) = editor.page() else { return false };
     let page_rect = page.rect();
     let extent = editor.selection_bounds().map_or(page_rect, |b| b.union(page_rect));
     let view = state.view;
@@ -66,7 +121,17 @@ pub fn show(ui: &mut Ui, editor: &mut Editor, state: &mut CanvasState) {
         let _ = Pasteboard::new("Pasteboard", &pages).show_at(ui, body.rect);
         if let Some(pass) = tool_pass(&body.env) {
             let host = ToolHost::new().momentary(&mut state.momentary);
-            reported = Some(host.run(ui, &pass, &mut PointerTool { editor: &mut *editor }));
+            reported = Some(if look.tool == Tool::Pointer {
+                host.run(ui, &pass, &mut PointerTool { editor: &mut *editor })
+            } else {
+                let mut tool = DrawTool {
+                    editor: &mut *editor,
+                    tool: look.tool,
+                    draft: &mut state.draft,
+                    to_pointer: &mut to_pointer,
+                };
+                host.run(ui, &pass, &mut tool)
+            });
         }
         let Some(space) = canvas_space(&body.env) else { return };
         let generation = editor.session.generation();
@@ -75,10 +140,14 @@ pub fn show(ui: &mut Ui, editor: &mut Editor, state: &mut CanvasState) {
         if stale && let Some(page) = editor.page() {
             state.scene = Some((generation, index, diagcraft_scene::build(page, &Options::default())));
         }
-        if let Some((_, _, scene)) = &state.scene {
-            let shapes = paint_scene(ui, &space.view, scene);
-            space.paint_picture(ui.ctx(), shapes);
+        let mut shapes = Vec::new();
+        if let Some(step) = look.grid {
+            grid(&space.view, page_rect, step, &mut shapes);
         }
+        if let Some((_, _, scene)) = &state.scene {
+            shapes.extend(paint_scene(ui, &space.view, scene));
+        }
+        space.paint_picture(ui.ctx(), shapes);
         if let Some(page) = editor.page() {
             let outlines = selection_outlines(editor, page);
             if !outlines.is_empty() {
@@ -88,6 +157,40 @@ pub fn show(ui: &mut Ui, editor: &mut Editor, state: &mut CanvasState) {
     });
     if let Some(next) = reported.and_then(|r| r.view) {
         state.view = next;
+    }
+    to_pointer
+}
+
+/// The grid over the page: lines every `step` mm, every second line dropped until they are at least
+/// [`GRID_MIN_PX`] apart, every fifth one darker.
+fn grid(view: &CanvasView, page: Rect, step: f64, out: &mut Vec<egui::Shape>) {
+    if step <= 0.0 {
+        return;
+    }
+    let mut step = step;
+    while step * view.zoom < GRID_MIN_PX {
+        step *= 2.0;
+    }
+    let Some(area) = Some(view.visible().intersect(page)).filter(|r| r.width() > 0.0 && r.height() > 0.0) else {
+        return;
+    };
+    let minor = egui::Stroke::new(1.0, color32(Color::rgb(0xe5, 0xe7, 0xeb)));
+    let major = egui::Stroke::new(1.0, color32(Color::rgb(0xd1, 0xd5, 0xdb)));
+    let mut line = |a: Point, b: Point, i: i64| {
+        let stroke = if i % 5 == 0 { major } else { minor };
+        out.push(egui::Shape::line_segment([view.to_screen(a), view.to_screen(b)], stroke));
+    };
+    let first = ((area.x0 - page.x0) / step).ceil() as i64;
+    let last = ((area.x1 - page.x0) / step).floor() as i64;
+    for i in first..=last {
+        let x = page.x0 + i as f64 * step;
+        line(Point::new(x, area.y0), Point::new(x, area.y1), i);
+    }
+    let first = ((area.y0 - page.y0) / step).ceil() as i64;
+    let last = ((area.y1 - page.y0) / step).floor() as i64;
+    for i in first..=last {
+        let y = page.y0 + i as f64 * step;
+        line(Point::new(area.x0, y), Point::new(area.x1, y), i);
     }
 }
 
@@ -318,5 +421,250 @@ impl CanvasTool for PointerTool<'_> {
 
     fn command_form(&self) -> ToolPath {
         ToolPath::Command("the Arrange and Edit menu commands")
+    }
+}
+
+// --- the drawing tools -------------------------------------------------------------------------
+
+/// The shape, line, polyline, arc and freeform tools over the editor and the [`Draft`].
+struct DrawTool<'a> {
+    editor: &'a mut Editor,
+    tool: Tool,
+    draft: &'a mut Draft,
+    to_pointer: &'a mut bool,
+}
+
+/// The bow of a new arc from `a` to `b`: a quarter circle bulging toward the corner `(b.x, a.y)`, or
+/// toward `(a.x, b.y)` when `flip`.
+fn default_bow(a: Point, b: Point, flip: bool) -> f64 {
+    let d = b - a;
+    let len = d.hypot();
+    if len < 1e-9 {
+        return 0.0;
+    }
+    let corner = if flip { Point::new(a.x, b.y) } else { Point::new(b.x, a.y) };
+    let n = Vec2::new(-d.y / len, d.x / len);
+    let m = a.midpoint(b);
+    let mut side = (corner - m).dot(n);
+    if side.abs() < 1e-9 {
+        side = if flip { -1.0 } else { 1.0 };
+    }
+    side.signum() * len * (1.0 - 0.5_f64.sqrt()) / 2.0_f64.sqrt()
+}
+
+impl DrawTool<'_> {
+    /// The pointer in page mm and the length of one screen point in mm.
+    fn at(pointer: &ToolPointer, cx: &ToolContext<'_>) -> Option<(Point, f64)> {
+        let space = cx.space()?;
+        Some((space.view.to_doc(pointer.pos), space.view.doc_len(1.0)))
+    }
+
+    /// `p` on the grid, unless Alt is down.
+    fn snap(&self, p: Point, pointer: &ToolPointer) -> Point {
+        if pointer.mods.alt { p } else { self.editor.snap_point(p) }
+    }
+
+    fn last(&self) -> Option<Point> {
+        self.draft.points.last().copied()
+    }
+
+    /// Moves the draft's cursor to the pointer.
+    fn track(&mut self, pointer: &ToolPointer, cx: &ToolContext<'_>) {
+        let Some((p, px)) = Self::at(pointer, cx) else { return };
+        self.draft.flip = pointer.mods.cmd || pointer.mods.ctrl;
+        if self.tool == Tool::Freeform {
+            if self.last().is_some_and(|l| (p - l).hypot() >= POINT_PX * px) {
+                self.draft.points.push(p);
+            }
+            self.draft.cursor = p;
+            return;
+        }
+        let mut q = self.snap(p, pointer);
+        if pointer.mods.shift
+            && matches!(self.tool, Tool::Line | Tool::Polyline)
+            && let Some(last) = self.last()
+        {
+            q = drawing::constrain_angle(last, q);
+        }
+        self.draft.cursor = q;
+    }
+
+    fn add(&mut self, label: &str, shape: Option<Shape>) {
+        if let Some(shape) = shape {
+            self.editor.add_shapes(label, vec![shape]);
+        }
+    }
+
+    fn finish_polyline(&mut self, closed: bool) {
+        let points = std::mem::take(&mut self.draft.points);
+        self.draft.clear();
+        let label = if closed { "Draw Polygon" } else { "Draw Polyline" };
+        self.add(label, drawing::make_polyline(&points, closed));
+    }
+
+    /// The outline the draft would draw, in page mm.
+    fn preview(&self) -> Option<(BezPath, bool)> {
+        let a = *self.draft.points.first()?;
+        let b = self.draft.cursor;
+        let path = match self.tool {
+            Tool::Pointer => return None,
+            Tool::Rectangle | Tool::Text => Rect::from_points(a, b).to_path(0.1),
+            Tool::Ellipse => Ellipse::from_rect(Rect::from_points(a, b)).to_path(0.1),
+            Tool::Diamond => {
+                let r = Rect::from_points(a, b);
+                let c = r.center();
+                let mut p = BezPath::new();
+                p.move_to((c.x, r.y0));
+                p.line_to((r.x1, c.y));
+                p.line_to((c.x, r.y1));
+                p.line_to((r.x0, c.y));
+                p.close_path();
+                p
+            }
+            Tool::Line => Line::new(a, b).to_path(0.1),
+            Tool::Arc => drawing::make_arc(a, b, default_bow(a, b, self.draft.flip))?.outline(),
+            Tool::Polyline | Tool::Freeform => {
+                let mut p = BezPath::new();
+                p.move_to(a);
+                for q in self.draft.points.iter().skip(1) {
+                    p.line_to(*q);
+                }
+                p.line_to(b);
+                p
+            }
+        };
+        Some((path, !matches!(self.tool, Tool::Line | Tool::Arc | Tool::Polyline | Tool::Freeform)))
+    }
+}
+
+impl CanvasTool for DrawTool<'_> {
+    fn press(&mut self, pointer: &ToolPointer, cx: &mut ToolContext<'_>) -> ToolAction {
+        let Some((p, px)) = Self::at(pointer, cx) else { return ToolAction::Ignored };
+        if self.tool == Tool::Polyline {
+            if !self.draft.is_active() {
+                let q = self.snap(p, pointer);
+                self.draft.points = vec![q];
+                self.draft.cursor = q;
+                return ToolAction::Done;
+            }
+            if pointer.clicks >= 2 {
+                self.finish_polyline(false);
+                return ToolAction::Done;
+            }
+            if self.draft.points.len() >= 3
+                && self.draft.points.first().is_some_and(|f| (p - *f).hypot() <= CLOSE_PX * px)
+            {
+                self.finish_polyline(true);
+                return ToolAction::Done;
+            }
+            self.track(pointer, cx);
+            let q = self.draft.cursor;
+            if self.last().is_some_and(|l| (q - l).hypot() >= POINT_PX * px) {
+                self.draft.points.push(q);
+            }
+            return ToolAction::Done;
+        }
+        let start = if self.tool == Tool::Freeform { p } else { self.snap(p, pointer) };
+        self.draft.points = vec![start];
+        self.draft.cursor = start;
+        ToolAction::Claimed
+    }
+
+    fn drag(&mut self, pointer: &ToolPointer, cx: &mut ToolContext<'_>) {
+        self.track(pointer, cx);
+        if let Some(a) = self.draft.points.first().copied() {
+            let d = self.draft.cursor - a;
+            cx.readout(vec![("W".into(), format!("{:.1}", d.x.abs())), ("H".into(), format!("{:.1}", d.y.abs()))]);
+        }
+    }
+
+    fn hover(&mut self, pointer: &ToolPointer, cx: &mut ToolContext<'_>) {
+        if self.tool == Tool::Polyline && self.draft.is_active() {
+            self.track(pointer, cx);
+            cx.request_repaint();
+        }
+    }
+
+    fn release(&mut self, pointer: &ToolPointer, cx: &mut ToolContext<'_>) {
+        if self.tool == Tool::Polyline {
+            return;
+        }
+        self.track(pointer, cx);
+        let Some((_, px)) = Self::at(pointer, cx) else { return };
+        let points = std::mem::take(&mut self.draft.points);
+        let flip = self.draft.flip;
+        self.draft.clear();
+        let Some(a) = points.first().copied() else { return };
+        let b = self.draft.cursor;
+        let dragged = (b - a).hypot() >= CLICK_PX * px;
+        if let Some(kind) = self.tool.shape_kind() {
+            let _ = if dragged {
+                self.editor.draw_shape(kind, Rect::from_points(a, b))
+            } else {
+                self.editor.place_shape(kind, a)
+            };
+            return;
+        }
+        match self.tool {
+            Tool::Line if dragged => self.add("Draw Line", Some(drawing::make_line(a, b))),
+            Tool::Arc if dragged => self.add("Draw Arc", drawing::make_arc(a, b, default_bow(a, b, flip))),
+            Tool::Freeform if points.len() >= 2 => {
+                let tolerance = (1.5 * px).max(0.2);
+                self.add("Draw Freeform", drawing::make_freeform(&points, tolerance));
+            }
+            _ => {}
+        }
+    }
+
+    fn cancel(&mut self, _: CancelReason, _: &mut ToolContext<'_>) {
+        self.draft.clear();
+    }
+
+    fn claims(&self) -> ToolClaims {
+        if self.tool == Tool::Polyline && self.draft.is_active() {
+            ToolClaims::NONE.deletes()
+        } else {
+            ToolClaims::NONE
+        }
+    }
+
+    fn key(&mut self, key: &ToolKey, _: &mut ToolContext<'_>) -> bool {
+        match key {
+            ToolKey::Cancel if self.draft.is_active() => {
+                self.draft.clear();
+                true
+            }
+            ToolKey::Cancel => {
+                *self.to_pointer = true;
+                true
+            }
+            ToolKey::Submit if self.tool == Tool::Polyline && self.draft.is_active() => {
+                self.finish_polyline(false);
+                true
+            }
+            ToolKey::Delete { .. } if self.tool == Tool::Polyline && self.draft.is_active() => {
+                self.draft.points.pop();
+                if self.draft.points.is_empty() {
+                    self.draft.clear();
+                }
+                true
+            }
+            _ => false,
+        }
+    }
+
+    fn paint(&self, _: &Draw<'_>, cx: &ToolContext<'_>) {
+        let (Some(space), Some((path, _))) = (cx.space(), self.preview()) else { return };
+        for (points, closed) in path_runs(&space.view, &path) {
+            cx.marching_ants(&points, closed);
+        }
+    }
+
+    fn cursor(&self, _: &ToolContext<'_>) -> Cursor {
+        Cursor::System(CursorIcon::Crosshair)
+    }
+
+    fn command_form(&self) -> ToolPath {
+        ToolPath::Command("the Insert menu commands")
     }
 }

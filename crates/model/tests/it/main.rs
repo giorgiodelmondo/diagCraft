@@ -3,6 +3,7 @@
 #![allow(clippy::unwrap_used, reason = "test helpers fail loudly")]
 
 mod core;
+mod drawing;
 mod group;
 
 use diagcraft_model::kurbo::{Point, Vec2};

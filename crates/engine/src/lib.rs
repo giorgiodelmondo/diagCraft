@@ -11,6 +11,7 @@
 pub mod commands;
 pub mod edit;
 mod editor;
+pub mod ops;
 pub mod pages;
 mod session;
 

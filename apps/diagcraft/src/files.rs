@@ -1,0 +1,181 @@
+//! The open document's file: Open, Save and Save As through the native dialogs, and the question
+//! about unsaved changes before New, Open and closing the window.
+//!
+//! The dialogs never block a frame: a request is queued, shown by [`Files::pump`] and answered on a
+//! later frame through [`Files::take_answers`].
+
+use craft::dialogs::{Answer, Dialogs, FileDialog, Message, MessageButtons, MessageLevel, MessageResult, Wake};
+use diagcraft_io::file::Kind;
+use raw_window_handle::{DisplayHandle, HandleError, HasDisplayHandle, HasWindowHandle, WindowHandle};
+use std::path::{Path, PathBuf};
+use std::sync::{Arc, OnceLock};
+
+/// What comes after the unsaved-changes question or a Save As.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum After {
+    Nothing,
+    New,
+    Open,
+    Close,
+}
+
+/// What a dialog's answer continues.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Ask {
+    Open,
+    SaveAs(After),
+    Unsaved(After),
+    /// An error box: its answer means nothing.
+    Notice,
+}
+
+/// What the app does with an answer.
+#[derive(Clone, Debug, PartialEq)]
+pub enum Step {
+    /// Open this file.
+    Open(PathBuf),
+    /// Save to this path, then continue.
+    SaveTo(PathBuf, After),
+    /// Save to the document's path (asks for one first when it has none), then continue.
+    Save(After),
+    /// Go on without saving.
+    Continue(After),
+    /// A dialog could not be shown.
+    Failed(String),
+}
+
+/// The parent of the dialogs: none (the dialog is owned by no window).
+struct NoWindow;
+
+impl HasWindowHandle for NoWindow {
+    fn window_handle(&self) -> Result<WindowHandle<'_>, HandleError> {
+        Err(HandleError::Unavailable)
+    }
+}
+
+impl HasDisplayHandle for NoWindow {
+    fn display_handle(&self) -> Result<DisplayHandle<'_>, HandleError> {
+        Err(HandleError::Unavailable)
+    }
+}
+
+/// The document's file and the pending dialogs.
+pub struct Files {
+    /// Where the document lives; `None` for a new drawing. An imported `.ldgt` keeps its path for
+    /// the name but saves through Save As.
+    pub path: Option<PathBuf>,
+    dialogs: Dialogs<Ask>,
+    ctx: Arc<OnceLock<egui::Context>>,
+}
+
+impl Files {
+    pub fn new(path: Option<PathBuf>) -> Self {
+        let ctx: Arc<OnceLock<egui::Context>> = Arc::new(OnceLock::new());
+        let woken = Arc::clone(&ctx);
+        let wake = Wake::new(move || {
+            if let Some(ctx) = woken.get() {
+                ctx.request_repaint();
+            }
+        });
+        Files { path, dialogs: Dialogs::new(wake), ctx }
+    }
+
+    /// The name the window title shows.
+    pub fn display_name(&self) -> String {
+        self.path
+            .as_deref()
+            .and_then(Path::file_name)
+            .map_or_else(|| "Untitled".to_owned(), |n| n.to_string_lossy().into_owned())
+    }
+
+    /// Whether Save writes to [`Files::path`] without asking.
+    pub fn saves_in_place(&self) -> bool {
+        self.path.as_deref().and_then(Kind::of).is_some_and(Kind::writable)
+    }
+
+    /// Shows the first queued dialog (once per frame, before the UI).
+    pub fn pump(&mut self, ctx: &egui::Context) {
+        let _ = self.ctx.set(ctx.clone());
+        self.dialogs.show_pending(None::<&NoWindow>);
+    }
+
+    pub fn is_open(&self) -> bool {
+        self.dialogs.is_open()
+    }
+
+    pub fn ask_open(&mut self) {
+        let dialog = FileDialog::open()
+            .title("Open Drawing")
+            .filter("Drawings", &[diagcraft_io::diagcraft::EXTENSION, diagcraft_io::ldgt::EXTENSION])
+            .filter("DiagCraft drawing", &[diagcraft_io::diagcraft::EXTENSION])
+            .filter("lDiagrams drawing", &[diagcraft_io::ldgt::EXTENSION]);
+        self.dialogs.ask(self.in_folder(dialog), Ask::Open);
+    }
+
+    pub fn ask_save_as(&mut self, then: After) {
+        let stem =
+            self.path.as_deref().and_then(Path::file_stem).map_or_else(|| "Untitled".into(), |s| s.to_string_lossy());
+        let dialog = FileDialog::save()
+            .title("Save Drawing As")
+            .filter("DiagCraft drawing", &[diagcraft_io::diagcraft::EXTENSION])
+            .file_name(format!("{stem}.{}", diagcraft_io::diagcraft::EXTENSION));
+        self.dialogs.ask(self.in_folder(dialog), Ask::SaveAs(then));
+    }
+
+    pub fn ask_unsaved(&mut self, then: After) {
+        let message = Message {
+            level: MessageLevel::Warning,
+            title: "DiagCraft".to_owned(),
+            description: format!("Save the changes to “{}” before closing it?", self.display_name()),
+            buttons: MessageButtons::YesNoCancelCustom("Save".into(), "Don't Save".into(), "Cancel".into()),
+        };
+        self.dialogs.ask_message(message, Ask::Unsaved(then));
+    }
+
+    /// Tells an error.
+    pub fn tell_error(&mut self, title: &str, text: String) {
+        let message = Message {
+            level: MessageLevel::Error,
+            title: title.to_owned(),
+            description: text,
+            buttons: MessageButtons::Ok,
+        };
+        self.dialogs.ask_message(message, Ask::Notice);
+    }
+
+    fn in_folder(&self, dialog: FileDialog) -> FileDialog {
+        match self.path.as_deref().and_then(Path::parent).filter(|p| !p.as_os_str().is_empty()) {
+            Some(folder) => dialog.directory(folder),
+            None => dialog,
+        }
+    }
+
+    /// The answers of the dialogs that closed, as steps for the app.
+    pub fn take_answers(&mut self) -> Vec<Step> {
+        self.dialogs
+            .take_answers()
+            .into_iter()
+            .filter_map(|(ask, answer)| match (ask, answer) {
+                (_, Answer::Unavailable(why)) => Some(Step::Failed(why)),
+                (Ask::Open, Answer::Paths(paths)) => paths.into_iter().next().map(Step::Open),
+                (Ask::SaveAs(then), Answer::Saved { path, .. }) => Some(Step::SaveTo(with_extension(path), then)),
+                (Ask::SaveAs(then), Answer::Paths(paths)) => {
+                    paths.into_iter().next().map(|p| Step::SaveTo(with_extension(p), then))
+                }
+                (Ask::Unsaved(then), Answer::Message(result)) => match result {
+                    MessageResult::Yes | MessageResult::Ok => Some(Step::Save(then)),
+                    MessageResult::Custom(label) if label == "Save" => Some(Step::Save(then)),
+                    MessageResult::No => Some(Step::Continue(then)),
+                    MessageResult::Custom(label) if label == "Don't Save" => Some(Step::Continue(then)),
+                    _ => None,
+                },
+                _ => None,
+            })
+            .collect()
+    }
+}
+
+/// `path` with the `.diagcraft` extension when it has none.
+fn with_extension(path: PathBuf) -> PathBuf {
+    if path.extension().is_some() { path } else { path.with_extension(diagcraft_io::diagcraft::EXTENSION) }
+}

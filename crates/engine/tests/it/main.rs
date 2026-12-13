@@ -5,6 +5,7 @@
 mod commands;
 mod edit;
 mod editor;
+mod ops;
 mod session;
 
 use diagcraft_model::kurbo::{Point, Size};

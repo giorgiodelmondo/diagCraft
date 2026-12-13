@@ -10,6 +10,7 @@ mod anchors;
 mod cell;
 mod color;
 mod document;
+pub mod drawing;
 pub mod geom;
 mod glue;
 pub mod group;

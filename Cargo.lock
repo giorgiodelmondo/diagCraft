@@ -824,10 +824,13 @@ dependencies = [
  "craft-host",
  "craft-i18n",
  "craft-imaging",
+ "craft-keymap",
  "craft-pages",
+ "craft-platform",
  "craft-print",
  "craft-quit",
  "craft-review",
+ "craft-settings",
  "craft-table",
  "craft-text",
  "craft-theme",
@@ -1996,6 +1999,7 @@ dependencies = [
  "diagcraft-scene",
  "egui",
  "log",
+ "raw-window-handle",
 ]
 
 [[package]]
