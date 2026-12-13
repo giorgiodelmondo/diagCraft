@@ -5,6 +5,7 @@
 //! left out, and the person is told.
 
 use crate::commands::{DiagCommand, Tool};
+use crate::i18n::trf;
 use craft::keymap::egui::matches;
 use craft::keymap::{Chord, Platform};
 use craft::ui::canvas::ViewCommands;
@@ -43,15 +44,19 @@ impl ScriptKeys {
             let chord = match Chord::parse(text) {
                 Ok(chord) => chord,
                 Err(e) => {
-                    notes.push(format!("{}: shortcut {text} left out ({e})", a.title));
+                    let (action, error) = (a.title.as_str(), e.to_string());
+                    let args = [("action", action), ("shortcut", text), ("error", &error)];
+                    notes.push(trf("{action}: shortcut {shortcut} left out ({error})", &args));
                     continue;
                 }
             };
             let shown = chord.display(platform);
             if taken.contains(&shown) {
-                notes.push(format!("{}: {shown} is a DiagCraft shortcut, left out", a.title));
+                let args = [("action", a.title.as_str()), ("shortcut", &shown)];
+                notes.push(trf("{action}: {shortcut} is a DiagCraft shortcut, left out", &args));
             } else if let Some((_, other)) = keys.iter().find(|(c, _)| c.display(platform) == shown) {
-                notes.push(format!("{}: {shown} is already the shortcut of {other}, left out", a.title));
+                let args = [("action", a.title.as_str()), ("shortcut", &shown), ("other", other)];
+                notes.push(trf("{action}: {shortcut} is already the shortcut of {other}, left out", &args));
             } else {
                 keys.push((chord, a.id.clone()));
             }

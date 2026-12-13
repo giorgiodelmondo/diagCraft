@@ -1,0 +1,90 @@
+# 1. Introduction
+
+DiagCraft is a diagram editor for anyone who needs clear, tidy diagrams: business analysts,
+teachers, software developers, network administrators, and electrical and electronic engineers.
+Typical drawings are:
+
+* flowcharts and process maps;
+* organisation charts;
+* block, architecture and network diagrams;
+* UML diagrams (class, use case, sequence, activity, component) and state machines;
+* floor plans and layouts;
+* electrical and electronic schematics, RF block diagrams and timing diagrams.
+
+You work the way most diagram editors work: pick a shape from the **Shapes** panel, drop it on a
+page, type its text, and connect it to other shapes. DiagCraft adds a few things that make larger
+diagrams easier to keep in order:
+
+* **Connectors that stay connected.** A connector end can be glued to a connection point, to any
+  point of a shape's outline, or to the shape as a whole. An obstacle-avoiding router draws
+  right-angle routes, keeps unrelated routes still when you move a shape, separates parallel lines
+  and draws small jumps where lines cross ([chapter 4](04-connectors.md)).
+* **761 built-in symbols** in eight libraries: General Shapes (flowchart, basic shapes, block
+  arrows, containers and callouts), UML, State Machine, Electronics, Electrical & Power, RF &
+  Microwave, Network Equipment and Test & Measurement. Electronic symbols come in IEC 60617 and
+  ANSI / IEEE 315 styles; KiCad symbol libraries and Visio stencils can be added
+  ([chapter 5](05-libraries.md)).
+* A **net-aware schematic mode** with an electrical rules check and KiCad, SPICE and CSV netlist
+  and bill-of-materials export ([chapter 6](06-schematic.md)).
+* A **timing diagram** object compatible with WaveDrom's WaveJSON, edited directly on the page
+  ([chapter 7](07-waveforms.md)).
+* **Visio files**: DiagCraft opens `.vsdx` drawings, templates and stencils and saves `.vsdx`
+  drawings ([chapter 8](08-visio-files.md)).
+* **Scripting** in Rhai, with a console in the app and a command-line runner
+  ([chapter 9](09-scripting.md)).
+* **AI agents**: the Assistant panel lets a coding agent you already use (Claude Code, Codex and
+  others) draw and edit the open drawing, and agents can also reach DiagCraft over MCP
+  ([chapter 10](10-ai-agents.md)).
+
+## 1.1 Installing DiagCraft
+
+- **Windows:** run `diagcraft-<version>-win64-setup.exe`. It installs DiagCraft for all users in
+  `Program Files\DiagCraft` (Windows asks for administrator rights), adds it to the Start menu,
+  makes it the program for `.diagcraft` drawings and adds it to *Open with* for `.vsdx`, `.vsdm`,
+  `.vstx` and `.ldgt` files without taking them over. To run DiagCraft without installing it,
+  unpack `diagcraft-<version>-win64-portable.zip` into any folder. Uninstalling leaves your
+  settings, libraries and scripts in place.
+- **Linux:** make `DiagCraft-<version>-x86_64.AppImage` executable and run it.
+
+## 1.2 Starting DiagCraft
+
+DiagCraft consists of two programs:
+
+| Program | Use it for |
+|---|---|
+| `diagcraft` | the editor |
+| `diagcraft-cli` | the command line: converting and exporting drawings, running scripts, the MCP server for AI agents, and the library tool ([11.3](11-reference.md#command-line)) |
+
+Start the editor from its icon, or from a terminal with an optional drawing to open:
+
+```sh
+diagcraft                      # a new, empty drawing
+diagcraft plan.diagcraft       # open a drawing
+diagcraft office.vsdx          # open a Visio drawing
+```
+
+The built-in symbol libraries and scripts are read from the `libs` and `scripts` folders next to
+the program (on Linux, from `share/diagcraft` beside its `bin` folder).
+
+One window holds one drawing. A new drawing has one A4 landscape page (297 × 210 mm).
+
+## 1.3 File formats
+
+| Extension | Open | Save | Notes |
+|---|:-:|:-:|---|
+| `.diagcraft` | ✓ | ✓ | **Native format.** A JSON text file with pages, shapes and their cells, geometry, glue, shape data and waveforms. Saves are atomic: a failed save never leaves a truncated file. |
+| `.ldgt` | ✓ | — | Drawings of lDiagrams, DiagCraft's predecessor (format versions 1 to 3). They are imported: *Save* asks for a new file name and writes `.diagcraft`. |
+| `.vsdx` | ✓ | ✓ | Visio drawing. DiagCraft data that the Visio format has no place for is kept in extra cells, so a re-opened file stays fully editable ([chapter 8](08-visio-files.md)). |
+| `.vsdm` | ✓ | — | Macro-enabled Visio drawing: opened like `.vsdx`; macros are not run. |
+| `.vstx`, `.vstm` | ✓ | — | Visio templates: opened as a drawing. |
+| `.vssx`, `.vssm` | ✓ | — | Visio stencils. A stencil has no pages, so *File → Open…* gives an empty drawing; use *Tools → Open Stencil…* to add its masters to the Shapes panel. |
+| `.kicad_sym` | import | — | KiCad symbol libraries become user libraries (*Tools → Import KiCad Symbol Library…*). |
+| WaveJSON (`.json`, `.json5`, `.js`, `.txt`) | import | — | Timing diagrams ([chapter 7](07-waveforms.md)). A waveform can also be exported as SVG. |
+| `.pdf`, `.svg`, `.png` | — | export | *File → Export…* (current page or all pages, [3.10](03-drawing.md#print-export)). |
+| `.net`, `.cir`, `.csv` | — | export | KiCad and SPICE netlists, CSV netlist and bill of materials ([chapter 6](06-schematic.md)). |
+
+!!! note "Which files Save writes in place"
+    *File → Save* writes back to `.diagcraft` and `.vsdx` files. Any other file you opened
+    (`.ldgt`, `.vsdm`, templates, stencils) is an import: the first *Save* opens *Save As*, which
+    offers *DiagCraft drawing* (`.diagcraft`) and *Visio drawing* (`.vsdx`). A name typed without
+    an extension gets `.diagcraft`.

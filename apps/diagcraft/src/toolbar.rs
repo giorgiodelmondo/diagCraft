@@ -3,6 +3,7 @@
 //! takes its shortcut as the menus do.
 
 use crate::commands::{DiagCommand, Tool};
+use crate::i18n::tr;
 use craft::behavior::IconId;
 use craft::ui::bars::{Bar, BarGroup, BarItem, BarItems, BarKind, ItemDisplay};
 use craft::ui::contract::Show as _;
@@ -55,12 +56,13 @@ fn main_items() -> Vec<BarItem> {
 
 /// The main toolbar.
 pub fn main_toolbar(ui: &mut egui::Ui) {
-    let _ = Bar::new("Main toolbar", BarKind::Tool).show_middle_drops(ui, |ui, group| match group {
+    let _ = Bar::new(tr("Main toolbar"), BarKind::Tool).show_middle_drops(ui, |ui, group| match group {
         BarGroup::Start => {
             let _ = BarItems::new(main_items()).show(ui);
         }
         BarGroup::Middle => {
-            let search = BarItem::new(DiagCommand::Palette).label("Search commands…").display(ItemDisplay::IconText);
+            let search =
+                BarItem::new(DiagCommand::Palette).label(tr("Search commands…")).display(ItemDisplay::IconText);
             let _ = BarItems::new(vec![search]).show(ui);
         }
         _ => {}

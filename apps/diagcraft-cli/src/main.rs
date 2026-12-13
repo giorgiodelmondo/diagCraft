@@ -32,7 +32,8 @@ const USAGE: &str = "usage:
   diagcraft-cli export <in> <out.svg|png|pdf> [all]
   diagcraft-cli mcp [--open <drawing>] [--automation-read-root <dir>...] [--automation-write-root <dir>...]
                     [--when-closed launch|headless|error] [--headless]
-  diagcraft-cli script <file.rhai> [--open <drawing>] [--save <path>] [--trusted] [--timeout <ms>] [args...]";
+  diagcraft-cli script <file.rhai> [--open <drawing>] [--save <path>] [--trusted] [--timeout <ms>] [args...]
+  diagcraft-cli --version";
 
 /// The pin grid `validate` checks by default, mm (50 mil).
 const DEFAULT_GRID: f64 = 1.27;
@@ -63,6 +64,10 @@ fn main() -> ExitCode {
         ["export", input, output, "all"] => export(Path::new(input), Path::new(output), true),
         ["mcp", rest @ ..] => mcp::run(rest),
         ["script", rest @ ..] => script::run(rest),
+        ["--version" | "-V"] => {
+            out(&format!("diagcraft-cli {}", env!("CARGO_PKG_VERSION")));
+            ExitCode::SUCCESS
+        }
         _ => usage(),
     }
 }

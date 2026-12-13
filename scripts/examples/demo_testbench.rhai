@@ -50,6 +50,3 @@ ld.transaction("Demo test bench", || {
     wire(bt, "RF_DC", dut, (), "#2563eb");
 });
 selection.clear();
-try {
-    app.actions.trigger("view.fitPage");
-} catch {}

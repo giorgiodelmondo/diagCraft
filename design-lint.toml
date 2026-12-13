@@ -1,0 +1,5 @@
+# craft-design-lint over the app: the Craft design-system rules (literal sizes, colours, style
+# mutation). Run: craft-design-lint check --config design-lint.toml --summary
+# (cargo install --git https://github.com/storytold/craft-libs --rev <craft pin> craft-design-lint)
+[lint]
+paths = ["apps/diagcraft/src"]

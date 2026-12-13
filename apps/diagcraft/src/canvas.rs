@@ -24,6 +24,7 @@
 
 use crate::commands::Tool;
 use crate::connectors::{Arrows, ConnectTool, paint_feedback, paint_segment_handles, pointer_at};
+use crate::i18n::tr;
 use crate::shapes::SymbolDrag;
 use crate::waveedit::{WaveEditing, WaveTool};
 use craft::behavior::DropOperation;
@@ -71,6 +72,10 @@ const CLICK_PX: f64 = 3.0;
 /// The transform box steps aside with the pointer this close (points) to a vertex handle, so the
 /// press reaches the handle (a polygon's vertices sit on the box's own handles).
 const VERTEX_PX: f32 = 8.0;
+/// The width of the page grid's lines, points.
+const GRID_LINE_PX: f32 = 1.0;
+/// The smallest in-place text editor, points: room for a word on two lines.
+const TEXT_EDITOR_MIN: [f32; 2] = [120.0, 28.0];
 
 /// A drawing tool's gesture in progress, in page millimetres.
 #[derive(Debug, Default)]
@@ -224,15 +229,15 @@ pub fn show(
     let pages = [PageFrame::new(page_rect).fill(DataColor(color32(Color::WHITE)))];
     let target = ViewTarget::over(extent).fit_ceiling(FIT_CEILING);
     let mm = || RulerText::new(RulerUnits::new(1.0, Ticks::decimal(false)), UnitKind::Millimetres);
-    let rulers = look.rulers.then(|| Rulers::new("Rulers", Bind::bound(&mut state.ruler_zero)));
+    let rulers = look.rulers.then(|| Rulers::new(tr("Rulers"), Bind::bound(&mut state.ruler_zero)));
     let canvas =
-        Canvas::new("Diagram").id(canvas_id).view(view).document(target).rulers(mm(), mm()).with_rulers(rulers);
+        Canvas::new(tr("Diagram")).id(canvas_id).view(view).document(target).rulers(mm(), mm()).with_rulers(rulers);
     let canvas = match editor.grid {
         Some(step) => canvas.snap(grid_snap(page_rect, step)),
         None => canvas,
     };
     canvas.show(ui, |ui, body| {
-        let _ = Pasteboard::new("Pasteboard", &pages).show_at(ui, body.rect);
+        let _ = Pasteboard::new(tr("Pasteboard"), &pages).show_at(ui, body.rect);
         // (not while the box's own drag runs: that would cancel it)
         let over_vertex = state.held_box.is_none()
             && ui
@@ -337,8 +342,8 @@ pub fn show(
         if let Some(page) = editor.page() {
             if let Some(marks) = &look.marks {
                 for (ids, tone, label) in [
-                    (&marks.added, Tone::Good, "Added by the agent"),
-                    (&marks.changed, Tone::Warn, "Changed by the agent"),
+                    (&marks.added, Tone::Good, tr("Added by the agent")),
+                    (&marks.changed, Tone::Warn, tr("Changed by the agent")),
                 ] {
                     let outlines = outlines_of(editor, page, ids);
                     if !outlines.is_empty() {
@@ -348,7 +353,7 @@ pub fn show(
             }
             let outlines = selection_outlines(editor, page);
             if !outlines.is_empty() {
-                let _ = SelectionOutline::solid("Selection", &outlines).show_at(ui, body.rect);
+                let _ = SelectionOutline::solid(tr("Selection"), &outlines).show_at(ui, body.rect);
             }
         }
     });
@@ -406,8 +411,8 @@ fn grid(view: &CanvasView, page: Rect, step: f64, out: &mut Vec<egui::Shape>) {
     let Some(area) = Some(view.visible().intersect(page)).filter(|r| r.width() > 0.0 && r.height() > 0.0) else {
         return;
     };
-    let minor = egui::Stroke::new(1.0, color32(Color::rgb(0xe5, 0xe7, 0xeb)));
-    let major = egui::Stroke::new(1.0, color32(Color::rgb(0xd1, 0xd5, 0xdb)));
+    let minor = egui::Stroke::new(GRID_LINE_PX, color32(Color::rgb(0xe5, 0xe7, 0xeb)));
+    let major = egui::Stroke::new(GRID_LINE_PX, color32(Color::rgb(0xd1, 0xd5, 0xdb)));
     let mut line = |a: Point, b: Point, i: i64| {
         let stroke = if i % 5 == 0 { major } else { minor };
         out.push(egui::Shape::line_segment([view.to_screen(a), view.to_screen(b)], stroke));
@@ -437,9 +442,9 @@ fn text_field(ui: &mut Ui, view: &CanvasView, editor: &mut Editor, edit: &mut Op
     let b = shape.box_bounds();
     let (a, c) = (view.to_screen(Point::new(b.x0, b.y0)), view.to_screen(Point::new(b.x1, b.y1)));
     let rect = egui::Rect::from_two_pos(a, c);
-    let rect = egui::Rect::from_center_size(rect.center(), rect.size().max(egui::vec2(120.0, 28.0)));
+    let rect = egui::Rect::from_center_size(rect.center(), rect.size().max(TEXT_EDITOR_MIN.into()));
     let lines = t.text.lines().count().clamp(2, 12);
-    let mut field = TextField::new("Shape text", Bind::bound(&mut t.text)).lines(lines).wraps().submits();
+    let mut field = TextField::new(tr("Shape text"), Bind::bound(&mut t.text)).lines(lines).wraps().submits();
     if std::mem::take(&mut t.fresh) {
         field = field.request_focus(FocusRequest::Take).select_all(true);
     }
@@ -473,7 +478,7 @@ fn transform_box(ui: &mut Ui, rect: egui::Rect, editor: &mut Editor, held: &mut 
         .with_aspect_linked(false)
         .with_allow(BoxAllow::new(true, false, false).with_warp(false))
         .with_min_side(1.0);
-    let out = TransformBox::new("Selection", Bind::bound(&mut now), start, 0.0)
+    let out = TransformBox::new(tr("Selection"), Bind::bound(&mut now), start, 0.0)
         .rules(rules)
         .reference_point(false)
         .inside_moves(false)
@@ -718,7 +723,10 @@ impl CanvasTool for PointerTool<'_> {
         if let Some(at) = Self::at(pointer, cx) {
             self.editor.drag(at);
             if let Some(r) = self.editor.marquee() {
-                cx.readout(vec![("W".into(), format!("{:.1}", r.width())), ("H".into(), format!("{:.1}", r.height()))]);
+                cx.readout(vec![
+                    (tr("W").into(), format!("{:.1}", r.width())),
+                    (tr("H").into(), format!("{:.1}", r.height())),
+                ]);
             }
         }
     }
@@ -803,7 +811,7 @@ impl CanvasTool for PointerTool<'_> {
     }
 
     fn command_form(&self) -> ToolPath {
-        ToolPath::Command("the Arrange and Edit menu commands")
+        ToolPath::Command(tr("the Arrange and Edit menu commands"))
     }
 }
 
@@ -977,7 +985,10 @@ impl CanvasTool for DrawTool<'_> {
         self.track(pointer, cx);
         if let Some(a) = self.draft.points.first().copied() {
             let d = self.draft.cursor - a;
-            cx.readout(vec![("W".into(), format!("{:.1}", d.x.abs())), ("H".into(), format!("{:.1}", d.y.abs()))]);
+            cx.readout(vec![
+                (tr("W").into(), format!("{:.1}", d.x.abs())),
+                (tr("H").into(), format!("{:.1}", d.y.abs())),
+            ]);
         }
     }
 
@@ -1072,6 +1083,6 @@ impl CanvasTool for DrawTool<'_> {
     }
 
     fn command_form(&self) -> ToolPath {
-        ToolPath::Command("the Insert menu commands")
+        ToolPath::Command(tr("the Insert menu commands"))
     }
 }

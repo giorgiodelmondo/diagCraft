@@ -2,6 +2,8 @@
 //! one or several), or of the page when nothing is selected. Typed values are one undo step each; a
 //! colour being picked shows live and lands as one step.
 
+use crate::formatbar::style_name;
+use crate::i18n::{tr, trf};
 use craft::behavior::{EditEvent, IconId};
 use craft::color_ui::ui::{ColorPopover, PickedColor};
 use craft::theme::Srgba;
@@ -101,9 +103,16 @@ fn hex(c: Srgba) -> CellValue {
     CellValue::from(Color::rgb(b(c.r), b(c.g), b(c.b)).to_string())
 }
 
-/// A colour well over cell `name`: the picker's drags preview, its commits land as `label`.
-fn color(ui: &mut Ui, label: &'static str, name: &'static str, now: Color, actions: &mut Vec<Action>) {
-    let out = ColorPopover::new(label, Bind::given(PickedColor::rgb(srgba(now)))).show(ui);
+/// A colour well titled `title` over cell `name`: the picker's drags preview, its commits land as
+/// `label`.
+fn color(
+    ui: &mut Ui,
+    (title, label): (&'static str, &'static str),
+    name: &'static str,
+    now: Color,
+    actions: &mut Vec<Action>,
+) {
+    let out = ColorPopover::new(title, Bind::given(PickedColor::rgb(srgba(now)))).show(ui);
     for event in out.events.iter() {
         match event {
             EditEvent::Update { value, .. } => actions.push(Action::PreviewCell { name, value: hex(value.color) }),
@@ -139,34 +148,38 @@ fn format_rows(ui: &mut Ui, first: &diagcraft_model::Shape, actions: &mut Vec<Ac
     let (weight, size) = (first.line_weight(), first.char_size());
     // Open lines and connectors have nothing to fill.
     if !first.takes_arrows() {
-        let _ = Section::fixed("Fill").show(ui, |ui, _| {
-            group(ui, "Fill", |ui| {
-                labelled(ui, "Show", |ui| {
+        let _ = Section::fixed(tr("Fill")).show(ui, |ui, _| {
+            group(ui, tr("Fill"), |ui| {
+                labelled(ui, tr("Show"), |ui| {
                     let out = Switch::new(Bind::given(first.fills())).show(ui);
                     if let Some(on) = out.events.committed() {
                         let value = CellValue::from(if *on { 1.0 } else { 0.0 });
                         actions.push(Action::Cell { label: "Fill", name: names::FILL_PATTERN, value });
                     }
                 });
-                labelled(ui, "Colour", |ui| color(ui, "Fill Color", names::FILL_FOREGND, fill, actions));
+                labelled(ui, tr("Colour"), |ui| {
+                    color(ui, (tr("Fill Color"), "Fill Color"), names::FILL_FOREGND, fill, actions)
+                });
             });
         });
     }
-    let _ = Section::fixed("Line").show(ui, |ui, _| {
-        group(ui, "Line", |ui| {
-            let patterns: Vec<_> = LINE_PATTERNS.iter().map(|p| Entry::new(p.index, p.name)).collect();
-            if let Some(index) = pick(ui, "Pattern", first.line_pattern(), &patterns) {
+    let _ = Section::fixed(tr("Line")).show(ui, |ui, _| {
+        group(ui, tr("Line"), |ui| {
+            let patterns: Vec<_> = LINE_PATTERNS.iter().map(|p| Entry::new(p.index, style_name(p.name))).collect();
+            if let Some(index) = pick(ui, tr("Pattern"), first.line_pattern(), &patterns) {
                 actions.push(Action::Cell { label: "Line Pattern", name: names::LINE_PATTERN, value: index.into() });
             }
-            labelled(ui, "Colour", |ui| color(ui, "Line Color", names::LINE_COLOR, line, actions));
-            if let Some(w) = length(ui, "Weight", weight) {
+            labelled(ui, tr("Colour"), |ui| {
+                color(ui, (tr("Line Color"), "Line Color"), names::LINE_COLOR, line, actions)
+            });
+            if let Some(w) = length(ui, tr("Weight"), weight) {
                 actions.push(Action::Cell { label: "Line Weight", name: names::LINE_WEIGHT, value: w.max(0.0).into() });
             }
             if first.takes_arrows() {
-                let arrows: Vec<_> = ARROW_STYLES.iter().map(|a| Entry::new(a.index, a.name)).collect();
+                let arrows: Vec<_> = ARROW_STYLES.iter().map(|a| Entry::new(a.index, style_name(a.name))).collect();
                 let at = |name| first.number_or(name, 0.0) as i32;
                 for (label, field, name) in
-                    [("Begin Arrow", "Begin", names::BEGIN_ARROW), ("End Arrow", "End", names::END_ARROW)]
+                    [("Begin Arrow", tr("Begin"), names::BEGIN_ARROW), ("End Arrow", tr("End"), names::END_ARROW)]
                 {
                     if let Some(index) = pick(ui, field, at(name), &arrows) {
                         actions.push(Action::Cell { label, name, value: index.into() });
@@ -175,10 +188,12 @@ fn format_rows(ui: &mut Ui, first: &diagcraft_model::Shape, actions: &mut Vec<Ac
             }
         });
     });
-    let _ = Section::fixed("Text").show(ui, |ui, _| {
-        group(ui, "Text", |ui| {
-            labelled(ui, "Colour", |ui| color(ui, "Text Color", names::CHAR_COLOR, text, actions));
-            if let Some(pt) = number(ui, "Size (pt)", size) {
+    let _ = Section::fixed(tr("Text")).show(ui, |ui, _| {
+        group(ui, tr("Text"), |ui| {
+            labelled(ui, tr("Colour"), |ui| {
+                color(ui, (tr("Text Color"), "Text Color"), names::CHAR_COLOR, text, actions)
+            });
+            if let Some(pt) = number(ui, tr("Size (pt)"), size) {
                 actions.push(Action::Cell {
                     label: "Font Size",
                     name: names::CHAR_SIZE,
@@ -187,6 +202,21 @@ fn format_rows(ui: &mut Ui, first: &diagcraft_model::Shape, actions: &mut Vec<Ac
             }
         });
     });
+}
+
+/// The shown name of a shape kind.
+fn kind_name(kind: diagcraft_model::ShapeKind) -> &'static str {
+    use diagcraft_model::ShapeKind;
+    match kind {
+        ShapeKind::Rectangle => tr("Rectangle"),
+        ShapeKind::Ellipse => tr("Ellipse"),
+        ShapeKind::Diamond => tr("Diamond"),
+        ShapeKind::Text => tr("Text"),
+        ShapeKind::Connector => tr("Connector"),
+        ShapeKind::Path => tr("Path"),
+        ShapeKind::Waveform => tr("Waveform"),
+        ShapeKind::Group => tr("Group"),
+    }
 }
 
 /// Shows the Inspector of the editor's selection or page.
@@ -204,15 +234,15 @@ fn panel(ui: &mut Ui, editor: &mut Editor, rename: &mut bool) {
     let selection = editor.selection();
     let Some(page) = editor.page() else { return };
     let shapes: Vec<_> = selection.iter().filter_map(|id| page.shape(*id)).collect();
-    let inspector = Inspector::new("Properties");
+    let inspector = Inspector::new(tr("Properties"));
     let _ = match shapes.as_slice() {
         [] => {
             let name = page.name.clone();
-            inspector.target(("page", editor.page_index())).header(name.clone()).kind("Page").show(ui, |ui, _| {
-                let _ = Section::fixed("Page").show(ui, |ui, _| {
-                    group(ui, "Page", |ui| {
-                        labelled(ui, "Name", |ui| {
-                            let mut field = TextField::new("Name", Bind::given(name.clone())).submits();
+            inspector.target(("page", editor.page_index())).header(name.clone()).kind(tr("Page")).show(ui, |ui, _| {
+                let _ = Section::fixed(tr("Page")).show(ui, |ui, _| {
+                    group(ui, tr("Page"), |ui| {
+                        labelled(ui, tr("Name"), |ui| {
+                            let mut field = TextField::new(tr("Name"), Bind::given(name.clone())).submits();
                             // after the click that asked for it, which focuses what it clicked
                             let clicking = ui.input(|i| i.pointer.any_pressed() || i.pointer.any_released());
                             if *rename && clicking {
@@ -234,16 +264,17 @@ fn panel(ui: &mut Ui, editor: &mut Editor, rename: &mut bool) {
             let connector = s.is_connector();
             inspector
                 .target(("shape", s.id))
-                .header(s.kind.name().to_owned())
+                .header(kind_name(s.kind).to_owned())
                 .icon(IconSpec::svg(IconId::new("settings")))
                 .show(ui, |ui, _| {
                     if !connector {
-                        let _ = Section::fixed("Size & Position").show(ui, |ui, _| {
+                        let _ = Section::fixed(tr("Size & Position")).show(ui, |ui, _| {
                             let mut typed = [None; 5];
-                            group(ui, "Size & Position", |ui| {
+                            group(ui, tr("Size & Position"), |ui| {
                                 let [x, y] = pair(ui, ("X", "X", pin.x), ("Y", "Y", pin.y));
-                                let [w, h] = pair(ui, ("Width", "W", size.width), ("Height", "H", size.height));
-                                let a = number(ui, "Angle (°)", angle);
+                                let [w, h] =
+                                    pair(ui, (tr("Width"), tr("W"), size.width), (tr("Height"), tr("H"), size.height));
+                                let a = number(ui, tr("Angle (°)"), angle);
                                 for (slot, v) in typed.iter_mut().zip([x, y, w, h, a]) {
                                     *slot = slot.or(v);
                                 }
@@ -263,9 +294,12 @@ fn panel(ui: &mut Ui, editor: &mut Editor, rename: &mut bool) {
         }
         [first, ..] => {
             let count = shapes.len();
-            inspector.target("selection").header(format!("{count} shapes")).show(ui, |ui, _| {
-                format_rows(ui, first, &mut actions);
-            })
+            inspector.target("selection").header(trf("{count} shapes", &[("count", &count.to_string())])).show(
+                ui,
+                |ui, _| {
+                    format_rows(ui, first, &mut actions);
+                },
+            )
         }
     };
     for action in actions {

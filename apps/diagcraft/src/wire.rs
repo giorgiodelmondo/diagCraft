@@ -19,12 +19,14 @@ use diagcraft_engine::{Editor, PointerAt};
 use diagcraft_model::geom::distance_to_polyline;
 use diagcraft_model::{Endpoint, GlueMode, ShapeId, format_waypoints, names};
 use diagcraft_schematic::{NetModel, WireEnd, WireSpec, add_wire, cells, make_wire, nearest_on_route, net_hint_for};
-use egui::{Rect, vec2};
+use egui::Rect;
 
 /// A wire is caught this close to the pointer, device points.
 const WIRE_HIT_PX: f64 = 6.0;
 /// A bend this close to the previous point's x or y lines up with it, device points.
 const ALIGN_PX: f64 = 8.0;
+/// The side of a drawn wire's vertex mark, points.
+const VERTEX_MARK: [f32; 2] = [6.0, 6.0];
 
 /// A wire under the pointer: its id, its route and the nearest point on it.
 #[derive(Clone, Debug)]
@@ -302,7 +304,7 @@ impl CanvasTool for WireTool<'_> {
         draw.dashed(&points, Dashes::new(5.0, 3.0), width, accent);
         let page = draw.role(|c| c.surface.page);
         for b in &self.draft.points {
-            let r = PaintShape::Rect(Rect::from_center_size(view.to_screen(*b), vec2(6.0, 6.0)), 0.0.into());
+            let r = PaintShape::Rect(Rect::from_center_size(view.to_screen(*b), VERTEX_MARK.into()), 0.0.into());
             draw.fill(&r, page);
             draw.stroke(&r, StrokeWidth::Thin, accent);
         }
@@ -316,6 +318,6 @@ impl CanvasTool for WireTool<'_> {
     }
 
     fn command_form(&self) -> ToolPath {
-        ToolPath::Command("Tools > Place Junction and the connector tools")
+        ToolPath::Command(crate::i18n::tr("Schematic > Place Junction and the connector tools"))
     }
 }

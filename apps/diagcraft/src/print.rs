@@ -2,6 +2,7 @@
 //! previewed one per sheet. Printing sends the drawing's PDF (`diagcraft-export`, each page at its
 //! own size) to the system spooler; Save as PDF hands the bytes back to the app for a file.
 
+use crate::i18n::{tr, trf};
 use craft::host::ThreadJobs;
 use craft::print::spool::Spool;
 use craft::print::ui::{
@@ -23,6 +24,8 @@ const PT_PER_MM: f32 = 72.0 / 25.4;
 const PREVIEW_SIDE: f64 = 1400.0;
 /// The finest preview resolution, dots per inch.
 const PREVIEW_DPI: f64 = 150.0;
+/// The sheet the preview shows when there is no page to print: A4 portrait, points.
+const EMPTY_SHEET: [f32; 2] = [595.0, 842.0];
 
 /// What the dialog asks of the app.
 pub enum PrintAction {
@@ -78,7 +81,7 @@ impl Default for Printing {
         fields.set("fit", true);
         Printing {
             open: false,
-            title: "Print",
+            title: tr("Print"),
             state: State::default(),
             fields,
             sheet: 0,
@@ -92,13 +95,14 @@ impl Default for Printing {
 }
 
 fn sections() -> Vec<PrintSection> {
-    let range = vec![("all".to_owned(), Label::from("All pages")), ("current".to_owned(), Label::from("Current page"))];
+    let range =
+        vec![("all".to_owned(), Label::from(tr("All pages"))), ("current".to_owned(), Label::from(tr("Current page")))];
     vec![
         PrintSection::new(
-            "Pages",
+            tr("Pages"),
             vec![
-                Param::new(Range::KEY, Label::from("Print"), ParamKind::choice(range, Some("all".to_owned()))),
-                Param::new("fit", Label::from("Shrink pages larger than the paper"), ParamKind::bool(true)),
+                Param::new(Range::KEY, Label::from(tr("Print")), ParamKind::choice(range, Some("all".to_owned()))),
+                Param::new("fit", Label::from(tr("Shrink pages larger than the paper")), ParamKind::bool(true)),
             ],
         )
         .untitled(),
@@ -109,7 +113,7 @@ impl Printing {
     /// Opens the dialog (`preview` names it Print Preview) on the shown page.
     pub fn open(&mut self, editor: &Editor, preview: bool) {
         self.open = true;
-        self.title = if preview { "Print Preview" } else { "Print" };
+        self.title = if preview { tr("Print Preview") } else { tr("Print") };
         self.sheet = match Range::of(&self.fields) {
             Range::All => editor.page_index(),
             Range::Current => 0,
@@ -133,10 +137,10 @@ impl Printing {
         }
         self.told = message.clone();
         let text = match message? {
-            Feedback::Submitted(receipt) if receipt.is_empty() => "Sent to the printer".to_owned(),
-            Feedback::Submitted(receipt) => format!("Sent to the printer ({receipt})"),
-            Feedback::Failed(error) => format!("Printing failed: {error}"),
-            Feedback::WorkerStopped => "Printing stopped without an answer".to_owned(),
+            Feedback::Submitted(receipt) if receipt.is_empty() => tr("Sent to the printer").to_owned(),
+            Feedback::Submitted(receipt) => trf("Sent to the printer ({receipt})", &[("receipt", &receipt)]),
+            Feedback::Failed(error) => trf("Printing failed: {error}", &[("error", &error)]),
+            Feedback::WorkerStopped => tr("Printing stopped without an answer").to_owned(),
             _ => return None,
         };
         Some(PrintAction::Status(text))
@@ -153,7 +157,7 @@ impl Printing {
         let pages = self.pages(editor);
         self.sheet = self.sheet.min(pages.len().saturating_sub(1));
         let sheet = pages.get(self.sheet).map_or_else(
-            || PrintSheet::message(Vec2::new(595.0, 842.0), "The drawing has no pages.".into(), Label::from("")),
+            || PrintSheet::message(EMPTY_SHEET.into(), tr("The drawing has no pages.").into(), Label::from("")),
             |&page| self.sheet_of(ui, editor, page, pages.len()),
         );
         let sections = sections();
@@ -203,7 +207,7 @@ impl Printing {
     fn sheet_of(&mut self, ui: &Ui, editor: &Editor, page: usize, count: usize) -> PrintSheet {
         let doc = editor.session.document();
         let Some(p) = doc.pages.get(page) else {
-            return PrintSheet::message(Vec2::new(595.0, 842.0), "No page.".into(), Label::from(""));
+            return PrintSheet::message(EMPTY_SHEET.into(), tr("No page.").into(), Label::from(""));
         };
         let paper = Vec2::new(p.size.width as f32 * PT_PER_MM, p.size.height as f32 * PT_PER_MM);
         let corners: [Pos2; 4] = [pos2(0.0, 0.0), pos2(paper.x, 0.0), pos2(paper.x, paper.y), pos2(0.0, paper.y)];
@@ -213,7 +217,11 @@ impl Printing {
         }
         let readout = format!(
             "{} — {} × {} mm",
-            if p.name.is_empty() { format!("Page {}", page + 1) } else { p.name.clone() },
+            if p.name.is_empty() {
+                trf("Page {number}", &[("number", &(page + 1).to_string())])
+            } else {
+                p.name.clone()
+            },
             p.size.width.round(),
             p.size.height.round()
         );
@@ -255,7 +263,9 @@ impl Printing {
         };
         let pdf = match pages_pdf(doc, pages, &options) {
             Ok(pdf) => pdf,
-            Err(error) => return Some(PrintAction::Status(format!("Printing failed: {error}"))),
+            Err(error) => {
+                return Some(PrintAction::Status(trf("Printing failed: {error}", &[("error", &error.to_string())])));
+            }
         };
         let settings = self.state.settings.clone();
         let printer = match settings.destination {
@@ -273,13 +283,13 @@ impl Printing {
             }),
             scaling: if self.fields.bool("fit").unwrap_or(true) { Scaling::ShrinkToFit } else { Scaling::Exact },
             grayscale: settings.grayscale,
-            title: "DiagCraft drawing".to_owned(),
+            title: tr("DiagCraft drawing").to_owned(),
             ..Job::default()
         };
         let receiver = self.spool.submit(pdf, job);
         match self.state.begin(receiver) {
-            Ok(()) => Some(PrintAction::Status("Printing…".to_owned())),
-            Err(_) => Some(PrintAction::Status("A print job is still running".to_owned())),
+            Ok(()) => Some(PrintAction::Status(tr("Printing…").to_owned())),
+            Err(_) => Some(PrintAction::Status(tr("A print job is still running").to_owned())),
         }
     }
 }

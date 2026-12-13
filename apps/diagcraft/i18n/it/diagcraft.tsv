@@ -1,0 +1,470 @@
+# DiagCraft, Italian. Rows: context<TAB>English source<TAB>translation (craft-i18n catalog format).
+@id	language.name	Italiano
+	 (1 warning: {warning})	 (1 avviso: {warning})
+	 ({count} warnings)	 ({count} avvisi)
+	 ({count} warnings; first: {warning})	 ({count} avvisi; il primo: {warning})
+	&Arrange	&Disponi
+	&Edit	&Modifica
+	&File	&File
+	&Page	&Pagina
+	&Schematic	S&chema
+	&Tools	&Strumenti
+	&View	&Visualizza
+	+ Cycle	+ Ciclo
+	+ Signal	+ Segnale
+	, bus {bus}	, bus {bus}
+	100%	100%
+	200%	200%
+	; duplicate designators: {list}	; designatori duplicati: {list}
+	A print job is still running	Un lavoro di stampa è ancora in corso
+	Add Signal Below	Aggiungi segnale sotto
+	Added by the agent	Aggiunto dall'agente
+	Agent	Agente
+	Agent Chat On	Chat con l'agente attiva
+	Agent Chat Settings	Impostazioni della chat con l'agente
+	Agent ended	Agente terminato
+	Agents: on, port {port}	Agenti: attivi, porta {port}
+	Agents: {problem}	Agenti: {problem}
+	AI agents are turned on and off in the launcher's AI agents setting	Gli agenti IA si attivano e disattivano nell'impostazione Agenti IA del launcher
+	AI agents are turned on and off in the launcher's AI agents setting.	Gli agenti IA si attivano e disattivano nell'impostazione Agenti IA del launcher.
+	AI agents may not use DiagCraft	Gli agenti IA non possono usare DiagCraft
+	AI agents may use DiagCraft	Gli agenti IA possono usare DiagCraft
+	Align Bottom	Allinea in basso
+	Align Center	Allinea al centro
+	Align Left	Allinea a sinistra
+	Align Middle	Allinea al centro verticalmente
+	Align Right	Allinea a destra
+	Align Text Bottom	Allinea testo in basso
+	Align Text Left	Allinea testo a sinistra
+	Align Text Middle	Allinea testo al centro
+	Align Text Right	Allinea testo a destra
+	Align Text Top	Allinea testo in alto
+	Align Top	Allinea in alto
+	All pages	Tutte le pagine
+	All pages (PDF: one file; SVG, PNG: one file per page)	Tutte le pagine (PDF: un file; SVG, PNG: un file per pagina)
+	Allow	Consenti una volta
+	Allow Edits	Consenti modifiche
+	Allow Everything	Consenti tutto
+	Allow the agent to: {title}?	Consentire all'agente di: {title}?
+	Allowed	Consentito
+	Always Allow	Consenti sempre
+	An AI agent changed the drawing ({edits} edit(s); Undo takes them back)	Un agente IA ha modificato il disegno ({edits} modifiche; Annulla le revoca)
+	Angle (°)	Angolo (°)
+	Annotate	Annota
+	Annotate (Keep Existing)	Annota (mantieni esistenti)
+	Annotate (Renumber All)	Annota (rinumera tutto)
+	Another ACP agent: its command line (program and arguments).	Un altro agente ACP: la sua riga di comando (programma e argomenti).
+	Answered: {answer}	Risposta: {answer}
+	API Key	Chiave API
+	Apply	Applica
+	Arc	Arco
+	Arrange	Disponi
+	View > AutoConnect, or the blue arrows around a shape	Visualizza > AutoConnect, o le frecce blu attorno a una forma
+	Arrow	Freccia
+	Arrow Style	Stile freccia
+	Ask Every Time	Chiedi ogni volta
+	Ask the agent to draw or change something	Chiedi all'agente di disegnare o modificare qualcosa
+	Ask the agent to place symbols, connect them, tidy a page or explain the drawing. Each message is one undo step.	Chiedi all'agente di inserire simboli, collegarli, riordinare una pagina o spiegare il disegno. Ogni messaggio è un solo passo di annullamento.
+	Assistant	Assistente
+	Auto Anchor Points	Punti di ancoraggio automatici
+	AutoConnect	AutoConnect
+	Automatic	Automatica
+	Begin	Freccia iniziale
+	Begin arrow (connectors)	Freccia iniziale (connettori)
+	Bold	Grassetto
+	Bring Forward	Porta avanti
+	Bring to Front	Porta in primo piano
+	Bullets	Elenco puntato
+	Bus	Bus
+	Bus {name} ({members})	Bus {name} ({members})
+	Bus, colour {c}	Bus, colore {c}
+	Bus, plain (=)	Bus, semplice (=)
+	Cancel	Annulla
+	Center Text	Centra testo
+	Changed by the agent	Modificato dall'agente
+	Checking the key…	Verifica della chiave…
+	Claude API (your API key)	API Claude (la tua chiave API)
+	Clean Up Junctions	Pulisci giunzioni
+	Clean Up Junctions: done	Pulisci giunzioni: fatto
+	Clean Up Junctions: nothing to clean up	Pulisci giunzioni: niente da pulire
+	Clear	Pulisci
+	Clock	Clock
+	Clock with arrows (P)	Clock con frecce (P)
+	Clock, negative (n)	Clock, negativo (n)
+	Clock, positive (p)	Clock, positivo (p)
+	Colour	Colore
+	Command Palette	Tavolozza comandi
+	Command Palette…	Tavolozza comandi…
+	Connect	Connetti
+	Connect an agent first	Connetti prima un agente
+	Connect to check for an API key (ANTHROPIC_API_KEY or the system keychain).	Connetti per cercare una chiave API (ANTHROPIC_API_KEY o il portachiavi di sistema).
+	Connector	Connettore
+	Copy	Copia
+	Copy Chat	Copia chat
+	Could not start	Avvio non riuscito
+	CSV file	File CSV
+	Current page	Pagina corrente
+	Custom Agent	Agente personalizzato
+	Custom Agent Command	Comando dell'agente personalizzato
+	Cut	Taglia
+	Dash dot	Tratto punto
+	Dash dot dot	Tratto punto punto
+	Dashed	Tratteggiata
+	Declined	Rifiutato
+	Default font	Carattere predefinito
+	Delete	Elimina
+	Delete Cycle	Elimina ciclo
+	Delete Edge	Elimina fronte
+	Delete Page	Elimina pagina
+	Deny	Rifiuta
+	DiagCraft drawing	Disegno DiagCraft
+	diagcraft-cli was not found next to DiagCraft: the agent can't reach the drawing	diagcraft-cli non è stato trovato accanto a DiagCraft: l'agente non può raggiungere il disegno
+	Diagram	Diagramma
+	Diamond	Rombo
+	Disconnect	Disconnetti
+	Distribute Horizontally	Distribuisci orizzontalmente
+	Distribute Vertically	Distribuisci verticalmente
+	Don't Save	Non salvare
+	Done	Fine
+	done	completato
+	Dotted	Punteggiata
+	Drag paints · 0 1 x z p = . | set values · type on a bus to label · drag a transition to retime or link · Esc done	Trascina per dipingere · 0 1 x z p = . | imposta i valori · digita su un bus per etichettarlo · trascina una transizione per spostarla o collegarla · Esc per finire
+	Drawings	Disegni
+	Duplicate	Duplica
+	Duplicate Page	Duplica pagina
+	Edge	Fronte
+	Edge Tool	Strumento fronte
+	Edit	Modifica
+	Edit Label…	Modifica etichetta…
+	Edit Title…	Modifica titolo…
+	Electrical Rules Check	Verifica regole elettriche
+	Ellipse	Ellisse
+	End	Freccia finale
+	End arrow (connectors)	Freccia finale (connettori)
+	enter an API key first	inserisci prima una chiave API
+	ERC	ERC
+	ERC findings	Risultati ERC
+	ERC: no problems found	ERC: nessun problema trovato
+	ERC: {errors}, {warnings}	ERC: {errors}, {warnings}
+	Export	Esporta
+	Export Bill of Materials	Esporta distinta base (BOM)
+	Export Bill of Materials…	Esporta distinta base (BOM)…
+	Export Netlist (CSV)	Esporta netlist (CSV)
+	Export Netlist (CSV)…	Esporta netlist (CSV)…
+	Export Netlist (KiCad)	Esporta netlist (KiCad)
+	Export Netlist (KiCad)…	Esporta netlist (KiCad)…
+	Export Netlist (SPICE)	Esporta netlist (SPICE)
+	Export Netlist (SPICE)…	Esporta netlist (SPICE)…
+	Export SVG: no waveform selected	Esporta SVG: nessuna forma d'onda selezionata
+	Export SVG…	Esporta SVG…
+	Export Waveform as SVG	Esporta forma d'onda come SVG
+	Exported {count} files to {folder}	Esportati {count} file in {folder}
+	Exported {path}	Esportato {path}
+	Export…	Esporta…
+	Extend previous value (.)	Estendi il valore precedente (.)
+	F&ormat	F&ormato
+	failed	non riuscito
+	File	File
+	Fill	Riempimento
+	Fill Color	Colore riempimento
+	Fill Screen	Riempi lo schermo
+	Filled circle	Cerchio pieno
+	Filled diamond	Rombo pieno
+	Filled triangle	Triangolo pieno
+	Fit Artboard on Screen	Adatta tavola da disegno allo schermo
+	Fit Layer(s) on Screen	Adatta livelli allo schermo
+	Fit on Screen	Adatta allo schermo
+	Flip Horizontal	Capovolgi orizzontalmente
+	Flip Vertical	Capovolgi verticalmente
+	Font	Carattere
+	Font size (pt)	Dimensione carattere (pt)
+	Forget API Key	Dimentica la chiave API
+	Format	Formato
+	Format applied	Formato applicato
+	Format Painter	Copia formato
+	Format Painter: select one shape to copy its format	Copia formato: seleziona una forma da cui copiare il formato
+	Format Painter: select the shapes to format	Copia formato: seleziona le forme a cui applicare il formato
+	Freeform	Mano libera
+	Gap marker (|)	Segno di interruzione (|)
+	Glue	Aggancio
+	Go to Error	Vai all'errore
+	Grid	Griglia
+	Group	Raggruppa
+	Group Signals	Raggruppa segnali
+	H	A
+	Height	Altezza
+	Hide Settings	Nascondi impostazioni
+	High (1)	Alto (1)
+	High impedance (z)	Alta impedenza (z)
+	High, sharp edge (h)	Alto, fronte netto (h)
+	Import KiCad Symbol Library	Importa libreria di simboli KiCad
+	Import KiCad Symbol Library…	Importa libreria di simboli KiCad…
+	Import WaveJSON	Importa WaveJSON
+	Imported {count} symbols from {name}{warnings}	Importati {count} simboli da {name}{warnings}
+	Imported {path}	Importato {path}
+	Import…	Importa…
+	Insert Cycle	Inserisci ciclo
+	Insert Page	Inserisci pagina
+	Insert Waveform	Inserisci forma d'onda
+	Inspector	Ispettore
+	Italic	Corsivo
+	Justify Text	Giustifica testo
+	Keep	Mantieni
+	KiCad netlist	Netlist KiCad
+	KiCad symbol library	Libreria di simboli KiCad
+	Language	Lingua
+	lDiagrams drawing	Disegno lDiagrams
+	Let AI Agents Use DiagCraft	Consenti agli agenti IA di usare DiagCraft
+	Line	Linea
+	Line Color	Colore linea
+	Line Jumps	Salti di linea
+	Line pattern	Motivo linea
+	Line weight	Spessore linea
+	Long dash	Tratto lungo
+	Looking for agents…	Ricerca degli agenti…
+	Low (0)	Basso (0)
+	Low, sharp edge (l)	Basso, fronte netto (l)
+	Main menu	Menu principale
+	Main toolbar	Barra degli strumenti principale
+	Message	Messaggio
+	Mode	Modalità
+	Model	Modello
+	Move Page Left	Sposta pagina a sinistra
+	Move Page Right	Sposta pagina a destra
+	Name	Nome
+	Negative clock with arrows (N)	Clock negativo con frecce (N)
+	Net {name}: {pins}, {wires}	Rete {name}: {pins}, {wires}
+	Nets	Reti
+	New Chat	Nuova chat
+	New drawing	Nuovo disegno
+	New Drawing	Nuovo disegno
+	Next Page	Pagina successiva
+	No coding agent was found. Install one, sign in to it once in a terminal, then press Refresh:	Nessun agente di programmazione trovato. Installane uno, accedi una volta da un terminale, poi premi Aggiorna:
+	No folder for user libraries	Nessuna cartella per le librerie utente
+	No nets	Nessuna rete
+	No page.	Nessuna pagina.
+	No selection	Nessuna selezione
+	no settings folder: the choice lasts until DiagCraft quits	nessuna cartella delle impostazioni: la scelta vale fino alla chiusura di DiagCraft
+	No symbols	Nessun simbolo
+	None	Nessuno
+	Not connected	Non connesso
+	Open	Apri
+	Open arrow	Freccia aperta
+	Open circle	Cerchio vuoto
+	Open diamond	Rombo vuoto
+	Open Drawing	Apri disegno
+	Open Stencil	Apri stencil
+	Open Stencil…	Apri stencil…
+	Open triangle	Triangolo vuoto
+	Opened stencil {name}: {count} masters{warnings}	Stencil {name} aperto: {count} master{warnings}
+	Opened {path}{warnings}	Aperto {path}{warnings}
+	Open…	Apri…
+	Page	Pagina
+	Page {number}	Pagina {number}
+	Page {number} of {count}: {name}	Pagina {number} di {count}: {name}
+	Pages	Pagine
+	Paste	Incolla
+	Paste WaveJSON: the clipboard holds no text	Incolla WaveJSON: gli appunti non contengono testo
+	Paste WaveJSON: the clipboard holds no valid WaveJSON: {error}	Incolla WaveJSON: gli appunti non contengono WaveJSON valido: {error}
+	Paste: the clipboard holds no shapes	Incolla: gli appunti non contengono forme
+	Paste: {error}	Incolla: {error}
+	Pasteboard	Area di lavoro
+	Path	Tracciato
+	Pattern	Motivo
+	PDF document	Documento PDF
+	Permissions	Autorizzazioni
+	Place	Inserisci
+	Place Bus Entry	Inserisci ingresso bus
+	Place Ground	Inserisci massa
+	Place Junction	Inserisci giunzione
+	Place Net Label	Inserisci etichetta di rete
+	Place No-Connect	Inserisci non connesso
+	Place VCC	Inserisci VCC
+	Place with Parameters…	Inserisci con parametri…
+	Place {name}	Inserisci {name}
+	Placed {name}	Inserito {name}
+	Plan	Piano
+	Plan to Approve	Piano da approvare
+	PNG image	Immagine PNG
+	PNG resolution (dpi)	Risoluzione PNG (dpi)
+	Pointer	Puntatore
+	Polyline	Polilinea
+	Previous	Precedente
+	Previous Page	Pagina precedente
+	Print	Stampa
+	Print Preview	Anteprima di stampa
+	Print Preview…	Anteprima di stampa…
+	Print Size	Dimensioni di stampa
+	print() output and errors show here. doc, app, selection and ld are the drawing's API.	Qui compaiono l'output di print() e gli errori. doc, app, selection e ld sono l'API del disegno.
+	Printing failed: {error}	Stampa non riuscita: {error}
+	Printing stopped without an answer	La stampa si è interrotta senza risposta
+	Printing…	Stampa in corso…
+	Print…	Stampa…
+	Properties	Proprietà
+	Pull-down (d)	Pull-down (d)
+	Pull-up (u)	Pull-up (u)
+	Ready	Pronto
+	Recover	Ripristina
+	Recovered {name}	Ripristinato {name}
+	Rectangle	Rettangolo
+	Redo	Ripeti
+	Refresh	Aggiorna
+	Reload Startup Scripts	Ricarica script di avvio
+	Reload Symbol Libraries	Ricarica librerie di simboli
+	Remove Signal	Rimuovi segnale
+	Rename Signal…	Rinomina segnale…
+	Reset Rotation	Reimposta rotazione
+	Reset Route	Reimposta percorso
+	Retry	Riprova
+	Rhai script	Script Rhai
+	Rhai: Enter runs, Shift+Enter starts a new line	Rhai: Invio esegue, Maiusc+Invio va a capo
+	Right-Angle Connector	Connettore ad angolo retto
+	Rotate Left 90°	Ruota a sinistra di 90°
+	Rotate Right 90°	Ruota a destra di 90°
+	Rotate View Clockwise	Ruota vista in senso orario
+	Rotate View Counterclockwise	Ruota vista in senso antiorario
+	Rulers	Righelli
+	Run	Esegui
+	Run File…	Esegui file…
+	Run Script	Esegui script
+	Run Script…	Esegui script…
+	running…	in esecuzione…
+	Save	Salva
+	Save as PDF	Salva come PDF
+	Save As…	Salva con nome…
+	Save Drawing As	Salva disegno con nome
+	Save Key	Salva chiave
+	Save the changes to “{name}” before closing it?	Salvare le modifiche a “{name}” prima di chiuderlo?
+	Saved {path}	Salvato {path}
+	Saved {path}{warnings}	Salvato {path}{warnings}
+	Schematic	Schema
+	Schematic Panel	Pannello schema
+	Script Console	Console script
+	Script {name} failed: {error}	Script {name} non riuscito: {error}
+	Script {name} ran	Script {name} eseguito
+	Scripts	Script
+	Scripts: {category}	Script: {category}
+	Search commands…	Cerca comandi…
+	Search symbols	Cerca simboli
+	Select a waveform to see its WaveJSON here, or paste / import WaveJSON (WaveDrom syntax, e.g. { signal: [ { name: 'clk', wave: 'p....' } ] }).	Seleziona una forma d'onda per vederne qui il WaveJSON, oppure incolla / importa WaveJSON (sintassi WaveDrom, es. { signal: [ { name: 'clk', wave: 'p....' } ] }).
+	Select All	Seleziona tutto
+	Selected shapes only	Solo le forme selezionate
+	Selection	Selezione
+	Send	Invia
+	Send a Picture of the Page	Invia un'immagine della pagina
+	Send Backward	Porta indietro
+	Send to Back	Porta in secondo piano
+	Sent to the printer	Inviato alla stampante
+	Sent to the printer ({receipt})	Inviato alla stampante ({receipt})
+	Set Value	Imposta valore
+	Settings	Impostazioni
+	Shape text	Testo della forma
+	Shapes	Forme
+	Show	Mostra
+	Show WaveJSON Source	Mostra sorgente WaveJSON
+	Shrink pages larger than the paper	Riduci le pagine più grandi del foglio
+	Sign In: {name}	Accedi: {name}
+	Sign-in needed	Accesso necessario
+	Size & Position	Dimensioni e posizione
+	Size (pt)	Dimensione (pt)
+	Snap to Grid	Aggancia alla griglia
+	Solid	Continua
+	Source	Sorgente
+	SPICE netlist	Netlist SPICE
+	Starting…	Avvio…
+	Startup scripts reloaded	Script di avvio ricaricati
+	Status	Stato
+	Stop	Interrompi
+	Straight Connector	Connettore diritto
+	SVG image	Immagine SVG
+	Symbol	Simbolo
+	Symbol Style: ANSI / IEEE 315	Stile simboli: ANSI / IEEE 315
+	Symbol Style: IEC 60617	Stile simboli: IEC 60617
+	Symbols	Simboli
+	Test Agent	Agente di prova
+	Text	Testo
+	Text Color	Colore testo
+	That does not look like an API key	Non sembra una chiave API
+	The agent asks: {title}	L'agente chiede: {title}
+	The agent changed {changes} shape(s); they are selected.	L'agente ha modificato {changes} forme; sono selezionate.
+	The agent chat is turned off.	La chat con l'agente è disattivata.
+	The agent needs you to sign in. DiagCraft never sees your account; use one of the agent's own ways:	L'agente richiede l'accesso. DiagCraft non vede mai il tuo account; usa uno dei metodi dell'agente:
+	The agent was stopped: AI agents may not use DiagCraft now	L'agente è stato fermato: ora gli agenti IA non possono usare DiagCraft
+	the Arrange and Edit menu commands	i comandi dei menu Disponi e Modifica
+	The assistant is editing the drawing: wait for it or press Stop	L'assistente sta modificando il disegno: attendi o premi Interrompi
+	The Assistant talks to a coding agent you already use (Claude Code, Codex, Gemini CLI, OpenCode, …) on your own account, and lets it work on the open drawing. It works while DiagCraft lets AI agents use it.	L'Assistente dialoga con un agente di programmazione che usi già (Claude Code, Codex, Gemini CLI, OpenCode, …) con il tuo account e lo lascia lavorare sul disegno aperto. Funziona finché DiagCraft consente agli agenti IA di usarlo.
+	The chat's settings could not be saved: {error}	Impossibile salvare le impostazioni della chat: {error}
+	The conversation was copied as Markdown	La conversazione è stata copiata come Markdown
+	The drawing has no pages.	Il disegno non ha pagine.
+	the Insert menu commands	i comandi del menu Inserisci
+	the waveform bar and the WaveJSON Source panel	la barra della forma d'onda e il pannello Sorgente WaveJSON
+	This backend calls Claude through the Anthropic API with your key (console.anthropic.com, Settings, API keys); it is checked, then kept in the system keychain. ANTHROPIC_API_KEY also works. A coding agent you already use needs no key.	Questo backend chiama Claude tramite l'API Anthropic con la tua chiave (console.anthropic.com, Settings, API keys); la chiave viene verificata, poi conservata nel portachiavi di sistema. Funziona anche ANTHROPIC_API_KEY. Un agente di programmazione che usi già non richiede chiavi.
+	Tool {title}: {word}	Strumento {title}: {word}
+	Tools	Strumenti
+	Schematic > Place Junction and the connector tools	Schema > Inserisci giunzione e gli strumenti connettore
+	Transparent background	Sfondo trasparente
+	Turn On the Agent Chat	Attiva la chat con l'agente
+	Undefined (x)	Indefinito (x)
+	Underline	Sottolineato
+	Undo	Annulla
+	Ungroup	Separa
+	Untitled	Senza titolo
+	Value	Valore
+	View	Visualizza
+	Visio drawing	Disegno Visio
+	Visio stencil	Stencil Visio
+	W	L
+	Wait for the answer, or press Stop	Attendi la risposta, o premi Interrompi
+	Wait for the message to be answered, or press Stop	Attendi la risposta al messaggio, o premi Interrompi
+	Waveform	Forma d'onda
+	Waveform inserted: double-click it to edit	Forma d'onda inserita: fai doppio clic per modificarla
+	Waveform text	Testo della forma d'onda
+	WaveJSON copied to the clipboard	WaveJSON copiato negli appunti
+	WaveJSON pasted	WaveJSON incollato
+	WaveJSON Source	Sorgente WaveJSON
+	WaveJSON Source: select a waveform	Sorgente WaveJSON: seleziona una forma d'onda
+	Weight	Spessore
+	Wide filled triangle	Triangolo pieno largo
+	Width	Larghezza
+	Wire	Filo
+	Working…	Al lavoro…
+	You	Tu
+	Zoom In	Zoom avanti
+	Zoom Out	Zoom indietro
+	{action}: shortcut {shortcut} left out ({error})	{action}: scelta rapida {shortcut} ignorata ({error})
+	{action}: {shortcut} is a DiagCraft shortcut, left out	{action}: {shortcut} è una scelta rapida di DiagCraft, ignorata
+	{action}: {shortcut} is already the shortcut of {other}, left out	{action}: {shortcut} è già la scelta rapida di {other}, ignorata
+	{agent} could not start: {error}	Impossibile avviare {agent}: {error}
+	{a} or {b}	{a} o {b}
+	{count} selected	{count} selezionati
+	{count} shapes	{count} forme
+	{failed} startup script(s) failed: see the Script Console	{failed} script di avvio non riusciti: vedi la Console script
+	{label}: {designators}	{label}: {designators}
+	{name}: run this in a terminal, then press Retry	{name}: esegui questo comando in un terminale, poi premi Riprova
+	{name}: set {vars} in your environment, then restart DiagCraft	{name}: imposta {vars} nel tuo ambiente, poi riavvia DiagCraft
+	{n} designator changed	{n} designatore modificato
+	{n} designators changed	{n} designatori modificati
+	{n} edge	{n} fronte
+	{n} edges	{n} fronti
+	{n} error	{n} errore
+	{n} errors	{n} errori
+	{n} member	{n} membro
+	{n} members	{n} membri
+	{n} pin	{n} pin
+	{n} pins	{n} pin
+	{n} signal	{n} segnale
+	{n} signals	{n} segnali
+	{n} warning	{n} avviso
+	{n} warnings	{n} avvisi
+	{n} wire	{n} filo
+	{n} wires	{n} fili
+	{style}: {count} symbols redrawn	{style}: {count} simboli ridisegnati
+	{title} failed: {message}	{title} non riuscito: {message}
+	{waiting} waiting for you	{waiting} in attesa di te
+	− Cycle	− Ciclo
+	− Signal	− Segnale
+	User Manual	Manuale utente
+	&Help	&Aiuto
+	Help	Aiuto
+	The user manual is not installed	Il manuale utente non è installato
+	Could not open the user manual: {error}	Impossibile aprire il manuale utente: {error}

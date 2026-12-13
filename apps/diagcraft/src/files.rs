@@ -4,6 +4,7 @@
 //! The dialogs never block a frame: a request is queued, shown by [`Files::pump`] and answered on a
 //! later frame through [`Files::take_answers`].
 
+use crate::i18n::{tr, trf};
 use craft::dialogs::{Answer, Dialogs, FileDialog, Message, MessageButtons, MessageLevel, MessageResult, Wake};
 use raw_window_handle::{DisplayHandle, HandleError, HasDisplayHandle, HasWindowHandle, WindowHandle};
 use std::path::{Path, PathBuf};
@@ -108,7 +109,7 @@ impl Files {
         self.path
             .as_deref()
             .and_then(Path::file_name)
-            .map_or_else(|| "Untitled".to_owned(), |n| n.to_string_lossy().into_owned())
+            .map_or_else(|| tr("Untitled").to_owned(), |n| n.to_string_lossy().into_owned())
     }
 
     /// Whether Save writes to [`Files::path`] without asking.
@@ -128,55 +129,70 @@ impl Files {
 
     pub fn ask_open(&mut self) {
         let dialog = FileDialog::open()
-            .title("Open Drawing")
-            .filter("Drawings", &crate::docfile::OPEN_EXTENSIONS)
-            .filter("DiagCraft drawing", &[diagcraft_io::diagcraft::EXTENSION])
-            .filter("lDiagrams drawing", &[diagcraft_io::ldgt::EXTENSION])
-            .filter("Visio drawing", &crate::docfile::OPEN_EXTENSIONS[2..]);
+            .title(tr("Open Drawing"))
+            .filter(tr("Drawings"), &crate::docfile::OPEN_EXTENSIONS)
+            .filter(tr("DiagCraft drawing"), &[diagcraft_io::diagcraft::EXTENSION])
+            .filter(tr("lDiagrams drawing"), &[diagcraft_io::ldgt::EXTENSION])
+            .filter(tr("Visio drawing"), &crate::docfile::OPEN_EXTENSIONS[2..]);
         self.dialogs.ask(self.in_folder(dialog), Ask::Open);
     }
 
     pub fn ask_save_as(&mut self, then: After) {
-        let stem =
-            self.path.as_deref().and_then(Path::file_stem).map_or_else(|| "Untitled".into(), |s| s.to_string_lossy());
+        let stem = self
+            .path
+            .as_deref()
+            .and_then(Path::file_stem)
+            .map_or_else(|| tr("Untitled").into(), |s| s.to_string_lossy());
         let dialog = FileDialog::save()
-            .title("Save Drawing As")
-            .filter("DiagCraft drawing", &[diagcraft_io::diagcraft::EXTENSION])
-            .filter("Visio drawing", &[crate::docfile::VSDX])
+            .title(tr("Save Drawing As"))
+            .filter(tr("DiagCraft drawing"), &[diagcraft_io::diagcraft::EXTENSION])
+            .filter(tr("Visio drawing"), &[crate::docfile::VSDX])
             .file_name(format!("{stem}.{}", diagcraft_io::diagcraft::EXTENSION));
         self.dialogs.ask(self.in_folder(dialog), Ask::SaveAs(then));
     }
 
     pub fn ask_import_kicad(&mut self) {
-        let dialog =
-            FileDialog::open().title("Import KiCad Symbol Library").filter("KiCad symbol library", &["kicad_sym"]);
+        let dialog = FileDialog::open()
+            .title(tr("Import KiCad Symbol Library"))
+            .filter(tr("KiCad symbol library"), &["kicad_sym"]);
         self.dialogs.ask(dialog, Ask::ImportKicad);
     }
 
     pub fn ask_export(&mut self, settings: crate::export::Settings) {
-        let stem =
-            self.path.as_deref().and_then(Path::file_stem).map_or_else(|| "Untitled".into(), |s| s.to_string_lossy());
+        let stem = self
+            .path
+            .as_deref()
+            .and_then(Path::file_stem)
+            .map_or_else(|| tr("Untitled").into(), |s| s.to_string_lossy());
         let dialog = FileDialog::save()
-            .title("Export")
-            .filter("PDF document", &["pdf"])
-            .filter("SVG image", &["svg"])
-            .filter("PNG image", &["png"])
+            .title(tr("Export"))
+            .filter(tr("PDF document"), &["pdf"])
+            .filter(tr("SVG image"), &["svg"])
+            .filter(tr("PNG image"), &["png"])
             .file_name(format!("{stem}.pdf"));
         self.dialogs.ask(self.in_folder(dialog), Ask::Export(settings));
     }
 
     pub fn ask_save_pdf(&mut self) {
-        let stem =
-            self.path.as_deref().and_then(Path::file_stem).map_or_else(|| "Untitled".into(), |s| s.to_string_lossy());
-        let dialog =
-            FileDialog::save().title("Save as PDF").filter("PDF document", &["pdf"]).file_name(format!("{stem}.pdf"));
+        let stem = self
+            .path
+            .as_deref()
+            .and_then(Path::file_stem)
+            .map_or_else(|| tr("Untitled").into(), |s| s.to_string_lossy());
+        let dialog = FileDialog::save()
+            .title(tr("Save as PDF"))
+            .filter(tr("PDF document"), &["pdf"])
+            .file_name(format!("{stem}.pdf"));
         self.dialogs.ask(self.in_folder(dialog), Ask::SavePdf);
     }
 
     /// Asks where to write a netlist or the BOM (`<drawing><suffix>` in the drawing's folder).
     pub fn ask_netlist(&mut self, format: crate::schematic::NetFormat) {
-        let stem =
-            self.path.as_deref().and_then(Path::file_stem).map_or_else(|| "Untitled".into(), |s| s.to_string_lossy());
+        let stem = self
+            .path
+            .as_deref()
+            .and_then(Path::file_stem)
+            .map_or_else(|| tr("Untitled").into(), |s| s.to_string_lossy());
         let (title, kind, extension, suffix) = format.file();
         let dialog =
             FileDialog::save().title(title).filter(kind, &[extension]).file_name(format!("{stem}{suffix}.{extension}"));
@@ -184,7 +200,7 @@ impl Files {
     }
 
     pub fn ask_run_script(&mut self) {
-        let mut dialog = FileDialog::open().title("Run Script").filter("Rhai script", &["rhai"]);
+        let mut dialog = FileDialog::open().title(tr("Run Script")).filter(tr("Rhai script"), &["rhai"]);
         if let Some(dir) = diagcraft_script::user_scripts_dir().filter(|d| d.is_dir()) {
             dialog = dialog.directory(dir);
         }
@@ -192,19 +208,22 @@ impl Files {
     }
 
     pub fn ask_open_stencil(&mut self) {
-        let dialog = FileDialog::open().title("Open Stencil").filter("Visio stencil", &["vssx", "vssm"]);
+        let dialog = FileDialog::open().title(tr("Open Stencil")).filter(tr("Visio stencil"), &["vssx", "vssm"]);
         self.dialogs.ask(self.in_folder(dialog), Ask::OpenStencil);
     }
 
     pub fn ask_import_wave(&mut self) {
-        let dialog =
-            FileDialog::open().title("Import WaveJSON").filter("WaveJSON / WaveDrom", &["json", "json5", "js", "txt"]);
+        let dialog = FileDialog::open()
+            .title(tr("Import WaveJSON"))
+            .filter("WaveJSON / WaveDrom", &["json", "json5", "js", "txt"]);
         self.dialogs.ask(self.in_folder(dialog), Ask::ImportWave);
     }
 
     pub fn ask_export_wave_svg(&mut self) {
-        let dialog =
-            FileDialog::save().title("Export Waveform as SVG").filter("SVG image", &["svg"]).file_name("waveform.svg");
+        let dialog = FileDialog::save()
+            .title(tr("Export Waveform as SVG"))
+            .filter(tr("SVG image"), &["svg"])
+            .file_name("waveform.svg");
         self.dialogs.ask(self.in_folder(dialog), Ask::ExportWaveSvg);
     }
 
@@ -212,8 +231,8 @@ impl Files {
         let message = Message {
             level: MessageLevel::Warning,
             title: "DiagCraft".to_owned(),
-            description: format!("Save the changes to “{}” before closing it?", self.display_name()),
-            buttons: MessageButtons::YesNoCancelCustom("Save".into(), "Don't Save".into(), "Cancel".into()),
+            description: trf("Save the changes to “{name}” before closing it?", &[("name", &self.display_name())]),
+            buttons: MessageButtons::YesNoCancelCustom(tr("Save").into(), tr("Don't Save").into(), tr("Cancel").into()),
         };
         self.dialogs.ask_message(message, Ask::Unsaved(then));
     }
@@ -266,9 +285,9 @@ impl Files {
                 }
                 (Ask::Unsaved(then), Answer::Message(result)) => match result {
                     MessageResult::Yes | MessageResult::Ok => Some(Step::Save(then)),
-                    MessageResult::Custom(label) if label == "Save" => Some(Step::Save(then)),
+                    MessageResult::Custom(label) if label == tr("Save") => Some(Step::Save(then)),
                     MessageResult::No => Some(Step::Continue(then)),
-                    MessageResult::Custom(label) if label == "Don't Save" => Some(Step::Continue(then)),
+                    MessageResult::Custom(label) if label == tr("Don't Save") => Some(Step::Continue(then)),
                     _ => None,
                 },
                 _ => None,

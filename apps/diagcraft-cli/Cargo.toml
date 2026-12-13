@@ -1,6 +1,6 @@
 [package]
 name = "diagcraft-cli"
-description = "DiagCraft command line: the ldlib symbol library tool (generate, validate, KiCad import)"
+description = "DiagCraft command line: convert, export, scripts, the MCP server and the ldlib symbol library tool"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -36,3 +36,6 @@ craft = { workspace = true, features = ["automation-agents", "ui", "control-agen
 egui = { workspace = true }
 diagcraft-agents = { workspace = true }
 diagcraft-tools = { workspace = true }
+
+[build-dependencies]
+embed-resource = "3.0.11"

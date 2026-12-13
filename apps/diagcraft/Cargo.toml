@@ -1,6 +1,6 @@
 [package]
 name = "diagcraft"
-description = "DiagCraft: diagrams for electrical and electronic engineering, a Craft app"
+description = "DiagCraft: a diagram editor"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -17,7 +17,7 @@ workspace = true
 [dependencies]
 # automation-agents: the control server agents connect to (attach mode); control-agents: the
 # agent folders.
-craft = { workspace = true, features = ["ui-app", "dialogs", "draw", "atomic", "print", "automation-agents", "control-agents"] }
+craft = { workspace = true, features = ["ui-app", "dialogs", "draw", "atomic", "print", "automation-agents", "control-agents", "platform"] }
 diagcraft-agents = { workspace = true }
 diagcraft-agent-chat = { workspace = true }
 diagcraft-assistant = { workspace = true }
@@ -36,4 +36,10 @@ diagcraft-wave = { workspace = true }
 raw-window-handle = "0.6"
 egui = { workspace = true }
 log = { workspace = true }
+serde = { workspace = true }
 serde_json = { workspace = true }
+
+[build-dependencies]
+embed-resource = "3.0.11"
+# The same rev as the workspace's craft pin.
+craft-i18n-build = { git = "https://github.com/storytold/craft-libs", rev = "8817e4234047604ed3db2234e12f2150462241e0" }

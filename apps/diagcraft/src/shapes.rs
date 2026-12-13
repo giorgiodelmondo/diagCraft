@@ -3,6 +3,7 @@
 //! show. A symbol is placed by dragging its tile onto the canvas, by a double click or Enter (in the
 //! middle of the view), or, when it is parametric, with Place with Parameters from its context menu.
 
+use crate::i18n::{tr, trf};
 use craft::behavior::{SelectionChange, keyed};
 use craft::ui::contract::{
     Bind, CollectionEvent, LeastWidth, ListDrag, Props as _, SelectMode, Show as _, ShowCollection as _,
@@ -34,6 +35,8 @@ const MAX_RESULTS: usize = 200;
 const GROUP_KEYS: usize = usize::MAX / 2;
 /// Room kept round a thumbnail's drawing, as a share of the picture's side.
 const THUMB_MARGIN: f64 = 0.1;
+/// The width of a thumbnail's lines, points.
+const THUMB_LINE_PX: f32 = 1.0;
 
 /// What the panel asks the app to do.
 pub enum ShapesAction {
@@ -149,8 +152,8 @@ impl Shapes {
     /// Shows the panel. The action asked for this pass, if any.
     pub fn show(&mut self, ui: &mut Ui) -> Option<ShapesAction> {
         let mut action = None;
-        let _ = TextField::search(Label::from("Search symbols"), Bind::bound(&mut self.query))
-            .placeholder("Search symbols")
+        let _ = TextField::search(Label::from(tr("Search symbols")), Bind::bound(&mut self.query))
+            .placeholder(tr("Search symbols"))
             .show(ui);
         let _ = Stack::new().sizing(Sizing::RoleWidth(LeastWidth::DockColumn)).show(ui, |ui, _| {
             action = self.panel(ui);
@@ -170,14 +173,14 @@ impl Shapes {
         );
         let ink = ui.visuals().text_color();
         let payload_ids = ids.clone();
-        let grid = TileGrid::<usize>::new("Symbols")
+        let grid = TileGrid::<usize>::new(tr("Symbols"))
             .groups(&groups)
             .column_rule(ColumnRule::FillRow)
             .zoom(GridZoom::Fixed(TILE_ZOOM))
             .sizing(Sizing::Fill)
             .select(SelectMode::Single)
             .selection(Bind::given(selection))
-            .empty("No symbols")
+            .empty(tr("No symbols"))
             .drag_payload(move |drag: &ListDrag<usize>| payload_ids.get(drag.grabbed).map(|id| SymbolDrag(id.clone())));
         let out = {
             {
@@ -221,11 +224,11 @@ impl Shapes {
         }
         if let Some(id) = self.menu_for.clone() {
             let parametric = self.catalog.find(&id).is_some_and(Symbol::is_parametric);
-            Menu::context("Symbol", &out.response.response).show(ui, |ui, _| {
-                if MenuItem::new("Place").show(ui).ran {
+            Menu::context(tr("Symbol"), &out.response.response).show(ui, |ui, _| {
+                if MenuItem::new(tr("Place")).show(ui).ran {
                     action = Some(ShapesAction::Place { id: id.clone(), params: Map::new() });
                 }
-                if MenuItem::new("Place with Parametersâ€¦").enabled(parametric).show(ui).ran {
+                if MenuItem::new(tr("Place with Parameters…")).enabled(parametric).show(ui).ran {
                     self.params = self.catalog.find(&id).map(|s| (id.clone(), param_rows(s)));
                 }
             });
@@ -239,7 +242,7 @@ impl Shapes {
     /// The Place with Parameters dialog, while it is open.
     fn show_params(&mut self, ui: &mut Ui) -> Option<ShapesAction> {
         let (id, rows) = self.params.as_ref()?;
-        let title = self.catalog.find(id).map_or_else(String::new, |s| format!("Place {}", s.name));
+        let title = self.catalog.find(id).map_or_else(String::new, |s| trf("Place {name}", &[("name", &s.name)]));
         let out = ParamDialog::new("place_symbol", title, rows.as_slice()).show(ui);
         let mut action = None;
         if let Some(result) = &out.result {
@@ -414,7 +417,7 @@ fn paint_thumb(painter: &egui::Painter, rect: egui::Rect, thumb: &Thumb, ink: Co
             painter.add(egui::Shape::mesh(craft::ui::primitives::fill_polygon(&ring, ink, 1.0)));
         }
     }
-    let stroke = egui::Stroke::new(1.0, ink);
+    let stroke = egui::Stroke::new(THUMB_LINE_PX, ink);
     for line in polylines(&(map * thumb.strokes.clone()), 0.25) {
         if line.len() >= 2 {
             painter.add(egui::Shape::line(line, stroke));

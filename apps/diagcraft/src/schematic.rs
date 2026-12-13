@@ -4,6 +4,7 @@
 //! Ported from lDiagrams ui/CanvasSchematic.cpp, ui/SchematicPanel.cpp and ui/SchematicActions.cpp;
 //! the logic is `diagcraft_schematic`'s.
 
+use crate::i18n::{tr, trf};
 use craft::behavior::kurbo::{Point, Rect};
 use craft::behavior::{CanvasView, Selection, SelectionChange};
 use craft::ui::buttons::Button;
@@ -30,6 +31,12 @@ const HIGHLIGHT_PX: f64 = 8.0;
 const HIGHLIGHT: Color = Color { r: 0x25, g: 0x63, b: 0xeb, a: 0x5a };
 /// The edge of highlighted pins and ports.
 const ACCENT: Color = Color::rgb(0x25, 0x63, 0xeb);
+/// The width of the glow under a highlighted net's wires, points.
+const GLOW_PX: f32 = 6.0;
+/// The radius of a highlighted pin's dot, points.
+const PIN_DOT_PX: f32 = 4.5;
+/// The width of the ring around a highlighted pin or junction, points.
+const PIN_RING_PX: f32 = 1.5;
 
 /// A netlist format, or the BOM.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -44,10 +51,10 @@ impl NetFormat {
     /// The save dialog's title, the file kind, the extension and the suffix after the drawing's name.
     pub fn file(self) -> (&'static str, &'static str, &'static str, &'static str) {
         match self {
-            NetFormat::Kicad => ("Export Netlist (KiCad)", "KiCad netlist", "net", ""),
-            NetFormat::Spice => ("Export Netlist (SPICE)", "SPICE netlist", "cir", ""),
-            NetFormat::Csv => ("Export Netlist (CSV)", "CSV file", "csv", "-netlist"),
-            NetFormat::Bom => ("Export Bill of Materials", "CSV file", "csv", "-bom"),
+            NetFormat::Kicad => (tr("Export Netlist (KiCad)"), tr("KiCad netlist"), "net", ""),
+            NetFormat::Spice => (tr("Export Netlist (SPICE)"), tr("SPICE netlist"), "cir", ""),
+            NetFormat::Csv => (tr("Export Netlist (CSV)"), tr("CSV file"), "csv", "-netlist"),
+            NetFormat::Bom => (tr("Export Bill of Materials"), tr("CSV file"), "csv", "-bom"),
         }
     }
 }
@@ -123,7 +130,7 @@ impl Schematic {
         let items = self.nets.highlight_items(index, page, self.highlight(editor));
         let routes = editor.routes();
         let (highlight, accent) = (crate::canvas::color32(HIGHLIGHT), crate::canvas::color32(ACCENT));
-        let wide = Stroke::new(6.0, highlight);
+        let wide = Stroke::new(GLOW_PX, highlight);
         for id in &items.wires {
             if let Some(s) = page.shape(*id) {
                 let points: Vec<egui::Pos2> = routes(page, s).iter().map(|p| view.to_screen(*p)).collect();
@@ -131,13 +138,13 @@ impl Schematic {
             }
         }
         for (_, _, at) in &items.pins {
-            out.push(egui::Shape::circle_filled(view.to_screen(*at), 4.5, highlight));
-            out.push(egui::Shape::circle_stroke(view.to_screen(*at), 4.5, Stroke::new(1.5, accent)));
+            out.push(egui::Shape::circle_filled(view.to_screen(*at), PIN_DOT_PX, highlight));
+            out.push(egui::Shape::circle_stroke(view.to_screen(*at), PIN_DOT_PX, Stroke::new(PIN_RING_PX, accent)));
         }
         for id in &items.ports {
             if let Some(corners) = page.shape(*id).map(|s| box_corners(page, *id, s.local_rect())) {
                 let points: Vec<egui::Pos2> = corners.iter().map(|p| view.to_screen(*p)).collect();
-                out.push(egui::Shape::convex_polygon(points, highlight, Stroke::new(1.5, accent)));
+                out.push(egui::Shape::convex_polygon(points, highlight, Stroke::new(PIN_RING_PX, accent)));
             }
         }
         // junction dots: T-junctions only, never plain crossings
@@ -155,22 +162,20 @@ impl Schematic {
         match self.nets.highlight_of_selection(editor.page_index(), s) {
             Highlight::Net(i) => {
                 let n = self.nets.nets().get(i)?;
-                let mut line = format!(
-                    "Net {}: {} {}, {} {}",
-                    n.name,
-                    n.pins.len(),
-                    plural(n.pins.len(), "pin"),
-                    n.wires.len(),
-                    plural(n.wires.len(), "wire")
+                let mut line = trf(
+                    "Net {name}: {pins}, {wires}",
+                    &[("name", &n.name), ("pins", &pins(n.pins.len())), ("wires", &wires(n.wires.len()))],
                 );
                 if !n.bus.is_empty() {
-                    line.push_str(&format!(", bus {}", n.bus));
+                    line.push_str(&trf(", bus {bus}", &[("bus", &n.bus)]));
                 }
                 Some(line)
             }
             Highlight::Bus(i) => {
                 let b = self.nets.buses().get(i)?;
-                Some(format!("Bus {} ({} {})", b.name, b.members.len(), plural(b.members.len(), "member")))
+                let n = b.members.len();
+                let members = count(n, tr("{n} member"), tr("{n} members"));
+                Some(trf("Bus {name} ({members})", &[("name", &b.name), ("members", &members)]))
             }
             Highlight::None => None,
         }
@@ -186,22 +191,24 @@ impl Schematic {
         self.erc_selected = None;
         self.tab = Tab::Erc;
         if errors + warnings == 0 {
-            "ERC: no problems found".into()
+            tr("ERC: no problems found").to_owned()
         } else {
-            format!("ERC: {errors} {}, {warnings} {}", plural(errors, "error"), plural(warnings, "warning"))
+            let errors = count(errors, tr("{n} error"), tr("{n} errors"));
+            let warnings = count(warnings, tr("{n} warning"), tr("{n} warnings"));
+            trf("ERC: {errors}, {warnings}", &[("errors", &errors), ("warnings", &warnings)])
         }
     }
 
     /// The Schematic panel: the nets, or the ERC's findings. Activating a row selects its shapes.
     pub fn panel(&mut self, ui: &mut Ui, editor: &mut Editor) {
         self.sync(editor);
-        let tabs = [Entry::new(Tab::Nets, "Nets"), Entry::new(Tab::Erc, "ERC")];
+        let tabs = [Entry::new(Tab::Nets, tr("Nets")), Entry::new(Tab::Erc, tr("ERC"))];
         let mut pick = None;
         let tab = self.tab;
         let _ = Stack::new()
             .sizing(Sizing::RoleWidth(LeastWidth::DockColumn))
             .header(|ui, _| {
-                pick = Segmented::new("Schematic", Bind::given(tab), &tabs).show(ui).value().copied();
+                pick = Segmented::new(tr("Schematic"), Bind::given(tab), &tabs).show(ui).value().copied();
             })
             .show(ui, |ui, _| match tab {
                 Tab::Nets => self.nets_list(ui, editor),
@@ -220,19 +227,16 @@ impl Schematic {
             .iter()
             .map(|n| {
                 let pins = n.pin_labels(doc);
-                if pins.is_empty() {
-                    format!("{} {}", n.wires.len(), plural(n.wires.len(), "wire"))
-                } else {
-                    pins.join(", ")
-                }
+                if pins.is_empty() { wires(n.wires.len()) } else { pins.join(", ") }
             })
             .collect();
         let mut selection = self.net_selected.map_or_else(Selection::default, Selection::single);
-        let out = List::<usize>::new("Nets").empty("No nets").selection(Bind::bound(&mut selection)).show_items(
-            ui,
-            &Rows(&names),
-            &mut |key, _| ListRow::new(names[*key].clone()).detail(details[*key].clone()),
-        );
+        let out = List::<usize>::new(tr("Nets"))
+            .empty(tr("No nets"))
+            .selection(Bind::bound(&mut selection))
+            .show_items(ui, &Rows(&names), &mut |key, _| {
+                ListRow::new(names[*key].clone()).detail(details[*key].clone())
+            });
         let mut target = None;
         for event in out.events {
             match event {
@@ -270,7 +274,7 @@ impl Schematic {
         FindingsSummary::new(&findings).show(ui);
         let mut selection = self.erc_selected.map_or_else(Selection::default, Selection::single);
         let source = Findings::new(&findings);
-        let out = FindingsList::new("ERC findings").selection(Bind::bound(&mut selection)).show_items(
+        let out = FindingsList::new(tr("ERC findings")).selection(Bind::bound(&mut selection)).show_items(
             ui,
             &source,
             &mut |key, icx| findings[*key as usize].row(&icx.words::<FindingsWords>()),
@@ -308,8 +312,19 @@ fn box_corners(page: &Page, id: ShapeId, local: Rect) -> [Point; 4] {
         .map(|(x, y)| to_page * Point::new(x, y))
 }
 
-fn plural(n: usize, word: &str) -> String {
-    if n == 1 { word.to_owned() } else { format!("{word}s") }
+/// `n` filled into the template `one` (n = 1) or `many`.
+fn count(n: usize, one: &'static str, many: &'static str) -> String {
+    craft::i18n::fmt(if n == 1 { one } else { many }, &[("n", &n.to_string())])
+}
+
+/// `n pin(s)`.
+fn pins(n: usize) -> String {
+    count(n, tr("{n} pin"), tr("{n} pins"))
+}
+
+/// `n wire(s)`.
+fn wires(n: usize) -> String {
+    count(n, tr("{n} wire"), tr("{n} wires"))
 }
 
 /// The net names as the list's rows.
@@ -339,15 +354,17 @@ impl craft::behavior::ItemSource<usize> for Rows<'_> {}
 /// the status line.
 pub fn annotate_document(editor: &mut Editor, keep_existing: bool) -> String {
     let label = if keep_existing { "Annotate" } else { "Annotate (Renumber All)" };
+    let shown = if keep_existing { tr("Annotate") } else { tr("Annotate (Renumber All)") };
     let mut changed = 0;
     let mut probe = editor.session.document().clone();
     if annotate(&mut probe, AnnotateOptions { keep_existing }) > 0 {
         changed = editor.session.edit(label, |doc| annotate(doc, AnnotateOptions { keep_existing }));
     }
     let duplicates = duplicate_ref_des(editor.session.document());
-    let mut line = format!("{label}: {changed} {} changed", plural(changed, "designator"));
+    let designators = count(changed, tr("{n} designator changed"), tr("{n} designators changed"));
+    let mut line = trf("{label}: {designators}", &[("label", shown), ("designators", &designators)]);
     if !duplicates.is_empty() {
-        line.push_str(&format!("; duplicate designators: {}", duplicates.join(", ")));
+        line.push_str(&trf("; duplicate designators: {list}", &[("list", &duplicates.join(", "))]));
     }
     line
 }
@@ -356,10 +373,10 @@ pub fn annotate_document(editor: &mut Editor, keep_existing: bool) -> String {
 pub fn clean_up_junctions(editor: &mut Editor) -> String {
     let mut probe = editor.page().cloned();
     if !probe.as_mut().is_some_and(cleanup_junctions) {
-        return "Clean Up Junctions: nothing to clean up".into();
+        return tr("Clean Up Junctions: nothing to clean up").to_owned();
     }
     editor.edit_page("Clean Up Junctions", cleanup_junctions);
-    "Clean Up Junctions: done".into()
+    tr("Clean Up Junctions: done").to_owned()
 }
 
 /// Writes the netlist or the BOM of `doc` to `path`.

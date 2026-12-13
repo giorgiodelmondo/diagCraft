@@ -42,14 +42,22 @@ impl Palette {
         self.entries.extend(actions.iter().map(|a| {
             let command = CommandRef::with_params(SCRIPT_ACTION, serde_json::json!({ "id": a.id }));
             let path = if a.category.is_empty() || a.category == "Script" {
-                "Scripts".to_owned()
+                crate::i18n::tr("Scripts").to_owned()
             } else {
-                format!("Scripts: {}", a.category)
+                crate::i18n::trf("Scripts: {category}", &[("category", &a.category)])
             };
             HelpEntry::new(command, a.title.clone()).with_path([path])
         }));
         self.index = None;
         notes
+    }
+
+    /// Relabels the commands in the interface's new language.
+    pub fn language_changed(&mut self) {
+        let scripts = self.entries.split_off(self.entries.len() - self.scripts);
+        self.entries = entries();
+        self.entries.extend(scripts);
+        self.index = None;
     }
 
     /// The script action whose shortcut was pressed this frame ([`ScriptKeys::pressed`]).
@@ -69,7 +77,9 @@ impl Palette {
             .index
             .get_or_insert_with(|| SearchIndex::new(&view, entries, &Synonyms::of(&view.words::<SearchWords>())));
         let picked =
-            CommandPalette::new("Command Palette", entries, index, Bind::bound(&mut self.open)).show(ui).picked?;
+            CommandPalette::new(crate::i18n::tr("Command Palette"), entries, index, Bind::bound(&mut self.open))
+                .show(ui)
+                .picked?;
         if picked.id != SCRIPT_ACTION {
             return None;
         }
@@ -97,7 +107,8 @@ fn add<C: CommandSet>(out: &mut Vec<HelpEntry>, menu: impl Fn(C) -> Option<&'sta
     let Ok(defs) = C::defs() else { return };
     for def in defs {
         if let Some(name) = C::from_ref(&def.command).and_then(&menu) {
-            out.push(HelpEntry::new(def.command, def.label).with_path([name]));
+            let label = crate::i18n::tr_str(&def.label);
+            out.push(HelpEntry::new(def.command, label).with_path([crate::i18n::tr(name)]));
         }
     }
 }
@@ -135,6 +146,7 @@ pub fn menu_of(command: DiagCommand) -> &'static str {
         Grid | Rulers | SnapToGrid | Glue | AutoAnchors | AutoConnect | Inspector | ShapesPanel | Palette => "View",
         SymbolStyleIec | SymbolStyleAnsi | ImportKicad | OpenStencil | ReloadLibraries | ScriptConsole
         | AssistantPanel | RunScript | ReloadScripts | AgentAccess => "Tools",
+        UserManual => "Help",
         Annotate | AnnotateAll | Erc | SchematicPanel | CleanUpJunctions | LineJumps | PlaceNetLabel | PlaceGround
         | PlaceVcc | PlaceNoConnect | PlaceBusEntry | PlaceJunction | NetlistKicad | NetlistSpice | NetlistCsv
         | ExportBom | InsertWaveform | WaveSource => "Schematic",

@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=DiagCraft
+GenericName=Diagram Editor
+GenericName[it]=Editor di diagrammi
+Comment=Draw flowcharts, block and network diagrams, UML and schematics
+Comment[it]=Disegna diagrammi di flusso, a blocchi, di rete, UML e schemi elettrici
+Exec=diagcraft %f
+Icon=diagcraft
+Terminal=false
+Categories=Graphics;2DGraphics;VectorGraphics;Office;Engineering;
+MimeType=application/x-diagcraft;application/x-ldiagrams;application/vnd.ms-visio.drawing.main+xml;application/vnd.ms-visio.drawing.macroEnabled.main+xml;application/vnd.ms-visio.template.main+xml;
+Keywords=diagram;flowchart;schematic;uml;vsdx;network;waveform;
+StartupWMClass=diagcraft

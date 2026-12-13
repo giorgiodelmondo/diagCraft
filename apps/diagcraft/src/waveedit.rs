@@ -8,6 +8,7 @@
 //! waveform bar that takes the format bar's place while a waveform is edited.
 
 use crate::connectors::pointer_at;
+use crate::i18n::{tr, trf};
 use craft::behavior::kurbo::{Affine, BezPath, Point, Rect};
 use craft::behavior::{CancelReason, CanvasView, Cursor, CursorIcon};
 use craft::keymap::{Chord, Key, Mods as KeyMods};
@@ -24,9 +25,7 @@ use craft::ui::primitives::{Dashes, DataWidth, Draw, PaintShape, StrokeWidth};
 use craft::ui::runtime::focus::FocusRequest;
 use craft::ui::text::TextField;
 use diagcraft_engine::Editor;
-use diagcraft_engine::wave::{
-    EDGE_ARROWS, InlineRequest, VALUE_KEYS, WaveCursor, WaveEdit, WaveOutcome, merge_key, value_name,
-};
+use diagcraft_engine::wave::{EDGE_ARROWS, InlineRequest, VALUE_KEYS, WaveCursor, WaveEdit, WaveOutcome, merge_key};
 use diagcraft_model::ShapeId;
 use diagcraft_wave::{
     WaveEditController, WaveHitKind, cell_rect, is_bus_char, parse_edge, wave_edge_geometry, wave_transitions,
@@ -43,10 +42,41 @@ const CYCLE_KEYS: [Chord; 4] = [
 
 /// Grid lines between cells show from this cell width on, screen points.
 const GRID_MIN_PX: f64 = 5.0;
+/// How far above its point a node's letter sits, points.
+const NODE_LIFT: [f32; 2] = [0.0, -9.0];
+/// The smallest in-place label editor, points.
+const LABEL_EDITOR_MIN: [f32; 2] = [90.0, 26.0];
 
-/// The status bar's hint while a waveform is edited.
-pub const HINT: &str = "Drag paints · 0 1 x z p = . | set values · type on a bus to label · drag a transition \
-                        to retime or link · Esc done";
+/// The status bar's hint while a waveform is edited, in the interface's language.
+pub fn hint() -> &'static str {
+    tr(
+        "Drag paints · 0 1 x z p = . | set values · type on a bus to label · drag a transition to retime or link · Esc done",
+    )
+}
+
+/// The shown name of waveform value `c` (`diagcraft_engine::wave::value_name`'s, in the interface's
+/// language).
+fn value_label(c: char) -> String {
+    let name = match c {
+        '0' => tr("Low (0)"),
+        '1' => tr("High (1)"),
+        'x' => tr("Undefined (x)"),
+        'z' => tr("High impedance (z)"),
+        'h' => tr("High, sharp edge (h)"),
+        'l' => tr("Low, sharp edge (l)"),
+        'u' => tr("Pull-up (u)"),
+        'd' => tr("Pull-down (d)"),
+        'p' => tr("Clock, positive (p)"),
+        'n' => tr("Clock, negative (n)"),
+        'P' => tr("Clock with arrows (P)"),
+        'N' => tr("Negative clock with arrows (N)"),
+        '=' => tr("Bus, plain (=)"),
+        '|' => tr("Gap marker (|)"),
+        '.' => tr("Extend previous value (.)"),
+        c => return trf("Bus, colour {c}", &[("c", &c.to_string())]),
+    };
+    name.to_owned()
+}
 
 /// An inline text edit in progress.
 #[derive(Debug)]
@@ -303,7 +333,7 @@ impl CanvasTool for WaveTool<'_> {
     }
 
     fn command_form(&self) -> ToolPath {
-        ToolPath::Command("the waveform bar and the WaveJSON Source panel")
+        ToolPath::Command(tr("the waveform bar and the WaveJSON Source panel"))
     }
 }
 
@@ -396,7 +426,7 @@ fn paint_marks(
         draw.stroke(&circle, StrokeWidth::Thin, accent);
     }
     for p in l.nodes.values() {
-        let c = screen(*p) + egui::vec2(0.0, -9.0);
+        let c = screen(*p) + egui::Vec2::from(NODE_LIFT);
         draw.faded(0.8, |d| d.fill(&PaintShape::Circle(c, 4.0), glue));
     }
     if let Some(geometry) = edit.edge.and_then(|i| d.edge.get(i)).and_then(|e| wave_edge_geometry(l, &parse_edge(e))) {
@@ -431,9 +461,9 @@ pub fn inline_field(ui: &mut Ui, view: &CanvasView, editor: &mut Editor, wave: &
     let Some(f) = w.inline.as_mut() else { return };
     let corners = quad(view, t, f.request.rect);
     let rect = egui::Rect::from_points(&corners);
-    let rect = egui::Rect::from_center_size(rect.center(), rect.size().max(egui::vec2(90.0, 26.0)));
+    let rect = egui::Rect::from_center_size(rect.center(), rect.size().max(LABEL_EDITOR_MIN.into()));
     let before = f.text.clone();
-    let mut field = TextField::new("Waveform text", Bind::bound(&mut f.text)).submits();
+    let mut field = TextField::new(tr("Waveform text"), Bind::bound(&mut f.text)).submits();
     let mut caret = before.len();
     if std::mem::take(&mut f.fresh) {
         field = field.request_focus(FocusRequest::Take).select_all(f.request.select_all);
@@ -567,7 +597,7 @@ pub fn open_menu(editor: &Editor, wave: &mut Option<WaveEditing>, at: Pos2, view
 /// The value rows of a menu.
 fn value_rows(ui: &mut Ui, action: &mut Option<Action>) {
     for (i, c) in VALUE_KEYS.chars().enumerate() {
-        if MenuItem::new(value_name(c)).shortcut(c.to_string()).show(ui).ran {
+        if MenuItem::new(value_label(c)).shortcut(c.to_string()).show(ui).ran {
             *action = Some(Action::SetValue(c));
         }
         if i == 7 || i == 11 {
@@ -576,7 +606,7 @@ fn value_rows(ui: &mut Ui, action: &mut Option<Action>) {
     }
     Divider::horizontal().show(ui);
     for c in ['|', '.'] {
-        if MenuItem::new(value_name(c)).shortcut(c.to_string()).show(ui).ran {
+        if MenuItem::new(value_label(c)).shortcut(c.to_string()).show(ui).ran {
             *action = Some(Action::SetValue(c));
         }
     }
@@ -599,8 +629,9 @@ pub fn context_menu(ui: &mut Ui, opener: &egui::Response, editor: &mut Editor, w
     };
     let can_ungroup = w.edit.can_ungroup(editor);
     let mut action = None;
-    let shown =
-        Menu::context("Waveform", opener).open(Bind::bound(&mut open)).anchor(Anchor::Point(at)).show(ui, |ui, _| {
+    let shown = Menu::context(tr("Waveform"), opener).open(Bind::bound(&mut open)).anchor(Anchor::Point(at)).show(
+        ui,
+        |ui, _| {
             if let (WaveHitKind::EdgeLabel, Some(edge)) = (kind, edge) {
                 edge_rows(ui, edge, &mut action);
                 return;
@@ -608,13 +639,14 @@ pub fn context_menu(ui: &mut Ui, opener: &egui::Response, editor: &mut Editor, w
             if let Some(lane) = lane {
                 lane_rows(ui, (kind, lane, cell), bus, can_ungroup, &mut action);
             }
-            item(ui, "Edit Title…", Action::EditTitle, &mut action);
-            if MenuItem::new("Edge Tool").check(edge_tool).show(ui).ran {
+            item(ui, tr("Edit Title…"), Action::EditTitle, &mut action);
+            if MenuItem::new(tr("Edge Tool")).check(edge_tool).show(ui).ran {
                 action = Some(Action::EdgeTool);
             }
-            item(ui, "Show WaveJSON Source", Action::Source, &mut action);
-            item(ui, "Done", Action::Done, &mut action);
-        });
+            item(ui, tr("Show WaveJSON Source"), Action::Source, &mut action);
+            item(ui, tr("Done"), Action::Done, &mut action);
+        },
+    );
     if shown.output.closed.is_some() || !open || action.is_some() {
         w.menu = None;
     } else if let Some(m) = w.menu.as_mut() {
@@ -634,20 +666,20 @@ fn lane_rows(
     action: &mut Option<Action>,
 ) {
     if matches!(kind, WaveHitKind::Cell | WaveHitKind::Transition) {
-        Menu::submenu_row(ui, "Set Value", |ui, _| value_rows(ui, action));
+        Menu::submenu_row(ui, tr("Set Value"), |ui, _| value_rows(ui, action));
         if let (true, Some(cell)) = (bus, cell) {
-            item(ui, "Edit Label…", Action::EditLabel(lane, cell), action);
+            item(ui, tr("Edit Label…"), Action::EditLabel(lane, cell), action);
         }
-        item(ui, "Insert Cycle", Action::Cycle(true), action);
-        item(ui, "Delete Cycle", Action::Cycle(false), action);
+        item(ui, tr("Insert Cycle"), Action::Cycle(true), action);
+        item(ui, tr("Delete Cycle"), Action::Cycle(false), action);
         Divider::horizontal().show(ui);
     }
-    item(ui, "Add Signal Below", Action::AddSignal, action);
-    item(ui, "Rename Signal…", Action::RenameSignal(lane), action);
-    item(ui, "Remove Signal", Action::RemoveSignal, action);
+    item(ui, tr("Add Signal Below"), Action::AddSignal, action);
+    item(ui, tr("Rename Signal…"), Action::RenameSignal(lane), action);
+    item(ui, tr("Remove Signal"), Action::RemoveSignal, action);
     Divider::horizontal().show(ui);
-    item(ui, "Group Signals", Action::Group, action);
-    if MenuItem::new("Ungroup").enabled(can_ungroup).show(ui).ran {
+    item(ui, tr("Group Signals"), Action::Group, action);
+    if MenuItem::new(tr("Ungroup")).enabled(can_ungroup).show(ui).ran {
         *action = Some(Action::Ungroup);
     }
     Divider::horizontal().show(ui);
@@ -661,14 +693,14 @@ fn item(ui: &mut Ui, label: &str, run: Action, action: &mut Option<Action>) {
 
 /// The rows of an edge label's menu.
 fn edge_rows(ui: &mut Ui, edge: usize, action: &mut Option<Action>) {
-    item(ui, "Edit Label…", Action::EditEdgeLabel(edge), action);
-    Menu::submenu_row(ui, "Arrow Style", |ui, _| {
+    item(ui, tr("Edit Label…"), Action::EditEdgeLabel(edge), action);
+    Menu::submenu_row(ui, tr("Arrow Style"), |ui, _| {
         for arrow in EDGE_ARROWS {
             item(ui, arrow, Action::EdgeArrow(edge, arrow), action);
         }
     });
     Divider::horizontal().show(ui);
-    item(ui, "Delete Edge", Action::DeleteEdge(edge), action);
+    item(ui, tr("Delete Edge"), Action::DeleteEdge(edge), action);
 }
 
 // --- the waveform bar ----------------------------------------------------------------------------
@@ -679,39 +711,40 @@ pub fn toolbar(ui: &mut Ui, editor: &mut Editor, wave: &mut Option<WaveEditing>)
     let Some(w) = wave.as_ref() else { return };
     let mut edge_tool = w.edit.edge_tool;
     let arrow = w.edit.edge_arrow.clone();
-    let values: Vec<Entry<char>> = VALUE_KEYS.chars().chain(['|', '.']).map(|c| Entry::new(c, value_name(c))).collect();
+    let values: Vec<Entry<char>> =
+        VALUE_KEYS.chars().chain(['|', '.']).map(|c| Entry::new(c, value_label(c))).collect();
     let arrows: Vec<Entry<String>> = EDGE_ARROWS.iter().map(|a| Entry::new((*a).to_owned(), *a)).collect();
     let mut action = None;
-    let _ = Bar::new("Waveform", BarKind::Tool).show(ui, |ui, _| {
-        Text::new("Waveform").show(ui);
+    let _ = Bar::new(tr("Waveform"), BarKind::Tool).show(ui, |ui, _| {
+        Text::new(tr("Waveform")).show(ui);
         Divider::vertical().show(ui);
-        button(ui, "+ Signal", Action::AddSignal, &mut action);
-        button(ui, "− Signal", Action::RemoveSignal, &mut action);
-        button(ui, "Group", Action::Group, &mut action);
-        button(ui, "Ungroup", Action::Ungroup, &mut action);
+        button(ui, tr("+ Signal"), Action::AddSignal, &mut action);
+        button(ui, tr("− Signal"), Action::RemoveSignal, &mut action);
+        button(ui, tr("Group"), Action::Group, &mut action);
+        button(ui, tr("Ungroup"), Action::Ungroup, &mut action);
         Divider::vertical().show(ui);
         for c in ['0', '1', 'x', 'z'] {
             button(ui, &c.to_string(), Action::SetValue(c), &mut action);
         }
-        button(ui, "Clock", Action::SetValue('p'), &mut action);
-        if let Some(v) = Select::new("Value", Bind::given('='), &values).show(ui).events.committed().copied() {
+        button(ui, tr("Clock"), Action::SetValue('p'), &mut action);
+        if let Some(v) = Select::new(tr("Value"), Bind::given('='), &values).show(ui).events.committed().copied() {
             action = Some(Action::SetValue(v));
         }
         Divider::vertical().show(ui);
-        button(ui, "+ Cycle", Action::Cycle(true), &mut action);
-        button(ui, "− Cycle", Action::Cycle(false), &mut action);
+        button(ui, tr("+ Cycle"), Action::Cycle(true), &mut action);
+        button(ui, tr("− Cycle"), Action::Cycle(false), &mut action);
         Divider::vertical().show(ui);
         let before = edge_tool;
-        let _ = ToggleButton::new("Edge", Bind::bound(&mut edge_tool)).show(ui);
+        let _ = ToggleButton::new(tr("Edge"), Bind::bound(&mut edge_tool)).show(ui);
         if edge_tool != before {
             action = Some(Action::EdgeTool);
         }
-        if let Some(a) = Select::new("Arrow", Bind::given(arrow.clone()), &arrows).show(ui).events.committed() {
+        if let Some(a) = Select::new(tr("Arrow"), Bind::given(arrow.clone()), &arrows).show(ui).events.committed() {
             action = EDGE_ARROWS.iter().find(|x| **x == a.as_str()).map(|a| Action::ChooseArrow(a));
         }
         Divider::vertical().show(ui);
-        button(ui, "Source", Action::Source, &mut action);
-        button(ui, "Done", Action::Done, &mut action);
+        button(ui, tr("Source"), Action::Source, &mut action);
+        button(ui, tr("Done"), Action::Done, &mut action);
     });
     if let Some(action) = action {
         act_on(wave, editor, action);

@@ -12,7 +12,9 @@ mod docfile;
 mod export;
 mod files;
 mod formatbar;
+mod i18n;
 mod inspector;
+mod manual;
 mod palette;
 mod print;
 mod recovery;
@@ -35,9 +37,11 @@ pub const APP_NAME: &str = diagcraft_agents::APP_NAME;
 
 const WINDOW: [f32; 2] = [1280.0, 800.0];
 const WINDOW_MIN: [f32; 2] = [800.0, 560.0];
+/// The window and taskbar icon.
+const ICON: &[u8] = include_bytes!("../../../packaging/icons/diagcraft-256.png");
 
 fn main() -> std::process::ExitCode {
-    let spec = AppSpec::new(APP_ID, APP_NAME, Defaults::new(WINDOW, WINDOW_MIN));
+    let spec = AppSpec::new(APP_ID, APP_NAME, Defaults::new(WINDOW, WINDOW_MIN)).icon(ICON);
     let document = match std::env::args_os().nth(1).map(std::path::PathBuf::from) {
         Some(path) => match docfile::open(&path) {
             Ok(opened) => {

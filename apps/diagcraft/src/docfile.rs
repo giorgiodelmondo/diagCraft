@@ -1,6 +1,7 @@
 //! Which reader and writer a drawing's file goes through: the native formats (`diagcraft-io`) or
 //! Visio packages (`diagcraft-vsdx`), the latter imported on open and written by Save As.
 
+use crate::i18n::trf;
 use diagcraft_model::Document;
 use std::path::Path;
 
@@ -65,7 +66,9 @@ pub fn save(doc: &Document, path: &Path) -> Result<Vec<String>, String> {
 pub fn warnings_note(warnings: &[String]) -> String {
     match warnings {
         [] => String::new(),
-        [one] => format!(" (1 warning: {one})"),
-        [first, ..] => format!(" ({} warnings; first: {first})", warnings.len()),
+        [one] => trf(" (1 warning: {warning})", &[("warning", one)]),
+        [first, ..] => {
+            trf(" ({count} warnings; first: {warning})", &[("count", &warnings.len().to_string()), ("warning", first)])
+        }
     }
 }

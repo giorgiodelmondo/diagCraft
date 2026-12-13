@@ -8,6 +8,7 @@
 
 use crate::app::editor_command;
 use crate::commands::DiagCommand;
+use crate::i18n::{tr, trf};
 use craft::keymap::CommandRef;
 use craft::theme::TypeRole;
 use craft::theme::variant::Tone;
@@ -164,10 +165,11 @@ impl Scripting {
         lock(&self.shared).push(&format!("> run {}", path.display()), LineKind::Input);
         let r = self.runtime.run_file(editor, path);
         if r.ok {
-            format!("Script {name} ran")
+            trf("Script {name} ran", &[("name", &name)])
         } else {
             lock(&self.shared).push(&r.error, LineKind::Error);
-            format!("Script {name} failed: {}", if r.message.is_empty() { &r.error } else { &r.message })
+            let error = if r.message.is_empty() { &r.error } else { &r.message };
+            trf("Script {name} failed: {error}", &[("name", &name), ("error", error)])
         }
     }
 
@@ -237,7 +239,7 @@ impl Scripting {
         let lines = lock(&self.shared).lines.clone();
         let input = &mut self.input;
         let history = &self.history;
-        let _ = Panel::new("Script Console")
+        let _ = Panel::new(tr("Script Console"))
             .titled()
             .sizing(Sizing::RoleWidth(LeastWidth::DockColumn))
             .footer(|ui, _| {
@@ -249,20 +251,20 @@ impl Scripting {
                         .tab_inserts(true)
                         .submits()
                         .submit_key(SubmitKey::Enter)
-                        .placeholder("Rhai: Enter runs, Shift+Enter starts a new line")
+                        .placeholder(tr("Rhai: Enter runs, Shift+Enter starts a new line"))
                         .show(ui);
                     submitted = field.submitted;
                     let _ = Row::new().show(ui, |ui, _| {
-                        if Button::new("Run").show(ui).clicked() {
+                        if Button::new(tr("Run")).show(ui).clicked() {
                             submitted = true;
                         }
-                        if Button::new("Previous").enabled(!history.is_empty()).show(ui).clicked() {
+                        if Button::new(tr("Previous")).enabled(!history.is_empty()).show(ui).clicked() {
                             clicked = Some(Clicked::Previous);
                         }
-                        if Button::new("Clear").show(ui).clicked() {
+                        if Button::new(tr("Clear")).show(ui).clicked() {
                             clicked = Some(Clicked::Clear);
                         }
-                        if Button::new("Run File…").show(ui).clicked() {
+                        if Button::new(tr("Run File…")).show(ui).clicked() {
                             clicked = Some(Clicked::RunFile);
                         }
                     });
@@ -270,8 +272,10 @@ impl Scripting {
             })
             .show(ui, |ui, _| {
                 if lines.is_empty() {
-                    Text::new("print() output and errors show here. doc, app, selection and ld are the drawing's API.")
-                        .show(ui);
+                    Text::new(tr(
+                        "print() output and errors show here. doc, app, selection and ld are the drawing's API.",
+                    ))
+                    .show(ui);
                 }
                 for line in &lines {
                     let text = Text::new(line.text.clone()).role(TypeRole::Mono);

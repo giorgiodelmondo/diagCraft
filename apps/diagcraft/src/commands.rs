@@ -142,6 +142,9 @@ pub enum DiagCommand {
     AgentAccess,
     #[command(icon = "search", label = "Command Palette…", default = "Cmd+K")]
     Palette,
+    /// Opens the user manual in the browser.
+    #[command(label = "User Manual", default = "F1")]
+    UserManual,
     #[command(icon = "list_numbered", label = "Annotate (Keep Existing)")]
     Annotate,
     #[command(label = "Annotate (Renumber All)")]

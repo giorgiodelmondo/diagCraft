@@ -4,6 +4,7 @@
 use crate::canvas::{self, CanvasState, Look};
 use crate::commands::{DiagCommand, Tool};
 use crate::files::{After, Files, Step};
+use crate::i18n::{tr, trf};
 use crate::inspector;
 use crate::palette::Palette;
 use crate::recovery::{Autosaved, Recovered, Recovery};
@@ -16,7 +17,7 @@ use craft::ui::canvas::ViewCommands;
 use craft::ui::contract::Tracked;
 use craft::ui::contract::{BodyCx, Props as _, Show as _, ShowContainer as _};
 use craft::ui::display::{Divider, Text};
-use craft::ui::menu::{MenuBar, MenuItem, MenuTitle};
+use craft::ui::menu::{Menu, MenuBar, MenuItem, MenuTitle};
 use craft::ui::runtime::commands::{
     ClipItem, ClipboardHandle, CommandInput, CommandSet as _, CommandState, CommandStates, Commands as _, EditCommands,
     FirePhase,
@@ -96,6 +97,8 @@ pub struct DiagCraft {
     may_close: bool,
     /// Close the window on the next `logic`.
     close_now: bool,
+    /// The interface preferences (`ui.json`): the language.
+    ui_prefs: crate::i18n::UiPrefs,
 }
 
 impl DiagCraft {
@@ -105,6 +108,8 @@ impl DiagCraft {
             Some((document, path)) => (document, Some(path)),
             None => (Document::default(), None),
         };
+        let ui_prefs = diagcraft_agents::settings_dir().map(|dir| crate::i18n::load(&dir)).unwrap_or_default();
+        crate::i18n::apply(&ui_prefs.language);
         let mut editor = editor_over(document, true);
         let catalog = load_catalog().0;
         let mut scripting = crate::scripting::Scripting::new(load_catalog().0);
@@ -148,13 +153,15 @@ impl DiagCraft {
             rename_page: false,
             painter: None,
             status: if failed > 0 {
-                Some(format!("{failed} startup script(s) failed: see the Script Console"))
+                let args = [("failed", failed.to_string())];
+                Some(trf("{failed} startup script(s) failed: see the Script Console", &args_of(&args)))
             } else {
                 startup_notes.pop()
             },
             clip: None,
             may_close: false,
             close_now: false,
+            ui_prefs,
         }
     }
 
@@ -185,7 +192,7 @@ impl DiagCraft {
             After::Nothing => {}
             After::New => {
                 self.replace(Document::default(), None);
-                self.status = Some("New drawing".into());
+                self.status = Some(tr("New drawing").into());
             }
             After::Open => self.files.ask_open(),
             After::Close => {
@@ -213,11 +220,12 @@ impl DiagCraft {
     fn open(&mut self, path: PathBuf) {
         match crate::docfile::open(&path) {
             Ok(opened) => {
-                self.status =
-                    Some(format!("Opened {}{}", path.display(), crate::docfile::warnings_note(&opened.warnings)));
+                let warnings = crate::docfile::warnings_note(&opened.warnings);
+                let shown = path.display().to_string();
+                self.status = Some(trf("Opened {path}{warnings}", &[("path", &shown), ("warnings", &warnings)]));
                 self.replace(opened.document, Some(path));
             }
-            Err(error) => self.files.tell_error("Open", format!("{}: {error}", path.display())),
+            Err(error) => self.files.tell_error(tr("Open"), format!("{}: {error}", path.display())),
         }
     }
 
@@ -235,12 +243,14 @@ impl DiagCraft {
             Ok(warnings) => {
                 self.editor.session.mark_saved();
                 self.recovery.forget();
-                self.status = Some(format!("Saved {}{}", path.display(), crate::docfile::warnings_note(&warnings)));
+                let warnings = crate::docfile::warnings_note(&warnings);
+                let shown = path.display().to_string();
+                self.status = Some(trf("Saved {path}{warnings}", &[("path", &shown), ("warnings", &warnings)]));
                 self.scripting.set_document_path(Some(path.clone()));
                 self.files.path = Some(path);
                 self.after(then);
             }
-            Err(error) => self.files.tell_error("Save", format!("{}: {error}", path.display())),
+            Err(error) => self.files.tell_error(tr("Save"), format!("{}: {error}", path.display())),
         }
     }
 
@@ -268,13 +278,13 @@ impl DiagCraft {
     /// Imports a KiCad symbol library into the user library folder and loads it.
     fn import_kicad(&mut self, path: &std::path::Path) {
         let Some(root) = Catalog::user_library_root() else {
-            self.files.tell_error("Import KiCad Symbol Library", "No folder for user libraries".into());
+            self.files.tell_error(tr("Import KiCad Symbol Library"), tr("No folder for user libraries").into());
             return;
         };
         match diagcraft_kicad::import_kicad_library_file(path, &root) {
             Ok(report) => {
                 if let Err(error) = self.shapes.catalog.load_library(&report.dir, LibraryKind::User) {
-                    self.files.tell_error("Import KiCad Symbol Library", error.to_string());
+                    self.files.tell_error(tr("Import KiCad Symbol Library"), error.to_string());
                     return;
                 }
                 self.shapes.reloaded();
@@ -282,19 +292,20 @@ impl DiagCraft {
                 let warned = if report.warnings.is_empty() {
                     String::new()
                 } else {
-                    format!(" ({} warnings)", report.warnings.len())
+                    trf(" ({count} warnings)", &[("count", &report.warnings.len().to_string())])
                 };
-                self.status = Some(format!("Imported {} symbols from {name}{warned}", report.count));
+                let args = [("count", report.count.to_string()), ("name", name), ("warnings", warned)];
+                self.status = Some(trf("Imported {count} symbols from {name}{warnings}", &args_of(&args)));
             }
-            Err(error) => self.files.tell_error("Import KiCad Symbol Library", error.to_string()),
+            Err(error) => self.files.tell_error(tr("Import KiCad Symbol Library"), error.to_string()),
         }
     }
 
     fn save_print_pdf(&mut self, path: &std::path::Path) {
         let Some(pdf) = self.print_pdf.take() else { return };
         match craft::atomic::atomic_write(path, &pdf) {
-            Ok(()) => self.status = Some(format!("Saved {}", path.display())),
-            Err(error) => self.files.tell_error("Save as PDF", format!("{}: {error}", path.display())),
+            Ok(()) => self.status = Some(trf("Saved {path}", &[("path", &path.display().to_string())])),
+            Err(error) => self.files.tell_error(tr("Save as PDF"), format!("{}: {error}", path.display())),
         }
     }
 
@@ -327,7 +338,7 @@ impl DiagCraft {
         };
         self.editor.add_shapes("Insert Waveform", vec![diagcraft_wave::make_default_waveform_shape(center)]);
         self.set_tool(Tool::Pointer);
-        self.status = Some("Waveform inserted: double-click it to edit".into());
+        self.status = Some(tr("Waveform inserted: double-click it to edit").into());
     }
 
     /// Reads a WaveJSON file into the waveform the source panel shows (or a new one).
@@ -340,21 +351,21 @@ impl DiagCraft {
                 let center = self.canvas.view.visible().center();
                 self.wave_source.replace_or_place(&mut self.editor, &d, "Import WaveJSON", center);
                 self.show_wave_source = true;
-                self.status = Some(format!("Imported {}", path.display()));
+                self.status = Some(trf("Imported {path}", &[("path", &path.display().to_string())]));
             }
-            Err(error) => self.files.tell_error("Import WaveJSON", format!("{}: {error}", path.display())),
+            Err(error) => self.files.tell_error(tr("Import WaveJSON"), format!("{}: {error}", path.display())),
         }
     }
 
     /// Writes the waveform the source panel shows as SVG.
     fn export_wave_svg(&mut self, path: &std::path::Path) {
         let Some(svg) = self.wave_source.svg(&self.editor) else {
-            self.status = Some("Export SVG: no waveform selected".into());
+            self.status = Some(tr("Export SVG: no waveform selected").into());
             return;
         };
         match craft::atomic::atomic_write(path, svg.as_bytes()) {
             Ok(()) => self.status = Some(format!("Exported {}", path.display())),
-            Err(error) => self.files.tell_error("Export Waveform as SVG", format!("{}: {error}", path.display())),
+            Err(error) => self.files.tell_error(tr("Export Waveform as SVG"), format!("{}: {error}", path.display())),
         }
     }
 
@@ -396,11 +407,15 @@ impl DiagCraft {
         match crate::export::run(&self.editor, settings, path) {
             Ok(files) => {
                 self.status = Some(match files.as_slice() {
-                    [one] => format!("Exported {}", one.display()),
-                    _ => format!("Exported {} files to {}", files.len(), path.parent().unwrap_or(path).display()),
+                    [one] => trf("Exported {path}", &[("path", &one.display().to_string())]),
+                    _ => {
+                        let folder = path.parent().unwrap_or(path).display().to_string();
+                        let args = [("count", files.len().to_string()), ("folder", folder)];
+                        trf("Exported {count} files to {folder}", &args_of(&args))
+                    }
                 });
             }
-            Err(error) => self.files.tell_error("Export", format!("{}: {error}", path.display())),
+            Err(error) => self.files.tell_error(tr("Export"), format!("{}: {error}", path.display())),
         }
     }
 
@@ -422,10 +437,11 @@ impl DiagCraft {
                 self.shapes.catalog.add_stencil(&name, masters);
                 self.shapes.reloaded();
                 self.show_shapes = true;
-                self.status =
-                    Some(format!("Opened stencil {name}: {count} masters{}", crate::docfile::warnings_note(&warnings)));
+                let warnings = crate::docfile::warnings_note(&warnings);
+                let args = [("name", name), ("count", count.to_string()), ("warnings", warnings)];
+                self.status = Some(trf("Opened stencil {name}: {count} masters{warnings}", &args_of(&args)));
             }
-            Err(error) => self.files.tell_error("Open Stencil", format!("{}: {error}", path.display())),
+            Err(error) => self.files.tell_error(tr("Open Stencil"), format!("{}: {error}", path.display())),
         }
     }
 
@@ -444,7 +460,7 @@ impl DiagCraft {
                 let name = symbol.name.clone();
                 self.editor.add_shapes("Place Symbol", shapes);
                 self.set_tool(Tool::Pointer);
-                self.status = Some(format!("Placed {name}"));
+                self.status = Some(trf("Placed {name}", &[("name", &name)]));
             }
             Err(error) => self.status = Some(format!("{id}: {error}")),
         }
@@ -458,7 +474,8 @@ impl DiagCraft {
             Style::Ansi => "Symbol Style: ANSI / IEEE 315",
         };
         let changed = self.editor.session.edit(label, |doc| switch_style(doc, catalog, style));
-        self.status = Some(format!("{label}: {changed} symbols redrawn"));
+        self.status =
+            Some(trf("{style}: {count} symbols redrawn", &[("style", tr(label)), ("count", &changed.to_string())]));
     }
 
     fn reload_libraries(&mut self) {
@@ -468,7 +485,7 @@ impl DiagCraft {
         self.agents.libraries_changed();
         self.assistant.libraries_changed(load_catalog().0);
         if !errors.is_empty() {
-            self.files.tell_error("Reload Symbol Libraries", errors.join("\n"));
+            self.files.tell_error(tr("Reload Symbol Libraries"), errors.join("\n"));
         }
     }
 
@@ -480,9 +497,9 @@ impl DiagCraft {
                 self.replace(document, entry.meta.original.clone());
                 self.editor.session.mark_unsaved();
                 self.recovery.adopt(&entry, self.editor.session.generation());
-                self.status = Some(format!("Recovered {}", entry.meta.name));
+                self.status = Some(trf("Recovered {name}", &[("name", &entry.meta.name)]));
             }
-            Recovered::Failed(why) => self.files.tell_error("Recover", why),
+            Recovered::Failed(why) => self.files.tell_error(tr("Recover"), why),
         }
     }
 
@@ -494,7 +511,8 @@ impl DiagCraft {
             self.command(command);
         }
         if let Some(error) = self.scripting.take_errors().pop() {
-            self.status = Some(format!("{} failed: {}", error.title, error.message));
+            self.status =
+                Some(trf("{title} failed: {message}", &[("title", &error.title), ("message", &error.message)]));
         }
         if let Some(actions) = self.scripting.changed_actions()
             && let Some(note) = self.palette.set_script_actions(actions).pop()
@@ -528,9 +546,9 @@ impl DiagCraft {
             DiagCommand::FormatPainter => match editor.selection().as_slice() {
                 [source] => {
                     self.painter = Some(*source);
-                    self.status = Some("Format Painter: select the shapes to format".into());
+                    self.status = Some(tr("Format Painter: select the shapes to format").into());
                 }
-                _ => self.status = Some("Format Painter: select one shape to copy its format".into()),
+                _ => self.status = Some(tr("Format Painter: select one shape to copy its format").into()),
             },
             DiagCommand::Grid => self.show_grid = !self.show_grid,
             DiagCommand::AutoConnect => self.auto_connect = !self.auto_connect,
@@ -549,11 +567,18 @@ impl DiagCraft {
                 self.status = Some(self.agents.set_own_consent(on));
             }
             DiagCommand::RunScript => self.files.ask_run_script(),
+            DiagCommand::UserManual => {
+                if let Err(error) = crate::manual::open() {
+                    self.status = Some(error);
+                }
+            }
             DiagCommand::ReloadScripts => {
                 let failed = self.scripting.autoload(&mut self.editor);
                 self.status = Some(match failed {
-                    0 => "Startup scripts reloaded".to_owned(),
-                    n => format!("{n} startup script(s) failed: see the Script Console"),
+                    0 => tr("Startup scripts reloaded").to_owned(),
+                    n => {
+                        trf("{failed} startup script(s) failed: see the Script Console", &[("failed", &n.to_string())])
+                    }
                 });
             }
             DiagCommand::Palette => self.palette.open = true,
@@ -601,7 +626,7 @@ impl DiagCraft {
             EditCommands::Paste => {
                 let system = ClipboardHandle::of(ctx).read(&[clipboard::MIME_TYPE, clipboard::LDIAGRAMS_MIME_TYPE]);
                 let Some(bytes) = system.ok().flatten().map(|flavor| flavor.data).or_else(|| self.clip.clone()) else {
-                    self.status = Some("Paste: the clipboard holds no shapes".into());
+                    self.status = Some(tr("Paste: the clipboard holds no shapes").into());
                     return;
                 };
                 match clipboard::read(&bytes) {
@@ -609,7 +634,7 @@ impl DiagCraft {
                         let signature = String::from_utf8_lossy(&bytes).into_owned();
                         self.editor.paste(shapes, &signature, None);
                     }
-                    Err(error) => self.status = Some(format!("Paste: {error}")),
+                    Err(error) => self.status = Some(trf("Paste: {error}", &[("error", &error.to_string())])),
                 }
             }
             EditCommands::SelectAll => self.editor.select_all(),
@@ -676,7 +701,23 @@ impl DiagCraft {
         ] {
             s.set(command, CommandState::new().enabled(selected > 0));
         }
+        translate_titles(&mut s);
         s
+    }
+
+    /// Shows the interface in `choice` ([`crate::i18n::AUTO`] or a language code) and keeps it.
+    fn set_language(&mut self, choice: &str) {
+        crate::i18n::apply(choice);
+        self.ui_prefs.language = choice.to_owned();
+        self.palette.language_changed();
+        if let Some(fonts) = &mut self.fonts {
+            fonts.language_changed();
+        }
+        if let Some(dir) = diagcraft_agents::settings_dir()
+            && let Err(error) = crate::i18n::save(&dir, &self.ui_prefs)
+        {
+            self.status = Some(error);
+        }
     }
 
     fn paint_format(&mut self) {
@@ -687,8 +728,25 @@ impl DiagCraft {
         }
         self.painter = None;
         self.editor.apply_format_from(source);
-        self.status = Some("Format applied".into());
+        self.status = Some(tr("Format applied").into());
     }
+}
+
+/// Gives every command whose label has a translation its translated title.
+fn translate_titles(states: &mut CommandStates) {
+    let sets = [DiagCommand::defs(), Tool::defs(), EditCommands::defs(), ViewCommands::defs()];
+    for def in sets.into_iter().flatten().flatten() {
+        let title = crate::i18n::tr_str(&def.label);
+        if title != def.label {
+            let state = states.remove(&def.command).unwrap_or_default();
+            states.set(def.command, state.title(title));
+        }
+    }
+}
+
+/// `trf` arguments borrowed from owned values.
+fn args_of<'a>(args: &'a [(&'a str, String)]) -> Vec<(&'a str, &'a str)> {
+    args.iter().map(|(name, value)| (*name, value.as_str())).collect()
 }
 
 /// The clipboard signature of `shapes`: their payload.
@@ -770,6 +828,7 @@ fn is_view_command(command: DiagCommand) -> bool {
             | ScriptConsole
             | AssistantPanel
             | Palette
+            | UserManual
     )
 }
 
@@ -852,7 +911,14 @@ impl ShellApp for DiagCraft {
         let title = self.window_title();
         AppShell::new(WindowKey::main())
             .window_title(title)
-            .title_bar(|_| None, |ui, _, app: &mut DiagCraft| title_bar(ui, app))
+            .title_bar(
+                |_| None,
+                |ui, _, app: &mut DiagCraft| {
+                    if let Some(choice) = title_bar(ui, app) {
+                        app.set_language(&choice);
+                    }
+                },
+            )
             .status(true, |_| None, |ui, _, app: &mut DiagCraft| status_bar(ui, app))
             .top(Slot::new("toolbar"), |_| None, |ui, _, _: &mut DiagCraft| crate::toolbar::main_toolbar(ui))
             .top(
@@ -916,7 +982,7 @@ impl ShellApp for DiagCraft {
                 |_| None,
                 |ui, _, app: &mut DiagCraft| inspector::show(ui, &mut app.editor, &mut app.rename_page),
             )
-            .body_label("Diagram")
+            .body_label(tr("Diagram"))
             .body(body)
             .show(ui, self);
     }
@@ -950,7 +1016,9 @@ impl ShellApp for DiagCraft {
     }
 }
 
-fn title_bar(ui: &mut Ui, app: &DiagCraft) {
+/// The title bar with the menus; the language picked in the View menu, if one was.
+fn title_bar(ui: &mut Ui, app: &DiagCraft) -> Option<String> {
+    let picked = std::cell::RefCell::new(None);
     let name = app.files.display_name();
     let title = if app.modified() { Title::unsaved(name) } else { Title::new(name) };
     let editor = &app.editor;
@@ -965,7 +1033,7 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) {
         title,
         |ui, _| {
             let titles = vec![
-                MenuTitle::new("&File", |ui| {
+                MenuTitle::new(tr("&File"), |ui| {
                     for command in [
                         DiagCommand::New,
                         DiagCommand::Open,
@@ -978,9 +1046,9 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) {
                         MenuItem::command(command).show(ui);
                     }
                 }),
-                MenuTitle::new("&Edit", |ui| {
-                    MenuItem::command(EditCommands::Undo).enabled(editor.session.can_undo()).show(ui);
-                    MenuItem::command(EditCommands::Redo).enabled(editor.session.can_redo()).show(ui);
+                MenuTitle::new(tr("&Edit"), |ui| {
+                    MenuItem::command(EditCommands::Undo).label(tr("Undo")).enabled(editor.session.can_undo()).show(ui);
+                    MenuItem::command(EditCommands::Redo).label(tr("Redo")).enabled(editor.session.can_redo()).show(ui);
                     Divider::horizontal().show(ui);
                     MenuItem::command(EditCommands::Cut).enabled(selected > 0).show(ui);
                     MenuItem::command(EditCommands::Copy).enabled(selected > 0).show(ui);
@@ -994,7 +1062,7 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) {
                         .check(app.painter.is_some())
                         .show(ui);
                 }),
-                MenuTitle::new("&Arrange", |ui| {
+                MenuTitle::new(tr("&Arrange"), |ui| {
                     MenuItem::command(DiagCommand::Group).enabled(selected > 1).show(ui);
                     MenuItem::command(DiagCommand::Ungroup).enabled(selected > 0).show(ui);
                     Divider::horizontal().show(ui);
@@ -1036,7 +1104,7 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) {
                         MenuItem::command(command).enabled(connectors > 0).show(ui);
                     }
                 }),
-                MenuTitle::new("&Page", |ui| {
+                MenuTitle::new(tr("&Page"), |ui| {
                     MenuItem::command(DiagCommand::InsertPage).show(ui);
                     MenuItem::command(DiagCommand::DuplicatePage).show(ui);
                     MenuItem::command(DiagCommand::DeletePage).enabled(pages > 1).show(ui);
@@ -1047,7 +1115,7 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) {
                     MenuItem::command(DiagCommand::PreviousPage).enabled(page > 0).show(ui);
                     MenuItem::command(DiagCommand::NextPage).enabled(page + 1 < pages).show(ui);
                 }),
-                MenuTitle::new("F&ormat", |ui| {
+                MenuTitle::new(tr("F&ormat"), |ui| {
                     for (n, command) in crate::formatbar::COMMANDS.into_iter().enumerate() {
                         if n == 3 || n == 7 || n == 10 {
                             Divider::horizontal().show(ui);
@@ -1055,9 +1123,14 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) {
                         MenuItem::command(command).enabled(selected > 0).show(ui);
                     }
                 }),
-                MenuTitle::new("&View", |ui| {
-                    for command in [ViewCommands::FitOnScreen, ViewCommands::ZoomIn, ViewCommands::ZoomOut] {
-                        MenuItem::command(command).show(ui);
+                MenuTitle::new(tr("&View"), |ui| {
+                    // The canvas's own commands are scoped: their rows take the translated label here.
+                    for (command, label) in [
+                        (ViewCommands::FitOnScreen, tr("Fit on Screen")),
+                        (ViewCommands::ZoomIn, tr("Zoom In")),
+                        (ViewCommands::ZoomOut, tr("Zoom Out")),
+                    ] {
+                        MenuItem::command(command).label(label).show(ui);
                     }
                     Divider::horizontal().show(ui);
                     MenuItem::command(DiagCommand::Rulers).check(app.show_rulers).show(ui);
@@ -1071,8 +1144,12 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) {
                     Divider::horizontal().show(ui);
                     MenuItem::command(DiagCommand::AssistantPanel).check(app.show_assistant).show(ui);
                     MenuItem::command(DiagCommand::Palette).show(ui);
+                    Divider::horizontal().show(ui);
+                    if let Some(choice) = language_menu(ui, &app.ui_prefs.language) {
+                        *picked.borrow_mut() = Some(choice);
+                    }
                 }),
-                MenuTitle::new("&Tools", |ui| {
+                MenuTitle::new(tr("&Tools"), |ui| {
                     for tool in Tool::ALL {
                         MenuItem::command(tool).check(app.tool == tool).show(ui);
                     }
@@ -1093,7 +1170,7 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) {
                         .enabled(!app.agents.launcher_decides())
                         .show(ui);
                 }),
-                MenuTitle::new("&Schematic", |ui| {
+                MenuTitle::new(tr("&Schematic"), |ui| {
                     MenuItem::command(Tool::Wire).check(app.tool == Tool::Wire).show(ui);
                     MenuItem::command(Tool::Bus).check(app.tool == Tool::Bus).show(ui);
                     Divider::horizontal().show(ui);
@@ -1127,11 +1204,34 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) {
                         MenuItem::command(command).show(ui);
                     }
                 }),
+                MenuTitle::new(tr("&Help"), |ui| {
+                    MenuItem::command(DiagCommand::UserManual).show(ui);
+                    MenuItem::command(DiagCommand::Palette).show(ui);
+                }),
             ];
-            MenuBar::new("Main menu", titles).show(ui);
+            MenuBar::new(tr("Main menu"), titles).show(ui);
         },
         |_, _| {},
     );
+    picked.into_inner()
+}
+
+/// The Language submenu: Automatic (the system's language), then each language in its own name.
+/// The choice picked, [`crate::i18n::AUTO`] or a code.
+fn language_menu(ui: &mut Ui, current: &str) -> Option<String> {
+    let mut picked = None;
+    Menu::submenu_row(ui, tr("Language"), |ui, _| {
+        let automatic = MenuItem::new(tr("Automatic")).radio_mark(current == crate::i18n::AUTO);
+        if automatic.show(ui).ran {
+            picked = Some(crate::i18n::AUTO.to_owned());
+        }
+        for (code, name) in crate::i18n::languages() {
+            if MenuItem::new(name).radio_mark(current == code).show(ui).ran {
+                picked = Some(code);
+            }
+        }
+    });
+    picked
 }
 
 /// The page tabs: a click shows the page, a drag reorders the pages, the + adds one.
@@ -1145,7 +1245,7 @@ fn page_tabs(ui: &mut Ui, app: &mut DiagCraft) {
         .enumerate()
         .map(|(i, page)| DocumentTab::new(i, page.name.clone()).closable(false).movable(true))
         .collect();
-    let out = DocumentTabs::new("Pages", &tabs)
+    let out = DocumentTabs::new(tr("Pages"), &tabs)
         .selected(editor.page_index())
         .reorderable(true)
         .tear_off(false)
@@ -1184,16 +1284,25 @@ fn page_tabs(ui: &mut Ui, app: &mut DiagCraft) {
 fn status_bar(ui: &mut Ui, app: &DiagCraft) {
     let editor = &app.editor;
     let page_name = editor.page().map(|p| p.name.clone()).unwrap_or_default();
-    let page = format!("Page {} of {}: {page_name}", editor.page_index() + 1, app.page_count());
+    let args = [
+        ("number", (editor.page_index() + 1).to_string()),
+        ("count", app.page_count().to_string()),
+        ("name", page_name),
+    ];
+    let page = trf("Page {number} of {count}: {name}", &args_of(&args));
     let selected = editor.selection().len();
-    let selection = if selected == 0 { "No selection".to_owned() } else { format!("{selected} selected") };
+    let selection = if selected == 0 {
+        tr("No selection").to_owned()
+    } else {
+        trf("{count} selected", &[("count", &selected.to_string())])
+    };
     let net = app.schematic.status(editor);
     let zoom = format!("{:.0}%", app.canvas.view.zoom / POINTS_PER_MM * 100.0);
     let agents = app.agents.status();
-    let _ = Bar::new("Status", BarKind::Status).show(ui, |ui, _| {
+    let _ = Bar::new(tr("Status"), BarKind::Status).show(ui, |ui, _| {
         Text::new(page.clone()).show(ui);
         Divider::vertical().show(ui);
-        Text::new(if app.canvas.wave.is_some() { "Waveform" } else { app.tool.name() }).show(ui);
+        Text::new(if app.canvas.wave.is_some() { tr("Waveform") } else { tr(app.tool.name()) }).show(ui);
         Divider::vertical().show(ui);
         Text::new(selection.clone()).show(ui);
         if let Some(net) = &net {
@@ -1206,7 +1315,7 @@ fn status_bar(ui: &mut Ui, app: &DiagCraft) {
         crate::toolbar::drawing_aids(ui);
         if app.canvas.wave.is_some() {
             Divider::vertical().show(ui);
-            Text::new(crate::waveedit::HINT).show(ui);
+            Text::new(crate::waveedit::hint()).show(ui);
         } else if let Some(message) = &app.status {
             Divider::vertical().show(ui);
             Text::new(message.clone()).show(ui);
@@ -1253,7 +1362,7 @@ fn body(ui: &mut Ui, cx: &mut BodyCx<'_>, app: &mut DiagCraft) {
         }
         while cx.take_command::<Tool>().is_some() {}
         if refused {
-            app.status = Some("The assistant is editing the drawing: wait for it or press Stop".into());
+            app.status = Some(tr("The assistant is editing the drawing: wait for it or press Stop").into());
         }
         let look = Look {
             tool: Tool::Pointer,

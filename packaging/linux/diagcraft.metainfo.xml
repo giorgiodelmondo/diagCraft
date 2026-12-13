@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>diagcraft</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <name>DiagCraft</name>
+  <summary>Diagram editor</summary>
+  <description>
+    <p>
+      DiagCraft draws flowcharts, organisation charts, block and network diagrams, UML and state
+      machines, floor plans and electrical and electronic schematics. It opens and saves .vsdx
+      files, routes connectors around shapes, has symbol libraries with a parametric generator, a
+      schematic mode with netlists and BOM, timing diagrams, Rhai scripting and lets your own AI
+      coding agent work on the drawing.
+    </p>
+  </description>
+  <launchable type="desktop-id">diagcraft.desktop</launchable>
+  <provides>
+    <binary>diagcraft</binary>
+    <binary>diagcraft-cli</binary>
+    <mediatype>application/x-diagcraft</mediatype>
+  </provides>
+  <categories>
+    <category>Graphics</category>
+    <category>Office</category>
+  </categories>
+</component>

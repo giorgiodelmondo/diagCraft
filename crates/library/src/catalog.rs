@@ -109,12 +109,14 @@ impl Catalog {
         (cat, errors)
     }
 
-    /// Folders holding built-in libraries that exist, best first: `libs` next to the executable,
-    /// then the source tree's `libs`.
+    /// Folders holding built-in libraries that exist, best first: `libs` next to the executable
+    /// (or in `../share/diagcraft` on Linux), then the source tree's `libs`.
     pub fn builtin_roots() -> Vec<PathBuf> {
         let mut candidates = Vec::new();
         if let Some(dir) = std::env::current_exe().ok().and_then(|e| e.parent().map(Path::to_path_buf)) {
             candidates.push(dir.join("libs"));
+            // Linux packages (AppImage, .deb): `<prefix>/bin/diagcraft` and `<prefix>/share/diagcraft/libs`.
+            candidates.push(dir.join("../share/diagcraft/libs"));
         }
         candidates.push(PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/../../libs")));
         let mut out: Vec<PathBuf> = Vec::new();

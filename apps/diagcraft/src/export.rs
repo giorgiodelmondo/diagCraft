@@ -1,6 +1,7 @@
 //! File > Export…: the options (pages, selection, resolution, background), then the file, written
 //! as SVG, PNG or PDF by its extension through `diagcraft-export` with the editor's routes.
 
+use crate::i18n::tr;
 use craft::ui::patterns::form_dialogs::{DialogFields, Param, ParamDialog, ParamKind};
 use craft::ui::runtime::env::Label;
 use diagcraft_engine::Editor;
@@ -43,18 +44,22 @@ impl Export {
         let rows = vec![
             Param::new(
                 "all_pages",
-                Label::from("All pages (PDF: one file; SVG, PNG: one file per page)"),
+                Label::from(tr("All pages (PDF: one file; SVG, PNG: one file per page)")),
                 ParamKind::bool(s.all_pages),
             ),
             Param::new(
                 "selection_only",
-                Label::from("Selected shapes only"),
+                Label::from(tr("Selected shapes only")),
                 ParamKind::bool(s.selection_only && has_selection),
             ),
-            Param::new("dpi", Label::from("PNG resolution (dpi)"), ParamKind::int(Some(36), Some(1200), s.dpi as i64)),
-            Param::new("transparent", Label::from("Transparent background"), ParamKind::bool(s.transparent)),
+            Param::new(
+                "dpi",
+                Label::from(tr("PNG resolution (dpi)")),
+                ParamKind::int(Some(36), Some(1200), s.dpi as i64),
+            ),
+            Param::new("transparent", Label::from(tr("Transparent background")), ParamKind::bool(s.transparent)),
         ];
-        let out = ParamDialog::new("export", "Export", rows.as_slice()).show(ui);
+        let out = ParamDialog::new("export", tr("Export"), rows.as_slice()).show(ui);
         let mut chosen = None;
         if let Some(result) = &out.result {
             self.settings = settings_of(&result.fields, s);

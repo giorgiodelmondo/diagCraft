@@ -24,6 +24,20 @@ ArtCraft** or its authors. It uses the open-source Craft libraries
 ([storytold/craft-libs](https://github.com/storytold/craft-libs)) as a dependency, as any third-party
 project may.
 
+## Install
+
+Release builds come as:
+
+- Windows: `diagcraft-<version>-win64-setup.exe` installs for all users in `Program Files\DiagCraft`,
+  opens `.diagcraft` drawings and adds DiagCraft to "Open with" for `.vsdx`, `.vsdm`, `.vstx` and `.ldgt`
+  files. `diagcraft-<version>-win64-portable.zip` holds the same files to run from a folder.
+- Linux: `DiagCraft-<version>-x86_64.AppImage`.
+
+Both bring the app (`diagcraft`), the command line (`diagcraft-cli`), the symbol libraries, the
+example scripts and the user manual. How to build them is in [docs/packaging.md](docs/packaging.md).
+
+The interface is in English and Italian (View › Language; Automatic follows the system).
+
 ## Build
 
 The Rust toolchain is pinned in `rust-toolchain.toml` (1.99.1; the Craft libraries need 1.95 or
@@ -31,6 +45,7 @@ later).
 
 ```sh
 cargo run -p diagcraft          # the app
+cargo run -p diagcraft-cli      # the command line: convert, export, script, mcp, ldlib
 cargo xtask gate                # format check, egui fork pin, clippy -D warnings, tests
 ```
 
@@ -41,7 +56,9 @@ checks this. Update them together.
 ## File formats
 
 - `.diagcraft`: the native, versioned format.
+- `.vsdx`: opened and saved; `.vsdm`, `.vstx`, `.vstm` drawings and `.vssx`, `.vssm` stencils are opened.
 - `.ldgt`: lDiagrams files; opened read-only and saved as `.diagcraft`.
+- Export: SVG, PDF and PNG; netlists (KiCad, SPICE, CSV) and BOM from schematics.
 
 ## Layout
 
@@ -51,5 +68,21 @@ checks this. Update them together.
 | `crates/formula` | Cell formula parser and evaluator |
 | `crates/io` | `.diagcraft` read/write, `.ldgt` import, clipboard payload |
 | `crates/engine` | Edit operations, session with undo/redo, command registry |
-| `apps/diagcraft` | The desktop app |
+| `crates/routing`, `crates/labels` | Connector routing, label layout |
+| `crates/scene`, `crates/export` | The display list shared by the canvas and the SVG/PDF/PNG export |
+| `crates/library`, `crates/symgen`, `crates/kicad` | Symbol libraries, parametric generators, KiCad import |
+| `crates/vsdx` | `.vsdx` and stencil interchange |
+| `crates/schematic`, `crates/wave` | Schematic mode (nets, ERC, netlists, BOM), timing diagrams |
+| `crates/ops`, `crates/tools`, `crates/script` | Shared model operations, the AI tools, Rhai scripting |
+| `crates/mcp`, `crates/agents`, `crates/agent-chat`, `crates/assistant` | AI agents: MCP server, attach mode, agent chat, API-key assistant |
+| `apps/diagcraft` | The desktop app; its interface catalogs are in `apps/diagcraft/i18n` |
+| `apps/diagcraft-cli` | The command line |
+| `libs`, `scripts` | Built-in symbol libraries (and their generator sources in `libs/_src`), bundled scripts |
+| `docs/manual` | The user manual |
+| `packaging` | Icons, the Windows installer, the AppImage |
 | `xtask` | The gate |
+
+## License
+
+DiagCraft is licensed under either of the [MIT license](LICENSE-MIT) or the
+[Apache License, Version 2.0](LICENSE-APACHE), at your option.

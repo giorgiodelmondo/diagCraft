@@ -1,0 +1,225 @@
+# 3. Drawing
+
+## 3.1 Shapes {#shapes}
+
+| Shape | Tool / key | Default size | Notes |
+|---|---|---|---|
+| Rectangle | <kbd>R</kbd> | 30 × 20 mm | process step, block |
+| Ellipse | <kbd>E</kbd> | 24 × 24 mm | |
+| Diamond | <kbd>D</kbd> | 30 × 20 mm | decision |
+| Text | <kbd>T</kbd> | 30 × 10 mm | no fill, no line; opens for typing at once |
+| Connector | <kbd>C</kbd> | — | [chapter 4](04-connectors.md) |
+| Line, Polyline, Arc, Freeform | <kbd>Ctrl</kbd>+<kbd>6</kbd>, <kbd>4</kbd>, <kbd>7</kbd>, <kbd>5</kbd> | drawn | [3.12](#drawing-tools) |
+| Library symbol | Shapes panel | the symbol's box | [chapter 5](05-libraries.md) |
+| Waveform | *Schematic → Insert Waveform* | its natural size | [chapter 7](07-waveforms.md) |
+| Group | <kbd>Ctrl</kbd>+<kbd>G</kbd> | box of its members | [3.5](#groups) |
+
+With the Rectangle, Ellipse, Diamond or Text tool, **click** on the page to place a shape of the
+default size centred on the click, or **drag** to draw it at the size you want. Positions snap to
+the grid while *Snap to Grid* is on (hold <kbd>Alt</kbd> for a free position). The tool stays
+active, so you can place several shapes in a row; press <kbd>Esc</kbd> or <kbd>V</kbd> to return to
+the Pointer.
+
+The **General Shapes** library in the Shapes panel has many more ready-made shapes: flowchart
+symbols, basic shapes, block arrows, containers and callouts.
+
+## 3.2 Selecting, moving, resizing, rotating
+
+| Action | How |
+|---|---|
+| Select | click a shape or a connector (a click on a group member selects the group, 3.5) |
+| Add to or remove from the selection | <kbd>Shift</kbd>+click or <kbd>Ctrl</kbd>+click |
+| Select with a rectangle | drag on empty canvas: the shapes completely inside are selected (with <kbd>Shift</kbd> or <kbd>Ctrl</kbd>: added) |
+| Select all | <kbd>Ctrl</kbd>+<kbd>A</kbd> |
+| Move | drag the selection; its centre snaps to the grid (<kbd>Alt</kbd>: free). Glued connectors follow and re-route. <kbd>Esc</kbd> during the drag puts everything back |
+| Copy by dragging | <kbd>Ctrl</kbd>+drag ([3.4](#clipboard)) |
+| Nudge | arrow keys: 1 mm; <kbd>Shift</kbd>+arrow: 0.1 mm |
+| Resize | drag one of the handles around the selection; the moved sides snap to the grid (<kbd>Alt</kbd>: free); the smallest size is 1 mm |
+| Rotate | drag the round rotation handle above the selection |
+| Rotate 90° | <kbd>Ctrl</kbd>+<kbd>R</kbd> (right), <kbd>Ctrl</kbd>+<kbd>L</kbd> (left) |
+| Flip | <kbd>Ctrl</kbd>+<kbd>H</kbd> (horizontal), <kbd>Ctrl</kbd>+<kbd>J</kbd> (vertical) |
+| Exact position, size and angle | Inspector → *Size & Position* (X and Y are the centre) |
+| Delete | <kbd>Delete</kbd> or <kbd>Backspace</kbd>; connectors glued to a deleted shape stay, with free ends |
+| Cancel | <kbd>Esc</kbd> cancels a drag, then leaves an entered group, then clears the selection |
+
+Every gesture and command is one undo step (<kbd>Ctrl</kbd>+<kbd>Z</kbd>, redo
+<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>). The undo history lasts for the session and starts
+over when another drawing is opened.
+
+## 3.3 Text
+
+**Editing in place.** Double-click a shape with the Pointer: a text field opens over the shape with
+its text selected, so typing replaces it. <kbd>Enter</kbd> starts a new line;
+<kbd>Ctrl</kbd>+<kbd>Enter</kbd> or a click elsewhere keeps the text (one undo step);
+<kbd>Esc</kbd> drops the change. A new text block placed with the Text tool opens for typing right
+away.
+
+Groups and connectors have no text field of their own on the canvas. Connector text, which scripts
+and AI agents can set, is drawn on the connector's route ([4.6](04-connectors.md#connector-labels)).
+
+**Formatting.** Text formatting applies to the whole selection, one undo step per change, from the
+Format bar, the Format menu or the command palette:
+
+| Setting | Where |
+|---|---|
+| Font family | Format bar |
+| Size | Format bar, Inspector → *Text* |
+| Bold, italic, underline | Format bar, Format menu, <kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>I</kbd> / <kbd>U</kbd> |
+| Colour | Format bar, Inspector → *Text* |
+| Horizontal alignment: left, centre, right, justified | Format bar, Format menu |
+| Vertical alignment: top, middle, bottom | Format bar, Format menu |
+| Bullets | Format bar, Format menu |
+
+Text is laid out inside the shape's text block (by default the shape's box), centred unless
+formatted otherwise, and wraps at the block's width. The canvas, printing and export use the same
+layout. A shape holds one format for all its text.
+
+## 3.4 Clipboard and duplicate {#clipboard}
+
+| Command | Keys | Behaviour |
+|---|---|---|
+| Cut / Copy | <kbd>Ctrl</kbd>+<kbd>X</kbd> / <kbd>Ctrl</kbd>+<kbd>C</kbd> | the selected shapes go to the clipboard; they paste into any page, and into another drawing opened in the same window |
+| Paste | <kbd>Ctrl</kbd>+<kbd>V</kbd> | pastes the shapes; a repeated paste lands 5 mm further each time |
+| Duplicate | <kbd>Ctrl</kbd>+<kbd>D</kbd> | a copy 5 mm away; inside an entered group the copy stays a member |
+| Copy by dragging | <kbd>Ctrl</kbd>+drag | the copy lands where you release the mouse |
+
+**<kbd>Ctrl</kbd>+drag.** Hold <kbd>Ctrl</kbd> while dragging the selection: the originals stay
+where they are and the copies follow the cursor (the cursor shows a copy sign). The state of
+<kbd>Ctrl</kbd> when you release decides: released without <kbd>Ctrl</kbd>, the drag is a normal
+move. <kbd>Esc</kbd> cancels. The drop is one undo step and selects the copies. A
+<kbd>Ctrl</kbd>+click without moving still adds or removes the shape from the selection.
+
+Connectors whose ends are both glued to copied shapes are copied along and glued to the copies.
+Pasted shapes get new identities.
+
+## 3.5 Groups {#groups}
+
+*Arrange → Group* (<kbd>Ctrl</kbd>+<kbd>G</kbd>, needs two or more shapes) combines the selection
+into a group; *Ungroup* (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd>) dissolves the selected
+groups. Groups can be nested.
+
+* A **click** selects the outermost group; moving, resizing, rotating, flipping, copying and
+  deleting act on the whole group.
+* A **second click** on a selected group, or a **double-click**, **enters** the group and selects
+  the member under the pointer, which you can then edit on its own; the group's box follows the
+  member edits. <kbd>Esc</kbd> leaves the group and selects it again.
+* Connectors glue to the **members** of a group, never to the group's box.
+* In `.vsdx` files groups are written and read as Visio groups.
+
+## 3.6 Arrange: align, distribute, stacking order {#arrange}
+
+| Command | Keys | Needs | Effect |
+|---|---|---|---|
+| Align Left / Center / Right | — | 2+ shapes | left edges / vertical centre lines / right edges to the bounding box of the selection |
+| Align Top / Middle / Bottom | — | 2+ shapes | top edges / horizontal centre lines / bottom edges likewise |
+| Distribute Horizontally / Vertically | — | 3+ shapes | equal gaps; the outermost shapes stay where they are |
+| Bring to Front / Send to Back | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> | 1+ | top / bottom of the stacking order |
+| Bring Forward / Send Backward | — | 1+ | one step up / down |
+
+## 3.7 Pages {#pages}
+
+| Task | How |
+|---|---|
+| Add a page | the **+** button right of the page tabs, or *Page → Insert Page*. New pages are A4 landscape (297 × 210 mm) and named *Page-n* |
+| Duplicate | *Page → Duplicate Page* |
+| Delete | *Page → Delete Page* (a drawing keeps at least one page) |
+| Rename | double-click the tab and type in the Inspector's *Name* field |
+| Reorder | drag a tab, or *Page → Move Page Left / Right* |
+| Go to another page | click its tab, or <kbd>Ctrl</kbd>+<kbd>Page Up</kbd> / <kbd>Ctrl</kbd>+<kbd>Page Down</kbd> |
+
+All page operations are undoable.
+
+## 3.8 Pages that grow with their content {#auto-size-pages}
+
+Pages grow automatically: a page is always the smallest grid of whole **tiles** that holds its base
+size (the tile, A4 landscape for new pages) and every shape, including symbol labels. Place a shape
+beyond the right edge and the page grows by one tile to the right; move the content back and it
+shrinks again. Content above or left of the page grows it upwards or to the left; the shapes
+themselves never move.
+
+The tile size of a page can be changed from a script (`page.set_size(w, h)`,
+[chapter 9](09-scripting.md)). Pages imported from Visio keep the size and resize behaviour they had
+there.
+
+## 3.9 Grid and snapping {#grid-and-snapping}
+
+**Grid.** The grid has a line every 5 mm, every fifth line darker (25 mm). When you zoom out, lines
+closer than a few pixels are thinned out. *View → Grid* hides or shows it.
+
+**Snap to Grid** (*View → Snap to Grid*, on by default) snaps to the 5 mm grid:
+
+* a moved selection's centre;
+* the sides of a shape being resized;
+* new shapes, placed symbols and inserted waveforms, and the points of the drawing tools.
+
+Hold <kbd>Alt</kbd> while dragging or drawing to turn snapping off for that gesture. Schematic
+wires snap to a 1 mm grid of their own ([6.2](06-schematic.md#wire-tool)).
+
+## 3.10 Printing and export {#print-export}
+
+| Command | Keys | Output |
+|---|---|---|
+| File → Print… | <kbd>Ctrl</kbd>+<kbd>P</kbd> | the print dialog |
+| File → Print Preview… | — | the same dialog, opened for previewing the pages |
+| File → Export… | <kbd>Ctrl</kbd>+<kbd>E</kbd> | PDF, SVG or PNG files |
+
+**Print.** The print dialog shows a preview of each page, one page per sheet, at the page's own
+size; step through the pages with its pager. Choose the printer (or *Save as PDF*), copies,
+collation, two-sided printing and grayscale, and in the *Pages* section:
+
+* *Print*: **All pages** or **Current page**;
+* *Shrink pages larger than the paper* (on by default): a page larger than the sheet is scaled down
+  to fit; off, it prints at its real size.
+
+The status bar reports when the job was sent to the printer.
+
+**Export.** *File → Export…* first asks for the options, then for the file; the file's extension
+chooses the format:
+
+| Option | Effect |
+|---|---|
+| All pages | PDF: one file with every page; SVG and PNG: one file per page |
+| Selected shapes only | only the selection (with group members) of the current page |
+| PNG resolution (dpi) | 36 to 1200 dpi, 200 by default |
+| Transparent background | no white page behind the drawing |
+
+The grid, the selection and other on-screen aids never appear in printouts or exports.
+
+## 3.11 Styles and the Format Painter
+
+Fill colour, line colour, weight and pattern, arrow heads and text format are set for the whole
+selection with the **Format bar** ([2.2](02-workspace.md#the-format-bar)) and the **Inspector**
+([2.7](02-workspace.md#inspector)).
+
+**Format Painter** (*Edit → Format Painter*, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>):
+select one shape and run the command; the status bar says *Format Painter: select the shapes to
+format*. The next shapes you select take the source shape's format (fill, line and text).
+
+## 3.12 Drawing tools and vertex editing {#drawing-tools}
+
+The drawing tools are on the main toolbar, in the Tools menu and in the command palette. They stay
+active after a shape is drawn; <kbd>Esc</kbd> (with nothing in progress) returns to the Pointer.
+Points snap to the grid (<kbd>Alt</kbd>: free).
+
+| Tool | Keys | How |
+|---|---|---|
+| Line | <kbd>Ctrl</kbd>+<kbd>6</kbd> | press at one end, drag, release at the other; <kbd>Shift</kbd> constrains to 45° steps |
+| Polyline | <kbd>Ctrl</kbd>+<kbd>4</kbd> | click each vertex (<kbd>Shift</kbd>: 45° steps from the previous one); **double-click** or <kbd>Enter</kbd> finishes; <kbd>Backspace</kbd> removes the last point; <kbd>Esc</kbd> cancels. Clicking the **first point** again closes the shape into a filled polygon |
+| Arc | <kbd>Ctrl</kbd>+<kbd>7</kbd> | drag from one end to the other: a quarter circle; hold <kbd>Ctrl</kbd> to bulge to the other side. Change the curvature afterwards with the bow handle |
+| Freeform | <kbd>Ctrl</kbd>+<kbd>5</kbd> | press and draw freehand; the stroke is smoothed and simplified into a polyline |
+
+Open lines have no fill; polygons get the default fill. Line colour, weight, pattern and arrow heads
+apply, and arrow heads are drawn at the ends of open lines, polylines and arcs. Each drawn shape is
+one undo step.
+
+**Vertex editing.** Select a single drawn shape with the Pointer to see its vertices:
+
+| Action | How |
+|---|---|
+| Move a vertex | drag its square handle (grid snapping, <kbd>Alt</kbd>: free); <kbd>Esc</kbd> during the drag cancels |
+| Change an arc's curvature | drag the diamond bow handle on the arc |
+| Add a vertex | <kbd>Ctrl</kbd>+click on a segment |
+| Delete a vertex | point at the vertex (its handle lights up) and press <kbd>Delete</kbd> |
+
+Open shapes (lines, polylines, arcs) show only their vertex handles; closed polygons also show the
+resize handles. Every vertex gesture is one undo step.

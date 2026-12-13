@@ -18,6 +18,7 @@ use egui::{Pos2, Rect, pos2, vec2};
 const ARROW_OFFSET_PX: f32 = 18.0;
 /// Above a selected shape: clear of the rotation handle.
 const ARROW_OFFSET_TOP_SELECTED: f32 = 44.0;
+/// The side of an AutoConnect arrow, points.
 const ARROW_SIZE_PX: f32 = 14.0;
 /// The arrows stay while the pointer is this close (points) to the shape or its arrows.
 const ARROW_ZONE_PX: f32 = 6.0;
@@ -247,7 +248,7 @@ impl CanvasTool for ConnectTool<'_> {
     }
 
     fn command_form(&self) -> ToolPath {
-        ToolPath::Command("Arrange > AutoConnect, or the blue arrows around a shape")
+        ToolPath::Command(crate::i18n::tr("View > AutoConnect, or the blue arrows around a shape"))
     }
 }
 

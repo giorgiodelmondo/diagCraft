@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Installed as share/mime/packages/diagcraft.xml. -->
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-diagcraft">
+    <comment>DiagCraft drawing</comment>
+    <comment xml:lang="it">Disegno DiagCraft</comment>
+    <generic-icon name="application-x-diagcraft"/>
+    <glob pattern="*.diagcraft"/>
+  </mime-type>
+  <mime-type type="application/x-ldiagrams">
+    <comment>lDiagrams drawing</comment>
+    <comment xml:lang="it">Disegno lDiagrams</comment>
+    <glob pattern="*.ldgt"/>
+  </mime-type>
+</mime-info>

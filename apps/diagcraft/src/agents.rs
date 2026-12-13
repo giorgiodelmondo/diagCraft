@@ -12,6 +12,7 @@
 //!   `diagcraft.tool {name, arguments}` runs one tool on the drawing, one undo step per call.
 //!   While the assistant works or an edit is under way, only tools that look are run.
 
+use crate::i18n::{tr, trf};
 use craft::automation::ControlChannel;
 use craft::automation::agents::{AgentLink, AgentSwitch, LinkProblem, remove_stale_connection};
 use craft::automation::control::result_reply;
@@ -92,14 +93,14 @@ impl Agents {
     /// Turns *Let AI Agents Use DiagCraft* on or off and saves it; the status bar's message.
     pub fn set_own_consent(&mut self, on: bool) -> String {
         if self.launcher_decides() {
-            return "AI agents are turned on and off in the launcher's AI agents setting".to_owned();
+            return tr("AI agents are turned on and off in the launcher's AI agents setting").to_owned();
         }
         self.prefs.let_agents_use = on;
         let saved = match &self.dir {
             Some(dir) => diagcraft_agents::save(dir, &self.prefs),
-            None => Err("no settings folder: the choice lasts until DiagCraft quits".to_owned()),
+            None => Err(tr("no settings folder: the choice lasts until DiagCraft quits").to_owned()),
         };
-        let state = if on { "AI agents may use DiagCraft" } else { "AI agents may not use DiagCraft" };
+        let state = if on { tr("AI agents may use DiagCraft") } else { tr("AI agents may not use DiagCraft") };
         match saved {
             Ok(()) => state.to_owned(),
             Err(error) => {
@@ -177,7 +178,12 @@ impl Agents {
             }
             let _ = request.reply.send(result_reply(answer.map(|served| served.result)));
         }
-        (edits > 0).then(|| format!("An AI agent changed the drawing ({edits} edit(s); Undo takes them back)"))
+        (edits > 0).then(|| {
+            trf(
+                "An AI agent changed the drawing ({edits} edit(s); Undo takes them back)",
+                &[("edits", &edits.to_string())],
+            )
+        })
     }
 
     fn answer(
@@ -208,8 +214,8 @@ impl Agents {
     pub fn status(&self) -> Option<String> {
         let status = self.link.status();
         match (&status.problem, status.port) {
-            (Some(problem), _) => Some(format!("Agents: {problem}")),
-            (None, Some(port)) => Some(format!("Agents: on, port {port}")),
+            (Some(problem), _) => Some(trf("Agents: {problem}", &[("problem", &problem.to_string())])),
+            (None, Some(port)) => Some(trf("Agents: on, port {port}", &[("port", &port.to_string())])),
             (None, None) => None,
         }
     }

@@ -8,6 +8,7 @@
 //! Paste go through the clipboard (Paste replaces the waveform, or places a new one); Import reads
 //! a WaveJSON / WaveDrom file the same way; Export SVG writes the waveform as an SVG image.
 
+use crate::i18n::{tr, trf};
 use craft::theme::variant::Tone;
 use craft::ui::buttons::Button;
 use craft::ui::contract::{Bind, LeastWidth, Props as _, Show as _, ShowContainer as _, Sizing};
@@ -172,7 +173,7 @@ impl WaveSource {
         let _ = Stack::new()
             .sizing(Sizing::RoleWidth(LeastWidth::DockColumn))
             .header(|ui, _| {
-                Text::new(if has { "WaveJSON Source" } else { "WaveJSON Source: select a waveform" }).show(ui);
+                Text::new(if has { tr("WaveJSON Source") } else { tr("WaveJSON Source: select a waveform") }).show(ui);
             })
             .show(ui, |ui, _| {
                 self.text_field(ui, has);
@@ -201,7 +202,7 @@ impl WaveSource {
             .max_lines(40)
             .tab_inserts(true)
             .enabled(has)
-            .placeholder("Select a waveform to see its WaveJSON here, or paste / import WaveJSON (WaveDrom syntax, e.g. { signal: [ { name: 'clk', wave: 'p....' } ] }).")
+            .placeholder(tr("Select a waveform to see its WaveJSON here, or paste / import WaveJSON (WaveDrom syntax, e.g. { signal: [ { name: 'clk', wave: 'p....' } ] })."))
             .color_ranges(move |text| error_line.and_then(|line| line_range(text, line)).into_iter().collect());
         let mut caret = self.caret.take();
         if let Some(at) = caret.as_mut() {
@@ -219,19 +220,20 @@ impl WaveSource {
             }
             Clicked::Copy => {
                 ui.ctx().copy_text(self.text.clone());
-                return Some(SourceAction::Status("WaveJSON copied to the clipboard".into()));
+                return Some(SourceAction::Status(tr("WaveJSON copied to the clipboard").to_owned()));
             }
             Clicked::Paste => {
                 let text = ClipboardHandle::of(ui.ctx()).read_text().ok().flatten().unwrap_or_default();
                 return Some(match parse_wave_json(&text) {
                     Ok(d) if !text.trim().is_empty() => {
                         self.replace_or_place(editor, &d, "Paste WaveJSON", center);
-                        SourceAction::Status("WaveJSON pasted".into())
+                        SourceAction::Status(tr("WaveJSON pasted").to_owned())
                     }
-                    Ok(_) => SourceAction::Status("Paste WaveJSON: the clipboard holds no text".into()),
-                    Err(error) => {
-                        SourceAction::Status(format!("Paste WaveJSON: the clipboard holds no valid WaveJSON: {error}"))
-                    }
+                    Ok(_) => SourceAction::Status(tr("Paste WaveJSON: the clipboard holds no text").to_owned()),
+                    Err(error) => SourceAction::Status(trf(
+                        "Paste WaveJSON: the clipboard holds no valid WaveJSON: {error}",
+                        &[("error", &error.to_string())],
+                    )),
                 });
             }
             Clicked::Import => return Some(SourceAction::Import),
@@ -261,15 +263,15 @@ fn buttons(ui: &mut Ui, has: bool, error: bool) -> Option<Clicked> {
         }
     };
     let _ = Row::new().show(ui, |ui, _| {
-        button(ui, "Apply", has, Clicked::Apply);
-        button(ui, "Format", has, Clicked::Format);
-        button(ui, "Go to Error", has && error, Clicked::GoToError);
+        button(ui, tr("Apply"), has, Clicked::Apply);
+        button(ui, tr("Format"), has, Clicked::Format);
+        button(ui, tr("Go to Error"), has && error, Clicked::GoToError);
     });
     let _ = Row::new().show(ui, |ui, _| {
-        button(ui, "Copy", has, Clicked::Copy);
-        button(ui, "Paste", true, Clicked::Paste);
-        button(ui, "Import…", true, Clicked::Import);
-        button(ui, "Export SVG…", has, Clicked::ExportSvg);
+        button(ui, tr("Copy"), has, Clicked::Copy);
+        button(ui, tr("Paste"), true, Clicked::Paste);
+        button(ui, tr("Import…"), true, Clicked::Import);
+        button(ui, tr("Export SVG…"), has, Clicked::ExportSvg);
     });
     clicked
 }
@@ -278,8 +280,10 @@ fn buttons(ui: &mut Ui, has: bool, error: bool) -> Option<Clicked> {
 fn summary(d: &WaveDiagram) -> String {
     let lanes = wave_lane_paths(d).len();
     let edges = d.edge.len();
-    let s = |n: usize| if n == 1 { "" } else { "s" };
-    format!("{lanes} signal{}, {edges} edge{}", s(lanes), s(edges))
+    let count = |n: usize, one, many| craft::i18n::fmt(if n == 1 { one } else { many }, &[("n", &n.to_string())]);
+    let lanes = count(lanes, tr("{n} signal"), tr("{n} signals"));
+    let edges = count(edges, tr("{n} edge"), tr("{n} edges"));
+    format!("{lanes}, {edges}")
 }
 
 /// The bytes of line `line` (1-based) of `text`, marked as bad.

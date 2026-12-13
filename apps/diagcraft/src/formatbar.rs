@@ -4,6 +4,7 @@
 //! per change (a colour being picked shows live).
 
 use crate::commands::DiagCommand;
+use crate::i18n::tr;
 use craft::behavior::EditEvent;
 use craft::color_ui::ui::{ColorPopover, PickedColor};
 use craft::theme::Srgba;
@@ -39,9 +40,18 @@ pub struct Fonts {
 
 impl Default for Fonts {
     fn default() -> Self {
-        let mut entries = vec![Entry::new(DEFAULT_FONT.to_owned(), "Default font")];
+        let mut entries = vec![Entry::new(DEFAULT_FONT.to_owned(), tr("Default font"))];
         entries.extend(diagcraft_export::font_families().into_iter().map(|f| Entry::new(f.clone(), f)));
         Fonts { entries }
+    }
+}
+
+impl Fonts {
+    /// Names the application font in the interface's new language.
+    pub fn language_changed(&mut self) {
+        if let Some(first) = self.entries.first_mut() {
+            *first = Entry::new(DEFAULT_FONT.to_owned(), tr("Default font"));
+        }
     }
 }
 
@@ -55,10 +65,17 @@ fn hex(c: Srgba) -> CellValue {
     CellValue::from(Color::rgb(b(c.r), b(c.g), b(c.b)).to_string())
 }
 
-/// A colour well over cell `name`: drags preview, a commit lands as `label`.
-fn color(ui: &mut Ui, label: &'static str, name: &'static str, now: Color, on: bool, actions: &mut Vec<Action>) {
+/// A colour well titled `title` over cell `name`: drags preview, a commit lands as `label`.
+fn color(
+    ui: &mut Ui,
+    (title, label): (&'static str, &'static str),
+    name: &'static str,
+    now: Color,
+    on: bool,
+    actions: &mut Vec<Action>,
+) {
     let picked = Bind::given(PickedColor::rgb(srgba(now)));
-    let out = ui.add_enabled_ui(on, |ui| ColorPopover::new(label, picked).show(ui)).inner;
+    let out = ui.add_enabled_ui(on, |ui| ColorPopover::new(title, picked).show(ui)).inner;
     for event in out.events.iter() {
         match event {
             EditEvent::Update { value, .. } => actions.push(Action::Preview { name, value: hex(value.color) }),
@@ -103,7 +120,7 @@ pub fn show(ui: &mut Ui, editor: &mut Editor, fonts: &Fonts) {
     let on = first.is_some();
     let shape = first.unwrap_or_else(|| Shape::new(diagcraft_model::ShapeKind::Rectangle));
     let mut actions = Vec::new();
-    let _ = Bar::new("Format", BarKind::Tool).show(ui, |ui, _| controls(ui, &shape, on, fonts, &mut actions));
+    let _ = Bar::new(tr("Format"), BarKind::Tool).show(ui, |ui, _| controls(ui, &shape, on, fonts, &mut actions));
     for action in actions {
         match action {
             Action::Cell { label, name, value } => editor.set_cell(label, name, value),
@@ -118,18 +135,18 @@ pub fn show(ui: &mut Ui, editor: &mut Editor, fonts: &Fonts) {
 
 fn controls(ui: &mut Ui, shape: &Shape, on: bool, fonts: &Fonts, actions: &mut Vec<Action>) {
     let format = text::format(shape);
-    if let Some(family) = pick(ui, "Font", format.family.clone(), &fonts.entries, on) {
+    if let Some(family) = pick(ui, tr("Font"), format.family.clone(), &fonts.entries, on) {
         let value = (!family.is_empty()).then(|| CellValue::from(family));
         actions.push(Action::Cell { label: "Font", name: text::CHAR_FONT, value });
     }
     let size = format.size_pt.round() as i32;
     let sizes = with_current(&SIZES, size, |v| v.to_string());
-    if let Some(pt) = pick(ui, "Font size (pt)", size, &sizes, on) {
+    if let Some(pt) = pick(ui, tr("Font size (pt)"), size, &sizes, on) {
         actions.push(Action::Cell { label: "Font Size", name: names::CHAR_SIZE, value: Some(f64::from(pt).into()) });
     }
     let style = [DiagCommand::Bold, DiagCommand::Italic, DiagCommand::Underline];
     let _ = BarItems::new(style.into_iter().map(BarItem::new).collect()).show(ui);
-    color(ui, "Text Color", names::CHAR_COLOR, shape.text_color(), on, actions);
+    color(ui, (tr("Text Color"), "Text Color"), names::CHAR_COLOR, shape.text_color(), on, actions);
     Divider::vertical().show(ui);
     let align = [
         DiagCommand::TextLeft,
@@ -145,28 +162,57 @@ fn controls(ui: &mut Ui, shape: &Shape, on: bool, fonts: &Fonts, actions: &mut V
         align.into_iter().enumerate().map(|(n, c)| BarItem::new(c).section(u16::from(n >= 4) + u16::from(n >= 7)));
     let _ = BarItems::new(items.collect()).show(ui);
     Divider::vertical().show(ui);
-    color(ui, "Fill Color", names::FILL_FOREGND, shape.fill_color(), on && !shape.takes_arrows(), actions);
-    color(ui, "Line Color", names::LINE_COLOR, shape.line_color(), on, actions);
+    color(
+        ui,
+        (tr("Fill Color"), "Fill Color"),
+        names::FILL_FOREGND,
+        shape.fill_color(),
+        on && !shape.takes_arrows(),
+        actions,
+    );
+    color(ui, (tr("Line Color"), "Line Color"), names::LINE_COLOR, shape.line_color(), on, actions);
     let weight = (shape.line_weight() * 100.0).round() as i32;
     let weights = with_current(&WEIGHTS, weight, |v| format!("{:.2} mm", f64::from(v) / 100.0));
-    if let Some(w) = pick(ui, "Line weight", weight, &weights, on) {
+    if let Some(w) = pick(ui, tr("Line weight"), weight, &weights, on) {
         let value = Some(CellValue::from(f64::from(w) / 100.0));
         actions.push(Action::Cell { label: "Line Weight", name: names::LINE_WEIGHT, value });
     }
-    let patterns: Vec<_> = LINE_PATTERNS.iter().map(|p| Entry::new(p.index, p.name)).collect();
-    if let Some(index) = pick(ui, "Line pattern", shape.line_pattern(), &patterns, on) {
+    let patterns: Vec<_> = LINE_PATTERNS.iter().map(|p| Entry::new(p.index, style_name(p.name))).collect();
+    if let Some(index) = pick(ui, tr("Line pattern"), shape.line_pattern(), &patterns, on) {
         actions.push(Action::Cell { label: "Line Pattern", name: names::LINE_PATTERN, value: Some(index.into()) });
     }
-    let arrows: Vec<_> = ARROW_STYLES.iter().map(|a| Entry::new(a.index, a.name)).collect();
+    let arrows: Vec<_> = ARROW_STYLES.iter().map(|a| Entry::new(a.index, style_name(a.name))).collect();
     let arrowed = on && shape.takes_arrows();
     for (label, tip, name) in [
-        ("Begin Arrow", "Begin arrow (connectors)", names::BEGIN_ARROW),
-        ("End Arrow", "End arrow (connectors)", names::END_ARROW),
+        ("Begin Arrow", tr("Begin arrow (connectors)"), names::BEGIN_ARROW),
+        ("End Arrow", tr("End arrow (connectors)"), names::END_ARROW),
     ] {
         let now = shape.number_or(name, 0.0) as i32;
         if let Some(index) = pick(ui, tip, now, &arrows, arrowed) {
             actions.push(Action::Cell { label, name, value: Some(index.into()) });
         }
+    }
+}
+
+/// The shown name of a line pattern or an arrow head (`diagcraft_scene::style`'s names).
+pub fn style_name(name: &'static str) -> &'static str {
+    match name {
+        "None" => tr("None"),
+        "Solid" => tr("Solid"),
+        "Dashed" => tr("Dashed"),
+        "Dotted" => tr("Dotted"),
+        "Dash dot" => tr("Dash dot"),
+        "Dash dot dot" => tr("Dash dot dot"),
+        "Long dash" => tr("Long dash"),
+        "Filled triangle" => tr("Filled triangle"),
+        "Wide filled triangle" => tr("Wide filled triangle"),
+        "Open arrow" => tr("Open arrow"),
+        "Open triangle" => tr("Open triangle"),
+        "Filled circle" => tr("Filled circle"),
+        "Open circle" => tr("Open circle"),
+        "Filled diamond" => tr("Filled diamond"),
+        "Open diamond" => tr("Open diamond"),
+        other => other,
     }
 }
 

@@ -20,6 +20,7 @@ mod link;
 mod view;
 
 use crate::agents::Agents;
+use crate::i18n::{tr, trf};
 use craft::control::agents::AgentFolders;
 use diagcraft_agent_chat::acp::{McpBridge, split_command};
 use diagcraft_agent_chat::discover::{self, Detection};
@@ -159,7 +160,7 @@ impl AssistantPanel {
         let Some(dir) = &self.settings_dir else { return };
         if let Err(error) = diagcraft_agent_chat::settings::save(dir, &self.settings) {
             log::warn!("{error}");
-            self.chat.notice(format!("The chat's settings could not be saved: {error}"), Tone::Warn);
+            self.chat.notice(trf("The chat's settings could not be saved: {error}", &[("error", &error)]), Tone::Warn);
         }
     }
 
@@ -207,13 +208,13 @@ impl AssistantPanel {
         }
         let custom = split_command(&self.settings.custom_command);
         if !custom.is_empty() {
-            out.push(Choice { id: CUSTOM_AGENT.into(), label: "Custom Agent".into(), argv: custom });
+            out.push(Choice { id: CUSTOM_AGENT.into(), label: tr("Custom Agent").into(), argv: custom });
         }
         let test = std::env::var(TEST_AGENT_ENV).map(|c| split_command(&c)).unwrap_or_default();
         if !test.is_empty() {
-            out.push(Choice { id: TEST_AGENT.into(), label: "Test Agent".into(), argv: test });
+            out.push(Choice { id: TEST_AGENT.into(), label: tr("Test Agent").into(), argv: test });
         }
-        out.push(Choice { id: API_AGENT.into(), label: "Claude API (your API key)".into(), argv: Vec::new() });
+        out.push(Choice { id: API_AGENT.into(), label: tr("Claude API (your API key)").into(), argv: Vec::new() });
         out
     }
 
@@ -261,7 +262,7 @@ impl AssistantPanel {
             let defs = self.tools.as_ref().map(|(t, _)| t.anthropic_tools(true)).unwrap_or_default();
             match key {
                 Some(key) => Ok(Box::new(ApiBackend::start(Arc::new(UreqTransport::new()), key, defs, start))),
-                None => Err("enter an API key first".to_owned()),
+                None => Err(tr("enter an API key first").to_owned()),
             }
         } else {
             AcpBackend::start(&choice.argv, start).map(|b| Box::new(b) as Box<dyn ChatBackend>)
@@ -271,12 +272,14 @@ impl AssistantPanel {
                 self.chat.connect(editor, backend, &choice.id);
                 if bridge.is_none() {
                     self.chat.notice(
-                        "diagcraft-cli was not found next to DiagCraft: the agent can't reach the drawing",
+                        tr("diagcraft-cli was not found next to DiagCraft: the agent can't reach the drawing"),
                         Tone::Warn,
                     );
                 }
             }
-            Err(error) => self.chat.failed(format!("{} could not start: {error}", choice.label)),
+            Err(error) => self
+                .chat
+                .failed(trf("{agent} could not start: {error}", &[("agent", &choice.label), ("error", &error)])),
         }
         if self.settings.agent != choice.id {
             self.settings.agent = choice.id;
@@ -302,7 +305,7 @@ impl AssistantPanel {
         let allowed = agents.allowed() && self.settings.enabled;
         if !allowed && self.chat.connected() {
             self.chat.disconnect(editor);
-            self.chat.notice("The agent was stopped: AI agents may not use DiagCraft now", Tone::Warn);
+            self.chat.notice(tr("The agent was stopped: AI agents may not use DiagCraft now"), Tone::Warn);
         }
         let folders = agents.settings().folders(diagcraft_agents::APP_NAME);
         let want = (allowed && self.chat.connected()).then(|| agents.settings());
@@ -338,7 +341,7 @@ impl AssistantPanel {
             Action::Stop => self.chat.cancel(),
             Action::NewChat => {
                 if !self.chat.new_chat() {
-                    self.chat.notice("Wait for the message to be answered, or press Stop", Tone::Info);
+                    self.chat.notice(tr("Wait for the message to be answered, or press Stop"), Tone::Info);
                 }
             }
             Action::Keep => self.chat.keep(),
@@ -363,7 +366,7 @@ impl AssistantPanel {
             Action::SaveKey => {
                 let key = std::mem::take(&mut self.key_input);
                 if !self.onboarding().submit_key(key.trim()) {
-                    self.chat.notice("That does not look like an API key", Tone::Bad);
+                    self.chat.notice(tr("That does not look like an API key"), Tone::Bad);
                 }
             }
             Action::ForgetKey => {
@@ -374,7 +377,7 @@ impl AssistantPanel {
             }
             Action::CopyChat => {
                 ctx.copy_text(self.chat.transcript());
-                self.chat.notice("The conversation was copied as Markdown", Tone::Info);
+                self.chat.notice(tr("The conversation was copied as Markdown"), Tone::Info);
             }
             Action::Copy(text) => ctx.copy_text(text),
         }
@@ -399,9 +402,9 @@ impl AssistantPanel {
         if self.chat.send(editor, &text, parts) {
             self.input.clear();
         } else if self.chat.busy() {
-            self.chat.notice("Wait for the answer, or press Stop", Tone::Info);
+            self.chat.notice(tr("Wait for the answer, or press Stop"), Tone::Info);
         } else {
-            self.chat.notice("Connect an agent first", Tone::Info);
+            self.chat.notice(tr("Connect an agent first"), Tone::Info);
         }
     }
 }

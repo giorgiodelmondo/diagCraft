@@ -15,6 +15,8 @@ fn bundled_roots() -> Vec<PathBuf> {
     let mut candidates = Vec::new();
     if let Some(dir) = std::env::current_exe().ok().and_then(|e| e.parent().map(Path::to_path_buf)) {
         candidates.push(dir.join("scripts"));
+        // Linux packages (AppImage, .deb): `<prefix>/share/diagcraft/scripts`.
+        candidates.push(dir.join("../share/diagcraft/scripts"));
     }
     candidates.push(PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/../../scripts")));
     let mut out: Vec<PathBuf> = Vec::new();

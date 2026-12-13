@@ -1,6 +1,7 @@
 //! The Assistant panel's drawing: what it shows of the chat, and the [`Action`]s the person took.
 
 use super::{Action, AssistantPanel, Choice};
+use crate::i18n::{tr, trf};
 use craft::theme::TypeRole;
 use craft::theme::variant::Tone as UiTone;
 use craft::ui::buttons::Button;
@@ -41,6 +42,28 @@ fn state_tone(state: State) -> UiTone {
     }
 }
 
+/// The shown name of a chat state.
+fn state_label(state: State) -> &'static str {
+    match state {
+        State::Off => tr("Not connected"),
+        State::Starting => tr("Starting…"),
+        State::Ready => tr("Ready"),
+        State::Busy => tr("Working…"),
+        State::NeedsAuth => tr("Sign-in needed"),
+        State::Exited => tr("Agent ended"),
+        State::Failed => tr("Could not start"),
+    }
+}
+
+/// The shown name of a permissions policy.
+fn policy_label(policy: Policy) -> &'static str {
+    match policy {
+        Policy::Ask => tr("Ask Every Time"),
+        Policy::Edits => tr("Allow Edits"),
+        Policy::All => tr("Allow Everything"),
+    }
+}
+
 fn button(ui: &mut Ui, label: &str, enabled: bool, action: Action, out: &mut Vec<Action>) {
     if Button::new(label.to_owned()).enabled(enabled).show(ui).clicked() {
         out.push(action);
@@ -72,7 +95,7 @@ pub fn show(
     let mut show_settings = p.show_settings;
     let mut drafts = Drafts { key: std::mem::take(&mut p.key_input), custom: std::mem::take(&mut p.custom_input) };
     {
-        let mut panel = Panel::new("Assistant").titled().sizing(Sizing::RoleWidth(LeastWidth::DockColumn));
+        let mut panel = Panel::new(tr("Assistant")).titled().sizing(Sizing::RoleWidth(LeastWidth::DockColumn));
         if usable {
             panel = panel.footer(|ui, _| {
                 footer(ui, &mut input, &mut show_settings, Bar { state, busy, connected, banner }, &mut footer_out);
@@ -82,10 +105,10 @@ pub fn show(
             if !allowed {
                 consent(ui, can_allow, &mut out);
             } else if !p.settings.enabled {
-                Text::new("The agent chat is turned off.").show(ui);
+                Text::new(tr("The agent chat is turned off.")).show(ui);
                 let mut on = p.settings.clone();
                 on.enabled = true;
-                button(ui, "Turn On the Agent Chat", true, Action::Settings(on), &mut out);
+                button(ui, tr("Turn On the Agent Chat"), true, Action::Settings(on), &mut out);
             } else {
                 body(ui, p, choices, current, &mut drafts, &mut out);
             }
@@ -100,15 +123,14 @@ pub fn show(
 }
 
 fn consent(ui: &mut Ui, can_allow: bool, out: &mut Vec<Action>) {
-    Text::new(
-        "The Assistant talks to a coding agent you already use (Claude Code, Codex, Gemini CLI, OpenCode, …) \
-         on your own account, and lets it work on the open drawing. It works while DiagCraft lets AI agents use it.",
-    )
+    Text::new(tr(
+        "The Assistant talks to a coding agent you already use (Claude Code, Codex, Gemini CLI, OpenCode, …) on your own account, and lets it work on the open drawing. It works while DiagCraft lets AI agents use it.",
+    ))
     .show(ui);
     if can_allow {
-        button(ui, "Let AI Agents Use DiagCraft", true, Action::Allow, out);
+        button(ui, tr("Let AI Agents Use DiagCraft"), true, Action::Allow, out);
     } else {
-        Text::new("AI agents are turned on and off in the launcher's AI agents setting.").show(ui);
+        Text::new(tr("AI agents are turned on and off in the launcher's AI agents setting.")).show(ui);
     }
 }
 
@@ -127,34 +149,38 @@ fn footer(ui: &mut Ui, input: &mut String, show_settings: &mut bool, bar: Bar, o
     let _ = Stack::new().sizing(Sizing::FillWidth).show(ui, |ui, _| {
         // the last message's Keep or Undo stays in sight whatever the conversation's scroll
         if let Some(changes) = banner {
-            Text::new(format!("The agent changed {changes} shape(s); they are selected.")).show(ui);
+            Text::new(trf(
+                "The agent changed {changes} shape(s); they are selected.",
+                &[("changes", &changes.to_string())],
+            ))
+            .show(ui);
             let _ = Row::new().show(ui, |ui, _| {
-                button(ui, "Keep", true, Action::Keep, out);
-                button(ui, "Undo", true, Action::Undo, out);
+                button(ui, tr("Keep"), true, Action::Keep, out);
+                button(ui, tr("Undo"), true, Action::Undo, out);
             });
             Divider::horizontal().show(ui);
         }
-        let field = TextField::new("Message", Bind::bound(input))
+        let field = TextField::new(tr("Message"), Bind::bound(input))
             .lines(3)
             .max_lines(10)
             .submits()
             .submit_key(SubmitKey::Enter)
-            .placeholder("Ask the agent to draw or change something")
+            .placeholder(tr("Ask the agent to draw or change something"))
             .show(ui);
         if field.submitted {
             out.push(Action::Send);
         }
         let _ = Row::new().show(ui, |ui, _| {
             if busy || state == State::Starting && connected {
-                button(ui, "Stop", true, Action::Stop, out);
+                button(ui, tr("Stop"), true, Action::Stop, out);
             } else {
-                button(ui, "Send", connected && state == State::Ready, Action::Send, out);
+                button(ui, tr("Send"), connected && state == State::Ready, Action::Send, out);
             }
-            button(ui, "New Chat", connected && !busy, Action::NewChat, out);
+            button(ui, tr("New Chat"), connected && !busy, Action::NewChat, out);
         });
         let _ = Row::new().show(ui, |ui, _| {
-            button(ui, "Copy Chat", true, Action::CopyChat, out);
-            if Button::new(if *show_settings { "Hide Settings" } else { "Settings" }).show(ui).clicked() {
+            button(ui, tr("Copy Chat"), true, Action::CopyChat, out);
+            if Button::new(if *show_settings { tr("Hide Settings") } else { tr("Settings") }).show(ui).clicked() {
                 *show_settings = !*show_settings;
             }
         });
@@ -175,7 +201,7 @@ fn body(
     }
     let api = current.is_some_and(|c| c.id == API_AGENT);
     if p.detecting.is_some() {
-        Text::new("Looking for agents…").tone(UiTone::Info).show(ui);
+        Text::new(tr("Looking for agents…")).tone(UiTone::Info).show(ui);
     } else if choices.iter().all(|c| c.id == API_AGENT) {
         install_hints(ui, p, out);
     }
@@ -187,10 +213,9 @@ fn body(
     }
     session_controls(ui, &p.chat, out);
     if p.chat.items().is_empty() && p.chat.state() == State::Ready {
-        Text::new(
-            "Ask the agent to place symbols, connect them, tidy a page or explain the drawing. Each message is one \
-             undo step.",
-        )
+        Text::new(tr(
+            "Ask the agent to place symbols, connect them, tidy a page or explain the drawing. Each message is one undo step.",
+        ))
         .show(ui);
     }
     conversation(ui, &p.chat, out);
@@ -201,7 +226,7 @@ fn header(ui: &mut Ui, p: &AssistantPanel, choices: &[Choice], current: Option<&
     let entries: Vec<Entry<String>> = choices.iter().map(|c| Entry::new(c.id.clone(), c.label.clone())).collect();
     let now = current.map(|c| c.id.clone()).unwrap_or_default();
     let _ = Row::new().show(ui, |ui, _| {
-        let picked = Select::new("Agent", Bind::given(now.clone()), &entries).enabled(!busy).show(ui);
+        let picked = Select::new(tr("Agent"), Bind::given(now.clone()), &entries).enabled(!busy).show(ui);
         if let Some(id) = picked.events.committed().cloned() {
             out.push(Action::Pick(id));
         }
@@ -209,15 +234,16 @@ fn header(ui: &mut Ui, p: &AssistantPanel, choices: &[Choice], current: Option<&
     let _ = Row::new().show(ui, |ui, _| {
         let running = p.chat.state().running() && p.chat.agent_id() == now;
         if running {
-            button(ui, "Disconnect", true, Action::Disconnect, out);
+            button(ui, tr("Disconnect"), true, Action::Disconnect, out);
         } else {
-            let word = if p.chat.connected() || matches!(p.chat.state(), State::Off) { "Connect" } else { "Retry" };
+            let word =
+                if p.chat.connected() || matches!(p.chat.state(), State::Off) { tr("Connect") } else { tr("Retry") };
             button(ui, word, current.is_some() && !busy, Action::Connect, out);
         }
-        button(ui, "Refresh", p.detecting.is_none() && !busy, Action::Refresh, out);
+        button(ui, tr("Refresh"), p.detecting.is_none() && !busy, Action::Refresh, out);
     });
     let state = p.chat.state();
-    let mut line = state.label().to_owned();
+    let mut line = state_label(state).to_owned();
     if !p.chat.agent().is_empty() && state.running() {
         line.push_str(&format!(": {}", p.chat.agent()));
     }
@@ -228,52 +254,52 @@ fn header(ui: &mut Ui, p: &AssistantPanel, choices: &[Choice], current: Option<&
     }
     let waiting = p.chat.waiting();
     if waiting > 0 {
-        line.push_str(&format!(" · {waiting} waiting for you"));
+        line.push_str(" · ");
+        line.push_str(&trf("{waiting} waiting for you", &[("waiting", &waiting.to_string())]));
     }
     Text::new(line).tone(state_tone(state)).show(ui);
 }
 
 fn install_hints(ui: &mut Ui, p: &AssistantPanel, out: &mut Vec<Action>) {
-    Text::new("No coding agent was found. Install one, sign in to it once in a terminal, then press Refresh:").show(ui);
+    Text::new(tr("No coding agent was found. Install one, sign in to it once in a terminal, then press Refresh:"))
+        .show(ui);
     for missing in p.detection.iter().flat_map(|d| &d.missing) {
         Text::new(missing.name).role(TypeRole::BodyStrong).show(ui);
         let _ = Row::new().show(ui, |ui, _| {
             Text::new(missing.install).role(TypeRole::Mono).show(ui);
-            button(ui, "Copy", true, Action::Copy(missing.install.to_owned()), out);
+            button(ui, tr("Copy"), true, Action::Copy(missing.install.to_owned()), out);
         });
     }
 }
 
 fn api_key(ui: &mut Ui, p: &AssistantPanel, key: &mut String, out: &mut Vec<Action>) {
     let Some(onboarding) = &p.onboarding else {
-        Text::new("Connect to check for an API key (ANTHROPIC_API_KEY or the system keychain).").show(ui);
+        Text::new(tr("Connect to check for an API key (ANTHROPIC_API_KEY or the system keychain).")).show(ui);
         return;
     };
     match onboarding.state() {
         OnboardingState::Chat => {
             Text::new(onboarding.note()).show(ui);
-            button(ui, "Forget API Key", !p.chat.busy(), Action::ForgetKey, out);
+            button(ui, tr("Forget API Key"), !p.chat.busy(), Action::ForgetKey, out);
         }
         OnboardingState::Validating => {
-            Text::new("Checking the key…").show(ui);
+            Text::new(tr("Checking the key…")).show(ui);
         }
         OnboardingState::Onboarding => {
-            Text::new(
-                "This backend calls Claude through the Anthropic API with your key (console.anthropic.com, Settings, \
-                 API keys); it is checked, then kept in the system keychain. ANTHROPIC_API_KEY also works. A coding \
-                 agent you already use needs no key.",
-            )
+            Text::new(tr(
+                "This backend calls Claude through the Anthropic API with your key (console.anthropic.com, Settings, API keys); it is checked, then kept in the system keychain. ANTHROPIC_API_KEY also works. A coding agent you already use needs no key.",
+            ))
             .show(ui);
             if let Some(error) = onboarding.last_error() {
                 Text::new(error.to_owned()).tone(UiTone::Bad).show(ui);
             }
             let _ = Row::new().show(ui, |ui, _| {
                 let field =
-                    TextField::new("API Key", Bind::bound(key)).masked().placeholder("sk-ant-…").submits().show(ui);
+                    TextField::new(tr("API Key"), Bind::bound(key)).masked().placeholder("sk-ant-…").submits().show(ui);
                 if field.submitted {
                     out.push(Action::SaveKey);
                 }
-                button(ui, "Save Key", !key.trim().is_empty(), Action::SaveKey, out);
+                button(ui, tr("Save Key"), !key.trim().is_empty(), Action::SaveKey, out);
             });
         }
     }
@@ -281,25 +307,36 @@ fn api_key(ui: &mut Ui, p: &AssistantPanel, key: &mut String, out: &mut Vec<Acti
 
 /// The agent's own ways to sign in: a command to run, a button, or a variable to set.
 fn sign_in(ui: &mut Ui, methods: &[AuthMethod], agent: &[String], out: &mut Vec<Action>) {
-    Text::new("The agent needs you to sign in. DiagCraft never sees your account; use one of the agent's own ways:")
-        .show(ui);
+    Text::new(tr(
+        "The agent needs you to sign in. DiagCraft never sees your account; use one of the agent's own ways:",
+    ))
+    .show(ui);
     for method in methods {
         let name = if method.name.is_empty() { method.id.clone() } else { method.name.clone() };
         match &method.kind {
             AuthKind::Terminal { .. } => {
-                Text::new(format!("{name}: run this in a terminal, then press Retry")).show(ui);
+                Text::new(trf("{name}: run this in a terminal, then press Retry", &[("name", &name)])).show(ui);
                 let command = login_command(method, agent).unwrap_or_default();
                 let _ = Row::new().show(ui, |ui, _| {
                     Text::new(command.clone()).role(TypeRole::Mono).show(ui);
-                    button(ui, "Copy", true, Action::Copy(command.clone()), out);
+                    button(ui, tr("Copy"), true, Action::Copy(command.clone()), out);
                 });
             }
-            AuthKind::Agent => {
-                button(ui, &format!("Sign In: {name}"), true, Action::Authenticate(method.id.clone()), out)
-            }
+            AuthKind::Agent => button(
+                ui,
+                &trf("Sign In: {name}", &[("name", &name)]),
+                true,
+                Action::Authenticate(method.id.clone()),
+                out,
+            ),
             AuthKind::EnvVar { vars } => {
-                Text::new(format!("{name}: set {} in your environment, then restart DiagCraft", vars.join(" or ")))
-                    .show(ui);
+                let vars =
+                    vars.iter().cloned().reduce(|a, b| trf("{a} or {b}", &[("a", &a), ("b", &b)])).unwrap_or_default();
+                Text::new(trf(
+                    "{name}: set {vars} in your environment, then restart DiagCraft",
+                    &[("name", &name), ("vars", &vars)],
+                ))
+                .show(ui);
             }
         }
         if !method.description.is_empty() {
@@ -317,7 +354,7 @@ fn session_controls(ui: &mut Ui, chat: &Chat, out: &mut Vec<Action>) {
     if !modes.is_empty() {
         let entries: Vec<Entry<String>> = modes.iter().map(|(id, name)| Entry::new(id.clone(), name.clone())).collect();
         if let Some(m) =
-            Select::new("Mode", Bind::given(mode.to_owned()), &entries).enabled(!busy).show(ui).events.committed()
+            Select::new(tr("Mode"), Bind::given(mode.to_owned()), &entries).enabled(!busy).show(ui).events.committed()
         {
             out.push(Action::SetMode(m.clone()));
         }
@@ -326,7 +363,7 @@ fn session_controls(ui: &mut Ui, chat: &Chat, out: &mut Vec<Action>) {
     if !models.is_empty() {
         let entries: Vec<Entry<String>> = models.iter().map(|m| Entry::new(m.id.clone(), m.name.clone())).collect();
         if let Some(m) =
-            Select::new("Model", Bind::given(model.to_owned()), &entries).enabled(!busy).show(ui).events.committed()
+            Select::new(tr("Model"), Bind::given(model.to_owned()), &entries).enabled(!busy).show(ui).events.committed()
         {
             out.push(Action::SetModel(m.clone()));
         }
@@ -366,12 +403,15 @@ fn reply(ui: &mut Ui, text: &str) {
 
 fn tool_line(ui: &mut Ui, title: &str, status: Option<ToolStatus>, output: Option<&str>) {
     let (word, t) = match status {
-        Some(ToolStatus::Completed) => ("done", UiTone::Good),
-        Some(ToolStatus::Failed) => ("failed", UiTone::Bad),
-        Some(ToolStatus::Pending | ToolStatus::InProgress) | None => ("running…", UiTone::Info),
+        Some(ToolStatus::Completed) => (tr("done"), UiTone::Good),
+        Some(ToolStatus::Failed) => (tr("failed"), UiTone::Bad),
+        Some(ToolStatus::Pending | ToolStatus::InProgress) | None => (tr("running…"), UiTone::Info),
     };
     let title = title.strip_prefix("mcp__diagcraft-app__").unwrap_or(title);
-    Text::new(format!("Tool {title}: {word}")).tone(t).role(TypeRole::Caption).show(ui);
+    Text::new(trf("Tool {title}: {word}", &[("title", title), ("word", word)]))
+        .tone(t)
+        .role(TypeRole::Caption)
+        .show(ui);
     if let Some(output) = output.filter(|o| !o.is_empty()) {
         let mut shown: String = output.chars().take(SHOWN_OUTPUT).collect();
         if output.chars().count() > SHOWN_OUTPUT {
@@ -397,10 +437,10 @@ fn permission(
     answer: Option<&str>,
     out: &mut Vec<Action>,
 ) {
-    Text::new(format!("The agent asks: {title}")).tone(UiTone::Warn).show(ui);
+    Text::new(trf("The agent asks: {title}", &[("title", title)])).tone(UiTone::Warn).show(ui);
     match answer {
         Some(answer) => {
-            Text::new(format!("Answered: {answer}")).tone(UiTone::Info).show(ui);
+            Text::new(trf("Answered: {answer}", &[("answer", answer)])).tone(UiTone::Info).show(ui);
         }
         None => {
             let _ = Row::new().show(ui, |ui, _| {
@@ -408,26 +448,26 @@ fn permission(
                     let name = if option.name.is_empty() { option.id.as_str() } else { option.name.as_str() };
                     button(ui, name, true, Action::Permission(index, Some(option.id.clone())), out);
                 }
-                button(ui, "Cancel", true, Action::Permission(index, None), out);
+                button(ui, tr("Cancel"), true, Action::Permission(index, None), out);
             });
         }
     }
 }
 
 fn approval(ui: &mut Ui, id: u64, title: &str, answer: Option<bool>, out: &mut Vec<Action>) {
-    Text::new(format!("Allow the agent to: {title}?")).tone(UiTone::Warn).show(ui);
+    Text::new(trf("Allow the agent to: {title}?", &[("title", title)])).tone(UiTone::Warn).show(ui);
     match answer {
         Some(true) => {
-            Text::new("Allowed").tone(UiTone::Good).show(ui);
+            Text::new(tr("Allowed")).tone(UiTone::Good).show(ui);
         }
         Some(false) => {
-            Text::new("Declined").tone(UiTone::Info).show(ui);
+            Text::new(tr("Declined")).tone(UiTone::Info).show(ui);
         }
         None => {
             let _ = Row::new().show(ui, |ui, _| {
-                button(ui, "Allow", true, Action::Approve { id, allow: true, always: false }, out);
-                button(ui, "Always Allow", true, Action::Approve { id, allow: true, always: true }, out);
-                button(ui, "Deny", true, Action::Approve { id, allow: false, always: false }, out);
+                button(ui, tr("Allow"), true, Action::Approve { id, allow: true, always: false }, out);
+                button(ui, tr("Always Allow"), true, Action::Approve { id, allow: true, always: true }, out);
+                button(ui, tr("Deny"), true, Action::Approve { id, allow: false, always: false }, out);
             });
         }
     }
@@ -437,7 +477,7 @@ fn conversation(ui: &mut Ui, chat: &Chat, out: &mut Vec<Action>) {
     for (index, item) in chat.items().iter().enumerate() {
         match item {
             Item::User(text) => {
-                Text::new("You").role(TypeRole::BodyStrong).tone(UiTone::Accent).show(ui);
+                Text::new(tr("You")).role(TypeRole::BodyStrong).tone(UiTone::Accent).show(ui);
                 Text::new(text.clone()).show(ui);
             }
             Item::Reply { text, thought: false } => reply(ui, text),
@@ -446,7 +486,7 @@ fn conversation(ui: &mut Ui, chat: &Chat, out: &mut Vec<Action>) {
             }
             Item::Tool { title, status, output, .. } => tool_line(ui, title, *status, output.as_deref()),
             Item::Plan(entries) => {
-                Text::new("Plan").role(TypeRole::BodyStrong).show(ui);
+                Text::new(tr("Plan")).role(TypeRole::BodyStrong).show(ui);
                 for (text, status) in entries {
                     let mark = if status == "completed" { "☑" } else { "☐" };
                     Text::new(format!("{mark} {text}")).show(ui);
@@ -454,7 +494,7 @@ fn conversation(ui: &mut Ui, chat: &Chat, out: &mut Vec<Action>) {
             }
             Item::Permission { title, options, answer, plan, .. } => {
                 if let Some(plan) = plan {
-                    Text::new("Plan to Approve").role(TypeRole::BodyStrong).show(ui);
+                    Text::new(tr("Plan to Approve")).role(TypeRole::BodyStrong).show(ui);
                     reply(ui, plan);
                 }
                 permission(ui, index, title, options, answer.as_deref(), out);
@@ -468,25 +508,26 @@ fn conversation(ui: &mut Ui, chat: &Chat, out: &mut Vec<Action>) {
 }
 
 fn settings(ui: &mut Ui, p: &AssistantPanel, custom: &mut String, out: &mut Vec<Action>) {
-    Text::new("Agent Chat Settings").role(TypeRole::BodyStrong).show(ui);
+    Text::new(tr("Agent Chat Settings")).role(TypeRole::BodyStrong).show(ui);
     let s: &ChatSettings = &p.settings;
-    let entries: Vec<Entry<Policy>> = Policy::ALL.iter().map(|policy| Entry::new(*policy, policy.label())).collect();
-    if let Some(policy) = Segmented::new("Permissions", Bind::given(s.policy), &entries).show(ui).value().copied() {
+    let entries: Vec<Entry<Policy>> =
+        Policy::ALL.iter().map(|policy| Entry::new(*policy, policy_label(*policy))).collect();
+    if let Some(policy) = Segmented::new(tr("Permissions"), Bind::given(s.policy), &entries).show(ui).value().copied() {
         out.push(Action::Settings(ChatSettings { policy, ..s.clone() }));
     }
-    let picture = Switch::new(Bind::given(s.attach_picture)).label("Send a Picture of the Page").show(ui);
+    let picture = Switch::new(Bind::given(s.attach_picture)).label(tr("Send a Picture of the Page")).show(ui);
     if let Some(on) = picture.events.committed().copied() {
         out.push(Action::Settings(ChatSettings { attach_picture: on, ..s.clone() }));
     }
-    let enabled = Switch::new(Bind::given(s.enabled)).label("Agent Chat On").show(ui);
+    let enabled = Switch::new(Bind::given(s.enabled)).label(tr("Agent Chat On")).show(ui);
     if let Some(on) = enabled.events.committed().copied() {
         out.push(Action::Settings(ChatSettings { enabled: on, ..s.clone() }));
     }
-    Text::new("Another ACP agent: its command line (program and arguments).").show(ui);
+    Text::new(tr("Another ACP agent: its command line (program and arguments).")).show(ui);
     let _ = Row::new().show(ui, |ui, _| {
-        let field = TextField::new("Custom Agent Command", Bind::bound(custom)).submits().show(ui);
+        let field = TextField::new(tr("Custom Agent Command"), Bind::bound(custom)).submits().show(ui);
         let changed = custom.trim() != s.custom_command;
-        let save = Button::new("Save").enabled(changed).show(ui).clicked();
+        let save = Button::new(tr("Save")).enabled(changed).show(ui).clicked();
         if changed && (save || field.submitted) {
             out.push(Action::Settings(ChatSettings { custom_command: custom.trim().to_owned(), ..s.clone() }));
         }
