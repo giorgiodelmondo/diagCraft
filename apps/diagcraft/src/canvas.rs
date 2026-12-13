@@ -14,6 +14,10 @@
 //!  * Freeform: press and draw; the stroke is smoothed and simplified into a polyline.
 //!
 //! A drawing tool stays active after a shape is drawn; Escape returns to the Pointer.
+//!
+//! With the Pointer, a selected drawn shape shows its vertices: drag one to move it, Ctrl+click a
+//! segment to add one, Delete over one to remove it; arcs have a bow handle (`diagcraft_engine`'s
+//! vertex editing). An open line shows no transform box.
 
 use crate::commands::Tool;
 use craft::behavior::geometry::quad::{BoxAllow, BoxRules, BoxState, ScaleRule};
@@ -28,13 +32,13 @@ use craft::ui::canvas::{
 };
 use craft::ui::canvas_controls::{SelectionOutline, line_run, path_runs};
 use craft::ui::contract::{Bind, Props as _, Show as _, ShowContainer as _};
-use craft::ui::primitives::{Draw, fill_polygon};
+use craft::ui::primitives::{Draw, HandleShape, fill_polygon};
 use craft::ui::runtime::env::UnitKind;
 use craft::ui::runtime::focus::FocusRequest;
-use craft::ui::style::DataColor;
+use craft::ui::style::{DataColor, Flags, State, StateMix, StateSet};
 use craft::ui::text::TextField;
 use diagcraft_engine::transform::grid_box;
-use diagcraft_engine::{Editor, Mods, PointerAt};
+use diagcraft_engine::{Editor, Mods, PointerAt, VertexHandle};
 use diagcraft_model::text::{HAlign, PT_TO_MM, VAlign};
 use diagcraft_model::{Color, Page, Shape, ShapeId, drawing};
 use diagcraft_scene::{Options, Prim, Scene, Stroke, TextBlock};
@@ -55,6 +59,9 @@ const CLOSE_PX: f64 = 8.0;
 const POINT_PX: f64 = 2.0;
 /// A press and release closer than this (points) is a click, not a drag.
 const CLICK_PX: f64 = 3.0;
+/// The transform box steps aside with the pointer this close (points) to a vertex handle, so the
+/// press reaches the handle (a polygon's vertices sit on the box's own handles).
+const VERTEX_PX: f32 = 8.0;
 
 /// A drawing tool's gesture in progress, in page millimetres.
 #[derive(Debug, Default)]
@@ -167,7 +174,13 @@ pub fn show(ui: &mut Ui, editor: &mut Editor, state: &mut CanvasState, look: Loo
     };
     canvas.show(ui, |ui, body| {
         let _ = Pasteboard::new("Pasteboard", &pages).show_at(ui, body.rect);
-        if look.tool == Tool::Pointer && !editor.is_dragging() && state.text_edit.is_none() {
+        // (not while the box's own drag runs: that would cancel it)
+        let over_vertex = state.held_box.is_none()
+            && ui
+                .input(|i| i.pointer.hover_pos())
+                .is_some_and(|pos| editor.vertex_handle_at(view.to_doc(pos), view.doc_len(VERTEX_PX)).is_some());
+        let boxed = !editor.is_dragging() && state.text_edit.is_none() && !editor.hides_box() && !over_vertex;
+        if look.tool == Tool::Pointer && boxed {
             transform_box(ui, body.rect, editor, &mut state.held_box);
         } else if state.held_box.take().is_some() {
             editor.cancel_preview();
@@ -555,6 +568,12 @@ impl CanvasTool for PointerTool<'_> {
         }
     }
 
+    fn hover(&mut self, pointer: &ToolPointer, cx: &mut ToolContext<'_>) {
+        if let Some(at) = Self::at(pointer, cx) {
+            self.editor.hover(at);
+        }
+    }
+
     fn cancel(&mut self, _: CancelReason, _: &mut ToolContext<'_>) {
         self.editor.cancel();
     }
@@ -574,6 +593,9 @@ impl CanvasTool for PointerTool<'_> {
                 true
             }
             ToolKey::Delete { .. } => {
+                if self.editor.delete_hovered_vertex() {
+                    return true;
+                }
                 let any = !self.editor.selection().is_empty();
                 self.editor.delete_selection();
                 any
@@ -583,15 +605,20 @@ impl CanvasTool for PointerTool<'_> {
         }
     }
 
-    fn paint(&self, _: &Draw<'_>, cx: &ToolContext<'_>) {
-        let (Some(space), Some(r)) = (cx.space(), self.editor.marquee()) else { return };
-        let corners = [(r.x0, r.y0), (r.x1, r.y0), (r.x1, r.y1), (r.x0, r.y1)]
-            .map(|(x, y)| space.view.to_screen(Point::new(x, y)));
-        cx.marching_ants(&corners, true);
+    fn paint(&self, draw: &Draw<'_>, cx: &ToolContext<'_>) {
+        let Some(space) = cx.space() else { return };
+        if let Some(r) = self.editor.marquee() {
+            let corners = [(r.x0, r.y0), (r.x1, r.y0), (r.x1, r.y1), (r.x0, r.y1)]
+                .map(|(x, y)| space.view.to_screen(Point::new(x, y)));
+            cx.marching_ants(&corners, true);
+        }
+        vertex_handles(draw, cx, &space.view, self.editor);
     }
 
     fn cursor(&self, _: &ToolContext<'_>) -> Cursor {
-        if self.editor.is_copying() {
+        if self.editor.vertex_drag().is_some() || self.editor.hovered_vertex().is_some() {
+            Cursor::System(CursorIcon::Crosshair)
+        } else if self.editor.is_copying() {
             Cursor::System(CursorIcon::Copy)
         } else if self.editor.is_dragging() && self.editor.marquee().is_none() {
             Cursor::System(CursorIcon::Move)
@@ -602,6 +629,25 @@ impl CanvasTool for PointerTool<'_> {
 
     fn command_form(&self) -> ToolPath {
         ToolPath::Command("the Arrange and Edit menu commands")
+    }
+}
+
+/// The vertices (squares) and arc bow handles (diamonds) of the vertex-edited shape; the one under
+/// the pointer or being dragged lit.
+fn vertex_handles(draw: &Draw<'_>, cx: &ToolContext<'_>, view: &CanvasView, editor: &Editor) {
+    let (Some(style), Some(s)) = (cx.style(), editor.vertex_shape()) else { return };
+    let look = style.handle();
+    let lit = StateSet::new(State::Hover, Flags::empty(), StateMix::new(1.0, 0.0, 0.0));
+    let rest = StateSet::default();
+    let hot = editor.vertex_drag().or(editor.hovered_vertex().map(VertexHandle::Vertex));
+    for (i, p) in drawing::vertices(s).into_iter().enumerate() {
+        let state = if hot == Some(VertexHandle::Vertex(i)) { &lit } else { &rest };
+        draw.handle(&look, HandleShape::Square, view.to_screen(p), state);
+    }
+    let (points, segments) = drawing::bow_handles(s);
+    for (p, segment) in points.into_iter().zip(segments) {
+        let state = if hot == Some(VertexHandle::Bow(segment)) { &lit } else { &rest };
+        draw.handle(&look, HandleShape::Diamond, view.to_screen(p), state);
     }
 }
 

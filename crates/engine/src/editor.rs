@@ -47,7 +47,7 @@ impl PointerAt {
 }
 
 #[derive(Clone, Debug)]
-enum Gesture {
+pub(crate) enum Gesture {
     None,
     /// Moving (or copying) the selection.
     Move {
@@ -65,6 +65,16 @@ enum Gesture {
         /// The point snapped to the grid: the pin of the pressed 2-D shape.
         anchor: Option<Point>,
         applied: Vec2,
+        /// Ctrl+click on a segment of the vertex-edited shape: the segment and the point on it, where
+        /// a vertex is added on release unless it became a (copy) drag.
+        add_vertex: Option<(usize, Point)>,
+    },
+    /// Dragging a vertex or an arc's bow handle of the vertex-edited shape.
+    Vertex {
+        id: ShapeId,
+        handle: crate::VertexHandle,
+        press: Point,
+        started: bool,
     },
     Marquee {
         press: Point,
@@ -79,7 +89,9 @@ pub struct Editor {
     pub(crate) page: usize,
     pub(crate) selection: Vec<ShapeId>,
     pub(crate) entered_group: Option<ShapeId>,
-    gesture: Gesture,
+    pub(crate) gesture: Gesture,
+    /// The vertex of the vertex-edited shape under the pointer (Delete removes it).
+    pub(crate) hover_vertex: Option<usize>,
     /// The grid step moves snap to, mm; `None` = free.
     pub grid: Option<f64>,
     routes: Routes<'static>,
@@ -101,6 +113,7 @@ impl Editor {
             selection: Vec::new(),
             entered_group: None,
             gesture: Gesture::None,
+            hover_vertex: None,
             grid: None,
             routes: &straight_route,
             paste: (String::new(), 0),
@@ -238,6 +251,10 @@ impl Editor {
     /// Primary button pressed with the Pointer tool.
     pub fn press(&mut self, at: PointerAt) {
         self.cancel();
+        if self.press_vertex(at) {
+            return;
+        }
+        let add_vertex = if at.mods.ctrl { self.segment_under(at) } else { None };
         let (raw, hit) = self.pick(at.point, at.tolerance);
         let additive = at.mods.shift || at.mods.ctrl;
         let Some(hit) = hit else {
@@ -267,7 +284,9 @@ impl Editor {
                 self.selection.retain(|id| *id != hit); // Shift+click: off at once
                 return;
             }
-            pending_toggle = Some(hit); // Ctrl: off on release unless the press becomes a copy drag
+            // Ctrl: off on release unless the press becomes a copy drag; on a segment of the
+            // vertex-edited shape it adds a vertex instead
+            pending_toggle = add_vertex.is_none().then_some(hit);
         } else if additive {
             self.selection.push(hit);
         } else if !self.selection.contains(&hit) {
@@ -284,6 +303,7 @@ impl Editor {
             group_click,
             anchor,
             applied: Vec2::ZERO,
+            add_vertex,
         };
     }
 
@@ -293,13 +313,15 @@ impl Editor {
         match &mut self.gesture {
             Gesture::None => {}
             Gesture::Marquee { current, .. } => *current = at.point,
-            Gesture::Move { press, started, pending_toggle, anchor, .. } => {
+            Gesture::Vertex { .. } => self.drag_vertex(at),
+            Gesture::Move { press, started, pending_toggle, anchor, add_vertex, .. } => {
                 if !*started {
                     if (at.point - *press).hypot() < at.drag_threshold {
                         return;
                     }
                     *started = true;
                     *pending_toggle = None;
+                    *add_vertex = None;
                 }
                 let mut delta = at.point - *press;
                 if let (Some(step), Some(a)) = (grid, *anchor) {
@@ -342,7 +364,17 @@ impl Editor {
             Gesture::Marquee { press, additive, .. } => {
                 self.finish_marquee(Rect::from_points(press, at.point), additive)
             }
-            Gesture::Move { started, pending_toggle, group_click, applied, originals, selection_before, .. } => {
+            Gesture::Vertex { handle, started, .. } => self.release_vertex(handle, started),
+            Gesture::Move {
+                started,
+                pending_toggle,
+                group_click,
+                applied,
+                originals,
+                selection_before,
+                add_vertex,
+                ..
+            } => {
                 if started && applied == Vec2::ZERO {
                     self.session.cancel_preview();
                     self.selection = selection_before;
@@ -358,11 +390,14 @@ impl Editor {
                         group_click: None,
                         anchor: None,
                         applied,
+                        add_vertex: None,
                     };
                     self.apply_move(applied, at.mods.ctrl);
                     let copy = self.is_copying();
                     self.gesture = Gesture::None;
                     self.session.commit_preview(if copy { "Copy" } else { "Move" });
+                } else if let Some((segment, point)) = add_vertex {
+                    self.add_vertex(segment, point);
                 } else if let Some(id) = pending_toggle {
                     self.selection.retain(|s| *s != id);
                 } else if let Some((group, member)) = group_click {
