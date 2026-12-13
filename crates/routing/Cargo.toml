@@ -1,0 +1,24 @@
+[package]
+name = "diagcraft-routing"
+description = "DiagCraft connector routing: orthogonal router, nudging, line jumps and an incremental route cache"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autotests = false
+
+[lib]
+test = false
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+diagcraft-model = { workspace = true }
+kurbo = { workspace = true }
+web-time = { workspace = true }
