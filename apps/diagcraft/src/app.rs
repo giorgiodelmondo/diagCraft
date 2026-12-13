@@ -419,7 +419,7 @@ impl DiagCraft {
         }
     }
 
-    /// Opens a Visio stencil as a library of the Shapes panel (until the libraries reload).
+    /// Opens a VSDX stencil as a library of the Shapes panel (until the libraries reload).
     fn open_stencil(&mut self, path: &std::path::Path) {
         match diagcraft_vsdx::read::read_stencil_file(path) {
             Ok((masters, warnings)) => {

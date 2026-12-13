@@ -285,7 +285,7 @@ pub enum LibraryKind {
     User,
     /// Added in memory by the application.
     Memory,
-    /// A Visio stencil opened as a library.
+    /// A VSDX stencil opened as a library.
     Stencil,
 }
 

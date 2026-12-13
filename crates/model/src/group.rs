@@ -233,7 +233,7 @@ pub fn members_box(page: &Page, group: &Shape) -> Option<(Point, Size)> {
     Some((rot * b.center(), Size::new(b.width().max(0.0), b.height().max(0.0))))
 }
 
-/// Refits a group's box to its members. Groups with their own geometry (imported Visio groups that
+/// Refits a group's box to its members. Groups with their own geometry (imported VSDX groups that
 /// draw) are left alone. Returns whether the box changed.
 pub fn fit_group_to_members(page: &mut Page, group: ShapeId) -> bool {
     let Some(g) = page.shape(group) else { return false };

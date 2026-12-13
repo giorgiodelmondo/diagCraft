@@ -143,7 +143,7 @@ fn glue_end(conn: &mut Shape, which: usize, target: &Shape, idx: Option<usize>) 
         p = target.connection_point_on_page(idx);
         // A real (not generated-for-perimeter-glue) connection point becomes Pinned glue when the
         // writer wrote the end as Pinned (tag on the connector) or the target only accepts pin
-        // glue (library symbols). Other Visio glue to connection points stays perimeter glue.
+        // glue (library symbols). Other VSDX glue to connection points stays perimeter glue.
         let generated = row_list(target, &user(tags::GENERATED_ROWS)).contains(&(idx + 1).to_string());
         if !generated {
             let pin_tag = user(if which == 0 { tags::PINNED_BEGIN } else { tags::PINNED_END });

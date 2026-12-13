@@ -1,9 +1,9 @@
 //! DiagCraft label layout.
 //!
 //! Ported from lDiagrams `src/core/Labels.{h,cpp}`: label geometry shared by the canvas, the
-//! renderers, the Visio writer and Auto Size.
+//! renderers, the VSDX writer and Auto Size.
 //!
-//! - Connector text ([`layout_connector_label`]): centred on the routed path (Visio-like, with a
+//! - Connector text ([`layout_connector_label`]): centred on the routed path (as VSDX editors do, with a
 //!   knockout background) and slid along the path so it does not sit on shapes, unless the
 //!   connector has a manual offset ([`cells::TEXT_OFFSET_X`] / [`cells::TEXT_OFFSET_Y`]).
 //! - Library symbol labels (RefDes / Value text block beside the symbol, [`symbol_label_rect`]) and
@@ -14,7 +14,7 @@
 //!
 //! Units: page millimetres, y down, degrees. Text extents are estimated from the character count
 //! and `CharSize` (no font metrics: works headless and gives the same answer everywhere). Shape text
-//! blocks use the Visio cells `TxtPinX` etc. in raw Visio units (inches, shape-local, y up), as the
+//! blocks use the ShapeSheet cells `TxtPinX` etc. in raw VSDX units (inches, shape-local, y up), as the
 //! formula engine and the `.vsdx` interchange see them.
 //!
 //! Connector routes are passed in as data ([`Routes`]); this crate does not route. Functions return
@@ -63,17 +63,17 @@ pub mod cells {
     /// Connector text offset y (page mm), see [`TEXT_OFFSET_X`].
     pub const TEXT_OFFSET_Y: &str = "User.ldTxtDY";
 
-    /// Visio text block pin x (inches, shape-local, from the left).
+    /// ShapeSheet text block pin x (inches, shape-local, from the left).
     pub const TXT_PIN_X: &str = "TxtPinX";
-    /// Visio text block pin y (inches, shape-local, y up from the bottom).
+    /// ShapeSheet text block pin y (inches, shape-local, y up from the bottom).
     pub const TXT_PIN_Y: &str = "TxtPinY";
-    /// Visio text block width (inches).
+    /// ShapeSheet text block width (inches).
     pub const TXT_WIDTH: &str = "TxtWidth";
-    /// Visio text block height (inches).
+    /// ShapeSheet text block height (inches).
     pub const TXT_HEIGHT: &str = "TxtHeight";
-    /// Visio text block local pin x (inches, from the text block's left).
+    /// ShapeSheet text block local pin x (inches, from the text block's left).
     pub const TXT_LOC_PIN_X: &str = "TxtLocPinX";
-    /// Visio text block local pin y (inches, y up from the text block's bottom).
+    /// ShapeSheet text block local pin y (inches, y up from the text block's bottom).
     pub const TXT_LOC_PIN_Y: &str = "TxtLocPinY";
 }
 

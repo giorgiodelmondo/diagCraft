@@ -1,4 +1,4 @@
-//! Shapes: master inheritance, the Visio transform chain, kinds, formatting cells, pass-through,
+//! Shapes: master inheritance, the VSDX transform chain, kinds, formatting cells, pass-through,
 //! groups and pictures.
 
 use super::geometry::{convert_connections, is_ellipse, is_rectangle, only_straight};
@@ -20,13 +20,13 @@ pub(super) struct PageCtx<'p> {
     pub page: &'p mut Page,
     /// The contents part (page or master) the shapes come from (picture media relationships).
     pub part: String,
-    /// Visio page inches (y up) -> page mm (y down).
+    /// VSDX page inches (y up) -> page mm (y down).
     pub to_page: Affine,
-    /// Visio id -> index in `page.shapes`.
+    /// VSDX id -> index in `page.shapes`.
     pub by_visio_id: HashMap<i32, usize>,
     /// Shapes that are the FromSheet of a begin/end Connect.
     pub glued: HashSet<i32>,
-    /// Visio id -> Connection row names (row order).
+    /// VSDX id -> Connection row names (row order).
     pub connection_names: HashMap<i32, Vec<String>>,
 }
 
@@ -81,7 +81,7 @@ fn styled(value: impl Into<CellValue>, src: Option<&RawCell>) -> Cell {
     Cell::with_formula(value, f)
 }
 
-/// The Visio local -> parent transform of a sheet (inches, y up).
+/// The VSDX local -> parent transform of a sheet (inches, y up).
 fn visio_local_to_parent(s: &RawShape) -> Affine {
     let w = s.number("Width", 0.0);
     let h = s.number("Height", 0.0);
@@ -92,7 +92,7 @@ fn visio_local_to_parent(s: &RawShape) -> Affine {
         * Affine::translate(Vec2::new(-s.number("LocPinX", w / 2.0), -s.number("LocPinY", h / 2.0)))
 }
 
-/// The model kind recorded by the writer (`User.ldKind`) for kinds Visio has no geometry for.
+/// The model kind recorded by the writer (`User.ldKind`) for kinds the format has no geometry for.
 fn kind_tag(eff: &RawShape) -> Option<ShapeKind> {
     let user = eff.section("User")?;
     user.rows
@@ -193,7 +193,7 @@ impl Reader {
     }
 
     /// Converts `shapes` (and the members of groups) onto the page. `parent` maps the parent's
-    /// Visio local frame to Visio page inches; `group` is the model group they belong to.
+    /// VSDX local frame to VSDX page inches; `group` is the model group they belong to.
     pub(super) fn convert_shapes(
         &self,
         shapes: &[RawShape],
@@ -263,7 +263,7 @@ impl Reader {
             ctx.by_visio_id.insert(eff.id, ctx.page.shapes.len() - 1);
             if waveform || eff.kind != "Group" {
                 // Waveforms written by the writer: the WaveJSON is the source of truth; the
-                // group's sub-shapes are only its rendition for Visio.
+                // group's sub-shapes are only its rendition for VSDX.
                 continue;
             }
             if inst.has_children {
@@ -291,8 +291,8 @@ impl Reader {
         shape.pass_through.insert("ld.pictureFormat".into(), Value::String(format));
     }
 
-    /// One shape. `local` maps the shape's Visio local frame, `parent` its parent's frame, to
-    /// Visio page inches.
+    /// One shape. `local` maps the shape's VSDX local frame, `parent` its parent's frame, to
+    /// VSDX page inches.
     fn convert_shape(&self, src: &Source<'_>, local: Affine, parent: Affine, ctx: &mut PageCtx<'_>) -> Shape {
         let eff = src.eff;
         let is_group = eff.kind == "Group";
@@ -428,7 +428,7 @@ impl Reader {
         self.read_text_format(shape, eff);
     }
 
-    /// Identity cells, Visio cells and sections as cells, raw pass-through and diagnostics.
+    /// Identity cells, ShapeSheet cells and sections as cells, raw pass-through and diagnostics.
     fn identity_and_pass_through(&self, shape: &mut Shape, src: &Source<'_>) {
         let eff = src.eff;
         shape.set_value("Visio.ID", eff.id);

@@ -1,4 +1,4 @@
-//! Tokenizer and recursive-descent parser for the Visio ShapeSheet formula language (universal
+//! Tokenizer and recursive-descent parser for the ShapeSheet formula language (universal
 //! syntax: `.` decimal point, `,` list separator, as stored in VSDX F attributes).
 //!
 //! Ported from formula/Parser.h and formula/Parser.cpp.
@@ -16,7 +16,7 @@ pub enum Sheet {
     /// The shape owning the formula.
     #[default]
     Local,
-    /// `Sheet.<id>!`: a shape by Visio id.
+    /// `Sheet.<id>!`: a shape by VSDX id.
     Id,
     /// `Name!` or `'Name'!`: a shape by NameU.
     Name,
@@ -31,7 +31,7 @@ pub enum Sheet {
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct Ref {
     pub sheet: Sheet,
-    /// `Sheet::Id`: the Visio shape id (-1 otherwise).
+    /// `Sheet::Id`: the VSDX shape id (-1 otherwise).
     pub id: i32,
     /// `Sheet::Name`: shape NameU / Name.
     pub sheet_name: String,

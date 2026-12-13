@@ -138,13 +138,13 @@ impl Writer<'_> {
         w.into_bytes()
     }
 
-    /// The PageSheet: the imported one (when the document was imported), else Visio's defaults;
+    /// The PageSheet: the imported one (when the document was imported), else the format's defaults;
     /// size, Auto Size and its base tile from the model.
     fn page_sheet(&self, p: &Page) -> RawSheet {
         let raw = pt_str(&p.pass_through, "vsdx.pageSheet");
         let imported = if self.preserved && !raw.is_empty() { sheet_from_xml(raw) } else { None };
         let mut sheet = imported.unwrap_or_else(default_page_sheet);
-        // Auto Size (1 = automatic, 2 = fixed) and its base tile (User rows Visio ignores).
+        // Auto Size (1 = automatic, 2 = fixed) and its base tile (User rows VSDX editors ignore).
         let resize = if p.auto_size { "1" } else { "2" };
         sheet.cells.insert("DrawingResizeType".into(), RawCell::value(resize));
         set_tile_rows(&mut sheet, p.tile_size());
@@ -156,7 +156,7 @@ impl Writer<'_> {
         sheet
     }
 
-    /// `windows.xml`: one drawing window on the first page (Visio refuses packages without one).
+    /// `windows.xml`: one drawing window on the first page (VSDX editors refuse packages without one).
     pub(super) fn windows_xml(&self, first: Option<&Page>) -> Vec<u8> {
         let size = first.map_or(A4_LANDSCAPE, |p| p.size);
         windows_xml(size)

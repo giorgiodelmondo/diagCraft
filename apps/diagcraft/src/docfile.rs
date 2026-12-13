@@ -1,11 +1,11 @@
 //! Which reader and writer a drawing's file goes through: the native formats (`diagcraft-io`) or
-//! Visio packages (`diagcraft-vsdx`), the latter imported on open and written by Save As.
+//! VSDX packages (`diagcraft-vsdx`), the latter imported on open and written by Save As.
 
 use crate::i18n::trf;
 use diagcraft_model::Document;
 use std::path::Path;
 
-/// The Visio extensions Save As writes.
+/// The VSDX extensions Save As writes.
 pub const VSDX: &str = "vsdx";
 
 /// The extensions Open accepts, the native ones first.
@@ -18,7 +18,7 @@ pub struct Opened {
     pub warnings: Vec<String>,
 }
 
-/// Whether `path` is a Visio package (by extension).
+/// Whether `path` is a VSDX package (by extension).
 pub fn is_visio(path: &Path) -> bool {
     diagcraft_vsdx::is_visio_file(path)
 }
@@ -51,7 +51,7 @@ fn read(path: &Path) -> Result<Opened, String> {
 }
 
 /// Saves `doc` at `path`, as `.vsdx` or `.diagcraft` by the extension, atomically; returns what
-/// the Visio writer could not keep.
+/// the VSDX writer could not keep.
 pub fn save(doc: &Document, path: &Path) -> Result<Vec<String>, String> {
     if is_vsdx(path) {
         let (bytes, warnings) = diagcraft_vsdx::write::write(doc).map_err(|e| e.to_string())?;

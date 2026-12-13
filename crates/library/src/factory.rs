@@ -10,7 +10,7 @@ use diagcraft_model::{Endpoint, GlueMode, ShapeId, connector_waypoints, format_w
 use serde_json::{Map, Value};
 use std::collections::HashMap;
 
-/// Cells written on symbol instances (the `User` rows survive the Visio round trip).
+/// Cells written on symbol instances (the `User` rows survive the VSDX round trip).
 pub mod cells {
     /// The full symbol id.
     pub const SYMBOL: &str = "User.ldSymbol";

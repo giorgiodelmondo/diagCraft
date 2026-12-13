@@ -1,16 +1,16 @@
-//! Values of the Visio ShapeSheet formula language.
+//! Values of the ShapeSheet formula language.
 //!
 //! Ported from formula/Value.h and formula/Value.cpp.
 //!
 //! Units are carried explicitly. Internal representation:
 //! - `Length`: millimetres (raised to `power`: an area is a length with power 2)
-//! - `Angle`: degrees, Visio convention (counter-clockwise positive, y up)
+//! - `Angle`: degrees, VSDX convention (counter-clockwise positive, y up)
 //! - `Color`: `0xRRGGBB`
 //! - `Scalar`: plain number (also booleans: TRUE = 1, FALSE = 0)
 //!
 //! A dimensionless number combined with a length or angle (addition, comparison, MIN/MAX,
-//! assignment to a length cell) is interpreted in Visio internal units: inches and radians. This
-//! mirrors Visio, whose stored values (the V attribute) are always in internal units.
+//! assignment to a length cell) is interpreted in VSDX internal units: inches and radians. This
+//! mirrors the format, whose stored values (the V attribute) are always in internal units.
 
 use diagcraft_model::Color;
 use std::fmt;
@@ -47,13 +47,13 @@ pub enum ErrorCode {
     Num,
     /// Circular reference.
     Cycle,
-    /// Not evaluated by us (THEMEVAL with a stored value, Visio-internal functions): keep the
+    /// Not evaluated by us (THEMEVAL with a stored value, application-internal functions): keep the
     /// stored value.
     Cached,
 }
 
 impl ErrorCode {
-    /// The Visio display name (`#NAME?`, ...); empty for `None`. Ported from `errorCodeName`.
+    /// The ShapeSheet display name (`#NAME?`, ...); empty for `None`. Ported from `errorCodeName`.
     pub fn name(self) -> &'static str {
         match self {
             ErrorCode::None => "",
@@ -195,7 +195,7 @@ impl Value {
         self.to_number() != 0.0
     }
 
-    /// Value in Visio internal units: inches (^power) for lengths, radians for angles.
+    /// Value in VSDX internal units: inches (^power) for lengths, radians for angles.
     pub fn internal(&self) -> f64 {
         match self.dim {
             Dim::Length => self.num / MM_PER_INCH.powi(self.power),
@@ -227,7 +227,7 @@ impl Value {
 }
 
 /// Display text (`toString()` in C++): strings as they are, numbers in shortest form, lengths in
-/// inches and angles in radians (like Visio's FORMAT), colours as `#rrggbb`, errors by code name.
+/// inches and angles in radians (like the ShapeSheet FORMAT), colours as `#rrggbb`, errors by code name.
 impl fmt::Display for Value {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self.ty {
@@ -287,7 +287,7 @@ pub(crate) fn parse_double(t: &str) -> Option<f64> {
     t.parse::<f64>().ok()
 }
 
-/// Parses a stored Visio V attribute / cell value string (`1.5`, `#ff0000`, `Themed`, text).
+/// Parses a stored VSDX V attribute / cell value string (`1.5`, `#ff0000`, `Themed`, text).
 pub fn value_from_raw(text: &str, dim: Dim) -> Value {
     let t = text.trim();
     if t.starts_with('#')

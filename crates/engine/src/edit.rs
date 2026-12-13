@@ -88,7 +88,7 @@ pub fn move_shapes(page: &mut Page, ids: &[ShapeId], delta: Vec2) {
 }
 
 /// Removes shapes. Surviving connectors glued to removed shapes are unglued, free at their current
-/// position, as in Visio.
+/// position, as in VSDX editors.
 pub fn remove_shapes(page: &mut Page, ids: &[ShapeId]) {
     let set: HashSet<ShapeId> = ids.iter().copied().collect();
     // Unglue first: resolving needs the targets.
@@ -142,7 +142,7 @@ pub fn copy_shapes(page: &Page, ids: &[ShapeId]) -> Vec<Shape> {
 
 /// Gives every shape a new id and remaps glue targets and `GroupId` inside the set; glue outside the
 /// set becomes free (resolved on `page` when given, else the stored point), `GroupId` to a missing
-/// group is dropped, imported Visio ids are dropped.
+/// group is dropped, imported VSDX ids are dropped.
 pub fn with_new_ids(shapes: Vec<Shape>, page: Option<&Page>) -> Vec<Shape> {
     let map: HashMap<ShapeId, ShapeId> = shapes.iter().map(|s| (s.id, ShapeId::new())).collect();
     shapes
@@ -550,7 +550,7 @@ fn shape_only(name: &str) -> bool {
 }
 
 /// Sets a cell on the shapes and the members of groups; `None` removes it. Picking a fill or line
-/// colour makes a hidden fill or line visible, as Visio does.
+/// colour makes a hidden fill or line visible, as VSDX editors do.
 pub fn set_cell(page: &mut Page, ids: &[ShapeId], name: &str, value: Option<CellValue>) {
     for id in with_descendants(page, ids) {
         let Some(s) = page.shape_mut(id).filter(|s| !s.is_group()) else { continue };

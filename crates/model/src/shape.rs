@@ -133,7 +133,7 @@ impl Endpoint {
     }
 }
 
-/// Geometry row types (Visio Geometry section rows), in shape-local mm, y down, origin at the top
+/// Geometry row types (ShapeSheet Geometry section rows), in shape-local mm, y down, origin at the top
 /// left of the unrotated, unflipped shape box.
 ///
 /// - `MoveTo`, `LineTo`: (x, y)
@@ -167,7 +167,7 @@ pub struct GeometryRow {
     pub c: f64,
     pub d: f64,
     pub points: Vec<Point>,
-    /// Formulas per Visio cell name (`X`, `Y`, `A`..`D`), in Visio semantics (local inches, y up).
+    /// Formulas per ShapeSheet cell name (`X`, `Y`, `A`..`D`), in ShapeSheet semantics (local inches, y up).
     pub formulas: BTreeMap<String, String>,
 }
 
@@ -287,11 +287,11 @@ pub struct ConnectionPoint {
     pub pos: Point,
     /// Preferred exit direction (local, y down); zero for any.
     pub dir: Vec2,
-    /// Visio: 0 inward, 1 outward, 2 both.
+    /// VSDX: 0 inward, 1 outward, 2 both.
     pub kind: i32,
-    /// Visio row name (named Connection rows); usually empty.
+    /// VSDX row name (named Connection rows); usually empty.
     pub name: String,
-    /// Formulas per Visio cell (`X`, `Y`, `DirX`, `DirY`).
+    /// Formulas per ShapeSheet cell (`X`, `Y`, `DirX`, `DirY`).
     pub formulas: BTreeMap<String, String>,
 }
 

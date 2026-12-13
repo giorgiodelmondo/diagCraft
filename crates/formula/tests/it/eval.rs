@@ -32,7 +32,7 @@ fn parsing() {
     assert!(is_literal_formula("Inh"));
     assert!(is_literal_formula("No Formula"));
     assert!(!is_literal_formula("Width"));
-    // Visio-internal functions parse even if not evaluated
+    // application-internal functions parse even if not evaluated
     assert!(parse("_WALKGLUE(BegTrigger,EndTrigger,WalkPreference)").is_ok());
     assert!(parse("PAR(PNT(Sheet.1!Connections.X1,Sheet.1!Connections.Y1))").is_ok());
     assert!(parse("SETF(GetRef(User.A),\"5\")").is_ok());

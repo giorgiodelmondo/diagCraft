@@ -136,7 +136,7 @@ fn bit_args(a: &Args) -> (i64, i64) {
     (num0(a, 0).num as i64, num0(a, 1).num as i64)
 }
 
-// --- colours (Visio HSL: 0..240) ---------------------------------------------------------------
+// --- colours (ShapeSheet HSL: 0..240) ---------------------------------------------------------------
 
 fn hsl_color(h: f64, s: f64, l: f64) -> Value {
     Value::color(from_hsl(
@@ -151,7 +151,7 @@ fn to_hsl(c: Color) -> (f64, f64, f64) {
     (if h < 0.0 { 0.0 } else { h * 240.0 }, s * 240.0, l * 240.0)
 }
 
-/// The Visio colour palette (indices 0..23).
+/// The VSDX colour palette (indices 0..23).
 const PALETTE: [u32; 24] = [
     0x000000, 0xffffff, 0xff0000, 0x00ff00, 0x0000ff, 0xffff00, 0xff00ff, 0x00ffff, 0x800000, 0x008000, 0x000080,
     0x808000, 0x800080, 0x008080, 0xc0c0c0, 0xe6e6e6, 0xcdcdcd, 0xb3b3b3, 0x9a9a9a, 0x808080, 0x666666, 0x4d4d4d,
@@ -581,7 +581,7 @@ static FUNCTIONS: &[FnDef] = &[
     def!("BOUND", 4, VAR, |a, _| bound(a)),
 ];
 
-/// Visio palette colour `d` (0..23).
+/// VSDX palette colour `d` (0..23).
 pub(crate) fn palette_color(d: f64) -> Option<Color> {
     (0.0..24.0).contains(&d).then(|| {
         let rgb = PALETTE[d as usize];

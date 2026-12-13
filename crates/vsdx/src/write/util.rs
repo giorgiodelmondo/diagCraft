@@ -1,4 +1,4 @@
-//! Small helpers of the writer: Visio number text, cell value text, pass-through access.
+//! Small helpers of the writer: VSDX number text, cell value text, pass-through access.
 
 use base64::Engine as _;
 use diagcraft_model::{CellValue, Color, PassThrough};
@@ -6,7 +6,7 @@ use serde_json::Value;
 
 pub(super) const MM_PER_INCH: f64 = 25.4;
 
-/// Numbers as Visio writes them: plain decimal notation, shortest round-trip digits; `0` for
+/// Numbers as VSDX files write them: plain decimal notation, shortest round-trip digits; `0` for
 /// non-finite values and values below 1e-12.
 pub(super) fn num(v: f64) -> String {
     if !v.is_finite() || v.abs() < 1e-12 {
@@ -15,7 +15,7 @@ pub(super) fn num(v: f64) -> String {
     format!("{v}")
 }
 
-/// A cell value as Visio cell text: numbers via [`num`], booleans as 1 / 0, text as it is.
+/// A cell value as ShapeSheet cell text: numbers via [`num`], booleans as 1 / 0, text as it is.
 pub(super) fn value_text(v: &CellValue) -> String {
     match v {
         CellValue::Number(n) => num(*n),
@@ -30,19 +30,19 @@ pub(super) fn is_numeric(v: &CellValue) -> bool {
     matches!(v, CellValue::Number(_) | CellValue::Bool(_))
 }
 
-/// A Visio string literal: `"text"` with inner quotes doubled.
+/// A VSDX string literal: `"text"` with inner quotes doubled.
 pub(super) fn quoted(s: &str) -> String {
     format!("\"{}\"", s.replace('"', "\"\""))
 }
 
-/// The formula to write: the model's (already Visio syntax), minus `Inh` (master references are
+/// The formula to write: the model's (already ShapeSheet syntax), minus `Inh` (master references are
 /// never written).
 pub(super) fn writable_formula(f: &str) -> String {
     let t = f.trim();
     if t.is_empty() || t.eq_ignore_ascii_case("Inh") { String::new() } else { f.to_owned() }
 }
 
-/// `#rrggbb` (alpha dropped, as Visio colour cells hold it).
+/// `#rrggbb` (alpha dropped, as VSDX colour cells hold it).
 pub(super) fn color_name(c: Color) -> String {
     format!("#{:02x}{:02x}{:02x}", c.r, c.g, c.b)
 }
@@ -73,7 +73,7 @@ pub(super) fn pt_bytes(pt: &PassThrough, key: &str) -> Vec<u8> {
     pt.get(key).map(bytes_of).unwrap_or_default()
 }
 
-/// Escapes text for an attribute written by hand (single-quoted, as Visio writes them).
+/// Escapes text for an attribute written by hand (single-quoted, as VSDX files write them).
 pub(super) fn esc_attr_single(s: &str) -> String {
     craft::xml::esc_attr(s).replace('\'', "&apos;")
 }

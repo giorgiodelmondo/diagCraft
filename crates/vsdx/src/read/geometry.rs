@@ -1,4 +1,4 @@
-//! Geometry sections and connection points: Visio rows (local inches, y up) to model rows (local
+//! Geometry sections and connection points: VSDX rows (local inches, y up) to model rows (local
 //! mm at the reference size, y down), and the recognisers of plain rectangles and ellipses.
 
 use super::Reader;
@@ -118,12 +118,12 @@ struct RowConverter<'a> {
     reader: &'a Reader,
     w: f64,
     h: f64,
-    /// The current point, Visio local inches.
+    /// The current point, VSDX local inches.
     cur: Point,
 }
 
 impl RowConverter<'_> {
-    /// Visio local inches (y up) to model local mm (y down).
+    /// VSDX local inches (y up) to model local mm (y down).
     fn local(&self, x: f64, y: f64) -> Point {
         Point::new(x * MM_PER_INCH, (self.h - y) * MM_PER_INCH)
     }

@@ -17,7 +17,7 @@ pub(super) enum StyleKind {
 /// Longest style chain followed (cyclic style sheets in hostile files).
 const MAX_STYLE_CHAIN: usize = 32;
 
-/// Visio's built-in colour palette (indices 0..23); documents may extend it with `<Colors>`.
+/// The format's built-in colour palette (indices 0..23); documents may extend it with `<Colors>`.
 const PALETTE: [&str; 24] = [
     "#000000", "#ffffff", "#ff0000", "#00ff00", "#0000ff", "#ffff00", "#ff00ff", "#00ffff", "#800000", "#008000",
     "#000080", "#808000", "#800080", "#008080", "#c0c0c0", "#e6e6e6", "#cdcdcd", "#b3b3b3", "#9a9a9a", "#808080",

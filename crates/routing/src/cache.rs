@@ -176,7 +176,7 @@ fn stretch_start(p: &Port, a: Point, b: Point) -> Option<Point> {
     }
 }
 
-/// Manual route end adaptation (Visio keeps user segments and stretches the end ones): connects
+/// Manual route end adaptation (VSDX editors keep user segments and stretch the end ones): connects
 /// port `p` straight to the waypoint chain by sliding `w[k]` along the segment `w[k]` -> `w[k+1]`
 /// until it is in line with the port (k = 0, or 1 dropping the corner next to the end when a
 /// dynamic end changed side). The new first leg must leave along the port direction and the chain

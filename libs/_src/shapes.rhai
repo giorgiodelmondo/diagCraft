@@ -34,7 +34,7 @@
 //   - a number: proportional, it scales with the shape;
 //   - an anchored string, fixed distance from an edge when the shape is resized: "L+3" / "R-3"
 //     (from the left / right edge), "T+3" / "B-3" (top / bottom), "C", "C+2" (from the centre);
-//   - a map #{ v: value at this size, f: "Visio formula" } (local inches, y up).
+//   - a map #{ v: value at this size, f: "ShapeSheet formula" } (local inches, y up).
 // A bow is a number (scales with the shape), "=1.2" (fixed mm) or #{ v, f }.
 // ArcTo bows follow the model: travelling clockwise on screen, a negative bow bulges outwards.
 // Anchored values become geometry formulas, which the formula engine re-evaluates on every resize.

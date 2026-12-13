@@ -53,7 +53,7 @@ fn engine_geometry_recalc() {
     let mut eng = Engine::attach(&mut doc);
     let dg = eng.diagnostics();
     assert!(dg.is_empty(), "{}", dg.first().map(|d| d.message.as_str()).unwrap_or_default());
-    assert!(near(shape(&doc, id).number("User.Half"), 1.0)); // inches, raw Visio unit
+    assert!(near(shape(&doc, id).number("User.Half"), 1.0)); // inches, raw VSDX unit
     assert!(near(shape(&doc, id).geometry[0].rows[2].y, 25.4)); // bottom in y-down
 
     // user resizes to 4 in wide: the inset stays 0.25 in (in page terms)

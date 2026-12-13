@@ -31,7 +31,7 @@ pub fn longest_segment(route: &[Point]) -> Option<usize> {
     best
 }
 
-/// Centre of the longest segment of `route` (Visio puts connector text at the path's midpoint; the
+/// Centre of the longest segment of `route` (VSDX editors put connector text at the path's midpoint; the
 /// longest segment keeps it away from the short stubs at the ends). A single point is its own
 /// anchor; `None` for an empty route.
 pub fn connector_label_anchor(route: &[Point]) -> Option<Point> {

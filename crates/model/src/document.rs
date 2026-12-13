@@ -9,7 +9,7 @@ use kurbo::Rect;
 pub struct Document {
     /// The pages; a document holds at least one.
     pub pages: Vec<Page>,
-    /// Opaque data kept from imported files (Visio package parts such as the theme).
+    /// Opaque data kept from imported files (VSDX package parts such as the theme).
     pub pass_through: PassThrough,
 }
 

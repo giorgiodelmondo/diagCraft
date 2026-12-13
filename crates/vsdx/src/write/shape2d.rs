@@ -27,7 +27,7 @@ fn remainder_2pi(a: f64) -> f64 {
     a - (a / tau).round() * tau
 }
 
-/// Angle (radians, Visio) and flips of `s` in the frame of its parent.
+/// Angle (radians, VSDX) and flips of `s` in the frame of its parent.
 fn orientation(ctx: &PageCtx<'_>, s: &Shape) -> (f64, bool, bool) {
     let mut a = -s.angle().to_radians();
     let (mut fx, mut fy) = (s.flip_x(), s.flip_y());
@@ -46,7 +46,7 @@ fn orientation(ctx: &PageCtx<'_>, s: &Shape) -> (f64, bool, bool) {
     (remainder_2pi(a), fx, fy)
 }
 
-/// A symbol label (library text block, `User.ldTxt*`) becomes the Visio text block: TxtPin in
+/// A symbol label (library text block, `User.ldTxt*`) becomes the ShapeSheet text block: TxtPin in
 /// shape-local inches (y up from the bottom left), text box = label box.
 fn symbol_text_block(s: &Shape, cells: &mut Cells) {
     if !has_symbol_label(s) {
@@ -100,7 +100,7 @@ fn connection_section(ctx: &PageCtx<'_>, s: &Shape, frame: &Frame, secs: &mut Se
     if s.connections.is_empty() && gen_rows.is_empty() {
         return;
     }
-    // Waveform point names are not Visio row names.
+    // Waveform point names are not VSDX row names.
     let all_named =
         gen_rows.is_empty() && s.kind != ShapeKind::Waveform && s.connections.iter().all(|cp| !cp.name.is_empty());
     let mut sec = RawSection::new("Connection", -1);
@@ -148,7 +148,7 @@ impl Writer<'_> {
         put(cells, "FillPattern", s.number_or(names::FILL_PATTERN, 1.0), &formula_of(s, names::FILL_PATTERN));
         symbol_text_block(s, cells);
 
-        // geometry, in Visio shape-local inches (y up) at the current size
+        // geometry, in VSDX shape-local inches (y up) at the current size
         let (frame, reference) = Frame::of(s);
         for (i, g) in model_sections(s, reference).iter().enumerate() {
             secs.sections.push(geometry_section(g, i, &frame));

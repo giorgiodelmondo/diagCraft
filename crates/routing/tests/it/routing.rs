@@ -279,7 +279,7 @@ fn jumps_at_crossing() {
     cache2.update(&page2);
     assert_eq!(cache2.route(h2).unwrap().jumps.len(), 1);
     assert!(cache2.route(v2).unwrap().jumps.is_empty());
-    // ...while the Visio policy only lets the later connector jump.
+    // ...while the VSDX editors' policy only lets the later connector jump.
     let mut cache3 =
         RouteCache::new(RouterOptions { jump_policy: JumpPolicy::LaterOnHorizontal, ..RouterOptions::default() });
     cache3.update(&page2);

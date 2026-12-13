@@ -116,7 +116,7 @@ fn shapes_rotation_and_flip() {
     let doc = load("shapes.vsdx").document;
     let pg = &doc.pages[0];
 
-    // Visio +30 deg (counter-clockwise, y up) == -30 deg in the y-down / clockwise convention.
+    // VSDX +30 deg (counter-clockwise, y up) == -30 deg in the y-down / clockwise convention.
     let r = by_name(pg, "Rotated");
     assert!(near(r.angle(), -30.0, 1e-6), "{}", describe(r));
     assert!(near_pt(r.pin(), Point::new(203.2, 50.8), TOL));
@@ -135,7 +135,7 @@ fn shapes_rotation_and_flip() {
     assert!(tri.outline().contains(Point::new(152.4, 120.0))); // near the apex
     assert!(!tri.outline().contains(Point::new(130.0, 120.0)));
 
-    // 1-D arc: kept as a Path (not straight), rotated by its ATAN2 angle (Visio 45 deg).
+    // 1-D arc: kept as a Path (not straight), rotated by its ATAN2 angle (VSDX 45 deg).
     let arc = by_name(pg, "Arc");
     assert_eq!(arc.kind, ShapeKind::Path, "{}", describe(arc));
     assert!(near(arc.angle(), -45.0, 1e-6));
@@ -276,7 +276,7 @@ fn connectors_group() {
     assert!(gp.stroke.elements().is_empty() && gp.fill.elements().is_empty());
     let kids: Vec<&Shape> = pg.shapes.iter().filter(|s| s.parent_group_id() == Some(g.id)).collect();
     assert_eq!(kids.len(), 2);
-    // group rotated by Visio 90 deg (CCW): the rectangle (left child) ends up below the ellipse
+    // group rotated by VSDX 90 deg (CCW): the rectangle (left child) ends up below the ellipse
     let (rect, ell) = if kids[0].kind == ShapeKind::Rectangle { (kids[0], kids[1]) } else { (kids[1], kids[0]) };
     assert_eq!(ell.kind, ShapeKind::Ellipse);
     assert!(near_pt(rect.pin(), Point::new(215.9, (8.5 - 3.9) * 25.4), TOL), "{}", describe(rect));
@@ -426,7 +426,7 @@ fn synthetic_arc_and_rel_rows() {
     let pg = &doc.pages[0];
     assert_eq!(pg.shapes.len(), 3);
 
-    // Visio: positive bow = counter-clockwise from start to end -> bulges below the chord on screen.
+    // VSDX: positive bow = counter-clockwise from start to end -> bulges below the chord on screen.
     let arc = by_name(pg, "Arc");
     assert_eq!(arc.kind, ShapeKind::Path);
     let ab = arc.draw_paths().stroke.bounding_box();
@@ -467,7 +467,7 @@ fn synthetic_arc_and_rel_rows() {
 fn not_a_visio_file() {
     assert!(read::read_file(&fixture("does-not-exist.vsdx")).is_err_and(|e| !e.to_string().is_empty()));
     assert!(read::read(b"not a zip").is_err());
-    // a ZIP that is not a Visio package
+    // a ZIP that is not a VSDX package
     assert!(read::read(&package(&[("a.txt", "x".to_owned())])).is_err());
     assert!(is_visio_file(Path::new("x.VSDX")) && is_visio_file(Path::new("a/b.vssx")));
     assert!(!is_visio_file(Path::new("x.ldgt")));
@@ -482,7 +482,7 @@ fn themed_import() {
     }
     let doc = imported.document;
     let close = |c: Color, r: u8, g: u8, b: u8| c.r.abs_diff(r) <= 1 && c.g.abs_diff(g) <= 1 && c.b.abs_diff(b) <= 1;
-    // expected values as evaluated by Visio (lDiagrams tests/data/scripts/make_themed_fixture.ps1)
+    // expected values as evaluated by a VSDX editor (lDiagrams tests/data/scripts/make_themed_fixture.ps1)
     for n in ["ThemedRect", "ThemedCircle", "DrawnRect"] {
         let s = by_name(&doc.pages[0], n);
         assert!(close(s.fill_color(), 70, 114, 196), "{n} {}", s.fill_color());
@@ -537,7 +537,7 @@ fn themed_formulas() {
 
 #[test]
 fn import_diagnostics() {
-    // Every formula in the fixtures is either evaluated or deliberately kept (Visio-internal
+    // Every formula in the fixtures is either evaluated or deliberately kept (application-internal
     // functions, THEMEVAL with stored values): no diagnostics.
     for f in ["shapes.vsdx", "connectors.vsdx", "themed.vsdx"] {
         let mut doc = load(f).document;
@@ -548,7 +548,7 @@ fn import_diagnostics() {
     }
 }
 
-/// A document read from Visio survives the native `.diagcraft` format unchanged, pass-through
+/// A document read from a VSDX file survives the native `.diagcraft` format unchanged, pass-through
 /// included.
 #[test]
 fn diagcraft_keeps_everything() {

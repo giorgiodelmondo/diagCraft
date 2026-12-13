@@ -58,14 +58,14 @@ const SKIPPED_CELLS: [&str; 9] = [
     BULLET,
 ];
 
-/// Text block cells kept as Visio cells although the importer did not list them.
+/// Text block cells kept as ShapeSheet cells although the importer did not list them.
 fn is_text_cell(s: &Shape, key: &str) -> bool {
     (!s.is_connector() && (key == "TxtPinX" || key == "TxtPinY"))
         || [VERTICAL_ALIGN, LEFT_MARGIN, RIGHT_MARGIN, TOP_MARGIN, BOTTOM_MARGIN].contains(&key)
 }
 
 impl Writer<'_> {
-    /// The model's cells that are plain Visio cells: those the importer listed (`vsdx.cells`), the
+    /// The model's cells that are plain ShapeSheet cells: those the importer listed (`vsdx.cells`), the
     /// text block cells and `LockAspect`. Others are reported.
     fn plain_cells(&mut self, s: &Shape) -> Cells {
         let listed: HashSet<&str> =
@@ -216,7 +216,7 @@ impl Writer<'_> {
         }
     }
 
-    /// `Visio.NameU`, made unique on the page (`Name.7`).
+    /// The imported NameU, made unique on the page (`Name.7`).
     fn unique_name(&mut self, s: &Shape, id: u32) -> Option<String> {
         let mut name = s.text_value("Visio.NameU");
         if name.is_empty() {

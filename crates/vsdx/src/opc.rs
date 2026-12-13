@@ -1,4 +1,4 @@
-//! The Visio package read through `craft::opc`, within limits for untrusted files: parts,
+//! The VSDX package read through `craft::opc`, within limits for untrusted files: parts,
 //! relationships (cached per source part) and content types. Replaces lDiagrams `io/vsdx/Opc` and
 //! `Zip`.
 

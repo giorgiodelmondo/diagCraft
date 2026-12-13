@@ -270,7 +270,7 @@ fn item(
             prims.extend(path_arrows(s, options.background));
         }
         if options.hide_text_of != Some(s.id) && !s.text.is_empty() {
-            // the text block cells (a library symbol's label box, Visio's TxtPin), else the shape's box
+            // the text block cells (a library symbol's label box, the TxtPin cells), else the shape's box
             let block = diagcraft_labels::shape_text_block(s);
             prims.push(Prim::Text(TextBlock {
                 center: block.as_ref().map_or_else(|| s.pin(), |b| b.center),

@@ -1,6 +1,6 @@
 [package]
 name = "diagcraft-vsdx"
-description = "DiagCraft Visio interchange: .vsdx/.vsdm drawings, .vssx/.vssm stencils and .vstx/.vstm templates read into the DiagCraft model, and .vsdx/.vssx written from it"
+description = "DiagCraft VSDX interchange: .vsdx/.vsdm drawings, .vssx/.vssm stencils and .vstx/.vstm templates read into the DiagCraft model, and .vsdx/.vssx written from it"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

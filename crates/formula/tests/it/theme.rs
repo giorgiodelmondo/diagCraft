@@ -28,7 +28,7 @@ fn theme_parsing() {
     assert_eq!(t.minor_font, "Calibri");
     let mut ctx = ThemeContext::default(); // QuickStyle* = 100: variation colour 1 (accent1), style 1
     assert_eq!(t.value("FillForegnd", &ctx).unwrap().to_text(), "#bdd365");
-    // shade 50% in linear light: (189,211,101) -> (138,155,72) as computed by Visio
+    // shade 50% in linear light: (189,211,101) -> (138,155,72) as a VSDX editor computes it
     let line = Color::parse(&t.value("LineColor", &ctx).unwrap().to_text()).unwrap();
     assert!(
         (i32::from(line.r) - 138).abs() <= 1

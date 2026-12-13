@@ -10,7 +10,7 @@ const SUPPORTED: &str = ".diagcraft, .vsdx, .svg, .png, .pdf";
 /// Saves a copy of `doc` at `path` by its extension (any case):
 ///
 /// - `.diagcraft`: the native document;
-/// - `.vsdx`: a Visio drawing (warnings: the features Visio cannot represent);
+/// - `.vsdx`: a VSDX drawing (warnings: the features the format cannot represent);
 /// - `.pdf`: every page in one PDF;
 /// - `.svg`, `.png`: one file per page, `<stem>-<n>.<ext>` when there are several (a warning lists
 ///   the files).

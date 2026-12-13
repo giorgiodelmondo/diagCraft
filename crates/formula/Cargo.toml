@@ -1,6 +1,6 @@
 [package]
 name = "diagcraft-formula"
-description = "DiagCraft ShapeSheet formula engine: Visio formula parser, evaluator with units, dependency graph, incremental recalculation, DrawingML themes. Pure, no UI, wasm-safe."
+description = "DiagCraft ShapeSheet formula engine: formula parser, evaluator with units, dependency graph, incremental recalculation, DrawingML themes. Pure, no UI, wasm-safe."
 version.workspace = true
 edition.workspace = true
 license.workspace = true

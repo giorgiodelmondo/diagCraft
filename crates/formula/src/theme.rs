@@ -1,4 +1,4 @@
-//! Visio themes (DrawingML theme part + Visio 2013 extensions): colour scheme, variation colour
+//! VSDX themes (DrawingML theme part + VSDX 2013 extensions): colour scheme, variation colour
 //! and style schemes, fill/line/font style matrices (shape and connector variants), font scheme.
 //! Used to resolve "Themed" stylesheet values and THEMEVAL().
 //!
@@ -79,7 +79,7 @@ pub struct FillStyle {
     /// Solid fill colour, or the first gradient stop.
     pub color: ColorRef,
     pub gradient: bool,
-    /// Visio fill pattern from the vt:fillStyles extension.
+    /// VSDX fill pattern from the vt:fillStyles extension.
     pub pattern: i32,
 }
 
@@ -94,9 +94,9 @@ pub struct LineStyle {
     pub none: bool,
     pub width_emu: f64,
     pub color: ColorRef,
-    /// Visio pattern (prstDash / vt:lineEx).
+    /// VSDX pattern (prstDash / vt:lineEx).
     pub pattern: i32,
-    /// Visio LineCap: 0 round, 1 square, 2 flat.
+    /// VSDX LineCap: 0 round, 1 square, 2 flat.
     pub cap: i32,
     pub begin_arrow: i32,
     pub end_arrow: i32,
@@ -128,7 +128,7 @@ pub struct FontStyle {
     pub style: i32,
 }
 
-/// fmtScheme or the Visio fmtConnectorScheme.
+/// fmtScheme or the VSDX fmtConnectorScheme.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct StyleSet {
     pub fills: Vec<FillStyle>,
@@ -163,7 +163,7 @@ pub enum ThemeError {
     Xml(String),
 }
 
-/// A Visio theme. The fields are the parsed data; build one with [`Theme::parse`] or fill the
+/// A VSDX theme. The fields are the parsed data; build one with [`Theme::parse`] or fill the
 /// fields directly. A theme is valid when it has scheme colours.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Theme {
@@ -366,7 +366,7 @@ fn parse_style_set(scheme: &XNode, set: &mut StyleSet) {
     }
 }
 
-/// The Visio line extensions have one more entry than lnStyleLst: entry k belongs to style matrix
+/// The VSDX line extensions have one more entry than lnStyleLst: entry k belongs to style matrix
 /// k (entry 0 = matrix 0, "no style"), i.e. to lnStyleLst[k - 1].
 fn apply_line_ex(group: Option<&XNode>, lines: &mut Vec<LineStyle>) {
     let Some(group) = group else { return };
@@ -614,9 +614,9 @@ impl Theme {
         pick(&set.fonts, self.style_index(ctx.font_matrix, |v| v.font_idx, ctx))
     }
 
-    /// Themed value of a ShapeSheet cell in raw Visio units (inches for LineWeight, `#rrggbb` text
+    /// Themed value of a ShapeSheet cell in raw VSDX units (inches for LineWeight, `#rrggbb` text
     /// for colours, numbers for patterns), or `None` if the theme does not define it. `cell` is a
-    /// Visio cell name (FillForegnd, LineColor, LineWeight, Char.Color, ...) or a THEMEVAL type
+    /// ShapeSheet cell name (FillForegnd, LineColor, LineWeight, Char.Color, ...) or a THEMEVAL type
     /// (FillColor, LineColor, LineWeight, TextColor, FontColor, ...).
     pub fn value(&self, cell: &str, ctx: &ThemeContext) -> Option<CellValue> {
         if !self.is_valid() {

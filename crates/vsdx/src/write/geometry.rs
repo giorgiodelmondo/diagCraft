@@ -1,13 +1,13 @@
-//! Geometry sections: DiagCraft rows (shape-local mm at the reference size, y down) as Visio rows
+//! Geometry sections: DiagCraft rows (shape-local mm at the reference size, y down) as VSDX rows
 //! (shape-local inches at the current size, y up), with `Width*k` / `Height*k` formulas so that the
-//! geometry follows a resize in Visio.
+//! geometry follows a resize in VSDX editors.
 
 use super::sheet::{RawCell, RawRow, RawSection};
 use super::util::{MM_PER_INCH, num};
 use diagcraft_model::kurbo::{Point, Size, Vec2};
 use diagcraft_model::{GeomRowType, GeometryRow, GeometrySection, Shape, ShapeKind};
 
-/// Shape-local mm (reference size, y down) to Visio shape-local inches (current size, y up).
+/// Shape-local mm (reference size, y down) to VSDX shape-local inches (current size, y up).
 #[derive(Clone, Copy, Debug)]
 pub(super) struct Frame {
     pub w_in: f64,
@@ -84,7 +84,7 @@ fn ellipse_axes(a: f64, b: f64, c: f64, d: f64) -> (f64, f64) {
 }
 
 /// The sections to write for `s`: its own geometry (Path and Group shapes), else the geometry of
-/// Visio's basic shapes for the built-in kinds, at the reference size.
+/// The basic VSDX shapes for the built-in kinds, at the reference size.
 pub(super) fn model_sections(s: &Shape, reference: Size) -> Vec<GeometrySection> {
     if matches!(s.kind, ShapeKind::Path | ShapeKind::Group) {
         return s.geometry.clone();
@@ -213,7 +213,7 @@ fn elliptical_arc_to(r: &mut RawRow, gr: &GeometryRow, frame: &Frame) {
     r.t = "EllipticalArcTo".into();
     frame.cell_xy(r, gr, ("X", "Y"), (gr.x, gr.y));
     frame.cell_xy(r, gr, ("A", "B"), (gr.a, gr.b));
-    // Axis angle and ratio after the (possibly non-uniform) scaling, y flipped to Visio.
+    // Axis angle and ratio after the (possibly non-uniform) scaling, y flipped to VSDX.
     let ratio = if gr.d.abs() < 1e-12 { 1.0 } else { gr.d };
     let (cc, ss) = (gr.c.cos(), gr.c.sin());
     let (sx, sy) = (frame.sx, frame.sy);

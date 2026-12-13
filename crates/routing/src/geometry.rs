@@ -1,5 +1,5 @@
 //! Route geometry helpers, ported from lDiagrams `src/core/Routing.cpp`: the placeholder stub + Z
-//! router used as a fallback, and manual segment dragging (Visio "move a connector segment").
+//! router used as a fallback, and manual segment dragging ("move a connector segment" of VSDX editors).
 //!
 //! A dragged orthogonal route is stored as its interior vertices in the connector's waypoint cell
 //! (`User.ldWaypoints`); the router then keeps those segments and only adapts the end legs to the

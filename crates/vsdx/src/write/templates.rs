@@ -1,4 +1,4 @@
-//! XML fragments for documents that do not come from Visio, taken from a Visio 2016+ blank drawing
+//! XML fragments for documents that do not come from a VSDX file, taken from a blank VSDX drawing
 //! (lDiagrams `io/vsdx/VsdxTemplates`).
 
 /// The "No Style" style sheet (`<StyleSheet ID='0'>`).

@@ -1,5 +1,5 @@
 //! `.vssx` stencils (lDiagrams had no stencil writer): one master per entry, its shapes in master
-//! page coordinates, laid out like a stencil Visio saves (masters part, master parts, one empty
+//! page coordinates, laid out like a stencil a VSDX editor saves (masters part, master parts, one empty
 //! drawing page and a drawing window).
 
 use super::package::{default_page_sheet, rels_xml, windows_xml, write_sheet};
@@ -86,8 +86,8 @@ fn masters_xml(masters: &[(&str, &Page)], names: &[String], rels: &mut Vec<Rel>)
     w.into_bytes()
 }
 
-/// `masters` (name, shapes in master page coordinates) as a `.vssx` stencil Visio opens. The
-/// masters have no icons (Visio draws them from the shapes); features a Visio master cannot
+/// `masters` (name, shapes in master page coordinates) as a `.vssx` stencil VSDX editors open. The
+/// masters have no icons (VSDX editors draw them from the shapes); features a VSDX master cannot
 /// hold are dropped as in [`super::write`].
 pub fn write_stencil(masters: &[(&str, &Page)]) -> Result<Vec<u8>> {
     // The document the shapes are written from: the master pages (fonts for the font table).

@@ -1,6 +1,6 @@
 //! Pictures (lDiagrams `core/Picture`): a shape whose encoded image travels in the pass-through
 //! data `ld.picture` (format in `ld.pictureFormat`), written as `Type="Foreign"` with
-//! `<ForeignData>` pointing at a `/visio/media/imageN.*` part related from the page.
+//! `<ForeignData>` pointing at a `media/imageN.*` part related from the page.
 
 use super::Rel;
 use super::Writer;
@@ -14,7 +14,7 @@ pub(super) const FORMAT_KEY: &str = "ld.pictureFormat";
 
 const REL_IMAGE: &str = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image";
 
-/// A picture as Visio foreign data.
+/// A picture as VSDX foreign data.
 #[derive(Clone, Debug)]
 pub(super) struct Foreign {
     pub bytes: Vec<u8>,
@@ -65,7 +65,7 @@ fn foreign(bytes: Vec<u8>, format: &str) -> Option<Foreign> {
 
 impl Writer<'_> {
     /// The picture of `s` as foreign data; `None` when `s` is no picture or its format cannot be
-    /// stored in Visio (reported).
+    /// stored in VSDX (reported).
     pub(super) fn picture(&mut self, s: &Shape) -> Option<Foreign> {
         if !s.pass_through.contains_key(DATA_KEY) {
             return None;

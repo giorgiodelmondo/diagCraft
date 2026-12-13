@@ -41,12 +41,12 @@ pub struct Page {
     pub tile: Size,
     /// Top-left corner; non-zero when Auto Size grew the page left or up.
     pub origin: Point,
-    /// Auto Size (Visio `DrawingResizeType` = 1): the page is the smallest grid of whole base tiles
+    /// Auto Size (VSDX `DrawingResizeType` = 1): the page is the smallest grid of whole base tiles
     /// anchored at (0, 0) that holds the base tile and every shape. A pure function of the content.
     pub auto_size: bool,
     /// Shapes, back to front.
     pub shapes: Vec<Shape>,
-    /// Opaque data kept from imported files (the raw Visio PageSheet).
+    /// Opaque data kept from imported files (the raw VSDX PageSheet).
     pub pass_through: PassThrough,
 }
 

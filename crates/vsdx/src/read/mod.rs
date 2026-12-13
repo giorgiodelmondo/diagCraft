@@ -1,4 +1,4 @@
-//! Reading Visio packages: `.vsdx`/`.vsdm` drawings, `.vssx`/`.vssm` stencils and `.vstx`/`.vstm`
+//! Reading VSDX packages: `.vsdx`/`.vsdm` drawings, `.vssx`/`.vssm` stencils and `.vstx`/`.vstm`
 //! templates. Ported from lDiagrams `io/vsdx/VsdxReader.cpp`.
 //!
 //! - Pages (background pages as ordinary pages), Auto Size, the PageSheet kept as pass-through.
@@ -12,7 +12,7 @@
 //! - Everything the model does not represent travels as pass-through (`vsdx.*` keys, the same as
 //!   lDiagrams) so that the writer can put it back.
 //!
-//! Formulas are kept in Visio syntax and evaluated once after import (`diagcraft-formula`).
+//! Formulas are kept in ShapeSheet syntax and evaluated once after import (`diagcraft-formula`).
 //! Every part, count and nesting level is bounded: files are untrusted.
 
 mod geometry;
@@ -57,7 +57,7 @@ pub struct StencilMaster {
     pub page: Page,
 }
 
-/// Reads a Visio drawing, stencil or template from its bytes. The document holds the pages
+/// Reads a VSDX drawing, stencil or template from its bytes. The document holds the pages
 /// (stencils and templates have none of their own: the document then has one empty page).
 pub fn read(bytes: &[u8]) -> Result<Imported> {
     let mut r = Reader::open(bytes)?;
@@ -70,7 +70,7 @@ pub fn read(bytes: &[u8]) -> Result<Imported> {
     Ok(Imported { document: doc, warnings: r.warnings.into_inner() })
 }
 
-/// Reads the Visio file at `path`.
+/// Reads the VSDX file at `path`.
 pub fn read_file(path: &Path) -> Result<Imported> {
     read(&std::fs::read(path)?)
 }
@@ -119,7 +119,7 @@ impl MasterDef {
         self.by_id = out;
     }
 
-    /// The master shape with Visio id `id`.
+    /// The master shape with VSDX id `id`.
     fn shape(&self, id: i32) -> Option<&RawShape> {
         let path = self.by_id.get(&id)?;
         let (first, rest) = path.split_first()?;

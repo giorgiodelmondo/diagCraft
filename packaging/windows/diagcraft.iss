@@ -105,7 +105,7 @@ Root: HKA; Subkey: "Software\Classes\.diagcraft"; ValueType: string; ValueName: 
 Root: HKA; Subkey: "Software\Classes\.diagcraft"; ValueType: string; ValueName: "Content Type"; ValueData: "application/x-diagcraft"; Flags: uninsdeletevalue; Tasks: assocdrawing
 Root: HKA; Subkey: "Software\Classes\.diagcraft\OpenWithProgids"; ValueType: string; ValueName: "{#ProgId}"; ValueData: ""; Flags: uninsdeletevalue; Tasks: assocdrawing
 
-; Visio and lDiagrams files: only an "Open with" entry, never the default.
+; .vsdx and .ldgt files: only an "Open with" entry, never the default.
 Root: HKA; Subkey: "Software\Classes\{#VisioProgId}"; ValueType: string; ValueName: ""; ValueData: "{cm:VisioType}"; Flags: uninsdeletekey; Tasks: assocvisio
 Root: HKA; Subkey: "Software\Classes\{#VisioProgId}\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\{#AppExe},0"; Tasks: assocvisio
 Root: HKA; Subkey: "Software\Classes\{#VisioProgId}\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExe}"" ""%1"""; Tasks: assocvisio

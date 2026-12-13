@@ -1,7 +1,7 @@
 //! `diagcraft-cli script <file.rhai> [--open <drawing>] [--save <path>] [--trusted]
 //! [--timeout <ms>] [--] [args...]`: runs a script headless (lDiagrams `ldiagrams --script`).
 //!
-//! The script works on the drawing `--open` names (`.diagcraft`, `.ldgt`, Visio), else on a new
+//! The script works on the drawing `--open` names (`.diagcraft`, `.ldgt`, VSDX), else on a new
 //! one-page drawing; `ARGS` holds the arguments after the file. `print` goes to stdout, the
 //! script's value too; errors go to stderr and end with exit code 1. `--save` writes the result by
 //! extension (`.diagcraft`, `.vsdx`, `.svg`, `.png`, `.pdf`). Modules are imported from the

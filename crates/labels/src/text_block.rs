@@ -2,11 +2,11 @@
 //! Reset Text Position (C++ `textBlockKind`, `shapeTextBlock`, `textBlockMoveCells`,
 //! `textBlockResetCells`, `hasManualTextPosition`).
 //!
-//! Shape text uses the Visio text block cells `TxtPinX` / `TxtPinY` / `TxtWidth` / `TxtHeight`
-//! (raw Visio values: inches, shape-local, y up from the bottom-left corner, as imported from and
+//! Shape text uses the ShapeSheet text block cells `TxtPinX` / `TxtPinY` / `TxtWidth` / `TxtHeight`
+//! (raw VSDX values: inches, shape-local, y up from the bottom-left corner, as imported from and
 //! written to `.vsdx`). Without them the text is centred in the shape box. A text block moved by
 //! hand stores the formulas `Width*k` / `Height*k`, so the text keeps its relative position when
-//! the shape is resized (and the formula engine evaluates them like Visio does). Symbol labels use
+//! the shape is resized (and the formula engine evaluates them like VSDX editors do). Symbol labels use
 //! [`cells::TEXT_X`] / [`cells::TEXT_Y`] (+ [`cells::LABEL_PINNED`]); connector labels
 //! [`cells::TEXT_OFFSET_X`] / [`cells::TEXT_OFFSET_Y`] relative to the anchor on the routed path.
 
@@ -24,7 +24,7 @@ const MM_PER_INCH: f64 = 25.4;
 pub enum TextBlockKind {
     /// No text, or a group / waveform.
     None,
-    /// Text inside a 2-D shape (Visio text block cells).
+    /// Text inside a 2-D shape (ShapeSheet text block cells).
     ShapeText,
     /// Library symbol label ([`cells::TEXT_X`] etc.).
     SymbolLabel,
@@ -63,7 +63,7 @@ impl TextBlock {
     }
 }
 
-/// Value of a raw Visio length cell of `s` in mm, `fallback_mm` when absent. Formulas `Width*k`,
+/// Value of a raw VSDX length cell of `s` in mm, `fallback_mm` when absent. Formulas `Width*k`,
 /// `Height*k`, `TxtWidth*k`, `TxtHeight*k` (and the bare names) are evaluated against the current
 /// geometry so the result does not depend on a formula engine; anything else uses the stored
 /// value (inches).
@@ -114,7 +114,7 @@ fn text_frame(s: &Shape) -> Affine {
         * Affine::translate(Vec2::new(-size.width / 2.0, -size.height / 2.0))
 }
 
-/// The Visio text box in mm.
+/// The VSDX text box in mm.
 struct LocalTextBox {
     w: f64,
     h: f64,
@@ -220,8 +220,8 @@ fn imported_cells(s: &Shape) -> Vec<String> {
 
 /// Cells to change so the text goes back to its automatic position (`None` = remove the cell).
 /// Connectors: the offset cells are removed. Symbol labels: [`cells::LABEL_PINNED`] is cleared
-/// (the caller re-runs label placement). Shape text: imported Visio cells go back to the centred
-/// default formulas (Visio would otherwise fall back to the master's value); our own are removed.
+/// (the caller re-runs label placement). Shape text: imported ShapeSheet cells go back to the centred
+/// default formulas (a VSDX editor would otherwise fall back to the master's value); our own are removed.
 pub fn text_block_reset_cells(s: &Shape) -> Vec<(&'static str, Option<Cell>)> {
     if s.is_connector() {
         return [cells::TEXT_OFFSET_X, cells::TEXT_OFFSET_Y]

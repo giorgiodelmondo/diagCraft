@@ -1,4 +1,4 @@
-//! Writing Visio packages (the port of lDiagrams `io/vsdx/VsdxWriter`, plus the `.vssx` stencil
+//! Writing VSDX packages (the port of lDiagrams `io/vsdx/VsdxWriter`, plus the `.vssx` stencil
 //! writer lDiagrams lacked).
 //!
 //! Conversion: mm -> inches, y down -> y up (page and shape-local), the model's pin is the box
@@ -10,7 +10,7 @@
 //! - document: `vsdx.documentXml` (bytes), `vsdx.parts` (part name -> bytes), `vsdx.contentTypes`
 //!   (part name -> content type), `vsdx.docRels` / `vsdx.packageRels` (lists of `{type, target}`);
 //! - page: `vsdx.pageSheet` (the `<PageSheet>` XML);
-//! - shape: `vsdx.cells` (comma-separated Visio cell names held as model cells), `vsdx.sections`
+//! - shape: `vsdx.cells` (comma-separated ShapeSheet cell names held as model cells), `vsdx.sections`
 //!   (`<Sections>` XML of the sections the model does not represent), `vsdx.styles`
 //!   (`line,fill,text` style ids), `vsdx.text` / `vsdx.textXml` (the plain text and the `<Text>`
 //!   markup it came from), `ld.picture` (bytes) / `ld.pictureFormat`.
@@ -92,7 +92,7 @@ struct Part {
 struct Writer<'d> {
     doc: &'d Document,
     warnings: Vec<String>,
-    /// The document came from Visio (its document part is kept): style ids and page sheets are
+    /// The document came from a VSDX file (its document part is kept): style ids and page sheets are
     /// written back.
     preserved: bool,
     parts: Vec<Part>,

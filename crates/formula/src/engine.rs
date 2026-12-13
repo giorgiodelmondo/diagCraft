@@ -9,23 +9,23 @@
 //! # Which cells are formulas
 //! - shape cells whose [`Cell::formula`] is a real formula (not empty / `Inh` / `No Formula`);
 //! - [`GeometryRow::formulas`](diagcraft_model::GeometryRow) (`Geometry<s>.<X|Y|A|B|C|D><r>`,
-//!   1-based like Visio);
+//!   1-based like VSDX editors);
 //! - [`ConnectionPoint::formulas`](diagcraft_model::ConnectionPoint)
 //!   (`Connections.<X|Y|DirX|DirY><i>`).
 //!
 //! Transform cells (PinX, PinY, Angle, LocPin*, Begin*, End*) keep their formula text for export
-//! but are never driven by it: they are owned by the editor (groups are flattened, so Visio's
+//! but are never driven by it: they are owned by the editor (groups are flattened, so the format's
 //! parent-relative transform formulas do not apply). See [`Engine::is_passive_cell`].
 //!
 //! # Unit boundary
-//! Formulas are Visio formulas and see Visio semantics: PinY is y-up from the page bottom, Angle
+//! Formulas are ShapeSheet formulas and see ShapeSheet semantics: PinY is y-up from the page bottom, Angle
 //! is counter-clockwise, geometry is local y-up. Model cells (Width, Height, LineWeight in mm,
 //! CharSize in pt, colours `#rrggbb`) are converted on read and write; pass-through cells hold raw
-//! Visio values (inches, radians) and stay in those units.
+//! VSDX values (inches, radians) and stay in those units.
 //!
 //! # Errors
 //! Unknown functions/cells, type errors and cycles keep the cell's last value and record a
-//! [`Diagnostic`] (cycles also set the error flag). Visio-internal functions and THEMEVAL() with a
+//! [`Diagnostic`] (cycles also set the error flag). Application-internal functions and THEMEVAL() with a
 //! stored value keep the stored value silently.
 
 use crate::evaluator::{EvalContext, evaluate, evaluate_formula};
@@ -59,7 +59,7 @@ const MODEL_LENGTH_CELLS: [&str; 3] = [names::WIDTH, names::HEIGHT, names::LINE_
 const MODEL_COLOR_CELLS: [&str; 3] = [names::FILL_FOREGND, names::LINE_COLOR, names::CHAR_COLOR];
 const MODEL_SCALAR_CELLS: [&str; 6] =
     [names::FILL_PATTERN, names::LINE_PATTERN, names::BEGIN_ARROW, names::END_ARROW, names::FLIP_X, names::FLIP_Y];
-/// Raw Visio pass-through cells holding lengths (inches).
+/// Raw VSDX pass-through cells holding lengths (inches).
 const RAW_LENGTH_CELLS: [&str; 18] = [
     "TxtPinX",
     "TxtPinY",
@@ -80,9 +80,9 @@ const RAW_LENGTH_CELLS: [&str; 18] = [
     "GlowSize",
     "SoftEdgesSize",
 ];
-/// Raw Visio pass-through cells holding angles (radians).
+/// Raw VSDX pass-through cells holding angles (radians).
 const RAW_ANGLE_CELLS: [&str; 4] = ["TxtAngle", "ShapeShdwObliqueAngle", "FillGradientAngle", "LineGradientAngle"];
-/// Cells whose formulas are kept but never evaluated (plus every `Visio.*` cell).
+/// Cells whose formulas are kept but never evaluated (plus every imported-id cell).
 const PASSIVE_CELLS: [&str; 11] = [
     names::PIN_X,
     names::PIN_Y,
@@ -119,7 +119,7 @@ fn color_from_value(v: &Value) -> Option<String> {
     v.try_number().and_then(palette_color).map(color_name)
 }
 
-/// A result stored in a pass-through cell: raw Visio units.
+/// A result stored in a pass-through cell: raw VSDX units.
 fn raw_from_value(v: &Value) -> CellValue {
     if v.is_string() {
         return CellValue::Text(v.str.clone());
@@ -349,7 +349,7 @@ impl PageGraph {
     }
 }
 
-// --- Visio view of the model -------------------------------------------------------------------
+// --- VSDX view of the model -------------------------------------------------------------------
 
 fn page_cell(page: &Page, name: &str) -> Value {
     match name {
@@ -361,7 +361,7 @@ fn page_cell(page: &Page, name: &str) -> Value {
     }
 }
 
-/// Transform cells in Visio coordinates (relative to the page's bottom-left corner, y up).
+/// Transform cells in VSDX coordinates (relative to the page's bottom-left corner, y up).
 fn read_transform(page: &Page, s: &Shape, c: &str) -> Option<Value> {
     let page_h = page.origin.y + page.size.height;
     let ox = page.origin.x;
@@ -426,7 +426,7 @@ fn read_connection(s: &Shape, c: &str, idx: usize, field: &str) -> Value {
     }
 }
 
-/// A pass-through cell: raw Visio units.
+/// A pass-through cell: raw VSDX units.
 fn read_raw(c: &str, v: &CellValue) -> Value {
     let num = match v {
         CellValue::Text(t) => return value_from_raw(t, raw_dim(c)),
@@ -441,7 +441,7 @@ fn read_raw(c: &str, v: &CellValue) -> Value {
     }
 }
 
-/// Reads a cell with Visio semantics. Ported from `Engine::Impl::readCell`.
+/// Reads a cell with ShapeSheet semantics. Ported from `Engine::Impl::readCell`.
 fn read_cell(page: &Page, s: &Shape, c: &str) -> Value {
     if let Some(v) = read_transform(page, s, c) {
         return v;
@@ -564,7 +564,7 @@ fn write_cell(s: &mut Shape, c: &str, v: &Value, formula: &str) -> bool {
     if let Some((idx, field)) = parse_connection_cell(s, c) {
         return write_connection(s, idx, &field, v);
     }
-    // pass-through cell: raw Visio units
+    // pass-through cell: raw VSDX units
     set_model(s, c, raw_from_value(v), formula);
     true
 }
@@ -623,7 +623,7 @@ impl EvalContext for NodeContext<'_> {
     }
 
     fn theme_value(&mut self, ty: &str, fallback: Option<&Value>) -> Value {
-        // A stored value is authoritative (Visio computed it with the full theme engine).
+        // A stored value is authoritative (the authoring application computed it with the full theme engine).
         if let Some(me) = self.self_shape
             && !self.cell.is_empty()
             && let Some(v) = me.value(self.cell)
@@ -789,7 +789,7 @@ impl Engine {
         v
     }
 
-    /// Reads a cell with Visio semantics (`Width`, `PinY`, `Geometry1.X2`, `User.Gain.Value`, ...).
+    /// Reads a cell with ShapeSheet semantics (`Width`, `PinY`, `Geometry1.X2`, `User.Gain.Value`, ...).
     pub fn cell_value(&self, page: &Page, shape: &Shape, visio_cell: &str) -> Value {
         read_cell(page, shape, &Self::canonical_cell(visio_cell))
     }
@@ -828,7 +828,7 @@ impl Engine {
         self.theme = theme;
     }
 
-    /// Canonical model name of a Visio cell reference: `Char.Size` -> `CharSize`, `User.X.Value`
+    /// Canonical model name of a ShapeSheet cell reference: `Char.Size` -> `CharSize`, `User.X.Value`
     /// -> `User.X`, `Controls.Row_1.Y` -> `Control.Row_1.Y`, `Controls.X1` -> `Control.0.X`,
     /// `Scratch.X1` -> `Scratch.0.X`.
     pub fn canonical_cell(c: &str) -> String {
@@ -871,7 +871,7 @@ impl Engine {
     }
 
     /// Cells whose formulas are kept but never evaluated: PinX, PinY, Angle, LocPinX, LocPinY,
-    /// BeginX, BeginY, EndX, EndY, RouteStyle, GroupId and every `Visio.*` cell.
+    /// BeginX, BeginY, EndX, EndY, RouteStyle, GroupId and every imported-id cell.
     pub fn is_passive_cell(c: &str) -> bool {
         PASSIVE_CELLS.contains(&c) || c.starts_with("Visio.")
     }

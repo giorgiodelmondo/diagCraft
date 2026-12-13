@@ -7,7 +7,7 @@
 //! - `import-kicad <file.kicad_sym> <out>`: converts a KiCad symbol library into a library folder
 //!   under `<out>` and validates it.
 //!
-//! `diagcraft-cli convert <in> <out>` reads a `.diagcraft`, `.ldgt` or Visio drawing and writes it
+//! `diagcraft-cli convert <in> <out>` reads a `.diagcraft`, `.ldgt` or VSDX drawing and writes it
 //! as `.diagcraft` or `.vsdx`; `diagcraft-cli export <in> <out.svg|png|pdf> [all]` exports the first
 //! page (or all pages).
 //!

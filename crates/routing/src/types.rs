@@ -79,7 +79,7 @@ pub fn segment_dir(a: Point, b: Point) -> Option<Dir> {
 /// Which connector gets the arc when two connectors cross.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum JumpPolicy {
-    /// Visio default: the connector later in Z order jumps, on its horizontal segments.
+    /// VSDX editors' default: the connector later in Z order jumps, on its horizontal segments.
     LaterOnHorizontal,
     /// Every crossing gets a jump on the horizontal segment (EE convention).
     #[default]

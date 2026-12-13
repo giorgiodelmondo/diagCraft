@@ -13,7 +13,7 @@ use std::collections::{HashMap, HashSet};
 pub(super) const NS_MAIN: &str = "http://schemas.microsoft.com/office/visio/2012/main";
 pub(super) const NS_REL: &str = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
 
-/// A Connection row generated on a glue target for perimeter glue: its relative position (Visio
+/// A Connection row generated on a glue target for perimeter glue: its relative position (VSDX
 /// local, y up).
 #[derive(Clone, Copy, Debug)]
 pub(super) struct GenRow {
@@ -45,7 +45,7 @@ pub(super) struct EndGlue {
 /// What the shapes of one page (or master) are written with.
 pub(super) struct PageCtx<'p> {
     pub page: &'p Page,
-    /// y of the page's top edge in Visio coordinates (y up).
+    /// y of the page's top edge in VSDX coordinates (y up).
     pub page_h_in: f64,
     /// x of the page's left edge in model coordinates (Auto Size grew it left).
     pub origin_x_in: f64,
@@ -57,10 +57,10 @@ pub(super) struct PageCtx<'p> {
     pub labels: HashMap<ShapeId, diagcraft_labels::ConnectorLabel>,
     /// The first free shape id (the sub-shapes generated for waveforms take ids from here).
     pub next_id: u32,
-    /// Inside a group: page-level Visio inches -> the group's local inches.
+    /// Inside a group: page-level VSDX inches -> the group's local inches.
     pub nested: bool,
     pub to_parent: Affine,
-    /// The group's rotation / flip (Visio y up): member angles and flips are relative to it.
+    /// The group's rotation / flip (VSDX y up): member angles and flips are relative to it.
     pub parent_linear: Affine,
 }
 
@@ -74,7 +74,7 @@ impl<'p> PageCtx<'p> {
     pub fn new(page: &'p Page) -> Self {
         PageCtx {
             page,
-            // Visio pages start at (0, 0): a page Auto Size grew left / up is rebased.
+            // VSDX pages start at (0, 0): a page Auto Size grew left / up is rebased.
             page_h_in: (page.origin.y + page.size.height) / MM_PER_INCH,
             origin_x_in: page.origin.x / MM_PER_INCH,
             ids: HashMap::new(),
@@ -89,12 +89,12 @@ impl<'p> PageCtx<'p> {
         }
     }
 
-    /// Page mm -> Visio inches of the current parent (page or group).
+    /// Page mm -> VSDX inches of the current parent (page or group).
     pub fn visio(&self, mm: Point) -> Point {
         self.to_parent * self.page_level(mm)
     }
 
-    /// Page mm -> page-level Visio inches.
+    /// Page mm -> page-level VSDX inches.
     pub fn page_level(&self, mm: Point) -> Point {
         Point::new(mm.x / MM_PER_INCH - self.origin_x_in, self.page_h_in - mm.y / MM_PER_INCH)
     }
@@ -104,13 +104,13 @@ impl<'p> PageCtx<'p> {
     }
 }
 
-/// The Visio id an imported shape had (`Visio.ID`).
+/// The VSDX id an imported shape had (its imported id cell).
 fn imported_id(s: &Shape) -> Option<u32> {
     let n = s.value("Visio.ID")?.to_number()?;
     (n >= 1.0 && n.fract() == 0.0 && n <= f64::from(u32::MAX)).then_some(n as u32)
 }
 
-/// Imported Visio ids are kept (formulas such as `Sheet.5!Width` depend on them); the other
+/// Imported VSDX ids are kept (formulas such as `Sheet.5!Width` depend on them); the other
 /// shapes get the first free ones.
 fn assign_ids(ctx: &mut PageCtx<'_>) {
     let mut used = HashSet::new();
@@ -218,7 +218,7 @@ impl Writer<'_> {
     }
 
     /// Group members, inside the group's `<Shapes>`, in Z order, in the group's local frame
-    /// (Visio: origin at the group's bottom-left, inches, y up), angles and flips relative to it.
+    /// (VSDX: origin at the group's bottom-left, inches, y up), angles and flips relative to it.
     /// Glue (Connects) stays page-level by sheet id.
     pub(super) fn write_group_members(&mut self, w: &mut Xml, ctx: &mut PageCtx<'_>, g: &Shape) {
         let page = ctx.page;
@@ -251,7 +251,7 @@ pub(super) fn flip(on: bool) -> f64 {
     if on { -1.0 } else { 1.0 }
 }
 
-/// The relative position on `target` (Visio local, y up) of perimeter parameter `t`.
+/// The relative position on `target` (VSDX local, y up) of perimeter parameter `t`.
 fn perimeter_row(target: &Shape, t: f64) -> GenRow {
     let page_pt = Outline::new(target.outline()).point_at(t);
     let m = target.local_to_page();

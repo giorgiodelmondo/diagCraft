@@ -21,7 +21,7 @@ pub trait EvalContext {
         fallback.cloned().unwrap_or_else(|| Value::error(ErrorCode::Cached, ""))
     }
 
-    /// Fixed "current time" for NOW()/TODAY(), as a Visio date serial (days since 1899-12-30).
+    /// Fixed "current time" for NOW()/TODAY(), as a ShapeSheet date serial (days since 1899-12-30).
     fn now(&self) -> f64 {
         46000.0
     }
@@ -306,7 +306,7 @@ pub fn is_known_function(name: &str) -> bool {
     is_table_function(name) || SPECIAL_FUNCTIONS.contains(&name)
 }
 
-/// Visio functions deliberately not evaluated (glue, text metrics, UI): they yield
+/// ShapeSheet functions deliberately not evaluated (glue, text metrics, UI): they yield
 /// [`ErrorCode::Cached`] so the stored value is kept without a diagnostic.
 const CACHED_FUNCTIONS: &[&str] = &[
     "PAR",
@@ -380,7 +380,7 @@ const CACHED_FUNCTIONS: &[&str] = &[
     "ISERRNA",
 ];
 
-/// Visio functions we deliberately do not evaluate: names starting with `_` and the list above.
+/// ShapeSheet functions we deliberately do not evaluate: names starting with `_` and the list above.
 pub fn is_cached_function(name: &str) -> bool {
     name.starts_with('_') || CACHED_FUNCTIONS.contains(&name)
 }
@@ -397,7 +397,7 @@ pub(crate) fn from_working(like: &Value, w: f64) -> Value {
     r
 }
 
-/// Basic Visio FORMAT(): `0`, `0.00`, `#,##0.0`, `0.00 u` (appends the unit), `@` (text).
+/// Basic ShapeSheet FORMAT(): `0`, `0.00`, `#,##0.0`, `0.00 u` (appends the unit), `@` (text).
 pub fn format_value(v: &Value, picture: &str) -> String {
     if v.is_error() {
         return v.to_string();

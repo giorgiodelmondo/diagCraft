@@ -168,7 +168,7 @@ pub(super) fn apply_text_format(s: &Shape, secs: &mut SectionSet) {
 }
 
 /// Splits `text` into User rows `<base>`, `<base>_2`, `<base>_3`... of at most 2000 characters
-/// (well below Visio's formula length limit); the reader joins them back.
+/// (well below the format's formula length limit); the reader joins them back.
 pub(super) fn write_chunked_user_rows(base: &str, text: &str, secs: &mut SectionSet) {
     const CHUNK: usize = 2000;
     let user = secs.section("User");

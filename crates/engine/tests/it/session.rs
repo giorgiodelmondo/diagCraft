@@ -228,7 +228,7 @@ fn formulas_follow_edits_previews_and_undo() {
     s.cancel_preview();
     assert!((user_x(&s) - 2.0).abs() < 1e-9);
 
-    // a second shape following the first one's width (Sheet.1 is the first one's Visio.ID)
+    // a second shape following the first one's width (Sheet.1 is the first one's imported id)
     s.edit_page("Id", 0, |p| p.shape_mut(a_id).unwrap().set_value("Visio.ID", 1));
     let mut b = Shape::create(ShapeKind::Rectangle, Point::new(100.0, 50.0), Size::new(5.0, 5.0));
     b.set_cell("User.W", Cell::with_formula(0.0, "Sheet.1!Width"));

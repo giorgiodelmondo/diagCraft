@@ -1,7 +1,7 @@
 //! Golden check against lDiagrams' writer: `tests/data/golden/write/*.vsdx` are what lDiagrams
 //! saved (`ldiagrams-cli --script noop.lua --in X --out X.vsdx`, the build of lDiagrams v0.1.1 in
 //! `build/pkg-win`; the older `build/agent-pkg` one predates the text format cells) for its example documents
-//! (`examples/*.ldgt`, read here with `diagcraft_io::ldgt`) and for the Visio fixtures (read here
+//! (`examples/*.ldgt`, read here with `diagcraft_io::ldgt`) and for the VSDX fixtures (read here
 //! with this crate's reader). DiagCraft must write the same parts, and in every page the same
 //! shapes (ids, names, types, styles), cells (values within 1e-6, formulas, units), sections,
 //! rows, text and connects.

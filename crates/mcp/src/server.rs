@@ -91,7 +91,7 @@ impl Tools for DiagTools {
     }
 }
 
-/// Reads the drawing at `path` (native, lDiagrams or Visio), which must lie inside a read root.
+/// Reads the drawing at `path` (native, lDiagrams or VSDX), which must lie inside a read root.
 pub fn open_drawing(path: &Path, roots: &Roots) -> Result<Document, String> {
     let path = roots.check(path, Access::Read).map_err(|e| e.to_string())?;
     if diagcraft_vsdx::is_visio_file(&path) {

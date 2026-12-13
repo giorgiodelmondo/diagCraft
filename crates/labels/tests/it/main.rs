@@ -216,7 +216,7 @@ fn shape_text_move_undo_and_reset() {
     assert!(near(c.x, 60.0, 1e-3) && near(c.y, 35.0, 1e-3));
     assert_eq!(s.cell(cells::TXT_PIN_X).unwrap().formula, "Width*0.75");
     assert_eq!(s.cell(cells::TXT_PIN_Y).unwrap().formula, "Height*1.25"); // y-up: 5 mm above the top
-    assert!(near(s.number(cells::TXT_PIN_X), 30.0 / 25.4, 1e-4)); // Visio value: inches
+    assert!(near(s.number(cells::TXT_PIN_X), 30.0 / 25.4, 1e-4)); // VSDX value: inches
     assert!(has_manual_text_position(&s));
     // relative position: follows a resize and a rotation
     s.set_size(Size::new(80.0, 20.0));
@@ -241,7 +241,7 @@ fn shape_text_move_undo_and_reset() {
     apply(&mut s, moved);
     assert!(near(shape_text_block(&s).unwrap().center.y, 35.0, 1e-3));
 
-    // Reset: imported cells go back to the centred Visio defaults
+    // Reset: imported cells go back to the centred VSDX defaults
     let mut imported = s.clone();
     imported.pass_through.insert("vsdx.cells".into(), "TxtPinX,TxtPinY".into());
     let reset = text_block_reset_cells(&imported);
@@ -252,7 +252,7 @@ fn shape_text_move_undo_and_reset() {
     assert!(own.len() == 2 && own[0].1.is_none() && own[1].1.is_none());
 }
 
-/// The formula engine evaluates the `Width*k` text pin like Visio (inches), and the text block
+/// The formula engine evaluates the `Width*k` text pin like VSDX editors (inches), and the text block
 /// follows the evaluated geometry.
 #[test]
 fn moved_shape_text_formulas_evaluate_in_the_engine() {

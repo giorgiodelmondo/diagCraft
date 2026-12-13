@@ -1,10 +1,10 @@
-//! Text formatting of shape text (Visio Character / Paragraph sections and Text Block cells): the
+//! Text formatting of shape text (ShapeSheet Character / Paragraph sections and Text Block cells): the
 //! format a shape's cells describe. Ported from lDiagrams core/TextFormat (the layout itself belongs
 //! to the renderer).
 //!
 //! Cells: `CharFont`, `CharSize` (pt), `CharStyle` (1 bold, 2 italic, 4 underline), `HorzAlign`
 //! (0 left, 1 centre, 2 right, 3 justify, 4 distributed), `LineSpacing` (multiple of single),
-//! `Bullet`, `VerticalAlign` (0 top, 1 middle, 2 bottom), margins in inches (Visio units, kept raw
+//! `Bullet`, `VerticalAlign` (0 top, 1 middle, 2 bottom), margins in inches (VSDX units, kept raw
 //! for the formula engine and the VSDX round trip).
 
 use crate::cell::names;

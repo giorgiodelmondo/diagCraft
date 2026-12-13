@@ -46,7 +46,7 @@ pub enum EndSpec {
 pub struct ConnectOptions {
     /// `orthogonal` (the default of new connectors), `straight`, `curved`, ...
     pub route: Option<String>,
-    /// Arrow head at the begin: 0 none, 1 the default head (other values: Visio arrow styles).
+    /// Arrow head at the begin: 0 none, 1 the default head (other values: VSDX arrow styles).
     pub begin_arrow: Option<i32>,
     /// Arrow head at the end.
     pub end_arrow: Option<i32>,

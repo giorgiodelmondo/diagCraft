@@ -4,7 +4,7 @@
 //! (origin at the top left of the box, y down); the box is the bounding box of the drawn path, so
 //! they write to VSDX as plain 2-D shapes (MoveTo / LineTo / ArcTo rows) and read back unchanged.
 //! Vertex editing works on any Path shape whose single visible section only contains MoveTo (first
-//! row), LineTo and ArcTo rows (see [`is_vertex_editable`]), imported Visio polylines included.
+//! row), LineTo and ArcTo rows (see [`is_vertex_editable`]), imported VSDX polylines included.
 //!
 //! All functions work in page millimetres; rotation, flips and a resized box are honoured: the edit
 //! is done in the shape's local frame and the box is refitted around the new path without moving

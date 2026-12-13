@@ -1,4 +1,4 @@
-//! Moving the segments of a right-angle connector (Visio's "move a connector segment"). Ported from
+//! Moving the segments of a right-angle connector ("move a connector segment" of VSDX editors). Ported from
 //! lDiagrams ui/CanvasConnectors.cpp.
 //!
 //! A selected right-angle connector shows a handle at the middle of each segment long enough to

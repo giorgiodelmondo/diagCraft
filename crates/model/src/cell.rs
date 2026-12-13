@@ -149,7 +149,7 @@ impl<'de> Deserialize<'de> for Cell {
     }
 }
 
-/// Cell names. Visio names where one exists; DiagCraft extensions in `User.ld*` rows.
+/// Cell names. VSDX names where one exists; DiagCraft extensions in `User.ld*` rows.
 /// Units: millimetres, y down, degrees.
 pub mod names {
     pub const PIN_X: &str = "PinX";
@@ -164,7 +164,7 @@ pub mod names {
     pub const LINE_WEIGHT: &str = "LineWeight";
     pub const CHAR_SIZE: &str = "CharSize";
     pub const CHAR_COLOR: &str = "CharColor";
-    /// Visio Char.Style bits: 1 bold, 2 italic, 4 underline.
+    /// ShapeSheet Char.Style bits: 1 bold, 2 italic, 4 underline.
     pub const CHAR_STYLE: &str = "CharStyle";
     pub const BEGIN_ARROW: &str = "BeginArrow";
     pub const END_ARROW: &str = "EndArrow";
@@ -180,6 +180,6 @@ pub mod names {
     pub const WAYPOINTS: &str = "User.ldWaypoints";
     /// Schematic role: `junction`, `label`, `power`, `noconnect`, `busentry`.
     pub const NET_ROLE: &str = "User.ldNetRole";
-    /// Visio Protection cell, honoured by resize handles.
+    /// ShapeSheet Protection cell, honoured by resize handles.
     pub const LOCK_ASPECT: &str = "LockAspect";
 }

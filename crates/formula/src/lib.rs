@@ -1,11 +1,11 @@
 //! The DiagCraft ShapeSheet formula engine.
 //!
-//! Ported from lDiagrams `src/formula`: values with units ([`value`]), the Visio universal-syntax
+//! Ported from lDiagrams `src/formula`: values with units ([`value`]), the ShapeSheet universal-syntax
 //! parser ([`parser`]), the evaluator and its function library ([`evaluator`]), the per-page
 //! dependency graph with incremental recalculation and cycle detection ([`engine`]) and DrawingML
 //! themes for THEMEVAL() ([`theme`]).
 //!
-//! Formulas see Visio semantics (inches, radians, y up); the engine converts at the boundary to the
+//! Formulas see ShapeSheet semantics (inches, radians, y up); the engine converts at the boundary to the
 //! model's units (mm, degrees, y down). Pure, no I/O, wasm-safe.
 
 pub mod color;

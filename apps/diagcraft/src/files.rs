@@ -54,7 +54,7 @@ pub enum Step {
     ExportTo(PathBuf, crate::export::Settings),
     /// Write the held print PDF here.
     SavePdf(PathBuf),
-    /// Open this Visio stencil as a library.
+    /// Open this VSDX stencil as a library.
     OpenStencil(PathBuf),
     /// Write the netlist or the BOM here.
     Netlist(PathBuf, crate::schematic::NetFormat),

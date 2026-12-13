@@ -1,4 +1,4 @@
-//! Connectivity survives the native, lDiagrams and Visio formats.
+//! Connectivity survives the native, lDiagrams and VSDX formats.
 
 use crate::{Fx, near, pin_set, pt};
 use diagcraft_model::kurbo::Point;

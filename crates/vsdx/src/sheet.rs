@@ -29,7 +29,7 @@ impl RawCell {
         RawCell { v: v.into(), f: f.into(), u: String::new() }
     }
 
-    /// Whether the value is the placeholder Visio writes for theme-driven cells.
+    /// Whether the value is the placeholder VSDX files hold for theme-driven cells.
     pub(crate) fn is_themed(&self) -> bool {
         self.v == "Themed"
     }
@@ -281,7 +281,7 @@ fn text_markup(el: &El, plain: &mut String, raw: &mut String, depth: usize) {
 }
 
 /// The plain text of a `<Text>` element (fields included, cp/pp/tp markers dropped, paragraph and
-/// line separators as `\n`, without Visio's final newline) and its inner XML.
+/// line separators as `\n`, without the format's final newline) and its inner XML.
 fn parse_text(el: &El) -> (String, String) {
     let (mut out, mut raw) = (String::new(), String::new());
     text_markup(el, &mut out, &mut raw, 0);

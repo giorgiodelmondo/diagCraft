@@ -1,4 +1,4 @@
-//! DiagCraft Visio interchange (the port of lDiagrams `src/io/vsdx`).
+//! DiagCraft VSDX interchange (the port of lDiagrams `src/io/vsdx`).
 //!
 //! - [`read`]: `.vsdx`/`.vsdm` drawings, `.vssx`/`.vssm` stencils and `.vstx`/`.vstm` templates
 //!   into a [`Document`] (pages, masters with inheritance, style sheets, themes, geometry, groups,
@@ -33,14 +33,14 @@ pub mod tags {
     pub const PINNED_END: &str = "ldPinEnd";
     /// On a glue target: the 1-based indices of the Connection rows generated for glue ("4;5").
     pub const GENERATED_ROWS: &str = "ldGenConnRows";
-    /// The DiagCraft shape kind of shapes Visio has no equivalent geometry for (Diamond, Text).
+    /// The DiagCraft shape kind of shapes the format has no equivalent geometry for (Diamond, Text).
     pub const KIND: &str = "ldKind";
 }
 
-/// Errors reading or writing Visio files.
+/// Errors reading or writing VSDX files.
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
-    /// The file is not a Visio package (or not one of the supported kinds).
+    /// The file is not a VSDX package (or not one of the supported kinds).
     #[error("{0}")]
     NotVisio(String),
     /// The package is damaged or holds something that cannot be read.
@@ -52,7 +52,7 @@ pub enum Error {
 
 pub type Result<T> = std::result::Result<T, Error>;
 
-/// A document read from a Visio file, with the features that could not be represented
+/// A document read from a VSDX file, with the features that could not be represented
 /// (de-duplicated, readable).
 #[derive(Debug, Default)]
 pub struct Imported {
@@ -60,7 +60,7 @@ pub struct Imported {
     pub warnings: Vec<String>,
 }
 
-/// Whether `path` has one of the Visio extensions handled here (case-insensitive).
+/// Whether `path` has one of the VSDX extensions handled here (case-insensitive).
 pub fn is_visio_file(path: &std::path::Path) -> bool {
     path.extension()
         .and_then(|e| e.to_str())

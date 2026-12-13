@@ -1,6 +1,6 @@
 //! Units and number parsing shared by the reader and the writer.
 //!
-//! Visio stores lengths in inches with y up and angles in radians counter-clockwise; the model
+//! VSDX stores lengths in inches with y up and angles in radians counter-clockwise; the model
 //! uses millimetres, y down and degrees clockwise on screen.
 
 /// Millimetres per inch.

@@ -278,7 +278,7 @@ fn auto_size_round_trip() {
     let b1 = &back.pages[0];
     assert!(b1.auto_size);
     assert_eq!(b1.tile_size(), Size::new(297.0, 210.0));
-    // Visio pages start at (0, 0): the grown page is rebased, shapes keep their place on the page
+    // VSDX pages start at (0, 0): the grown page is rebased, shapes keep their place on the page
     assert_eq!(b1.rect(), Rect::new(0.0, 0.0, 594.0, 420.0));
     let up = b1.shapes.iter().find(|s| s.kind == ShapeKind::Ellipse).unwrap();
     assert!(near(up.pin().x, 100.0, 1e-3));
