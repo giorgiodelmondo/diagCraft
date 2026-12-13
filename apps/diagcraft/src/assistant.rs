@@ -3,7 +3,8 @@
 //!
 //! - The API key comes from `ANTHROPIC_API_KEY` or the system keychain; the panel asks for one
 //!   and checks it before saving it.
-//! - Nothing is sent before the drawing allows the assistant (stored in the drawing).
+//! - Nothing is sent while DiagCraft doesn't let AI agents use it: one app-wide choice (Tools ›
+//!   Let AI Agents Use DiagCraft, or the launcher's switch), never per drawing.
 //! - A turn is one undo step. While it runs the canvas, the commands and scripts leave the
 //!   drawing alone; when it ends, the shapes it added or changed are selected and a banner offers
 //!   Keep or Undo.
@@ -19,7 +20,7 @@ use craft::ui::sections::Panel;
 use craft::ui::text::TextField;
 use diagcraft_assistant::{
     AssistantSession, Config, ErrorKind, Event, KeyringStore, MODELS, Onboarding, OnboardingEvent, OnboardingState,
-    TurnEnd, UreqTransport, assistant_allowed, assistant_toolset, drawing_context, set_document_consent,
+    TurnEnd, UreqTransport, assistant_toolset, drawing_context,
 };
 use diagcraft_engine::Editor;
 use diagcraft_library::Catalog;
@@ -234,15 +235,15 @@ impl AssistantPanel {
         self.banner = None;
     }
 
-    /// The Assistant panel.
-    pub fn panel(&mut self, ui: &mut Ui, editor: &mut Editor) {
+    /// The Assistant panel; `allowed` is the app-wide consent to AI, which the person can give
+    /// here when `can_allow`. Returns true when they asked to allow it.
+    pub fn panel(&mut self, ui: &mut Ui, editor: &mut Editor, allowed: bool, can_allow: bool) -> bool {
         if !self.woken {
             let ctx = ui.ctx().clone();
             self.session.set_waker(Arc::new(move || ctx.request_repaint()));
             self.woken = true;
         }
         let state = self.onboarding.state();
-        let allowed = assistant_allowed(editor.session.document(), false);
         let mut clicked = None;
         let mut sent = None;
         let entries = &self.entries;
@@ -319,8 +320,10 @@ impl AssistantPanel {
                 }
             }
             (OnboardingState::Chat, false) => {
-                Text::new("The assistant sends this drawing's content to Anthropic's API when you ask it something. Allow it for this drawing?").show(ui);
-                if Button::new("Allow for This Drawing").show(ui).clicked() {
+                Text::new("The assistant sends the drawing's content to Anthropic's API when you ask it something. It works while DiagCraft lets AI agents use it.").show(ui);
+                if !can_allow {
+                    Text::new("AI agents are turned on and off in the launcher's AI agents setting.").show(ui);
+                } else if Button::new("Let AI Agents Use DiagCraft").show(ui).clicked() {
                     clicked = Some(Clicked::Allow);
                 }
             }
@@ -339,7 +342,11 @@ impl AssistantPanel {
             }
         });
         self.model = model;
+        if clicked == Some(Clicked::Allow) {
+            return true;
+        }
         self.act(clicked.or(sent), editor);
+        false
     }
 
     fn act(&mut self, clicked: Option<Clicked>, editor: &mut Editor) {
@@ -353,9 +360,8 @@ impl AssistantPanel {
                 editor.undo();
                 self.note("Undone", Tone::Neutral);
             }
-            Some(Clicked::Allow) => {
-                editor.session.edit("Allow the Assistant", |doc| set_document_consent(doc, Some(true)));
-            }
+            // the app gives the app-wide consent (`panel` returns it)
+            Some(Clicked::Allow) => {}
             Some(Clicked::SaveKey) => {
                 let key = std::mem::take(&mut self.key_input);
                 if !self.onboarding.submit_key(key.trim()) {

@@ -5,8 +5,11 @@
 //! Ported from lDiagrams `src/ai/Mcp` and `Transport` (the stdio transport). File access is
 //! confined to the read / write roots, which are mandatory ([`Options::parse`] refuses to start
 //! without both): export writes only inside a write root, `--open` reads only inside a read root.
-//! The attach mode (driving the running app) comes later through the suite's control channel.
+//!
+//! `diagcraft-cli mcp` serves in attach mode ([`attach`]): each call goes to the open DiagCraft
+//! window when it lets agents in, otherwise to a headless editor as above.
 
+pub mod attach;
 mod options;
 mod server;
 

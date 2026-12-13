@@ -16,19 +16,19 @@ use std::sync::Arc;
 pub const INFO: Info =
     Info { name: "diagcraft", title: "DiagCraft", version: env!("CARGO_PKG_VERSION"), max_line: 64 << 20 };
 
-/// What every client is told at `initialize` (lDiagrams' text without RF), with the roots.
+/// What every client is told at `initialize` about the drawing and the tools (lDiagrams' text
+/// without RF), before what it says about files.
+pub(crate) const GUIDE: &str = "DiagCraft is a diagram editor for electrical and electronic engineering: block \
+     diagrams, schematics, flowcharts and timing diagrams (a Visio alternative). Units are millimetres, origin at the \
+     top-left of the page, y grows downwards; an A4 landscape page is 297 x 210 mm. Typical workflow: list_pages / \
+     describe_page to see the drawing, search_symbols then place_symbol for components, add_shape for plain blocks, \
+     labels and waveforms, connect to wire pins (by pin name or number) or shapes, screenshot_page to check the \
+     layout. Lay signal chains out left to right with about 15-25 mm between symbols. Each tools/call that changes \
+     the drawing is one undo step; undo reverts the last one.";
+
+/// What every client is told at `initialize`, with the roots.
 pub fn instructions(roots: &Roots) -> String {
-    format!(
-        "DiagCraft is a diagram editor for electrical and electronic engineering: block diagrams, schematics, \
-         flowcharts and timing diagrams (a Visio alternative). Units are millimetres, origin at the top-left of the \
-         page, y grows downwards; an A4 landscape page is 297 x 210 mm. Typical workflow: list_pages / \
-         describe_page to see the drawing, search_symbols then place_symbol for components, add_shape for plain \
-         blocks, labels and waveforms, connect to wire pins (by pin name or number) or shapes, screenshot_page to \
-         check the layout. Lay signal chains out left to right with about 15-25 mm between symbols. Each \
-         tools/call that changes the drawing is one undo step; undo reverts the last one. export writes only \
-         inside the write roots ({}).",
-        roots.describe()
-    )
+    format!("{GUIDE} export writes only inside the write roots ({}).", roots.describe())
 }
 
 /// DiagCraft's tools on one headless editor, served by craft's [`Server`].

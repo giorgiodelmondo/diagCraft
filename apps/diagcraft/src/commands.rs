@@ -137,6 +137,9 @@ pub enum DiagCommand {
     RunScript,
     #[command(label = "Reload Startup Scripts")]
     ReloadScripts,
+    /// The app-wide consent to AI agents (attach mode) and the Assistant.
+    #[command(icon = "sparkles", label = "Let AI Agents Use DiagCraft", kind = "toggle")]
+    AgentAccess,
     #[command(icon = "search", label = "Command Palette…", default = "Cmd+K")]
     Palette,
     #[command(icon = "list_numbered", label = "Annotate (Keep Existing)")]

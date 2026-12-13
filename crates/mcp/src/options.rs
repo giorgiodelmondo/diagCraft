@@ -26,6 +26,13 @@ impl Options {
     /// The options from the arguments after `mcp` (`--flag value` or `--flag=value`). Both kinds
     /// of root are required; an unknown argument is an error.
     pub fn parse(args: &[String]) -> Result<Options, String> {
+        let o = Options::parse_loose(args, USAGE)?;
+        o.require_roots(USAGE)?;
+        Ok(o)
+    }
+
+    /// [`Options::parse`] without requiring the roots; `usage` ends the errors.
+    pub(crate) fn parse_loose(args: &[String], usage: &str) -> Result<Options, String> {
         let mut o = Options::default();
         let mut it = args.iter();
         while let Some(arg) = it.next() {
@@ -34,12 +41,12 @@ impl Options {
                 _ => (arg.as_str(), None),
             };
             if ![OPEN_FLAG, READ_ROOT_FLAG, WRITE_ROOT_FLAG].contains(&flag) {
-                return Err(format!("unknown argument `{arg}`\nusage: {USAGE}"));
+                return Err(format!("unknown argument `{arg}`\nusage: {usage}"));
             }
             let value = inline
                 .or_else(|| it.next().cloned())
                 .filter(|v| !v.is_empty())
-                .ok_or_else(|| format!("{flag} needs a value\nusage: {USAGE}"))?;
+                .ok_or_else(|| format!("{flag} needs a value\nusage: {usage}"))?;
             match flag {
                 OPEN_FLAG if o.open.is_some() => return Err(format!("{OPEN_FLAG} given twice")),
                 OPEN_FLAG => o.open = Some(PathBuf::from(value)),
@@ -47,12 +54,22 @@ impl Options {
                 _ => o.write_roots.push(PathBuf::from(value)),
             }
         }
-        if o.read_roots.is_empty() || o.write_roots.is_empty() {
-            return Err(format!(
-                "the MCP server needs at least one {READ_ROOT_FLAG} and one {WRITE_ROOT_FLAG}: the folders its \
-                 tools may read from and write to\nusage: {USAGE}"
-            ));
-        }
         Ok(o)
+    }
+
+    /// Both kinds of root were given.
+    pub fn has_roots(&self) -> bool {
+        !self.read_roots.is_empty() && !self.write_roots.is_empty()
+    }
+
+    /// An error naming both root flags unless [`Options::has_roots`].
+    pub(crate) fn require_roots(&self, usage: &str) -> Result<(), String> {
+        if self.has_roots() {
+            return Ok(());
+        }
+        Err(format!(
+            "the MCP server needs at least one {READ_ROOT_FLAG} and one {WRITE_ROOT_FLAG}: the folders its \
+             tools may read from and write to\nusage: {usage}"
+        ))
     }
 }

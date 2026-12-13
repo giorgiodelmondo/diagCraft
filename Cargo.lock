@@ -928,6 +928,7 @@ dependencies = [
  "craft-behavior",
  "craft-browse",
  "craft-color-ui",
+ "craft-control",
  "craft-dialogs",
  "craft-draw",
  "craft-font-manager",
@@ -961,6 +962,16 @@ dependencies = [
  "craft-zip",
  "egui",
  "toml",
+]
+
+[[package]]
+name = "craft-ai-agents"
+version = "0.1.0"
+source = "git+https://github.com/storytold/craft-ai-integrations?rev=d94a3593adcff504eaaad9e5aee4c84fd2f07a72#d94a3593adcff504eaaad9e5aee4c84fd2f07a72"
+dependencies = [
+ "dirs",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]
@@ -1125,8 +1136,13 @@ name = "craft-control"
 version = "0.1.0"
 source = "git+https://github.com/storytold/craft-libs?rev=8817e4234047604ed3db2234e12f2150462241e0#8817e4234047604ed3db2234e12f2150462241e0"
 dependencies = [
+ "craft-ai-agents",
+ "craft-atomic",
  "craft-control-protocol",
+ "craft-flags",
  "craft-platform",
+ "dirs",
+ "log",
  "serde",
  "serde_json",
 ]
@@ -1221,6 +1237,16 @@ dependencies = [
  "kurbo",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "craft-flags"
+version = "0.1.0"
+source = "git+https://github.com/storytold/craft-libs?rev=8817e4234047604ed3db2234e12f2150462241e0#8817e4234047604ed3db2234e12f2150462241e0"
+dependencies = [
+ "craft-atomic",
+ "dirs",
+ "toml_edit",
 ]
 
 [[package]]
@@ -2239,6 +2265,7 @@ name = "diagcraft"
 version = "0.1.0"
 dependencies = [
  "craft",
+ "diagcraft-agents",
  "diagcraft-assistant",
  "diagcraft-engine",
  "diagcraft-export",
@@ -2255,6 +2282,20 @@ dependencies = [
  "egui",
  "log",
  "raw-window-handle",
+ "serde_json",
+]
+
+[[package]]
+name = "diagcraft-agents"
+version = "0.1.0"
+dependencies = [
+ "craft",
+ "diagcraft-engine",
+ "diagcraft-library",
+ "diagcraft-model",
+ "diagcraft-tools",
+ "log",
+ "serde",
  "serde_json",
 ]
 
@@ -2276,6 +2317,8 @@ dependencies = [
 name = "diagcraft-cli"
 version = "0.1.0"
 dependencies = [
+ "craft",
+ "diagcraft-agents",
  "diagcraft-engine",
  "diagcraft-export",
  "diagcraft-io",
@@ -2286,7 +2329,9 @@ dependencies = [
  "diagcraft-ops",
  "diagcraft-script",
  "diagcraft-symgen",
+ "diagcraft-tools",
  "diagcraft-vsdx",
+ "egui",
  "serde_json",
 ]
 
@@ -2375,6 +2420,7 @@ name = "diagcraft-mcp"
 version = "0.1.0"
 dependencies = [
  "craft",
+ "diagcraft-agents",
  "diagcraft-engine",
  "diagcraft-io",
  "diagcraft-library",

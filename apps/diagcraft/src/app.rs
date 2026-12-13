@@ -81,6 +81,8 @@ pub struct DiagCraft {
     /// The Assistant panel and its conversation.
     assistant: crate::assistant::AssistantPanel,
     show_assistant: bool,
+    /// AI agents in this window (attach mode) and the app-wide consent.
+    agents: crate::agents::Agents,
     /// The Inspector's page name field takes the focus in its next pass (a double click on a page tab).
     rename_page: bool,
     /// The Format Painter's source: its format goes to the next shapes selected.
@@ -140,6 +142,7 @@ impl DiagCraft {
             show_console: false,
             assistant: crate::assistant::AssistantPanel::new(load_catalog().0),
             show_assistant: false,
+            agents: crate::agents::Agents::new(),
             auto_connect: true,
             rename_page: false,
             painter: None,
@@ -457,6 +460,7 @@ impl DiagCraft {
         let (catalog, errors) = load_catalog();
         self.shapes.catalog = catalog;
         self.shapes.reloaded();
+        self.agents.libraries_changed();
         if !errors.is_empty() {
             self.files.tell_error("Reload Symbol Libraries", errors.join("\n"));
         }
@@ -532,6 +536,10 @@ impl DiagCraft {
             DiagCommand::ReloadLibraries => self.reload_libraries(),
             DiagCommand::ScriptConsole => self.show_console = !self.show_console,
             DiagCommand::AssistantPanel => self.show_assistant = !self.show_assistant,
+            DiagCommand::AgentAccess => {
+                let on = !self.agents.own_consent();
+                self.status = Some(self.agents.set_own_consent(on));
+            }
             DiagCommand::RunScript => self.files.ask_run_script(),
             DiagCommand::ReloadScripts => {
                 let failed = self.scripting.autoload(&mut self.editor);
@@ -633,6 +641,8 @@ impl DiagCraft {
         for (command, on) in toggles {
             s.set(command, CommandState::new().checked(on));
         }
+        let agents = CommandState::new().checked(self.agents.checked()).enabled(!self.agents.launcher_decides());
+        s.set(DiagCommand::AgentAccess, agents);
         s.set(EditCommands::Undo, CommandState::new().enabled(editor.session.can_undo()));
         s.set(EditCommands::Redo, CommandState::new().enabled(editor.session.can_redo()));
         for command in [EditCommands::Cut, EditCommands::Copy, EditCommands::Delete] {
@@ -760,7 +770,7 @@ fn signature(shapes: &[Shape]) -> String {
 }
 
 /// The built-in libraries and the user's, with the problems met loading them.
-fn load_catalog() -> (Catalog, Vec<String>) {
+pub(crate) fn load_catalog() -> (Catalog, Vec<String>) {
     let (catalog, errors) = Catalog::load_default();
     for error in &errors {
         log::warn!("symbol libraries: {error}");
@@ -809,6 +819,16 @@ impl ShellApp for DiagCraft {
         }
         if !self.assistant.busy() {
             self.pump_scripts();
+        }
+        let busy = if self.assistant.busy() {
+            Some("the Assistant is changing the drawing")
+        } else if self.editor.session.is_previewing() {
+            Some("an edit is under way in the window")
+        } else {
+            None
+        };
+        if let Some(status) = self.agents.frame(ctx, &mut self.editor, busy) {
+            self.status = Some(status);
         }
         if std::mem::take(&mut self.close_now) {
             WindowHost::of(ctx).act(ViewportId::ROOT, WindowAction::Close);
@@ -860,7 +880,12 @@ impl ShellApp for DiagCraft {
             .end(
                 Slot::new("assistant").visible(self.show_assistant).size(SlotSize::Content),
                 |_| None,
-                |ui, _, app: &mut DiagCraft| app.assistant.panel(ui, &mut app.editor),
+                |ui, _, app: &mut DiagCraft| {
+                    let (allowed, can_allow) = (app.agents.allowed(), !app.agents.launcher_decides());
+                    if app.assistant.panel(ui, &mut app.editor, allowed, can_allow) {
+                        app.status = Some(app.agents.set_own_consent(true));
+                    }
+                },
             )
             .end(
                 Slot::new("console").visible(self.show_console).size(SlotSize::Content),
@@ -901,6 +926,7 @@ impl ShellApp for DiagCraft {
         self.assistant.abort(&mut self.editor);
         if self.may_close || !self.modified() {
             self.recovery.forget();
+            self.agents.close();
             return CloseDecision::Close;
         }
         if !self.files.is_open() {
@@ -1047,6 +1073,11 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) {
                     MenuItem::command(DiagCommand::ScriptConsole).check(app.show_console).show(ui);
                     MenuItem::command(DiagCommand::RunScript).show(ui);
                     MenuItem::command(DiagCommand::ReloadScripts).show(ui);
+                    Divider::horizontal().show(ui);
+                    MenuItem::command(DiagCommand::AgentAccess)
+                        .check(app.agents.checked())
+                        .enabled(!app.agents.launcher_decides())
+                        .show(ui);
                 }),
                 MenuTitle::new("&Schematic", |ui| {
                     MenuItem::command(Tool::Wire).check(app.tool == Tool::Wire).show(ui);
@@ -1144,6 +1175,7 @@ fn status_bar(ui: &mut Ui, app: &DiagCraft) {
     let selection = if selected == 0 { "No selection".to_owned() } else { format!("{selected} selected") };
     let net = app.schematic.status(editor);
     let zoom = format!("{:.0}%", app.canvas.view.zoom / POINTS_PER_MM * 100.0);
+    let agents = app.agents.status();
     let _ = Bar::new("Status", BarKind::Status).show(ui, |ui, _| {
         Text::new(page.clone()).show(ui);
         Divider::vertical().show(ui);
@@ -1164,6 +1196,10 @@ fn status_bar(ui: &mut Ui, app: &DiagCraft) {
         } else if let Some(message) = &app.status {
             Divider::vertical().show(ui);
             Text::new(message.clone()).show(ui);
+        }
+        if let Some(agents) = &agents {
+            Divider::vertical().show(ui);
+            Text::new(agents.clone()).show(ui);
         }
     });
 }

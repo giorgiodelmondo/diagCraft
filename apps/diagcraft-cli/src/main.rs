@@ -11,8 +11,9 @@
 //! as `.diagcraft` or `.vsdx`; `diagcraft-cli export <in> <out.svg|png|pdf> [all]` exports the first
 //! page (or all pages).
 //!
-//! `diagcraft-cli mcp [--open <drawing>] --automation-read-root <dir>... --automation-write-root
-//! <dir>...` serves the AI tools over MCP on stdin / stdout (see `mcp`).
+//! `diagcraft-cli mcp [--open <drawing>] [--automation-read-root <dir>...] [--automation-write-root
+//! <dir>...] [--when-closed launch|headless|error] [--headless]` serves the AI tools over MCP on
+//! stdin / stdout, in the open DiagCraft window when it lets AI agents in (see `mcp`).
 
 mod mcp;
 mod script;
@@ -29,7 +30,8 @@ const USAGE: &str = "usage:
   diagcraft-cli ldlib import-kicad <file.kicad_sym> <out dir>
   diagcraft-cli convert <in> <out.diagcraft|out.vsdx>
   diagcraft-cli export <in> <out.svg|png|pdf> [all]
-  diagcraft-cli mcp [--open <drawing>] --automation-read-root <dir>... --automation-write-root <dir>...
+  diagcraft-cli mcp [--open <drawing>] [--automation-read-root <dir>...] [--automation-write-root <dir>...]
+                    [--when-closed launch|headless|error] [--headless]
   diagcraft-cli script <file.rhai> [--open <drawing>] [--save <path>] [--trusted] [--timeout <ms>] [args...]";
 
 /// The pin grid `validate` checks by default, mm (50 mil).

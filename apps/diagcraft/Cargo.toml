@@ -16,7 +16,10 @@ test = false
 workspace = true
 
 [dependencies]
-craft = { workspace = true, features = ["ui-app", "dialogs", "draw", "atomic", "print"] }
+# automation-agents: the control server agents connect to (attach mode); control-agents: the
+# agent folders.
+craft = { workspace = true, features = ["ui-app", "dialogs", "draw", "atomic", "print", "automation-agents", "control-agents"] }
+diagcraft-agents = { workspace = true }
 diagcraft-assistant = { workspace = true }
 diagcraft-engine = { workspace = true }
 diagcraft-export = { workspace = true }

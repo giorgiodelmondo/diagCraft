@@ -1,0 +1,34 @@
+[package]
+name = "diagcraft-agents"
+description = "DiagCraft attach mode: the agent settings and consent shared by the app and `diagcraft-cli mcp`, and the `diagcraft.tool` control method the open window serves"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autotests = false
+
+[lib]
+test = false
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+diagcraft-engine = { workspace = true }
+diagcraft-tools = { workspace = true }
+diagcraft-library = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+log = { workspace = true }
+# control-agents: the agent settings, the launcher's switch, the connection file, the CLI's live
+# routing and the folders tool; platform: the folder the app keeps its own files in; atomic: the
+# settings file written whole.
+craft = { workspace = true, features = ["control-agents", "platform", "atomic", "mcp"] }
+
+[dev-dependencies]
+diagcraft-model = { workspace = true }

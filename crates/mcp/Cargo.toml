@@ -1,6 +1,6 @@
 [package]
 name = "diagcraft-mcp"
-description = "DiagCraft MCP server: the AI tools over JSON-RPC 2.0 on stdio (craft-mcp-server), on a headless editor, with mandatory read / write roots"
+description = "DiagCraft MCP server: the AI tools over JSON-RPC 2.0 on stdio (craft-mcp-server), in the open app window when it lets agents in, otherwise on a headless editor with read / write roots"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -19,6 +19,7 @@ path = "tests/it/main.rs"
 workspace = true
 
 [dependencies]
+diagcraft-agents = { workspace = true }
 diagcraft-engine = { workspace = true }
 diagcraft-io = { workspace = true }
 diagcraft-library = { workspace = true }
@@ -27,5 +28,6 @@ diagcraft-tools = { workspace = true }
 diagcraft-vsdx = { workspace = true }
 serde_json = { workspace = true }
 log = { workspace = true }
-# mcp-server: JSON-RPC 2.0 over stdio and the MCP lifecycle; mcp: the read / write roots.
-craft = { workspace = true, features = ["mcp", "mcp-server"] }
+# mcp-server: JSON-RPC 2.0 over stdio and the MCP lifecycle; mcp: the read / write roots;
+# automation: the control client to the open window; control-agents: craft's live routing.
+craft = { workspace = true, features = ["mcp", "mcp-server", "automation", "control-agents"] }

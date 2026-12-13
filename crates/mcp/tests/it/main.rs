@@ -215,3 +215,55 @@ fn open_reads_only_inside_the_read_roots() {
     let reply: Value = serde_json::from_slice(out.split(|&b| b == b'\n').next().unwrap()).unwrap();
     assert_eq!(reply["result"]["structuredContent"]["pages"][0]["name"], "Saved");
 }
+
+#[test]
+fn attach_mode_takes_its_own_flags_and_needs_roots_only_headless() {
+    use craft::control::agents::WhenAppClosed;
+    use diagcraft_mcp::attach::AttachOptions;
+    let args = |a: &[&str]| a.iter().map(|s| (*s).to_owned()).collect::<Vec<_>>();
+    let none = AttachOptions::parse(&args(&[])).unwrap();
+    assert_eq!(none, AttachOptions::default(), "roots are not required while a window may take the calls");
+    let o = AttachOptions::parse(&args(&[
+        "--settings-dir=s",
+        "--when-closed",
+        "headless",
+        "--automation-read-root",
+        "r",
+        "--open=d.diagcraft",
+    ]))
+    .unwrap();
+    assert_eq!(o.settings_dir, Some(PathBuf::from("s")));
+    assert_eq!(o.when_closed, Some(WhenAppClosed::Headless));
+    assert_eq!(o.mcp.read_roots, [PathBuf::from("r")]);
+    assert_eq!(o.mcp.open, Some(PathBuf::from("d.diagcraft")));
+    assert!(!o.headless);
+    assert!(AttachOptions::parse(&args(&["--when-closed", "later"])).unwrap_err().contains("launch, headless, error"));
+    assert!(AttachOptions::parse(&args(&["--bogus"])).is_err());
+    assert!(AttachOptions::parse(&args(&["--settings-dir"])).is_err());
+    let headless = AttachOptions::parse(&args(&["--headless", "--automation-read-root", "r"]));
+    assert!(headless.unwrap_err().contains("--automation-write-root"), "--headless needs both roots");
+    let headless =
+        AttachOptions::parse(&args(&["--headless", "--automation-read-root", "r", "--automation-write-root", "w"]));
+    assert!(headless.unwrap().headless);
+}
+
+#[test]
+fn headless_attach_serves_the_roots_and_the_folders_tool() {
+    use diagcraft_mcp::attach::{AttachOptions, serve_attached};
+    let (read, write, _) = folders("attach");
+    let options = AttachOptions {
+        mcp: Options { open: None, read_roots: vec![read.clone()], write_roots: vec![write.clone()] },
+        headless: true,
+        ..AttachOptions::default()
+    };
+    let input = br#"{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"agent_folders","arguments":{}}}
+{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"add_shape","arguments":{"kind":"rectangle","x":5,"y":5}}}
+"#;
+    let mut out = Vec::new();
+    serve_attached(&options, catalog(), None, &input[..], &mut out).unwrap();
+    let replies: Vec<Value> =
+        out.split(|&b| b == b'\n').filter(|l| !l.is_empty()).map(|l| serde_json::from_slice(l).unwrap()).collect();
+    let folders = &replies[0]["result"]["structuredContent"];
+    assert!(folders["read_folder"].as_str().unwrap().ends_with("read"), "{folders}");
+    assert_eq!(replies[1]["result"]["isError"], false);
+}
