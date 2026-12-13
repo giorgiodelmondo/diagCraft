@@ -1,0 +1,33 @@
+[package]
+name = "diagcraft-library"
+description = "DiagCraft symbol libraries: symbols in the lDiagrams library JSON format, SVG path geometry, the stroke font, the catalog with search and parametric symbols, and placing instances on pages"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autotests = false
+
+[lib]
+test = false
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+craft = { workspace = true, features = ["settings"] }
+diagcraft-labels = { workspace = true }
+diagcraft-model = { workspace = true }
+diagcraft-symgen = { workspace = true }
+regex = "1"
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+diagcraft-engine = { workspace = true }
+diagcraft-io = { workspace = true }
+diagcraft-routing = { workspace = true }
