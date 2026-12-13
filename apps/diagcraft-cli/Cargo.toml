@@ -16,6 +16,10 @@ test = false
 workspace = true
 
 [dependencies]
+diagcraft-export = { workspace = true }
+diagcraft-io = { workspace = true }
+diagcraft-model = { workspace = true }
+diagcraft-vsdx = { workspace = true }
 diagcraft-kicad = { workspace = true }
 diagcraft-library = { workspace = true }
 diagcraft-symgen = { workspace = true }

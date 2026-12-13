@@ -278,12 +278,38 @@ fn params_of(fields: &DialogFields) -> Map<String, Value> {
 
 /// The drawing of a symbol (parametric ones with their default parameters), without its label.
 fn build_thumb(catalog: &Catalog, s: &Symbol, style: Style) -> Option<Thumb> {
+    if let Some(master) = &s.master {
+        return master_thumb(master);
+    }
     let resolved = if s.is_parametric() { catalog.resolve(s, &Map::new()).ok()? } else { s.clone() };
     let mut shape = instantiate(&resolved, style, diagcraft_model::kurbo::Point::ZERO, "");
     shape.text.clear();
     let paths = shape.draw_paths();
     let bounds = paths.stroke.bounding_box().union(shape.box_bounds());
     (bounds.width() > 0.0 && bounds.height() > 0.0).then_some(Thumb { strokes: paths.stroke, bounds })
+}
+
+/// A stencil master's thumbnail: its shapes' strokes, connectors as straight lines.
+fn master_thumb(shapes: &[diagcraft_model::Shape]) -> Option<Thumb> {
+    let mut strokes = BezPath::new();
+    let mut bounds: Option<diagcraft_model::kurbo::Rect> = None;
+    for shape in shapes {
+        let path = if shape.is_connector() {
+            let mut p = BezPath::new();
+            p.move_to(shape.ends[0].point);
+            p.line_to(shape.ends[1].point);
+            p
+        } else {
+            let mut shape = shape.clone();
+            shape.text.clear();
+            shape.draw_paths().stroke
+        };
+        let b = path.bounding_box();
+        bounds = Some(bounds.map_or(b, |u| u.union(b)));
+        strokes.extend(path);
+    }
+    let bounds = bounds?;
+    (bounds.width() > 0.0 || bounds.height() > 0.0).then_some(Thumb { strokes, bounds })
 }
 
 /// Paints `thumb` fitted into `rect`.

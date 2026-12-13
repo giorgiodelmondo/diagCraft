@@ -68,7 +68,7 @@ fn add<C: CommandSet>(out: &mut Vec<HelpEntry>, menu: impl Fn(C) -> Option<&'sta
 fn menu_of(command: DiagCommand) -> &'static str {
     use DiagCommand::*;
     match command {
-        New | Open | Save | SaveAs => "File",
+        New | Open | Save | SaveAs | Export => "File",
         Duplicate | FormatPainter => "Edit",
         Group
         | Ungroup
@@ -93,6 +93,6 @@ fn menu_of(command: DiagCommand) -> &'static str {
         | StraightConnector => "Arrange",
         InsertPage | DuplicatePage | DeletePage | MovePageLeft | MovePageRight | PreviousPage | NextPage => "Page",
         Grid | Rulers | SnapToGrid | Glue | AutoAnchors | AutoConnect | Inspector | ShapesPanel | Palette => "View",
-        SymbolStyleIec | SymbolStyleAnsi | ImportKicad | ReloadLibraries => "Tools",
+        SymbolStyleIec | SymbolStyleAnsi | ImportKicad | OpenStencil | ReloadLibraries => "Tools",
     }
 }

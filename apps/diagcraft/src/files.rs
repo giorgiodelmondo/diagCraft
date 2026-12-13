@@ -5,7 +5,6 @@
 //! later frame through [`Files::take_answers`].
 
 use craft::dialogs::{Answer, Dialogs, FileDialog, Message, MessageButtons, MessageLevel, MessageResult, Wake};
-use diagcraft_io::file::Kind;
 use raw_window_handle::{DisplayHandle, HandleError, HasDisplayHandle, HasWindowHandle, WindowHandle};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, OnceLock};
@@ -20,12 +19,14 @@ pub enum After {
 }
 
 /// What a dialog's answer continues.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Ask {
     Open,
     SaveAs(After),
     Unsaved(After),
     ImportKicad,
+    OpenStencil,
+    Export(crate::export::Settings),
     /// An error box: its answer means nothing.
     Notice,
 }
@@ -43,6 +44,10 @@ pub enum Step {
     Continue(After),
     /// Import this KiCad symbol library.
     ImportKicad(PathBuf),
+    /// Export to this file with these settings.
+    ExportTo(PathBuf, crate::export::Settings),
+    /// Open this Visio stencil as a library.
+    OpenStencil(PathBuf),
     /// A dialog could not be shown.
     Failed(String),
 }
@@ -93,7 +98,7 @@ impl Files {
 
     /// Whether Save writes to [`Files::path`] without asking.
     pub fn saves_in_place(&self) -> bool {
-        self.path.as_deref().and_then(Kind::of).is_some_and(Kind::writable)
+        self.path.as_deref().is_some_and(crate::docfile::writable)
     }
 
     /// Shows the first queued dialog (once per frame, before the UI).
@@ -109,9 +114,10 @@ impl Files {
     pub fn ask_open(&mut self) {
         let dialog = FileDialog::open()
             .title("Open Drawing")
-            .filter("Drawings", &[diagcraft_io::diagcraft::EXTENSION, diagcraft_io::ldgt::EXTENSION])
+            .filter("Drawings", &crate::docfile::OPEN_EXTENSIONS)
             .filter("DiagCraft drawing", &[diagcraft_io::diagcraft::EXTENSION])
-            .filter("lDiagrams drawing", &[diagcraft_io::ldgt::EXTENSION]);
+            .filter("lDiagrams drawing", &[diagcraft_io::ldgt::EXTENSION])
+            .filter("Visio drawing", &crate::docfile::OPEN_EXTENSIONS[2..]);
         self.dialogs.ask(self.in_folder(dialog), Ask::Open);
     }
 
@@ -121,6 +127,7 @@ impl Files {
         let dialog = FileDialog::save()
             .title("Save Drawing As")
             .filter("DiagCraft drawing", &[diagcraft_io::diagcraft::EXTENSION])
+            .filter("Visio drawing", &[crate::docfile::VSDX])
             .file_name(format!("{stem}.{}", diagcraft_io::diagcraft::EXTENSION));
         self.dialogs.ask(self.in_folder(dialog), Ask::SaveAs(then));
     }
@@ -129,6 +136,23 @@ impl Files {
         let dialog =
             FileDialog::open().title("Import KiCad Symbol Library").filter("KiCad symbol library", &["kicad_sym"]);
         self.dialogs.ask(dialog, Ask::ImportKicad);
+    }
+
+    pub fn ask_export(&mut self, settings: crate::export::Settings) {
+        let stem =
+            self.path.as_deref().and_then(Path::file_stem).map_or_else(|| "Untitled".into(), |s| s.to_string_lossy());
+        let dialog = FileDialog::save()
+            .title("Export")
+            .filter("PDF document", &["pdf"])
+            .filter("SVG image", &["svg"])
+            .filter("PNG image", &["png"])
+            .file_name(format!("{stem}.pdf"));
+        self.dialogs.ask(self.in_folder(dialog), Ask::Export(settings));
+    }
+
+    pub fn ask_open_stencil(&mut self) {
+        let dialog = FileDialog::open().title("Open Stencil").filter("Visio stencil", &["vssx", "vssm"]);
+        self.dialogs.ask(self.in_folder(dialog), Ask::OpenStencil);
     }
 
     pub fn ask_unsaved(&mut self, then: After) {
@@ -168,6 +192,11 @@ impl Files {
                 (_, Answer::Unavailable(why)) => Some(Step::Failed(why)),
                 (Ask::Open, Answer::Paths(paths)) => paths.into_iter().next().map(Step::Open),
                 (Ask::ImportKicad, Answer::Paths(paths)) => paths.into_iter().next().map(Step::ImportKicad),
+                (Ask::Export(settings), Answer::Saved { path, .. }) => Some(Step::ExportTo(path, settings)),
+                (Ask::Export(settings), Answer::Paths(paths)) => {
+                    paths.into_iter().next().map(|p| Step::ExportTo(p, settings))
+                }
+                (Ask::OpenStencil, Answer::Paths(paths)) => paths.into_iter().next().map(Step::OpenStencil),
                 (Ask::SaveAs(then), Answer::Saved { path, .. }) => Some(Step::SaveTo(with_extension(path), then)),
                 (Ask::SaveAs(then), Answer::Paths(paths)) => {
                     paths.into_iter().next().map(|p| Step::SaveTo(with_extension(p), then))

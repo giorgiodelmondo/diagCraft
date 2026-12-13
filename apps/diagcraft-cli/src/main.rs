@@ -6,8 +6,13 @@
 //!   the `grid`, in mm, default 1.27; 0 skips the grid check);
 //! - `import-kicad <file.kicad_sym> <out>`: converts a KiCad symbol library into a library folder
 //!   under `<out>` and validates it.
+//!
+//! `diagcraft-cli convert <in> <out>` reads a `.diagcraft`, `.ldgt` or Visio drawing and writes it
+//! as `.diagcraft` or `.vsdx`; `diagcraft-cli export <in> <out.svg|png|pdf> [all]` exports the first
+//! page (or all pages).
 
 use diagcraft_library::{Catalog, LibraryKind, validate_symbol};
+use diagcraft_model::Document;
 use std::io::Write as _;
 use std::path::Path;
 use std::process::ExitCode;
@@ -15,7 +20,9 @@ use std::process::ExitCode;
 const USAGE: &str = "usage:
   diagcraft-cli ldlib generate <src dir> <libs dir>
   diagcraft-cli ldlib validate <libs dir> [grid mm]
-  diagcraft-cli ldlib import-kicad <file.kicad_sym> <out dir>";
+  diagcraft-cli ldlib import-kicad <file.kicad_sym> <out dir>
+  diagcraft-cli convert <in> <out.diagcraft|out.vsdx>
+  diagcraft-cli export <in> <out.svg|png|pdf> [all]";
 
 /// The pin grid `validate` checks by default, mm (50 mil).
 const DEFAULT_GRID: f64 = 1.27;
@@ -41,7 +48,73 @@ fn main() -> ExitCode {
             _ => usage(),
         },
         ["ldlib", "import-kicad", file, out_dir] => import_kicad(Path::new(file), Path::new(out_dir)),
+        ["convert", input, output] => convert(Path::new(input), Path::new(output)),
+        ["export", input, output] => export(Path::new(input), Path::new(output), false),
+        ["export", input, output, "all"] => export(Path::new(input), Path::new(output), true),
         _ => usage(),
+    }
+}
+
+/// Reads a drawing by its extension, telling the import's warnings.
+fn read_drawing(path: &Path) -> Option<Document> {
+    let read = if diagcraft_vsdx::is_visio_file(path) {
+        diagcraft_vsdx::read::read_file(path).map(|i| (i.document, i.warnings)).map_err(|e| e.to_string())
+    } else {
+        diagcraft_io::file::open(path).map(|d| (d, Vec::new())).map_err(|e| e.to_string())
+    };
+    match read {
+        Ok((doc, warnings)) => {
+            for w in warnings.iter().take(MAX_LISTED) {
+                err(&format!("warning: {w}"));
+            }
+            Some(doc)
+        }
+        Err(error) => {
+            err(&format!("{}: {error}", path.display()));
+            None
+        }
+    }
+}
+
+fn convert(input: &Path, output: &Path) -> ExitCode {
+    let Some(doc) = read_drawing(input) else { return ExitCode::FAILURE };
+    let vsdx = output.extension().is_some_and(|e| e.eq_ignore_ascii_case("vsdx"));
+    let written = if vsdx {
+        diagcraft_vsdx::write::write_file(&doc, output).map_err(|e| e.to_string())
+    } else {
+        diagcraft_io::file::save(&doc, output).map(|()| Vec::new()).map_err(|e| e.to_string())
+    };
+    match written {
+        Ok(warnings) => {
+            for w in warnings.iter().take(MAX_LISTED) {
+                err(&format!("warning: {w}"));
+            }
+            let shapes: usize = doc.pages.iter().map(|p| p.shapes.len()).sum();
+            out(&format!("wrote {} ({} pages, {shapes} shapes)", output.display(), doc.pages.len()));
+            ExitCode::SUCCESS
+        }
+        Err(error) => {
+            err(&format!("{}: {error}", output.display()));
+            ExitCode::FAILURE
+        }
+    }
+}
+
+fn export(input: &Path, output: &Path, all: bool) -> ExitCode {
+    let Some(doc) = read_drawing(input) else { return ExitCode::FAILURE };
+    let pages: Vec<usize> = if all { (0..doc.pages.len()).collect() } else { vec![0] };
+    let options = diagcraft_export::ExportOptions::default();
+    match diagcraft_export::export_file(&doc, &pages, output, &options) {
+        Ok(files) => {
+            for f in files {
+                out(&format!("wrote {}", f.display()));
+            }
+            ExitCode::SUCCESS
+        }
+        Err(error) => {
+            err(&format!("{}: {error}", output.display()));
+            ExitCode::FAILURE
+        }
     }
 }
 

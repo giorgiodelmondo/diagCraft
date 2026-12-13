@@ -1,0 +1,64 @@
+//! Which reader and writer a drawing's file goes through: the native formats (`diagcraft-io`) or
+//! Visio packages (`diagcraft-vsdx`), the latter imported on open and written by Save As.
+
+use diagcraft_model::Document;
+use std::path::Path;
+
+/// The Visio extensions Save As writes.
+pub const VSDX: &str = "vsdx";
+
+/// The extensions Open accepts, the native ones first.
+pub const OPEN_EXTENSIONS: [&str; 8] =
+    [diagcraft_io::diagcraft::EXTENSION, diagcraft_io::ldgt::EXTENSION, "vsdx", "vsdm", "vssx", "vssm", "vstx", "vstm"];
+
+/// An opened drawing and what its import could not keep.
+pub struct Opened {
+    pub document: Document,
+    pub warnings: Vec<String>,
+}
+
+/// Whether `path` is a Visio package (by extension).
+pub fn is_visio(path: &Path) -> bool {
+    diagcraft_vsdx::is_visio_file(path)
+}
+
+/// Whether Save writes `path` in place: `.diagcraft` and `.vsdx` (the others are imports).
+pub fn writable(path: &Path) -> bool {
+    diagcraft_io::file::Kind::of(path).is_some_and(diagcraft_io::file::Kind::writable) || is_vsdx(path)
+}
+
+fn is_vsdx(path: &Path) -> bool {
+    path.extension().and_then(|e| e.to_str()).is_some_and(|e| e.eq_ignore_ascii_case(VSDX))
+}
+
+/// Reads the drawing at `path`.
+pub fn open(path: &Path) -> Result<Opened, String> {
+    if is_visio(path) {
+        let bytes = std::fs::read(path).map_err(|e| e.to_string())?;
+        let imported = diagcraft_vsdx::read::read(&bytes).map_err(|e| e.to_string())?;
+        return Ok(Opened { document: imported.document, warnings: imported.warnings });
+    }
+    let document = diagcraft_io::file::open(path).map_err(|e| e.to_string())?;
+    Ok(Opened { document, warnings: Vec::new() })
+}
+
+/// Saves `doc` at `path`, as `.vsdx` or `.diagcraft` by the extension, atomically; returns what
+/// the Visio writer could not keep.
+pub fn save(doc: &Document, path: &Path) -> Result<Vec<String>, String> {
+    if is_vsdx(path) {
+        let (bytes, warnings) = diagcraft_vsdx::write::write(doc).map_err(|e| e.to_string())?;
+        craft::atomic::atomic_write(path, &bytes).map_err(|e| e.to_string())?;
+        return Ok(warnings);
+    }
+    diagcraft_io::file::save(doc, path).map_err(|e| e.to_string())?;
+    Ok(Vec::new())
+}
+
+/// `warnings` as one status line: the count and the first.
+pub fn warnings_note(warnings: &[String]) -> String {
+    match warnings {
+        [] => String::new(),
+        [one] => format!(" (1 warning: {one})"),
+        [first, ..] => format!(" ({} warnings; first: {first})", warnings.len()),
+    }
+}

@@ -55,6 +55,7 @@ pub struct DiagCraft {
     snap: bool,
     show_inspector: bool,
     show_shapes: bool,
+    export: crate::export::Export,
     /// The symbol libraries and the Shapes panel.
     shapes: Shapes,
     /// The Inspector's page name field takes the focus in its next pass (a double click on a page tab).
@@ -92,6 +93,7 @@ impl DiagCraft {
             snap: true,
             show_inspector: true,
             show_shapes: true,
+            export: crate::export::Export::default(),
             shapes: Shapes::new(load_catalog().0),
             auto_connect: true,
             rename_page: false,
@@ -152,10 +154,11 @@ impl DiagCraft {
     }
 
     fn open(&mut self, path: PathBuf) {
-        match diagcraft_io::file::open(&path) {
-            Ok(document) => {
-                self.status = Some(format!("Opened {}", path.display()));
-                self.replace(document, Some(path));
+        match crate::docfile::open(&path) {
+            Ok(opened) => {
+                self.status =
+                    Some(format!("Opened {}{}", path.display(), crate::docfile::warnings_note(&opened.warnings)));
+                self.replace(opened.document, Some(path));
             }
             Err(error) => self.files.tell_error("Open", format!("{}: {error}", path.display())),
         }
@@ -170,11 +173,11 @@ impl DiagCraft {
     }
 
     fn save_to(&mut self, path: PathBuf, then: After) {
-        match diagcraft_io::file::save(self.editor.session.document(), &path) {
-            Ok(()) => {
+        match crate::docfile::save(self.editor.session.document(), &path) {
+            Ok(warnings) => {
                 self.editor.session.mark_saved();
                 self.recovery.forget();
-                self.status = Some(format!("Saved {}", path.display()));
+                self.status = Some(format!("Saved {}{}", path.display(), crate::docfile::warnings_note(&warnings)));
                 self.files.path = Some(path);
                 self.after(then);
             }
@@ -189,6 +192,8 @@ impl DiagCraft {
             Step::Save(then) => self.save(then),
             Step::Continue(then) => self.after(then),
             Step::ImportKicad(path) => self.import_kicad(&path),
+            Step::OpenStencil(path) => self.open_stencil(&path),
+            Step::ExportTo(path, settings) => self.export_to(&path, settings),
             Step::Failed(why) => self.status = Some(why),
         }
     }
@@ -215,6 +220,43 @@ impl DiagCraft {
                 self.status = Some(format!("Imported {} symbols from {name}{warned}", report.count));
             }
             Err(error) => self.files.tell_error("Import KiCad Symbol Library", error.to_string()),
+        }
+    }
+
+    fn export_to(&mut self, path: &std::path::Path, settings: crate::export::Settings) {
+        match crate::export::run(&self.editor, settings, path) {
+            Ok(files) => {
+                self.status = Some(match files.as_slice() {
+                    [one] => format!("Exported {}", one.display()),
+                    _ => format!("Exported {} files to {}", files.len(), path.parent().unwrap_or(path).display()),
+                });
+            }
+            Err(error) => self.files.tell_error("Export", format!("{}: {error}", path.display())),
+        }
+    }
+
+    /// Opens a Visio stencil as a library of the Shapes panel (until the libraries reload).
+    fn open_stencil(&mut self, path: &std::path::Path) {
+        match diagcraft_vsdx::read::read_stencil_file(path) {
+            Ok((masters, warnings)) => {
+                let masters: Vec<diagcraft_library::StencilMaster> = masters
+                    .into_iter()
+                    .map(|m| diagcraft_library::StencilMaster {
+                        name_u: m.name_u,
+                        name: m.name,
+                        prompt: m.prompt,
+                        shapes: m.page.shapes,
+                    })
+                    .collect();
+                let count = masters.len();
+                let name = path.file_stem().map_or_else(String::new, |n| n.to_string_lossy().into_owned());
+                self.shapes.catalog.add_stencil(&name, masters);
+                self.shapes.reloaded();
+                self.show_shapes = true;
+                self.status =
+                    Some(format!("Opened stencil {name}: {count} masters{}", crate::docfile::warnings_note(&warnings)));
+            }
+            Err(error) => self.files.tell_error("Open Stencil", format!("{}: {error}", path.display())),
         }
     }
 
@@ -289,6 +331,7 @@ impl DiagCraft {
             DiagCommand::Open => self.guard(After::Open),
             DiagCommand::Save => self.save(After::Nothing),
             DiagCommand::SaveAs => self.files.ask_save_as(After::Nothing),
+            DiagCommand::Export => self.export.asking = true,
             DiagCommand::Duplicate => {
                 editor.duplicate_selection();
             }
@@ -345,6 +388,7 @@ impl DiagCraft {
             DiagCommand::SymbolStyleIec => self.switch_symbol_style(Style::Iec),
             DiagCommand::SymbolStyleAnsi => self.switch_symbol_style(Style::Ansi),
             DiagCommand::ImportKicad => self.files.ask_import_kicad(),
+            DiagCommand::OpenStencil => self.files.ask_open_stencil(),
             DiagCommand::ReloadLibraries => self.reload_libraries(),
             DiagCommand::Palette => self.palette.open = true,
             DiagCommand::SnapToGrid => {
@@ -509,7 +553,13 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) {
         |ui, _| {
             let titles = vec![
                 MenuTitle::new("&File", |ui| {
-                    for command in [DiagCommand::New, DiagCommand::Open, DiagCommand::Save, DiagCommand::SaveAs] {
+                    for command in [
+                        DiagCommand::New,
+                        DiagCommand::Open,
+                        DiagCommand::Save,
+                        DiagCommand::SaveAs,
+                        DiagCommand::Export,
+                    ] {
                         MenuItem::command(command).show(ui);
                     }
                 }),
@@ -607,6 +657,7 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) {
                     MenuItem::command(DiagCommand::SymbolStyleIec).check(style == Style::Iec).show(ui);
                     MenuItem::command(DiagCommand::SymbolStyleAnsi).check(style == Style::Ansi).show(ui);
                     MenuItem::command(DiagCommand::ImportKicad).show(ui);
+                    MenuItem::command(DiagCommand::OpenStencil).show(ui);
                     MenuItem::command(DiagCommand::ReloadLibraries).show(ui);
                 }),
             ];
@@ -690,6 +741,10 @@ fn body(ui: &mut Ui, cx: &mut BodyCx<'_>, app: &mut DiagCraft) {
         app.recover(ui);
     }
     app.palette.show(ui);
+    let has_selection = !app.editor.selection().is_empty();
+    if let Some(settings) = app.export.show(ui, has_selection) {
+        app.files.ask_export(settings);
+    }
     let (can_undo, can_redo) = (app.editor.session.can_undo(), app.editor.session.can_redo());
     while let Some(step) = cx.take_step(can_undo, can_redo) {
         match step {

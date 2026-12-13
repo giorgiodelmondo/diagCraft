@@ -15,6 +15,8 @@ pub enum DiagCommand {
     Save,
     #[command(label = "Save As…", default = "Cmd+Shift+S")]
     SaveAs,
+    #[command(label = "Export…", default = "Cmd+E")]
+    Export,
     #[command(label = "Duplicate", default = "Cmd+D")]
     Duplicate,
     #[command(label = "Group", default = "Cmd+G")]
@@ -97,6 +99,8 @@ pub enum DiagCommand {
     SymbolStyleAnsi,
     #[command(label = "Import KiCad Symbol Library…")]
     ImportKicad,
+    #[command(label = "Open Stencil…")]
+    OpenStencil,
     #[command(label = "Reload Symbol Libraries")]
     ReloadLibraries,
     #[command(label = "Command Palette…", default = "Cmd+K")]

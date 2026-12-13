@@ -6,6 +6,8 @@ mod app;
 mod canvas;
 mod commands;
 mod connectors;
+mod docfile;
+mod export;
 mod files;
 mod inspector;
 mod palette;
@@ -26,8 +28,13 @@ const WINDOW_MIN: [f32; 2] = [800.0, 560.0];
 fn main() -> std::process::ExitCode {
     let spec = AppSpec::new(APP_ID, APP_NAME, Defaults::new(WINDOW, WINDOW_MIN));
     let document = match std::env::args_os().nth(1).map(std::path::PathBuf::from) {
-        Some(path) => match diagcraft_io::file::open(&path) {
-            Ok(document) => Some((document, path)),
+        Some(path) => match docfile::open(&path) {
+            Ok(opened) => {
+                for warning in &opened.warnings {
+                    log::warn!("{}: {warning}", path.display());
+                }
+                Some((opened.document, path))
+            }
             Err(error) => {
                 log::error!("{}: {error}", path.display());
                 None
