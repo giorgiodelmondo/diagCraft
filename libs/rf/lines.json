@@ -1,0 +1,728 @@
+{
+    "id": "lines",
+    "name": "Transmission Lines & Connectors",
+    "symbols": [
+        {
+            "data": {
+                "Gain": -0.5,
+                "NF": 0.5
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L10.16 5.08"
+                },
+                {
+                    "d": "M1.524 4.08 L8.636 4.08"
+                },
+                {
+                    "d": "M1.524 6.08 L8.636 6.08"
+                },
+                {
+                    "d": "M1.524 4.08 A0.5 1 0 0 0 1.524 6.08"
+                },
+                {
+                    "d": "M8.636 4.08 A0.5 1 0 0 1 8.636 6.08"
+                },
+                {
+                    "d": "M8.636 4.08 A0.5 1 0 0 0 8.636 6.08"
+                }
+            ],
+            "id": "coax",
+            "keywords": "coax coaxial cable line",
+            "label": "below",
+            "name": "Coaxial Cable",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "W",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "RG58"
+        },
+        {
+            "data": {
+                "Gain": -0.2,
+                "NF": 0.2
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        4.48,
+                        7.62,
+                        1.2
+                    ]
+                },
+                {
+                    "d": "M0.762 6.68 L9.398 6.68"
+                },
+                {
+                    "d": "M1.524 6.68 L1.016 7.18"
+                },
+                {
+                    "d": "M3.556 6.68 L3.048 7.18"
+                },
+                {
+                    "d": "M5.588 6.68 L5.08 7.18"
+                },
+                {
+                    "d": "M7.62 6.68 L7.112 7.18"
+                }
+            ],
+            "id": "microstrip",
+            "keywords": "microstrip transmission line trace",
+            "label": "below",
+            "name": "Microstrip Line",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "TL",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "MLIN"
+        },
+        {
+            "data": {
+                "Gain": -0.3,
+                "NF": 0.3
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        4.58,
+                        7.62,
+                        1
+                    ]
+                },
+                {
+                    "d": "M0.762 3.48 L9.398 3.48"
+                },
+                {
+                    "d": "M0.762 6.68 L9.398 6.68"
+                }
+            ],
+            "id": "stripline",
+            "keywords": "stripline transmission line",
+            "label": "below",
+            "name": "Stripline",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "TL",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "SLIN"
+        },
+        {
+            "data": {
+                "Gain": -0.3,
+                "NF": 0.3
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        4.58,
+                        7.62,
+                        1
+                    ]
+                },
+                {
+                    "fill": "none",
+                    "rect": [
+                        1.27,
+                        3.08,
+                        7.62,
+                        0.8
+                    ]
+                },
+                {
+                    "fill": "none",
+                    "rect": [
+                        1.27,
+                        6.28,
+                        7.62,
+                        0.8
+                    ]
+                }
+            ],
+            "id": "cpw",
+            "keywords": "cpw coplanar waveguide line",
+            "label": "below",
+            "name": "Coplanar Waveguide",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "TL",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "CPW"
+        },
+        {
+            "data": {
+                "Gain": -0.1,
+                "NF": 0.1
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        3.88,
+                        7.62,
+                        2.4
+                    ]
+                },
+                {
+                    "fill": "none",
+                    "rect": [
+                        1.67,
+                        4.28,
+                        6.82,
+                        1.6
+                    ]
+                }
+            ],
+            "id": "waveguide",
+            "keywords": "waveguide rectangular wr",
+            "label": "below",
+            "name": "Waveguide (rectangular)",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "WG",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "WR90"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        4.48,
+                        7.62,
+                        1.2
+                    ]
+                },
+                {
+                    "at": [
+                        5.08,
+                        6.58
+                    ],
+                    "h": 0.9,
+                    "text": "L/4"
+                }
+            ],
+            "id": "line_quarter_wave",
+            "keywords": "quarter wave transformer stub line",
+            "label": "below",
+            "name": "Quarter-Wave Line",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "TL",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "L/4"
+        },
+        {
+            "data": {
+                "Gain": -0.3,
+                "NF": 0.3
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L3.556 5.08"
+                },
+                {
+                    "d": "M6.604 5.08 L10.16 5.08"
+                },
+                {
+                    "circle": [
+                        5.08,
+                        5.08,
+                        1.524
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "circle": [
+                        5.08,
+                        5.08,
+                        0.635
+                    ],
+                    "fill": "bg"
+                }
+            ],
+            "id": "rotary_joint",
+            "keywords": "rotary joint slip ring",
+            "label": "below",
+            "name": "Rotary Joint",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "RJ"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M0 5.08 L2.54 5.08"
+                },
+                {
+                    "circle": [
+                        5.08,
+                        5.08,
+                        2.54
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "dot": [
+                        5.08,
+                        5.08,
+                        0.35
+                    ]
+                },
+                {
+                    "d": "M5.08 7.62 L5.08 10.16"
+                }
+            ],
+            "id": "conn_sma",
+            "keywords": "sma subminiature rf connector coax",
+            "label": "right",
+            "name": "SMA Connector",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "In",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "name": "Ext",
+                    "number": "2"
+                }
+            ],
+            "prefix": "J",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "SMA"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M0 5.08 L2.54 5.08"
+                },
+                {
+                    "circle": [
+                        5.08,
+                        5.08,
+                        2.54
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "dot": [
+                        5.08,
+                        5.08,
+                        0.35
+                    ]
+                },
+                {
+                    "d": "M5.08 7.62 L5.08 10.16"
+                },
+                {
+                    "circle": [
+                        5.08,
+                        5.08,
+                        3.429
+                    ]
+                }
+            ],
+            "id": "conn_n",
+            "keywords": "n type rf connector coax",
+            "label": "right",
+            "name": "N Connector",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "In",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "name": "Ext",
+                    "number": "2"
+                }
+            ],
+            "prefix": "J",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "N"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M0 5.08 L2.54 5.08"
+                },
+                {
+                    "circle": [
+                        5.08,
+                        5.08,
+                        2.54
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "dot": [
+                        5.08,
+                        5.08,
+                        0.35
+                    ]
+                },
+                {
+                    "d": "M5.08 7.62 L5.08 10.16"
+                }
+            ],
+            "id": "conn_bnc",
+            "keywords": "bnc bayonet rf connector coax",
+            "label": "right",
+            "name": "BNC Connector",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "In",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "name": "Ext",
+                    "number": "2"
+                }
+            ],
+            "prefix": "J",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "BNC"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M0 5.08 L2.54 5.08"
+                },
+                {
+                    "circle": [
+                        5.08,
+                        5.08,
+                        2.54
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "dot": [
+                        5.08,
+                        5.08,
+                        0.35
+                    ]
+                },
+                {
+                    "d": "M5.08 7.62 L5.08 10.16"
+                }
+            ],
+            "id": "conn_292",
+            "keywords": "2.92 k connector millimeter rf connector coax",
+            "label": "right",
+            "name": "2.92 mm Connector",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "In",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "name": "Ext",
+                    "number": "2"
+                }
+            ],
+            "prefix": "J",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "2.92mm"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M0 5.08 L2.54 5.08"
+                },
+                {
+                    "circle": [
+                        5.08,
+                        5.08,
+                        2.54
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "dot": [
+                        5.08,
+                        5.08,
+                        0.35
+                    ]
+                },
+                {
+                    "d": "M5.08 7.62 L5.08 10.16"
+                },
+                {
+                    "circle": [
+                        5.08,
+                        5.08,
+                        3.429
+                    ]
+                }
+            ],
+            "id": "conn_tnc",
+            "keywords": "tnc threaded rf connector coax",
+            "label": "right",
+            "name": "TNC Connector",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "In",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "name": "Ext",
+                    "number": "2"
+                }
+            ],
+            "prefix": "J",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "TNC"
+        }
+    ]
+}

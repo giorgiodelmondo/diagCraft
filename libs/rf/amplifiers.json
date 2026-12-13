@@ -1,0 +1,621 @@
+{
+    "id": "amplifiers",
+    "name": "Amplifiers",
+    "symbols": [
+        {
+            "data": {
+                "Frequency": "2.4 GHz",
+                "Gain": 15,
+                "NF": 3,
+                "OIP3": 30,
+                "P1dB": 18
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "d": "M1.27 0.635 L8.89 5.08 L1.27 9.525 Z",
+                    "fill": "bg"
+                }
+            ],
+            "id": "amplifier",
+            "keywords": "amplifier gain block rf",
+            "label": "below",
+            "name": "Amplifier",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "IN",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "OUT",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "AMP"
+        },
+        {
+            "data": {
+                "Frequency": "2.4 GHz",
+                "Gain": 18,
+                "NF": 1.2,
+                "OIP3": 30,
+                "P1dB": 16
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "d": "M1.27 0.635 L8.89 5.08 L1.27 9.525 Z",
+                    "fill": "bg"
+                },
+                {
+                    "at": [
+                        3.683,
+                        5.08
+                    ],
+                    "h": 1.1,
+                    "text": "LNA"
+                }
+            ],
+            "id": "lna",
+            "keywords": "lna low noise amplifier receiver",
+            "label": "below",
+            "name": "Low Noise Amplifier",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "IN",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "OUT",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "LNA"
+        },
+        {
+            "data": {
+                "Frequency": "2.4 GHz",
+                "Gain": 25,
+                "NF": 6,
+                "OIP3": 45,
+                "P1dB": 33
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "d": "M1.27 0.635 L8.89 5.08 L1.27 9.525 Z",
+                    "fill": "bg"
+                },
+                {
+                    "at": [
+                        3.683,
+                        5.08
+                    ],
+                    "h": 1.1,
+                    "text": "PA"
+                }
+            ],
+            "id": "pa",
+            "keywords": "pa power amplifier transmitter hpa",
+            "label": "below",
+            "name": "Power Amplifier",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "IN",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "OUT",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "PA"
+        },
+        {
+            "data": {
+                "Frequency": "2.4 GHz",
+                "Gain": 15,
+                "NF": 4,
+                "OIP3": 38,
+                "P1dB": 24
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "d": "M1.27 0.635 L8.89 5.08 L1.27 9.525 Z",
+                    "fill": "bg"
+                },
+                {
+                    "at": [
+                        3.683,
+                        5.08
+                    ],
+                    "h": 1.1,
+                    "text": "DRV"
+                }
+            ],
+            "id": "driver_amp",
+            "keywords": "driver amplifier pre-amplifier",
+            "label": "below",
+            "name": "Driver Amplifier",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "IN",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "OUT",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "DRV"
+        },
+        {
+            "data": {
+                "Frequency": "2.4 GHz",
+                "Gain": 20,
+                "NF": 5,
+                "OIP3": 28,
+                "P1dB": 15
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "d": "M1.27 0.635 L8.89 5.08 L1.27 9.525 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M1.524 8.636 L7.366 1.524"
+                },
+                {
+                    "d": "M7.366 1.524 L7.0729 2.448 L6.5166 1.9909 Z",
+                    "fill": "solid"
+                }
+            ],
+            "id": "vga",
+            "keywords": "vga variable gain amplifier agc",
+            "label": "below",
+            "name": "Variable Gain Amplifier",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "IN",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "OUT",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "VGA"
+        },
+        {
+            "data": {
+                "Frequency": "70 MHz",
+                "Gain": 30,
+                "NF": 6,
+                "P1dB": 5
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "d": "M1.27 0.635 L8.89 5.08 L1.27 9.525 Z",
+                    "fill": "bg"
+                },
+                {
+                    "at": [
+                        3.683,
+                        5.08
+                    ],
+                    "h": 1.1,
+                    "text": "LIM"
+                }
+            ],
+            "id": "limiting_amp",
+            "keywords": "limiting amplifier limiter if",
+            "label": "below",
+            "name": "Limiting Amplifier",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "IN",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "OUT",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "LIM"
+        },
+        {
+            "data": {
+                "Gain": 0,
+                "NF": 8
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "d": "M1.27 0.635 L8.89 5.08 L1.27 9.525 Z",
+                    "fill": "bg"
+                },
+                {
+                    "at": [
+                        3.683,
+                        5.08
+                    ],
+                    "h": 1.1,
+                    "text": "LOG"
+                }
+            ],
+            "id": "log_amp",
+            "keywords": "log logarithmic amplifier detector",
+            "label": "below",
+            "name": "Logarithmic Amplifier",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "IN",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "OUT",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "LOG"
+        },
+        {
+            "data": {
+                "Gain": 0,
+                "NF": 6,
+                "OIP3": 35,
+                "P1dB": 18
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "d": "M1.27 0.635 L8.89 5.08 L1.27 9.525 Z",
+                    "fill": "bg"
+                },
+                {
+                    "at": [
+                        3.683,
+                        5.08
+                    ],
+                    "h": 1.1,
+                    "text": "x1"
+                }
+            ],
+            "id": "buffer_amp",
+            "keywords": "buffer isolation amplifier",
+            "label": "below",
+            "name": "Buffer Amplifier",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "IN",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "OUT",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "BUF"
+        },
+        {
+            "data": {
+                "Gain": 12,
+                "NF": 6,
+                "OIP3": 32,
+                "P1dB": 16
+            },
+            "graphics": [
+                {
+                    "d": "M0 2.54 L1.27 2.54"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "d": "M1.27 0.635 L8.89 5.08 L1.27 9.525 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M0 7.62 L1.27 7.62"
+                },
+                {
+                    "at": [
+                        2.413,
+                        2.54
+                    ],
+                    "h": 1,
+                    "text": "+"
+                },
+                {
+                    "at": [
+                        2.413,
+                        7.62
+                    ],
+                    "h": 1,
+                    "text": "-"
+                }
+            ],
+            "id": "amp_diff",
+            "keywords": "differential amplifier balanced",
+            "label": "below",
+            "name": "Differential Amplifier",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        2.54
+                    ],
+                    "dir": "left",
+                    "name": "IN+",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "name": "IN-",
+                    "number": "3",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "OUT",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "DIFF"
+        },
+        {
+            "data": {
+                "Gain": 14,
+                "NF": 7,
+                "OIP3": 50,
+                "P1dB": 46
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "d": "M1.27 0.635 L8.89 5.08 L1.27 9.525 Z",
+                    "fill": "bg"
+                },
+                {
+                    "at": [
+                        3.683,
+                        5.08
+                    ],
+                    "h": 1.1,
+                    "text": "DOH"
+                }
+            ],
+            "id": "amp_doherty",
+            "keywords": "doherty power amplifier efficient",
+            "label": "below",
+            "name": "Doherty Amplifier",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "IN",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "OUT",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "DOH"
+        }
+    ]
+}

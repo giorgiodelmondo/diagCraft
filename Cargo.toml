@@ -18,6 +18,9 @@ diagcraft-engine = { path = "crates/engine" }
 diagcraft-scene = { path = "crates/scene" }
 diagcraft-routing = { path = "crates/routing" }
 diagcraft-labels = { path = "crates/labels" }
+diagcraft-symgen = { path = "crates/symgen" }
+diagcraft-library = { path = "crates/library" }
+diagcraft-kicad = { path = "crates/kicad" }
 
 # The Craft framework: one dependency, one pin (docs/versioning.md in craft-libs).
 # Move the rev only in a dedicated change, together with the egui/winit patches below

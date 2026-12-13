@@ -1,0 +1,431 @@
+{
+    "id": "antennas",
+    "name": "Antennas",
+    "symbols": [
+        {
+            "data": {
+                "Frequency": "2.4 GHz",
+                "Gain": 2
+            },
+            "graphics": [
+                {
+                    "d": "M5.08 10.16 L5.08 0.762"
+                },
+                {
+                    "d": "M2.032 0.762 L5.08 4.064 L8.128 0.762"
+                }
+            ],
+            "id": "antenna",
+            "keywords": "generic antenna aerial",
+            "label": "right",
+            "name": "Antenna (generic)",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "number": "1"
+                }
+            ],
+            "prefix": "ANT",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "ANT"
+        },
+        {
+            "data": {
+                "Frequency": "900 MHz",
+                "Gain": 2
+            },
+            "graphics": [
+                {
+                    "d": "M5.08 10.16 L5.08 0.508"
+                },
+                {
+                    "d": "M2.032 8.382 L8.128 8.382"
+                },
+                {
+                    "d": "M2.794 9.144 L7.366 9.144"
+                }
+            ],
+            "id": "antenna_monopole",
+            "keywords": "monopole whip ground plane antenna aerial",
+            "label": "right",
+            "name": "Monopole / Whip",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "number": "1"
+                }
+            ],
+            "prefix": "ANT",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "WHIP"
+        },
+        {
+            "data": {
+                "Frequency": "2.4 GHz",
+                "Gain": 6
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.778,
+                        1.27,
+                        6.604,
+                        4.064
+                    ]
+                },
+                {
+                    "d": "M5.08 5.334 L5.08 10.16"
+                },
+                {
+                    "d": "M0.762 6.604 L9.398 6.604"
+                }
+            ],
+            "id": "antenna_patch",
+            "keywords": "patch microstrip planar antenna aerial",
+            "label": "right",
+            "name": "Patch Antenna",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "number": "1"
+                }
+            ],
+            "prefix": "ANT",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "PATCH"
+        },
+        {
+            "data": {
+                "Frequency": "10 GHz",
+                "Gain": 15
+            },
+            "graphics": [
+                {
+                    "d": "M3.81 10.16 L3.81 7.112 L0.762 0.762 L9.398 0.762 L6.35 7.112 L6.35 10.16"
+                },
+                {
+                    "d": "M5.08 10.16 L5.08 8.636"
+                }
+            ],
+            "id": "antenna_horn",
+            "keywords": "horn waveguide standard gain antenna aerial",
+            "label": "right",
+            "name": "Horn Antenna",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "number": "1"
+                }
+            ],
+            "prefix": "ANT",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "HORN"
+        },
+        {
+            "data": {
+                "Frequency": "12 GHz",
+                "Gain": 30
+            },
+            "graphics": [
+                {
+                    "d": "M0.762 1.016 Q5.08 9.144 9.398 1.016"
+                },
+                {
+                    "d": "M5.08 5.08 L5.08 10.16"
+                },
+                {
+                    "d": "M5.08 5.08 L5.08 2.286"
+                },
+                {
+                    "dot": [
+                        5.08,
+                        2.286,
+                        0.35
+                    ]
+                }
+            ],
+            "id": "antenna_dish",
+            "keywords": "parabolic dish reflector satellite antenna aerial",
+            "label": "right",
+            "name": "Parabolic Dish",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "number": "1"
+                }
+            ],
+            "prefix": "ANT",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "DISH"
+        },
+        {
+            "data": {
+                "Frequency": "433 MHz",
+                "Gain": 10
+            },
+            "graphics": [
+                {
+                    "d": "M5.08 10.16 L5.08 0.762"
+                },
+                {
+                    "d": "M2.032 1.27 L8.128 1.27"
+                },
+                {
+                    "d": "M1.524 3.302 L8.636 3.302"
+                },
+                {
+                    "d": "M1.016 5.334 L9.144 5.334"
+                },
+                {
+                    "d": "M0.508 7.366 L9.652 7.366"
+                }
+            ],
+            "id": "antenna_yagi",
+            "keywords": "yagi uda directional beam antenna aerial",
+            "label": "right",
+            "name": "Yagi-Uda Antenna",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "number": "1"
+                }
+            ],
+            "prefix": "ANT",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "YAGI"
+        },
+        {
+            "data": {
+                "Frequency": "10 MHz",
+                "Gain": -2
+            },
+            "graphics": [
+                {
+                    "circle": [
+                        5.08,
+                        3.81,
+                        3.048
+                    ]
+                },
+                {
+                    "d": "M4.318 6.7564 L4.318 8.128"
+                },
+                {
+                    "d": "M5.842 6.7564 L5.842 8.128"
+                },
+                {
+                    "d": "M4.318 8.128 L5.842 8.128"
+                },
+                {
+                    "d": "M5.08 8.128 L5.08 10.16"
+                }
+            ],
+            "id": "antenna_loop",
+            "keywords": "loop magnetic small loop antenna aerial",
+            "label": "right",
+            "name": "Loop Antenna",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "number": "1"
+                }
+            ],
+            "prefix": "ANT",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "LOOP"
+        },
+        {
+            "data": {
+                "Frequency": "1.575 GHz",
+                "Gain": 12
+            },
+            "graphics": [
+                {
+                    "d": "M5.08 10.16 L5.08 8.636"
+                },
+                {
+                    "d": "M1.524 8.636 L8.636 8.636"
+                },
+                {
+                    "d": "M5.08 8.636 L3.048 7.62 L7.112 6.604 L3.048 5.588 L7.112 4.572 L3.048 3.556 L7.112 2.54 L3.048 1.524 L7.112 0.508"
+                }
+            ],
+            "id": "antenna_helical",
+            "keywords": "helical helix circular polarised antenna aerial",
+            "label": "right",
+            "name": "Helical Antenna",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "number": "1"
+                }
+            ],
+            "prefix": "ANT",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "HELIX"
+        },
+        {
+            "data": {
+                "Frequency": "10 GHz",
+                "Gain": 12
+            },
+            "graphics": [
+                {
+                    "d": "M1.27 7.112 L8.89 7.112"
+                },
+                {
+                    "d": "M5.08 7.112 L5.08 10.16"
+                },
+                {
+                    "d": "M1.27 7.112 L1.27 3.048"
+                },
+                {
+                    "d": "M3.81 7.112 L3.81 3.048"
+                },
+                {
+                    "d": "M6.35 7.112 L6.35 3.048"
+                },
+                {
+                    "d": "M8.89 7.112 L8.89 3.048"
+                },
+                {
+                    "d": "M0.508 1.016 L1.27 3.048 L2.032 1.016"
+                },
+                {
+                    "d": "M3.048 1.016 L3.81 3.048 L4.572 1.016"
+                },
+                {
+                    "d": "M5.588 1.016 L6.35 3.048 L7.112 1.016"
+                },
+                {
+                    "d": "M8.128 1.016 L8.89 3.048 L9.652 1.016"
+                }
+            ],
+            "id": "antenna_array",
+            "keywords": "phased array beamforming elements antenna aerial",
+            "label": "right",
+            "name": "Antenna Array",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "number": "1"
+                }
+            ],
+            "prefix": "ANT",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "ARRAY"
+        },
+        {
+            "data": {
+                "Frequency": "2.4 GHz",
+                "Gain": 2.15
+            },
+            "graphics": [
+                {
+                    "d": "M5.08 10.16 L5.08 3.81"
+                },
+                {
+                    "d": "M10.16 10.16 L10.16 3.81"
+                },
+                {
+                    "d": "M5.08 3.81 L0.508 3.81"
+                },
+                {
+                    "d": "M10.16 3.81 L14.732 3.81"
+                }
+            ],
+            "id": "antenna_dipole",
+            "keywords": "dipole half wave balanced antenna aerial",
+            "label": "right",
+            "name": "Dipole Antenna",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        10.16,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "number": "2"
+                }
+            ],
+            "prefix": "ANT",
+            "size": [
+                15.24,
+                10.16
+            ],
+            "value": "DIPOLE"
+        }
+    ]
+}

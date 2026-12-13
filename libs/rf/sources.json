@@ -1,0 +1,911 @@
+{
+    "id": "sources",
+    "name": "Oscillators & Synthesizers",
+    "symbols": [
+        {
+            "data": {
+                "Frequency": "10 MHz"
+            },
+            "graphics": [
+                {
+                    "circle": [
+                        5.08,
+                        5.08,
+                        3.81
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "d": "M3.18 5.08 C3.864 3.75 4.396 3.75 5.08 5.08 C5.764 6.41 6.296 6.41 6.98 5.08"
+                }
+            ],
+            "id": "oscillator",
+            "keywords": "oscillator lo local oscillator sine",
+            "name": "Oscillator",
+            "pins": [
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "OUT",
+                    "number": "1",
+                    "type": "output"
+                }
+            ],
+            "prefix": "G",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "OSC"
+        },
+        {
+            "data": {
+                "Frequency": "2.33 GHz"
+            },
+            "graphics": [
+                {
+                    "circle": [
+                        5.08,
+                        5.08,
+                        3.81
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "d": "M3.18 5.08 C3.864 3.75 4.396 3.75 5.08 5.08 C5.764 6.41 6.296 6.41 6.98 5.08"
+                },
+                {
+                    "at": [
+                        5.08,
+                        7.62
+                    ],
+                    "h": 0.9,
+                    "text": "LO"
+                }
+            ],
+            "id": "lo",
+            "keywords": "local oscillator lo",
+            "name": "Local Oscillator",
+            "pins": [
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "OUT",
+                    "number": "1",
+                    "type": "output"
+                }
+            ],
+            "prefix": "G",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "LO"
+        },
+        {
+            "data": {
+                "Frequency": "2.2-2.5 GHz"
+            },
+            "graphics": [
+                {
+                    "circle": [
+                        5.08,
+                        5.08,
+                        3.81
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "d": "M3.18 5.08 C3.864 3.75 4.396 3.75 5.08 5.08 C5.764 6.41 6.296 6.41 6.98 5.08"
+                },
+                {
+                    "d": "M2.794 7.874 L7.366 2.286"
+                },
+                {
+                    "d": "M7.366 2.286 L7.1071 3.1078 L6.6117 2.7025 Z",
+                    "fill": "solid"
+                },
+                {
+                    "d": "M5.08 8.89 L5.08 10.16"
+                }
+            ],
+            "id": "vco",
+            "keywords": "vco voltage controlled oscillator tuning",
+            "name": "VCO",
+            "pins": [
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "OUT",
+                    "number": "1",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        5.08,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "name": "VTUNE",
+                    "number": "2",
+                    "type": "input"
+                }
+            ],
+            "prefix": "G",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "VCO"
+        },
+        {
+            "data": {
+                "Frequency": "10 MHz"
+            },
+            "graphics": [
+                {
+                    "circle": [
+                        5.08,
+                        5.08,
+                        3.81
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        4.064,
+                        4.18,
+                        2.032,
+                        1.8
+                    ]
+                },
+                {
+                    "d": "M3.429 3.88 L3.429 6.28"
+                },
+                {
+                    "d": "M6.731 3.88 L6.731 6.28"
+                }
+            ],
+            "id": "xo",
+            "keywords": "xo crystal oscillator clock reference",
+            "name": "Crystal Oscillator",
+            "pins": [
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "OUT",
+                    "number": "1",
+                    "type": "output"
+                }
+            ],
+            "prefix": "G",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "XO"
+        },
+        {
+            "data": {
+                "Frequency": "26 MHz"
+            },
+            "graphics": [
+                {
+                    "circle": [
+                        5.08,
+                        5.08,
+                        3.81
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "at": [
+                        5.08,
+                        5.08
+                    ],
+                    "h": 1,
+                    "text": "TCXO"
+                }
+            ],
+            "id": "tcxo",
+            "keywords": "tcxo temperature compensated crystal oscillator reference",
+            "name": "TCXO",
+            "pins": [
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "OUT",
+                    "number": "1",
+                    "type": "output"
+                }
+            ],
+            "prefix": "G",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "TCXO"
+        },
+        {
+            "data": {
+                "Frequency": "10 MHz"
+            },
+            "graphics": [
+                {
+                    "circle": [
+                        5.08,
+                        5.08,
+                        3.81
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "at": [
+                        5.08,
+                        5.08
+                    ],
+                    "h": 1,
+                    "text": "OCXO"
+                }
+            ],
+            "id": "ocxo",
+            "keywords": "ocxo oven controlled crystal oscillator reference",
+            "name": "OCXO",
+            "pins": [
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "OUT",
+                    "number": "1",
+                    "type": "output"
+                }
+            ],
+            "prefix": "G",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "OCXO"
+        },
+        {
+            "graphics": [
+                {
+                    "circle": [
+                        5.08,
+                        5.08,
+                        3.81
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "d": "M2.54 5.08 L3.302 4.08 L4.064 5.88 L4.826 3.88 L5.588 6.18 L6.35 4.38 L7.112 5.68 L7.62 5.08"
+                }
+            ],
+            "id": "noise_source",
+            "keywords": "noise source diode enr",
+            "name": "Noise Source",
+            "pins": [
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "OUT",
+                    "number": "1",
+                    "type": "output"
+                }
+            ],
+            "prefix": "G",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "NS"
+        },
+        {
+            "data": {
+                "Frequency": "2.4 GHz"
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "at": [
+                        5.08,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "PLL"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                }
+            ],
+            "id": "pll",
+            "keywords": "pll phase locked loop synthesizer frequency",
+            "name": "PLL Synthesizer",
+            "pins": [
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "OUT",
+                    "number": "1",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "REF",
+                    "number": "2",
+                    "type": "input"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "PLL"
+        },
+        {
+            "data": {
+                "Frequency": "0-400 MHz"
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "at": [
+                        5.08,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "DDS"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                }
+            ],
+            "id": "dds",
+            "keywords": "dds direct digital synthesis nco",
+            "name": "DDS",
+            "pins": [
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "OUT",
+                    "number": "1",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "CLK",
+                    "number": "2",
+                    "type": "input"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "DDS"
+        },
+        {
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "at": [
+                        5.08,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "PFD"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "d": "M0 2.54 L1.27 2.54"
+                },
+                {
+                    "d": "M0 7.62 L1.27 7.62"
+                }
+            ],
+            "id": "pfd",
+            "keywords": "pfd phase detector comparator charge pump",
+            "name": "Phase Frequency Detector",
+            "pins": [
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "OUT",
+                    "number": "1",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        0,
+                        2.54
+                    ],
+                    "dir": "left",
+                    "name": "REF",
+                    "number": "2",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "name": "FB",
+                    "number": "3",
+                    "type": "input"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "PFD"
+        },
+        {
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "at": [
+                        5.08,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "F(s)"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                }
+            ],
+            "id": "loop_filter",
+            "keywords": "loop filter pll integrator",
+            "name": "Loop Filter",
+            "pins": [
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "OUT",
+                    "number": "1",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "IN",
+                    "number": "2",
+                    "type": "input"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "LF"
+        },
+        {
+            "data": {
+                "FreqMult": 2,
+                "Gain": -12
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "at": [
+                        5.08,
+                        5.08
+                    ],
+                    "h": 1.4,
+                    "text": "x2"
+                }
+            ],
+            "id": "multiplier_x2",
+            "keywords": "frequency multiplier doubler",
+            "label": "below",
+            "name": "Frequency Doubler",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "IN",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "OUT",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "x2"
+        },
+        {
+            "data": {
+                "FreqMult": 3,
+                "Gain": -15
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "at": [
+                        5.08,
+                        5.08
+                    ],
+                    "h": 1.4,
+                    "text": "x3"
+                }
+            ],
+            "id": "multiplier_x3",
+            "keywords": "frequency multiplier tripler",
+            "label": "below",
+            "name": "Frequency Tripler",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "IN",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "OUT",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "x3"
+        },
+        {
+            "data": {
+                "Gain": -15
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "at": [
+                        5.08,
+                        5.08
+                    ],
+                    "h": 1.4,
+                    "text": "xN"
+                }
+            ],
+            "id": "multiplier_xn",
+            "keywords": "frequency multiplier",
+            "label": "below",
+            "name": "Frequency Multiplier",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "IN",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "OUT",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "xN"
+        },
+        {
+            "data": {
+                "FreqMult": 0.5,
+                "Gain": 0
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "at": [
+                        5.08,
+                        5.08
+                    ],
+                    "h": 1.4,
+                    "text": "÷2"
+                }
+            ],
+            "id": "divider_2",
+            "keywords": "frequency divider prescaler",
+            "label": "below",
+            "name": "Frequency Divider /2",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "IN",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "OUT",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "/2"
+        },
+        {
+            "data": {
+                "Gain": 0
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "at": [
+                        5.08,
+                        5.08
+                    ],
+                    "h": 1.4,
+                    "text": "÷N"
+                }
+            ],
+            "id": "divider_n",
+            "keywords": "frequency divider prescaler counter",
+            "label": "below",
+            "name": "Frequency Divider /N",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "IN",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "OUT",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "/N"
+        }
+    ]
+}

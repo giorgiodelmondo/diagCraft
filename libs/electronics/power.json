@@ -1,0 +1,704 @@
+{
+    "id": "power",
+    "name": "Power & Ground",
+    "symbols": [
+        {
+            "id": "ground",
+            "keywords": "ground gnd 0v reference earth signal",
+            "label": "none",
+            "name": "Ground",
+            "pins": [
+                {
+                    "at": [
+                        2.54,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "GND",
+                    "number": "1",
+                    "type": "power_in"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                5.08,
+                5.08
+            ],
+            "styles": {
+                "ansi": [
+                    {
+                        "d": "M2.54 0 L2.54 1.6"
+                    },
+                    {
+                        "d": "M0.94 1.6 L4.14 1.6 L2.54 3.2 Z"
+                    }
+                ],
+                "iec": [
+                    {
+                        "d": "M2.54 0 L2.54 1.6"
+                    },
+                    {
+                        "d": "M0.94 1.6 L4.14 1.6"
+                    },
+                    {
+                        "d": "M1.54 2.3 L3.54 2.3"
+                    },
+                    {
+                        "d": "M2.14 3 L2.94 3"
+                    }
+                ]
+            },
+            "value": "GND"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M2.54 0 L2.54 1.6"
+                },
+                {
+                    "d": "M0.94 1.6 L4.14 1.6"
+                },
+                {
+                    "d": "M0.94 1.6 L0.34 2.8"
+                },
+                {
+                    "d": "M2.54 1.6 L1.94 2.8"
+                },
+                {
+                    "d": "M4.14 1.6 L3.54 2.8"
+                }
+            ],
+            "id": "ground_chassis",
+            "keywords": "chassis frame ground",
+            "label": "none",
+            "name": "Chassis Ground",
+            "pins": [
+                {
+                    "at": [
+                        2.54,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "GNDCHASSIS",
+                    "number": "1",
+                    "type": "power_in"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                5.08,
+                5.08
+            ],
+            "value": "GNDCHASSIS"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M2.54 0.6 L2.54 2.2"
+                },
+                {
+                    "d": "M0.94 2.2 L4.14 2.2"
+                },
+                {
+                    "d": "M1.54 2.9 L3.54 2.9"
+                },
+                {
+                    "d": "M2.14 3.6 L2.94 3.6"
+                },
+                {
+                    "circle": [
+                        2.54,
+                        2.9,
+                        2.2
+                    ]
+                },
+                {
+                    "d": "M2.54 0 L2.54 0.7"
+                }
+            ],
+            "id": "ground_earth",
+            "keywords": "protective earth pe safety ground",
+            "label": "none",
+            "name": "Protective Earth",
+            "pins": [
+                {
+                    "at": [
+                        2.54,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "PE",
+                    "number": "1",
+                    "type": "power_in"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                5.08,
+                5.08
+            ],
+            "value": "PE"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M2.54 0 L2.54 1.6"
+                },
+                {
+                    "d": "M0.94 1.6 L4.14 1.6 L2.54 3.2 Z"
+                },
+                {
+                    "at": [
+                        2.54,
+                        4.3
+                    ],
+                    "h": 1,
+                    "text": "A"
+                }
+            ],
+            "id": "ground_analog",
+            "keywords": "analog ground agnd",
+            "label": "none",
+            "name": "Analog Ground",
+            "pins": [
+                {
+                    "at": [
+                        2.54,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "AGND",
+                    "number": "1",
+                    "type": "power_in"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                5.08,
+                5.08
+            ],
+            "value": "AGND"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M2.54 0 L2.54 1.6"
+                },
+                {
+                    "d": "M0.94 1.6 L4.14 1.6 L2.54 3.2 Z"
+                },
+                {
+                    "at": [
+                        2.54,
+                        4.3
+                    ],
+                    "h": 1,
+                    "text": "D"
+                }
+            ],
+            "id": "ground_digital",
+            "keywords": "digital ground dgnd",
+            "label": "none",
+            "name": "Digital Ground",
+            "pins": [
+                {
+                    "at": [
+                        2.54,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "DGND",
+                    "number": "1",
+                    "type": "power_in"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                5.08,
+                5.08
+            ],
+            "value": "DGND"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M2.54 5.08 L2.54 1.524"
+                },
+                {
+                    "d": "M0.762 1.524 L4.318 1.524"
+                }
+            ],
+            "id": "vcc",
+            "keywords": "power supply rail VCC",
+            "label": "above",
+            "name": "Power VCC",
+            "pins": [
+                {
+                    "at": [
+                        2.54,
+                        5.08
+                    ],
+                    "dir": "down",
+                    "name": "VCC",
+                    "number": "1",
+                    "type": "power_in"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                5.08,
+                5.08
+            ],
+            "value": "VCC"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M2.54 5.08 L2.54 1.524"
+                },
+                {
+                    "d": "M0.762 1.524 L4.318 1.524"
+                }
+            ],
+            "id": "vdd",
+            "keywords": "power supply rail VDD",
+            "label": "above",
+            "name": "Power VDD",
+            "pins": [
+                {
+                    "at": [
+                        2.54,
+                        5.08
+                    ],
+                    "dir": "down",
+                    "name": "VDD",
+                    "number": "1",
+                    "type": "power_in"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                5.08,
+                5.08
+            ],
+            "value": "VDD"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M2.54 5.08 L2.54 1.524"
+                },
+                {
+                    "d": "M0.762 1.524 L4.318 1.524"
+                }
+            ],
+            "id": "p5v",
+            "keywords": "power supply rail +5V",
+            "label": "above",
+            "name": "Power +5V",
+            "pins": [
+                {
+                    "at": [
+                        2.54,
+                        5.08
+                    ],
+                    "dir": "down",
+                    "name": "+5V",
+                    "number": "1",
+                    "type": "power_in"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                5.08,
+                5.08
+            ],
+            "value": "+5V"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M2.54 5.08 L2.54 1.524"
+                },
+                {
+                    "d": "M0.762 1.524 L4.318 1.524"
+                }
+            ],
+            "id": "p3v3",
+            "keywords": "power supply rail +3.3V",
+            "label": "above",
+            "name": "Power +3.3V",
+            "pins": [
+                {
+                    "at": [
+                        2.54,
+                        5.08
+                    ],
+                    "dir": "down",
+                    "name": "+3V3",
+                    "number": "1",
+                    "type": "power_in"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                5.08,
+                5.08
+            ],
+            "value": "+3V3"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M2.54 5.08 L2.54 1.524"
+                },
+                {
+                    "d": "M0.762 1.524 L4.318 1.524"
+                }
+            ],
+            "id": "p12v",
+            "keywords": "power supply rail +12V",
+            "label": "above",
+            "name": "Power +12V",
+            "pins": [
+                {
+                    "at": [
+                        2.54,
+                        5.08
+                    ],
+                    "dir": "down",
+                    "name": "+12V",
+                    "number": "1",
+                    "type": "power_in"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                5.08,
+                5.08
+            ],
+            "value": "+12V"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M2.54 5.08 L2.54 1.524"
+                },
+                {
+                    "d": "M0.762 1.524 L4.318 1.524"
+                }
+            ],
+            "id": "p24v",
+            "keywords": "power supply rail +24V",
+            "label": "above",
+            "name": "Power +24V",
+            "pins": [
+                {
+                    "at": [
+                        2.54,
+                        5.08
+                    ],
+                    "dir": "down",
+                    "name": "+24V",
+                    "number": "1",
+                    "type": "power_in"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                5.08,
+                5.08
+            ],
+            "value": "+24V"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M2.54 5.08 L2.54 1.524"
+                },
+                {
+                    "d": "M0.762 1.524 L4.318 1.524"
+                }
+            ],
+            "id": "m12v",
+            "keywords": "power supply rail -12V",
+            "label": "above",
+            "name": "Power -12V",
+            "pins": [
+                {
+                    "at": [
+                        2.54,
+                        5.08
+                    ],
+                    "dir": "down",
+                    "name": "-12V",
+                    "number": "1",
+                    "type": "power_in"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                5.08,
+                5.08
+            ],
+            "value": "-12V"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M2.54 5.08 L2.54 1.524"
+                },
+                {
+                    "d": "M0.762 1.524 L4.318 1.524"
+                }
+            ],
+            "id": "vbat",
+            "keywords": "power supply rail VBAT",
+            "label": "above",
+            "name": "Power VBAT",
+            "pins": [
+                {
+                    "at": [
+                        2.54,
+                        5.08
+                    ],
+                    "dir": "down",
+                    "name": "VBAT",
+                    "number": "1",
+                    "type": "power_in"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                5.08,
+                5.08
+            ],
+            "value": "VBAT"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M2.54 0 L2.54 3.556"
+                },
+                {
+                    "d": "M0.762 3.556 L4.318 3.556"
+                }
+            ],
+            "id": "vee",
+            "keywords": "negative supply rail vee vss",
+            "label": "below",
+            "name": "Power VEE",
+            "pins": [
+                {
+                    "at": [
+                        2.54,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "VEE",
+                    "number": "1",
+                    "type": "power_in"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                5.08,
+                5.08
+            ],
+            "value": "VEE"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M2.54 5.08 L2.54 2.286"
+                },
+                {
+                    "d": "M2.54 0.508 L3.556 2.286 L1.524 2.286 Z",
+                    "fill": "solid"
+                }
+            ],
+            "id": "power_arrow",
+            "keywords": "power arrow supply",
+            "label": "above",
+            "name": "Power Arrow",
+            "pins": [
+                {
+                    "at": [
+                        2.54,
+                        5.08
+                    ],
+                    "dir": "down",
+                    "name": "V+",
+                    "number": "1",
+                    "type": "power_in"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                5.08,
+                5.08
+            ],
+            "value": "V+"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M1.27 1.27 L3.81 3.81"
+                },
+                {
+                    "d": "M3.81 1.27 L1.27 3.81"
+                }
+            ],
+            "id": "no_connect",
+            "keywords": "no connect nc unconnected flag",
+            "label": "none",
+            "name": "No Connect",
+            "pins": [
+                {
+                    "at": [
+                        2.54,
+                        2.54
+                    ],
+                    "dir": "left",
+                    "name": "NC",
+                    "number": "1",
+                    "type": "no_connect"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                5.08,
+                5.08
+            ],
+            "value": ""
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M0 2.54 L2.032 0.762 L15.24 0.762 L15.24 4.318 L2.032 4.318 Z",
+                    "fill": "bg"
+                }
+            ],
+            "id": "net_label",
+            "keywords": "net label name flag port",
+            "label": "inside",
+            "name": "Net Label",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        2.54
+                    ],
+                    "dir": "left",
+                    "number": "1"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                15.24,
+                5.08
+            ],
+            "value": "NET"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M2.54 7.62 L2.54 4.064"
+                },
+                {
+                    "d": "M2.54 4.064 L4.064 2.286 L2.54 0.508 L1.016 2.286 Z"
+                }
+            ],
+            "id": "power_flag",
+            "keywords": "power flag erc driver",
+            "label": "above",
+            "name": "Power Flag",
+            "pins": [
+                {
+                    "at": [
+                        2.54,
+                        7.62
+                    ],
+                    "dir": "down",
+                    "name": "pwr",
+                    "number": "1",
+                    "type": "power_out"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                5.08,
+                7.62
+            ],
+            "value": "PWR_FLAG"
+        },
+        {
+            "graphics": [
+                {
+                    "dot": [
+                        2.54,
+                        2.54,
+                        0.5
+                    ]
+                }
+            ],
+            "id": "junction",
+            "keywords": "junction dot node connection",
+            "label": "none",
+            "name": "Junction Dot",
+            "pins": [
+                {
+                    "at": [
+                        2.54,
+                        2.54
+                    ],
+                    "dir": "left",
+                    "number": "1"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                5.08,
+                5.08
+            ],
+            "value": ""
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M0 0 L2.54 2.54"
+                }
+            ],
+            "id": "bus_entry",
+            "keywords": "bus entry tap member wire",
+            "label": "none",
+            "name": "Bus Entry",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        0
+                    ],
+                    "dir": "left",
+                    "name": "BUS",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        2.54,
+                        2.54
+                    ],
+                    "dir": "right",
+                    "name": "NET",
+                    "number": "2"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                2.54,
+                2.54
+            ],
+            "value": ""
+        }
+    ]
+}

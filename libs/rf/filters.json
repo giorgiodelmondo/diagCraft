@@ -1,0 +1,1076 @@
+{
+    "id": "filters",
+    "name": "Filters",
+    "symbols": [
+        {
+            "data": {
+                "Fc": "2.7 GHz",
+                "Gain": -1.5,
+                "NF": 1.5,
+                "Response": "LP"
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "d": "M3.048 3.175 C3.7795 2.5765 4.3485 2.5765 5.08 3.175 C5.8115 3.7735 6.3805 3.7735 7.112 3.175"
+                },
+                {
+                    "d": "M4.191 3.925 L5.969 2.425"
+                },
+                {
+                    "d": "M3.048 5.08 C3.7795 4.4815 4.3485 4.4815 5.08 5.08 C5.8115 5.6785 6.3805 5.6785 7.112 5.08"
+                },
+                {
+                    "d": "M3.048 6.985 C3.7795 6.3865 4.3485 6.3865 5.08 6.985 C5.8115 7.5835 6.3805 7.5835 7.112 6.985"
+                }
+            ],
+            "id": "filter_lp",
+            "keywords": "lpf low pass filter lowpass",
+            "label": "below",
+            "name": "Low-Pass Filter",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "FL",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "LPF"
+        },
+        {
+            "data": {
+                "Fc": "2 GHz",
+                "Gain": -1.5,
+                "NF": 1.5,
+                "Response": "HP"
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "d": "M3.048 3.175 C3.7795 2.5765 4.3485 2.5765 5.08 3.175 C5.8115 3.7735 6.3805 3.7735 7.112 3.175"
+                },
+                {
+                    "d": "M3.048 5.08 C3.7795 4.4815 4.3485 4.4815 5.08 5.08 C5.8115 5.6785 6.3805 5.6785 7.112 5.08"
+                },
+                {
+                    "d": "M3.048 6.985 C3.7795 6.3865 4.3485 6.3865 5.08 6.985 C5.8115 7.5835 6.3805 7.5835 7.112 6.985"
+                },
+                {
+                    "d": "M4.191 7.735 L5.969 6.235"
+                }
+            ],
+            "id": "filter_hp",
+            "keywords": "hpf high pass filter highpass",
+            "label": "below",
+            "name": "High-Pass Filter",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "FL",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "HPF"
+        },
+        {
+            "data": {
+                "BW": "100 MHz",
+                "Fc": "2.44 GHz",
+                "Gain": -1.5,
+                "NF": 1.5,
+                "Response": "BP"
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "d": "M3.048 3.175 C3.7795 2.5765 4.3485 2.5765 5.08 3.175 C5.8115 3.7735 6.3805 3.7735 7.112 3.175"
+                },
+                {
+                    "d": "M4.191 3.925 L5.969 2.425"
+                },
+                {
+                    "d": "M3.048 5.08 C3.7795 4.4815 4.3485 4.4815 5.08 5.08 C5.8115 5.6785 6.3805 5.6785 7.112 5.08"
+                },
+                {
+                    "d": "M3.048 6.985 C3.7795 6.3865 4.3485 6.3865 5.08 6.985 C5.8115 7.5835 6.3805 7.5835 7.112 6.985"
+                },
+                {
+                    "d": "M4.191 7.735 L5.969 6.235"
+                }
+            ],
+            "id": "filter_bp",
+            "keywords": "bpf band pass filter bandpass preselector",
+            "label": "below",
+            "name": "Band-Pass Filter",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "FL",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "BPF"
+        },
+        {
+            "data": {
+                "BW": "100 MHz",
+                "Fc": "2.44 GHz",
+                "Gain": -1.5,
+                "NF": 1.5,
+                "Response": "BS"
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "d": "M3.048 3.175 C3.7795 2.5765 4.3485 2.5765 5.08 3.175 C5.8115 3.7735 6.3805 3.7735 7.112 3.175"
+                },
+                {
+                    "d": "M3.048 5.08 C3.7795 4.4815 4.3485 4.4815 5.08 5.08 C5.8115 5.6785 6.3805 5.6785 7.112 5.08"
+                },
+                {
+                    "d": "M4.191 5.83 L5.969 4.33"
+                },
+                {
+                    "d": "M3.048 6.985 C3.7795 6.3865 4.3485 6.3865 5.08 6.985 C5.8115 7.5835 6.3805 7.5835 7.112 6.985"
+                }
+            ],
+            "id": "filter_bs",
+            "keywords": "bsf band stop notch filter bandstop",
+            "label": "below",
+            "name": "Band-Stop Filter",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "FL",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "BSF"
+        },
+        {
+            "data": {
+                "BW": "50 MHz",
+                "Fc": "2.44 GHz",
+                "Gain": -3,
+                "NF": 3,
+                "Response": "BP"
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "d": "M3.048 3.175 C3.7795 2.5765 4.3485 2.5765 5.08 3.175 C5.8115 3.7735 6.3805 3.7735 7.112 3.175"
+                },
+                {
+                    "d": "M4.191 3.925 L5.969 2.425"
+                },
+                {
+                    "d": "M3.048 5.08 C3.7795 4.4815 4.3485 4.4815 5.08 5.08 C5.8115 5.6785 6.3805 5.6785 7.112 5.08"
+                },
+                {
+                    "d": "M3.048 6.985 C3.7795 6.3865 4.3485 6.3865 5.08 6.985 C5.8115 7.5835 6.3805 7.5835 7.112 6.985"
+                },
+                {
+                    "d": "M4.191 7.735 L5.969 6.235"
+                },
+                {
+                    "d": "M1.778 8.382 L8.382 1.778"
+                },
+                {
+                    "d": "M8.382 1.778 L8.0426 2.57 L7.59 2.1174 Z",
+                    "fill": "solid"
+                }
+            ],
+            "id": "filter_tunable",
+            "keywords": "tunable filter yig varactor bpf band pass bandpass",
+            "label": "below",
+            "name": "Tunable Band-Pass Filter",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "FL",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "TBPF"
+        },
+        {
+            "data": {
+                "BW": "20 MHz",
+                "Fc": "70 MHz",
+                "Gain": -3,
+                "NF": 3,
+                "Response": "BP"
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "at": [
+                        5.08,
+                        5.08
+                    ],
+                    "h": 1.1,
+                    "text": "SAW"
+                }
+            ],
+            "id": "filter_saw",
+            "keywords": "saw surface acoustic wave filter bpf band pass bandpass",
+            "label": "below",
+            "name": "SAW Filter",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "FL",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "SAW"
+        },
+        {
+            "data": {
+                "BW": "100 MHz",
+                "Fc": "2.44 GHz",
+                "Gain": -2,
+                "NF": 2,
+                "Response": "BP"
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "at": [
+                        5.08,
+                        5.08
+                    ],
+                    "h": 1.1,
+                    "text": "BAW"
+                }
+            ],
+            "id": "filter_baw",
+            "keywords": "baw fbar bulk acoustic wave filter bpf band pass bandpass",
+            "label": "below",
+            "name": "BAW Filter",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "FL",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "BAW"
+        },
+        {
+            "data": {
+                "BW": "60 MHz",
+                "Fc": "2.44 GHz",
+                "Gain": -0.8,
+                "NF": 0.8,
+                "Response": "BP"
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "at": [
+                        5.08,
+                        5.08
+                    ],
+                    "h": 1.1,
+                    "text": "CAV"
+                }
+            ],
+            "id": "filter_cavity",
+            "keywords": "cavity filter combline high power bpf band pass bandpass",
+            "label": "below",
+            "name": "Cavity Filter",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "FL",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "CAV"
+        },
+        {
+            "data": {
+                "BW": "120 MHz",
+                "Fc": "2.44 GHz",
+                "Gain": -2,
+                "NF": 2,
+                "Response": "BP"
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "at": [
+                        5.08,
+                        5.08
+                    ],
+                    "h": 1.1,
+                    "text": "CER"
+                }
+            ],
+            "id": "filter_ceramic",
+            "keywords": "ceramic filter dielectric resonator bpf band pass bandpass",
+            "label": "below",
+            "name": "Ceramic Filter",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "FL",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "CER"
+        },
+        {
+            "data": {
+                "BW": "15 kHz",
+                "Fc": "10.7 MHz",
+                "Gain": -4,
+                "NF": 4,
+                "Response": "BP"
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "at": [
+                        5.08,
+                        5.08
+                    ],
+                    "h": 1.1,
+                    "text": "XTAL"
+                }
+            ],
+            "id": "filter_crystal",
+            "keywords": "crystal filter if narrowband bpf band pass bandpass",
+            "label": "below",
+            "name": "Crystal Filter",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "FL",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "XTAL"
+        },
+        {
+            "data": {
+                "BW": "500 MHz",
+                "Fc": "10 GHz",
+                "Gain": -0.5,
+                "NF": 0.5,
+                "Response": "BP"
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "at": [
+                        5.08,
+                        5.08
+                    ],
+                    "h": 1.1,
+                    "text": "WG"
+                }
+            ],
+            "id": "filter_waveguide",
+            "keywords": "waveguide filter iris bpf band pass bandpass",
+            "label": "below",
+            "name": "Waveguide Filter",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "FL",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "WG"
+        },
+        {
+            "data": {
+                "Gain": -3,
+                "NF": 3
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "at": [
+                        5.08,
+                        3.556
+                    ],
+                    "h": 1,
+                    "text": "EQ"
+                },
+                {
+                    "d": "M2.54 7.62 L7.62 5.08"
+                }
+            ],
+            "id": "equalizer",
+            "keywords": "equalizer slope gain tilt",
+            "label": "below",
+            "name": "Gain Equalizer",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "FL",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "EQ"
+        },
+        {
+            "data": {
+                "Gain": -1,
+                "NF": 1
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        2.54,
+                        1.27,
+                        10.16,
+                        7.62
+                    ]
+                },
+                {
+                    "d": "M0 5.08 L2.54 5.08"
+                },
+                {
+                    "d": "M12.7 2.54 L15.24 2.54"
+                },
+                {
+                    "at": [
+                        10.668,
+                        2.54
+                    ],
+                    "h": 1,
+                    "text": "H"
+                },
+                {
+                    "d": "M4.064 2.54 C4.7041 2.0745 5.2019 2.0745 5.842 2.54 C6.4821 3.0055 6.9799 3.0055 7.62 2.54"
+                },
+                {
+                    "d": "M12.7 7.62 L15.24 7.62"
+                },
+                {
+                    "at": [
+                        10.668,
+                        7.62
+                    ],
+                    "h": 1,
+                    "text": "L"
+                },
+                {
+                    "d": "M4.064 7.62 C4.7041 7.1545 5.2019 7.1545 5.842 7.62 C6.4821 8.0855 6.9799 8.0855 7.62 7.62"
+                }
+            ],
+            "id": "diplexer",
+            "keywords": "diplexer frequency splitter high low lpf hpf low pass high pass",
+            "name": "Diplexer",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "COM"
+                },
+                {
+                    "at": [
+                        15.24,
+                        2.54
+                    ],
+                    "dir": "right",
+                    "number": "H"
+                },
+                {
+                    "at": [
+                        15.24,
+                        7.62
+                    ],
+                    "dir": "right",
+                    "number": "L"
+                }
+            ],
+            "prefix": "FL",
+            "size": [
+                15.24,
+                10.16
+            ],
+            "value": "DIPLEXER"
+        },
+        {
+            "data": {
+                "Gain": -1,
+                "NF": 1
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        2.54,
+                        1.27,
+                        10.16,
+                        7.62
+                    ]
+                },
+                {
+                    "d": "M0 5.08 L2.54 5.08"
+                },
+                {
+                    "d": "M12.7 2.54 L15.24 2.54"
+                },
+                {
+                    "at": [
+                        10.668,
+                        2.54
+                    ],
+                    "h": 1,
+                    "text": "TX"
+                },
+                {
+                    "d": "M4.064 2.54 C4.7041 2.0745 5.2019 2.0745 5.842 2.54 C6.4821 3.0055 6.9799 3.0055 7.62 2.54"
+                },
+                {
+                    "d": "M12.7 7.62 L15.24 7.62"
+                },
+                {
+                    "at": [
+                        10.668,
+                        7.62
+                    ],
+                    "h": 1,
+                    "text": "RX"
+                },
+                {
+                    "d": "M4.064 7.62 C4.7041 7.1545 5.2019 7.1545 5.842 7.62 C6.4821 8.0855 6.9799 8.0855 7.62 7.62"
+                }
+            ],
+            "id": "duplexer",
+            "keywords": "duplexer tx rx antenna sharing",
+            "name": "Duplexer",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "COM"
+                },
+                {
+                    "at": [
+                        15.24,
+                        2.54
+                    ],
+                    "dir": "right",
+                    "number": "TX"
+                },
+                {
+                    "at": [
+                        15.24,
+                        7.62
+                    ],
+                    "dir": "right",
+                    "number": "RX"
+                }
+            ],
+            "prefix": "FL",
+            "size": [
+                15.24,
+                10.16
+            ],
+            "value": "DUPLEXER"
+        },
+        {
+            "data": {
+                "Gain": -1,
+                "NF": 1
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        2.54,
+                        1.27,
+                        10.16,
+                        12.7
+                    ]
+                },
+                {
+                    "d": "M0 7.62 L2.54 7.62"
+                },
+                {
+                    "d": "M12.7 2.54 L15.24 2.54"
+                },
+                {
+                    "at": [
+                        10.668,
+                        2.54
+                    ],
+                    "h": 1,
+                    "text": "H"
+                },
+                {
+                    "d": "M4.064 2.54 C4.7041 2.0745 5.2019 2.0745 5.842 2.54 C6.4821 3.0055 6.9799 3.0055 7.62 2.54"
+                },
+                {
+                    "d": "M12.7 7.62 L15.24 7.62"
+                },
+                {
+                    "at": [
+                        10.668,
+                        7.62
+                    ],
+                    "h": 1,
+                    "text": "M"
+                },
+                {
+                    "d": "M4.064 7.62 C4.7041 7.1545 5.2019 7.1545 5.842 7.62 C6.4821 8.0855 6.9799 8.0855 7.62 7.62"
+                },
+                {
+                    "d": "M12.7 12.7 L15.24 12.7"
+                },
+                {
+                    "at": [
+                        10.668,
+                        12.7
+                    ],
+                    "h": 1,
+                    "text": "L"
+                },
+                {
+                    "d": "M4.064 12.7 C4.7041 12.2345 5.2019 12.2345 5.842 12.7 C6.4821 13.1655 6.9799 13.1655 7.62 12.7"
+                }
+            ],
+            "id": "triplexer",
+            "keywords": "triplexer multiplexer",
+            "name": "Triplexer",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "number": "COM"
+                },
+                {
+                    "at": [
+                        15.24,
+                        2.54
+                    ],
+                    "dir": "right",
+                    "number": "H"
+                },
+                {
+                    "at": [
+                        15.24,
+                        7.62
+                    ],
+                    "dir": "right",
+                    "number": "M"
+                },
+                {
+                    "at": [
+                        15.24,
+                        12.7
+                    ],
+                    "dir": "right",
+                    "number": "L"
+                }
+            ],
+            "prefix": "FL",
+            "size": [
+                15.24,
+                15.24
+            ],
+            "value": "TRIPLEXER"
+        }
+    ]
+}

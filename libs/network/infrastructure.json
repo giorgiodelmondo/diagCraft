@@ -1,0 +1,2321 @@
+{
+    "id": "infrastructure",
+    "name": "Infrastructure",
+    "symbols": [
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 0,
+                "Speed": "",
+                "VLAN": ""
+            },
+            "generator": "rack",
+            "id": "rack_12u",
+            "keywords": "rack 19 inch cabinet enclosure 12u data center u positions network",
+            "label": "below",
+            "name": "Rack 19\" 12U",
+            "params": {
+                "u": 12
+            },
+            "prefix": "RK",
+            "value": "12U rack"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 0,
+                "Speed": "",
+                "VLAN": ""
+            },
+            "generator": "rack",
+            "id": "rack_24u",
+            "keywords": "rack 19 inch cabinet enclosure 24u data center u positions network",
+            "label": "below",
+            "name": "Rack 19\" 24U",
+            "params": {
+                "u": 24
+            },
+            "prefix": "RK",
+            "value": "24U rack"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 0,
+                "Speed": "",
+                "VLAN": ""
+            },
+            "generator": "rack",
+            "id": "rack_42u",
+            "keywords": "rack 19 inch cabinet enclosure 42u data center u positions network",
+            "label": "below",
+            "name": "Rack 19\" 42U",
+            "params": {
+                "u": 42
+            },
+            "prefix": "RK",
+            "value": "42U rack"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 0,
+                "Speed": "",
+                "VLAN": ""
+            },
+            "generator": "rack",
+            "id": "rack_48u",
+            "keywords": "rack 19 inch cabinet enclosure 48u data center u positions network",
+            "label": "below",
+            "name": "Rack 19\" 48U",
+            "params": {
+                "u": 48
+            },
+            "prefix": "RK",
+            "value": "48U rack"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "generator": "patch_panel",
+            "id": "patch_panel_12",
+            "keywords": "patch panel rj45 copper cat6 cabling structured 12 network",
+            "label": "below",
+            "name": "Patch Panel 12-port",
+            "params": {
+                "n": 12
+            },
+            "prefix": "PP",
+            "value": "12p patch"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "generator": "patch_panel",
+            "id": "patch_panel_24",
+            "keywords": "patch panel rj45 copper cat6 cabling structured 24 network",
+            "label": "below",
+            "name": "Patch Panel 24-port",
+            "params": {
+                "n": 24
+            },
+            "prefix": "PP",
+            "value": "24p patch"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "generator": "patch_panel",
+            "id": "patch_panel_48",
+            "keywords": "patch panel rj45 copper cat6 cabling structured 48 network",
+            "label": "below",
+            "name": "Patch Panel 48-port",
+            "params": {
+                "n": 48
+            },
+            "prefix": "PP",
+            "value": "48p patch"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "generator": "fiber_panel",
+            "id": "fiber_panel_12",
+            "keywords": "fiber patch panel odf lc duplex optical distribution frame 12 network",
+            "label": "below",
+            "name": "Fiber Patch Panel 12 LC",
+            "params": {
+                "n": 12
+            },
+            "prefix": "FP",
+            "value": "12F LC"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "generator": "fiber_panel",
+            "id": "fiber_panel_24",
+            "keywords": "fiber patch panel odf lc duplex optical distribution frame 24 network",
+            "label": "below",
+            "name": "Fiber Patch Panel 24 LC",
+            "params": {
+                "n": 24
+            },
+            "prefix": "FP",
+            "value": "24F LC"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 0,
+                "Speed": "",
+                "VLAN": ""
+            },
+            "generator": "pdu",
+            "id": "pdu_8",
+            "keywords": "pdu power distribution unit outlet strip rack metered switched network",
+            "label": "below",
+            "name": "PDU 8 outlets",
+            "params": {
+                "n": 8
+            },
+            "prefix": "PDU",
+            "value": "PDU"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 0,
+                "Speed": "",
+                "VLAN": ""
+            },
+            "generator": "pdu",
+            "id": "pdu_16",
+            "keywords": "pdu power distribution unit outlet strip rack metered switched network",
+            "label": "below",
+            "name": "PDU 16 outlets",
+            "params": {
+                "n": 16
+            },
+            "prefix": "PDU",
+            "value": "PDU"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 2,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        0,
+                        20.32,
+                        10.16
+                    ]
+                },
+                {
+                    "d": "M6.096 4.064 L14.224 4.064"
+                },
+                {
+                    "d": "M14.224 4.064 L13.524 4.344 L13.524 3.784 Z",
+                    "fill": "solid"
+                },
+                {
+                    "d": "M14.224 6.096 L6.096 6.096"
+                },
+                {
+                    "d": "M6.096 6.096 L6.796 5.816 L6.796 6.376 Z",
+                    "fill": "solid"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        4.33,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        0.85,
+                        4.78,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        19.42,
+                        4.13,
+                        0.9,
+                        1.9
+                    ]
+                },
+                {
+                    "rect": [
+                        19.72,
+                        4.43,
+                        0.35,
+                        1.3
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        9.36,
+                        8.56,
+                        1.6,
+                        1.6
+                    ]
+                },
+                {
+                    "dot": [
+                        9.76,
+                        9.36,
+                        0.18
+                    ]
+                },
+                {
+                    "dot": [
+                        10.56,
+                        9.36,
+                        0.18
+                    ]
+                }
+            ],
+            "id": "media_converter",
+            "keywords": "media converter copper fiber rj45 sfp ethernet extender network",
+            "label": "below",
+            "name": "Media Converter",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "eth0",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        20.32,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "sfp1",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        10.16,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "number": "power",
+                    "type": "power_in"
+                }
+            ],
+            "prefix": "MC",
+            "size": [
+                20.32,
+                10.16
+            ],
+            "value": "Media conv."
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 2,
+                "Speed": "10G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        0.762,
+                        13.208,
+                        3.556
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        13.208,
+                        0.381,
+                        5.08,
+                        4.318
+                    ]
+                },
+                {
+                    "d": "M1.524 1.524 L11.684 1.524"
+                },
+                {
+                    "circle": [
+                        15.24,
+                        2.54,
+                        0.35
+                    ]
+                },
+                {
+                    "circle": [
+                        16.764,
+                        2.54,
+                        0.35
+                    ]
+                },
+                {
+                    "d": "M18.288 0.381 L19.812 0.381 L19.812 4.699 L18.288 4.699"
+                },
+                {
+                    "d": "M20.32 2.54 L18.288 2.54"
+                }
+            ],
+            "id": "sfp_module",
+            "keywords": "sfp sfp+ sfp28 transceiver optic module gbic 10g 25g network",
+            "label": "below",
+            "name": "SFP Transceiver",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        2.54
+                    ],
+                    "dir": "left",
+                    "name": "Host (edge connector)",
+                    "number": "host",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        20.32,
+                        2.54
+                    ],
+                    "dir": "right",
+                    "name": "LC duplex",
+                    "number": "lc",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "XCVR",
+            "size": [
+                20.32,
+                5.08
+            ],
+            "value": "SFP+"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 2,
+                "Speed": "100G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        0.508,
+                        12.7,
+                        4.064
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        12.7,
+                        0.127,
+                        5.588,
+                        4.826
+                    ]
+                },
+                {
+                    "rect": [
+                        13.716,
+                        1.27,
+                        3.556,
+                        2.54
+                    ]
+                },
+                {
+                    "d": "M1.524 1.524 L11.176 1.524"
+                },
+                {
+                    "d": "M1.524 3.556 L11.176 3.556"
+                },
+                {
+                    "d": "M18.288 0.762 L20.32 2.54 L18.288 4.318"
+                },
+                {
+                    "d": "M20.32 2.54 L18.288 2.54"
+                }
+            ],
+            "id": "qsfp_module",
+            "keywords": "qsfp qsfp28 qsfp-dd osfp transceiver optic module 40g 100g 400g network",
+            "label": "below",
+            "name": "QSFP Transceiver",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        2.54
+                    ],
+                    "dir": "left",
+                    "name": "Host (edge connector)",
+                    "number": "host",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        20.32,
+                        2.54
+                    ],
+                    "dir": "right",
+                    "name": "MPO / LC",
+                    "number": "mpo",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "XCVR",
+            "size": [
+                20.32,
+                5.08
+            ],
+            "value": "QSFP28"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 2,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        0,
+                        20.32,
+                        10.16
+                    ]
+                },
+                {
+                    "d": "M10.7696 2.032 L8.636 5.4458 L10.0381 5.4458 L9.5504 8.128 L11.684 4.5923 L10.2819 4.5923 Z",
+                    "fill": "solid"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        4.33,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        0.85,
+                        4.78,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        19.12,
+                        4.33,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        19.12,
+                        4.78,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        9.36,
+                        8.56,
+                        1.6,
+                        1.6
+                    ]
+                },
+                {
+                    "dot": [
+                        9.76,
+                        9.36,
+                        0.18
+                    ]
+                },
+                {
+                    "dot": [
+                        10.56,
+                        9.36,
+                        0.18
+                    ]
+                }
+            ],
+            "id": "poe_injector",
+            "keywords": "poe injector midspan power over ethernet network",
+            "label": "below",
+            "name": "PoE Injector",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "DATA IN",
+                    "number": "data",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        20.32,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "DATA+PWR OUT",
+                    "number": "poe",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        10.16,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "number": "power",
+                    "type": "power_in"
+                }
+            ],
+            "prefix": "PI",
+            "size": [
+                20.32,
+                10.16
+            ],
+            "value": "PoE inj."
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 1,
+                "Speed": "",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        0,
+                        20.32,
+                        25.4
+                    ]
+                },
+                {
+                    "rect": [
+                        2.54,
+                        2.54,
+                        15.24,
+                        6.096
+                    ]
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.588
+                    ],
+                    "h": 1.4,
+                    "text": "UPS"
+                },
+                {
+                    "d": "M10.8204 9.398 L8.509 13.0962 L10.0279 13.0962 L9.4996 16.002 L11.811 12.1717 L10.2921 12.1717 Z",
+                    "fill": "solid"
+                },
+                {
+                    "rect": [
+                        5.588,
+                        17.78,
+                        9.144,
+                        4.064
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        14.732,
+                        19.05,
+                        1.016,
+                        1.524
+                    ]
+                },
+                {
+                    "d": "M7.112 19.812 L9.144 19.812"
+                },
+                {
+                    "d": "M11.176 19.812 L13.208 19.812"
+                },
+                {
+                    "d": "M12.192 18.796 L12.192 20.828"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        6.82,
+                        1.6,
+                        1.6
+                    ]
+                },
+                {
+                    "dot": [
+                        0.8,
+                        7.22,
+                        0.18
+                    ]
+                },
+                {
+                    "dot": [
+                        0.8,
+                        8.02,
+                        0.18
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        18.72,
+                        6.82,
+                        1.6,
+                        1.6
+                    ]
+                },
+                {
+                    "dot": [
+                        19.52,
+                        7.22,
+                        0.18
+                    ]
+                },
+                {
+                    "dot": [
+                        19.52,
+                        8.02,
+                        0.18
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        18.72,
+                        11.9,
+                        1.6,
+                        1.6
+                    ]
+                },
+                {
+                    "dot": [
+                        19.52,
+                        12.3,
+                        0.18
+                    ]
+                },
+                {
+                    "dot": [
+                        19.52,
+                        13.1,
+                        0.18
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        9.41,
+                        24.2,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        9.86,
+                        24.2,
+                        0.6,
+                        0.35
+                    ]
+                }
+            ],
+            "id": "ups",
+            "keywords": "ups uninterruptible power supply battery backup network",
+            "label": "below",
+            "name": "UPS",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "name": "AC IN",
+                    "number": "ac_in",
+                    "type": "power_in"
+                },
+                {
+                    "at": [
+                        20.32,
+                        7.62
+                    ],
+                    "dir": "right",
+                    "name": "AC OUT 1",
+                    "number": "ac_out1",
+                    "type": "power_out"
+                },
+                {
+                    "at": [
+                        20.32,
+                        12.7
+                    ],
+                    "dir": "right",
+                    "name": "AC OUT 2",
+                    "number": "ac_out2",
+                    "type": "power_out"
+                },
+                {
+                    "at": [
+                        10.16,
+                        25.4
+                    ],
+                    "dir": "down",
+                    "name": "NMC",
+                    "number": "mgmt",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "UPS",
+            "size": [
+                20.32,
+                25.4
+            ],
+            "value": "UPS"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 1,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        0,
+                        25.4,
+                        10.16
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        0,
+                        25.4,
+                        10.16
+                    ]
+                },
+                {
+                    "d": "M0.9 0 L0.9 10.16"
+                },
+                {
+                    "d": "M24.5 0 L24.5 10.16"
+                },
+                {
+                    "circle": [
+                        0.45,
+                        5.08,
+                        0.22
+                    ]
+                },
+                {
+                    "circle": [
+                        24.95,
+                        5.08,
+                        0.22
+                    ]
+                },
+                {
+                    "rect": [
+                        4.064,
+                        2.032,
+                        6.096,
+                        4.064
+                    ]
+                },
+                {
+                    "rect": [
+                        3.556,
+                        6.858,
+                        7.112,
+                        1.524
+                    ]
+                },
+                {
+                    "at": [
+                        16.764,
+                        5.08
+                    ],
+                    "h": 1.3,
+                    "text": "KVM"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        9.51,
+                        9.56,
+                        1.3,
+                        0.6
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        9.76,
+                        9.86,
+                        0.8,
+                        0.2
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        12.05,
+                        9.56,
+                        1.3,
+                        0.6
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        12.3,
+                        9.86,
+                        0.8,
+                        0.2
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        14.59,
+                        9.56,
+                        1.3,
+                        0.6
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        14.84,
+                        9.86,
+                        0.8,
+                        0.2
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        17.13,
+                        9.56,
+                        1.3,
+                        0.6
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        17.38,
+                        9.86,
+                        0.8,
+                        0.2
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        6.97,
+                        0,
+                        1.3,
+                        0.6
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        7.22,
+                        0.1,
+                        0.8,
+                        0.2
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        17.03,
+                        0,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        17.48,
+                        0.85,
+                        0.6,
+                        0.35
+                    ]
+                }
+            ],
+            "id": "kvm_switch",
+            "keywords": "kvm switch keyboard video mouse console ip kvm network",
+            "label": "below",
+            "name": "KVM Switch",
+            "pins": [
+                {
+                    "at": [
+                        10.16,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "name": "Server 1",
+                    "number": "srv1",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        12.7,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "name": "Server 2",
+                    "number": "srv2",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        15.24,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "name": "Server 3",
+                    "number": "srv3",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        17.78,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "name": "Server 4",
+                    "number": "srv4",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        7.62,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "Local console",
+                    "number": "console",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        17.78,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "eth0",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "KVM",
+            "size": [
+                25.4,
+                10.16
+            ],
+            "value": "KVM"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 2,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        0,
+                        25.4,
+                        10.16
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        0,
+                        25.4,
+                        10.16
+                    ]
+                },
+                {
+                    "d": "M0.9 0 L0.9 10.16"
+                },
+                {
+                    "d": "M24.5 0 L24.5 10.16"
+                },
+                {
+                    "circle": [
+                        0.45,
+                        5.08,
+                        0.22
+                    ]
+                },
+                {
+                    "circle": [
+                        24.95,
+                        5.08,
+                        0.22
+                    ]
+                },
+                {
+                    "at": [
+                        6.604,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "OOB"
+                },
+                {
+                    "d": "M11.8 10.16 L13.6 10.16 L13.35 9.26 L12.05 9.26 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M14.34 10.16 L16.14 10.16 L15.89 9.26 L14.59 9.26 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M16.88 10.16 L18.68 10.16 L18.43 9.26 L17.13 9.26 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M19.42 10.16 L21.22 10.16 L20.97 9.26 L19.67 9.26 Z",
+                    "fill": "bg"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        14.49,
+                        0,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        14.94,
+                        0.85,
+                        0.6,
+                        0.35
+                    ]
+                }
+            ],
+            "id": "console_server",
+            "keywords": "console server terminal server out of band oob serial network",
+            "label": "below",
+            "name": "Console Server",
+            "pins": [
+                {
+                    "at": [
+                        12.7,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "name": "Serial 1",
+                    "number": "serial1",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        15.24,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "name": "Serial 2",
+                    "number": "serial2",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        17.78,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "name": "Serial 3",
+                    "number": "serial3",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        20.32,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "name": "Serial 4",
+                    "number": "serial4",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        15.24,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "eth0",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        20.32,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "LTE",
+                    "number": "lte",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "CS",
+            "size": [
+                25.4,
+                10.16
+            ],
+            "value": "Console srv"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 2,
+                "Speed": "10G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        0,
+                        20.32,
+                        20.32
+                    ]
+                },
+                {
+                    "rect": [
+                        2.032,
+                        2.032,
+                        3.556,
+                        13.208
+                    ]
+                },
+                {
+                    "dot": [
+                        3.81,
+                        3.556,
+                        0.2
+                    ]
+                },
+                {
+                    "d": "M2.54 13.716 L5.08 13.716"
+                },
+                {
+                    "rect": [
+                        6.223,
+                        2.032,
+                        3.556,
+                        13.208
+                    ]
+                },
+                {
+                    "dot": [
+                        8.001,
+                        3.556,
+                        0.2
+                    ]
+                },
+                {
+                    "d": "M6.731 13.716 L9.271 13.716"
+                },
+                {
+                    "rect": [
+                        10.414,
+                        2.032,
+                        3.556,
+                        13.208
+                    ]
+                },
+                {
+                    "dot": [
+                        12.192,
+                        3.556,
+                        0.2
+                    ]
+                },
+                {
+                    "d": "M10.922 13.716 L13.462 13.716"
+                },
+                {
+                    "rect": [
+                        14.605,
+                        2.032,
+                        3.556,
+                        13.208
+                    ]
+                },
+                {
+                    "dot": [
+                        16.383,
+                        3.556,
+                        0.2
+                    ]
+                },
+                {
+                    "d": "M15.113 13.716 L17.653 13.716"
+                },
+                {
+                    "at": [
+                        10.16,
+                        17.78
+                    ],
+                    "h": 1,
+                    "text": "NAS"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        4.33,
+                        19.12,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        4.78,
+                        19.12,
+                        0.6,
+                        0.35
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        6.87,
+                        19.12,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        7.32,
+                        19.12,
+                        0.6,
+                        0.35
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        14.44,
+                        18.72,
+                        1.6,
+                        1.6
+                    ]
+                },
+                {
+                    "dot": [
+                        14.84,
+                        19.52,
+                        0.18
+                    ]
+                },
+                {
+                    "dot": [
+                        15.64,
+                        19.52,
+                        0.18
+                    ]
+                }
+            ],
+            "id": "nas",
+            "keywords": "nas network attached storage file server nfs smb disk network",
+            "label": "below",
+            "name": "NAS Storage",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        20.32
+                    ],
+                    "dir": "down",
+                    "number": "eth0",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        7.62,
+                        20.32
+                    ],
+                    "dir": "down",
+                    "number": "eth1",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        15.24,
+                        20.32
+                    ],
+                    "dir": "down",
+                    "number": "power",
+                    "type": "power_in"
+                }
+            ],
+            "prefix": "NAS",
+            "size": [
+                20.32,
+                20.32
+            ],
+            "value": "NAS"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 5,
+                "Speed": "32G FC",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.016,
+                        1.016,
+                        23.368,
+                        18.288
+                    ]
+                },
+                {
+                    "d": "M3.048 3.683 A2.794 1.143 0 0 1 8.636 3.683 L8.636 9.017 A2.794 1.143 0 0 1 3.048 9.017 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M3.048 3.683 A2.794 1.143 0 0 0 8.636 3.683"
+                },
+                {
+                    "d": "M9.906 3.683 A2.794 1.143 0 0 1 15.494 3.683 L15.494 9.017 A2.794 1.143 0 0 1 9.906 9.017 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M9.906 3.683 A2.794 1.143 0 0 0 15.494 3.683"
+                },
+                {
+                    "d": "M16.764 3.683 A2.794 1.143 0 0 1 22.352 3.683 L22.352 9.017 A2.794 1.143 0 0 1 16.764 9.017 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M16.764 3.683 A2.794 1.143 0 0 0 22.352 3.683"
+                },
+                {
+                    "at": [
+                        12.7,
+                        14.224
+                    ],
+                    "h": 1.3,
+                    "text": "SAN"
+                },
+                {
+                    "d": "M5.08 20.32 L5.08 19.304"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        4.13,
+                        18.404,
+                        1.9,
+                        0.9
+                    ]
+                },
+                {
+                    "rect": [
+                        4.43,
+                        18.704,
+                        1.3,
+                        0.35
+                    ]
+                },
+                {
+                    "d": "M7.62 20.32 L7.62 19.304"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        6.67,
+                        18.404,
+                        1.9,
+                        0.9
+                    ]
+                },
+                {
+                    "rect": [
+                        6.97,
+                        18.704,
+                        1.3,
+                        0.35
+                    ]
+                },
+                {
+                    "d": "M17.78 20.32 L17.78 19.304"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        16.83,
+                        18.404,
+                        1.9,
+                        0.9
+                    ]
+                },
+                {
+                    "rect": [
+                        17.13,
+                        18.704,
+                        1.3,
+                        0.35
+                    ]
+                },
+                {
+                    "d": "M20.32 20.32 L20.32 19.304"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        19.37,
+                        18.404,
+                        1.9,
+                        0.9
+                    ]
+                },
+                {
+                    "rect": [
+                        19.67,
+                        18.704,
+                        1.3,
+                        0.35
+                    ]
+                },
+                {
+                    "d": "M12.7 20.32 L12.7 19.304"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        11.95,
+                        18.104,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        12.4,
+                        18.104,
+                        0.6,
+                        0.35
+                    ]
+                }
+            ],
+            "id": "san_storage",
+            "keywords": "san storage area network array fibre channel fc iscsi block storage disk network",
+            "label": "below",
+            "name": "SAN Storage Array",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        20.32
+                    ],
+                    "dir": "down",
+                    "name": "FC1",
+                    "number": "fc1",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        7.62,
+                        20.32
+                    ],
+                    "dir": "down",
+                    "name": "FC2",
+                    "number": "fc2",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        17.78,
+                        20.32
+                    ],
+                    "dir": "down",
+                    "name": "FC3",
+                    "number": "fc3",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        20.32,
+                        20.32
+                    ],
+                    "dir": "down",
+                    "name": "FC4",
+                    "number": "fc4",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        12.7,
+                        20.32
+                    ],
+                    "dir": "down",
+                    "number": "mgmt",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "SAN",
+            "size": [
+                25.4,
+                20.32
+            ],
+            "value": "SAN"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 1,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "d": "M2.032 3.9827 A5.588 2.4587 0 0 1 13.208 3.9827 L13.208 16.3373 A5.588 2.4587 0 0 1 2.032 16.3373 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M2.032 3.9827 A5.588 2.4587 0 0 0 13.208 3.9827"
+                },
+                {
+                    "d": "M2.032 7.62 A5.588 1.6764 0 0 0 13.208 7.62"
+                },
+                {
+                    "d": "M2.032 11.684 A5.588 1.6764 0 0 0 13.208 11.684"
+                },
+                {
+                    "d": "M7.62 20.32 L7.62 18.796"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        6.87,
+                        17.596,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        7.32,
+                        17.596,
+                        0.6,
+                        0.35
+                    ]
+                }
+            ],
+            "id": "database",
+            "keywords": "database db sql server data store network",
+            "label": "below",
+            "name": "Database Server",
+            "pins": [
+                {
+                    "at": [
+                        7.62,
+                        20.32
+                    ],
+                    "dir": "down",
+                    "number": "eth0",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "DB",
+            "size": [
+                15.24,
+                20.32
+            ],
+            "value": "DB"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 4,
+                "Speed": "",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "d": "M5.9131 17.1806 A3.7498 3.7498 0 0 1 4.2672 10.414 A4.1351 4.1351 0 0 1 9.7536 5.527 A6.0899 6.0899 0 0 1 18.5318 3.6474 A5.1877 5.1877 0 0 1 25.6642 8.5344 A4.699 4.699 0 0 1 25.1155 17.1806 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M15.24 0 L15.24 3.556"
+                },
+                {
+                    "d": "M30.48 12.7 L28.448 12.7"
+                },
+                {
+                    "d": "M15.24 20.32 L15.24 17.272"
+                },
+                {
+                    "d": "M0 12.7 L3.302 12.7"
+                }
+            ],
+            "id": "cloud",
+            "keywords": "cloud generic network network",
+            "label": "below",
+            "name": "Cloud",
+            "pins": [
+                {
+                    "at": [
+                        15.24,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "N",
+                    "number": "n",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        30.48,
+                        12.7
+                    ],
+                    "dir": "right",
+                    "name": "E",
+                    "number": "e",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        15.24,
+                        20.32
+                    ],
+                    "dir": "down",
+                    "name": "S",
+                    "number": "s",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        0,
+                        12.7
+                    ],
+                    "dir": "left",
+                    "name": "W",
+                    "number": "w",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                30.48,
+                20.32
+            ],
+            "value": "Cloud"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 4,
+                "Speed": "",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "d": "M5.9131 17.1806 A3.7498 3.7498 0 0 1 4.2672 10.414 A4.1351 4.1351 0 0 1 9.7536 5.527 A6.0899 6.0899 0 0 1 18.5318 3.6474 A5.1877 5.1877 0 0 1 25.6642 8.5344 A4.699 4.699 0 0 1 25.1155 17.1806 Z",
+                    "fill": "bg"
+                },
+                {
+                    "circle": [
+                        15.24,
+                        11.176,
+                        4.064
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M11.176 11.176 L19.304 11.176"
+                },
+                {
+                    "d": "M13.4112 11.176 A1.8288 4.064 0 0 1 17.0688 11.176 A1.8288 4.064 0 0 1 13.4112 11.176 Z"
+                },
+                {
+                    "d": "M15.24 7.112 L15.24 15.24"
+                },
+                {
+                    "d": "M11.7043 9.144 L18.7757 9.144"
+                },
+                {
+                    "d": "M11.7043 13.208 L18.7757 13.208"
+                },
+                {
+                    "d": "M15.24 0 L15.24 3.556"
+                },
+                {
+                    "d": "M30.48 12.7 L28.448 12.7"
+                },
+                {
+                    "d": "M15.24 20.32 L15.24 17.272"
+                },
+                {
+                    "d": "M0 12.7 L3.302 12.7"
+                }
+            ],
+            "id": "internet",
+            "keywords": "internet www web public network isp network",
+            "label": "below",
+            "name": "Internet",
+            "pins": [
+                {
+                    "at": [
+                        15.24,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "N",
+                    "number": "n",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        30.48,
+                        12.7
+                    ],
+                    "dir": "right",
+                    "name": "E",
+                    "number": "e",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        15.24,
+                        20.32
+                    ],
+                    "dir": "down",
+                    "name": "S",
+                    "number": "s",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        0,
+                        12.7
+                    ],
+                    "dir": "left",
+                    "name": "W",
+                    "number": "w",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                30.48,
+                20.32
+            ],
+            "value": "Internet"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 4,
+                "Speed": "",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "d": "M5.9131 17.1806 A3.7498 3.7498 0 0 1 4.2672 10.414 A4.1351 4.1351 0 0 1 9.7536 5.527 A6.0899 6.0899 0 0 1 18.5318 3.6474 A5.1877 5.1877 0 0 1 25.6642 8.5344 A4.699 4.699 0 0 1 25.1155 17.1806 Z",
+                    "fill": "bg"
+                },
+                {
+                    "at": [
+                        15.24,
+                        11.684
+                    ],
+                    "h": 1.6,
+                    "text": "WAN"
+                },
+                {
+                    "d": "M15.24 0 L15.24 3.556"
+                },
+                {
+                    "d": "M30.48 12.7 L28.448 12.7"
+                },
+                {
+                    "d": "M15.24 20.32 L15.24 17.272"
+                },
+                {
+                    "d": "M0 12.7 L3.302 12.7"
+                }
+            ],
+            "id": "wan_cloud",
+            "keywords": "wan wide area network cloud carrier network",
+            "label": "below",
+            "name": "WAN Cloud",
+            "pins": [
+                {
+                    "at": [
+                        15.24,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "N",
+                    "number": "n",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        30.48,
+                        12.7
+                    ],
+                    "dir": "right",
+                    "name": "E",
+                    "number": "e",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        15.24,
+                        20.32
+                    ],
+                    "dir": "down",
+                    "name": "S",
+                    "number": "s",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        0,
+                        12.7
+                    ],
+                    "dir": "left",
+                    "name": "W",
+                    "number": "w",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                30.48,
+                20.32
+            ],
+            "value": "WAN"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 4,
+                "Speed": "",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "d": "M5.9131 17.1806 A3.7498 3.7498 0 0 1 4.2672 10.414 A4.1351 4.1351 0 0 1 9.7536 5.527 A6.0899 6.0899 0 0 1 18.5318 3.6474 A5.1877 5.1877 0 0 1 25.6642 8.5344 A4.699 4.699 0 0 1 25.1155 17.1806 Z",
+                    "fill": "bg"
+                },
+                {
+                    "at": [
+                        15.24,
+                        11.684
+                    ],
+                    "h": 1.6,
+                    "text": "MPLS"
+                },
+                {
+                    "d": "M15.24 0 L15.24 3.556"
+                },
+                {
+                    "d": "M30.48 12.7 L28.448 12.7"
+                },
+                {
+                    "d": "M15.24 20.32 L15.24 17.272"
+                },
+                {
+                    "d": "M0 12.7 L3.302 12.7"
+                }
+            ],
+            "id": "mpls_cloud",
+            "keywords": "mpls cloud provider vpn carrier l3vpn network",
+            "label": "below",
+            "name": "MPLS Cloud",
+            "pins": [
+                {
+                    "at": [
+                        15.24,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "N",
+                    "number": "n",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        30.48,
+                        12.7
+                    ],
+                    "dir": "right",
+                    "name": "E",
+                    "number": "e",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        15.24,
+                        20.32
+                    ],
+                    "dir": "down",
+                    "name": "S",
+                    "number": "s",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        0,
+                        12.7
+                    ],
+                    "dir": "left",
+                    "name": "W",
+                    "number": "w",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                30.48,
+                20.32
+            ],
+            "value": "MPLS"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 4,
+                "Speed": "",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "d": "M5.9131 17.1806 A3.7498 3.7498 0 0 1 4.2672 10.414 A4.1351 4.1351 0 0 1 9.7536 5.527 A6.0899 6.0899 0 0 1 18.5318 3.6474 A5.1877 5.1877 0 0 1 25.6642 8.5344 A4.699 4.699 0 0 1 25.1155 17.1806 Z",
+                    "fill": "bg"
+                },
+                {
+                    "at": [
+                        15.24,
+                        11.684
+                    ],
+                    "h": 1.6,
+                    "text": "IaaS"
+                },
+                {
+                    "d": "M15.24 0 L15.24 3.556"
+                },
+                {
+                    "d": "M30.48 12.7 L28.448 12.7"
+                },
+                {
+                    "d": "M15.24 20.32 L15.24 17.272"
+                },
+                {
+                    "d": "M0 12.7 L3.302 12.7"
+                }
+            ],
+            "id": "public_cloud",
+            "keywords": "public cloud iaas aws azure gcp vpc saas network",
+            "label": "below",
+            "name": "Public Cloud (IaaS)",
+            "pins": [
+                {
+                    "at": [
+                        15.24,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "N",
+                    "number": "n",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        30.48,
+                        12.7
+                    ],
+                    "dir": "right",
+                    "name": "E",
+                    "number": "e",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        15.24,
+                        20.32
+                    ],
+                    "dir": "down",
+                    "name": "S",
+                    "number": "s",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        0,
+                        12.7
+                    ],
+                    "dir": "left",
+                    "name": "W",
+                    "number": "w",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                30.48,
+                20.32
+            ],
+            "value": "IaaS"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 4,
+                "Speed": "",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "d": "M5.9131 17.1806 A3.7498 3.7498 0 0 1 4.2672 10.414 A4.1351 4.1351 0 0 1 9.7536 5.527 A6.0899 6.0899 0 0 1 18.5318 3.6474 A5.1877 5.1877 0 0 1 25.6642 8.5344 A4.699 4.699 0 0 1 25.1155 17.1806 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M14.0208 9.652 L14.0208 8.9205 A1.2192 1.2192 0 0 1 16.4592 8.9205 L16.4592 9.652"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        13.208,
+                        9.652,
+                        4.064,
+                        3.048
+                    ]
+                },
+                {
+                    "dot": [
+                        15.24,
+                        10.9322,
+                        0.4064
+                    ]
+                },
+                {
+                    "d": "M15.24 10.9322 L15.24 11.8466"
+                },
+                {
+                    "d": "M15.24 0 L15.24 3.556"
+                },
+                {
+                    "d": "M30.48 12.7 L28.448 12.7"
+                },
+                {
+                    "d": "M15.24 20.32 L15.24 17.272"
+                },
+                {
+                    "d": "M0 12.7 L3.302 12.7"
+                }
+            ],
+            "id": "private_cloud",
+            "keywords": "private cloud on premise datacenter network",
+            "label": "below",
+            "name": "Private Cloud",
+            "pins": [
+                {
+                    "at": [
+                        15.24,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "N",
+                    "number": "n",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        30.48,
+                        12.7
+                    ],
+                    "dir": "right",
+                    "name": "E",
+                    "number": "e",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        15.24,
+                        20.32
+                    ],
+                    "dir": "down",
+                    "name": "S",
+                    "number": "s",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        0,
+                        12.7
+                    ],
+                    "dir": "left",
+                    "name": "W",
+                    "number": "w",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                30.48,
+                20.32
+            ],
+            "value": "Private cloud"
+        }
+    ]
+}

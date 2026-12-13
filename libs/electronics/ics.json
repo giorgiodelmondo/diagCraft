@@ -1,0 +1,115 @@
+{
+    "id": "ics",
+    "name": "Generic ICs",
+    "symbols": [
+        {
+            "generator": "ic_box",
+            "id": "ic_dip8",
+            "keywords": "ic chip dip soic integrated circuit generic box 8-pin",
+            "label": "above",
+            "name": "IC 8 pins",
+            "params": {
+                "pins": 8
+            },
+            "prefix": "U",
+            "value": "IC"
+        },
+        {
+            "generator": "ic_box",
+            "id": "ic_dip14",
+            "keywords": "ic chip dip soic integrated circuit generic box 14-pin",
+            "label": "above",
+            "name": "IC 14 pins",
+            "params": {
+                "pins": 14
+            },
+            "prefix": "U",
+            "value": "IC"
+        },
+        {
+            "generator": "ic_box",
+            "id": "ic_dip16",
+            "keywords": "ic chip dip soic integrated circuit generic box 16-pin",
+            "label": "above",
+            "name": "IC 16 pins",
+            "params": {
+                "pins": 16
+            },
+            "prefix": "U",
+            "value": "IC"
+        },
+        {
+            "generator": "ic_box",
+            "id": "ic_dip20",
+            "keywords": "ic chip dip soic integrated circuit generic box 20-pin",
+            "label": "above",
+            "name": "IC 20 pins",
+            "params": {
+                "pins": 20
+            },
+            "prefix": "U",
+            "value": "IC"
+        },
+        {
+            "generator": "ic_box",
+            "id": "ic_dip28",
+            "keywords": "ic chip dip soic integrated circuit generic box 28-pin",
+            "label": "above",
+            "name": "IC 28 pins",
+            "params": {
+                "pins": 28
+            },
+            "prefix": "U",
+            "value": "IC"
+        },
+        {
+            "generator": "ic_box",
+            "id": "ic_dip40",
+            "keywords": "ic chip dip soic integrated circuit generic box 40-pin",
+            "label": "above",
+            "name": "IC 40 pins",
+            "params": {
+                "pins": 40
+            },
+            "prefix": "U",
+            "value": "IC"
+        },
+        {
+            "generator": "ic_box",
+            "id": "ic_custom",
+            "keywords": "ic custom pin table csv mcu fpga",
+            "label": "above",
+            "name": "IC from Pin Table",
+            "params": {
+                "pins": 6,
+                "table": "1:VCC:power_in;2:IN:input;3:EN:input;4:OUT:output;5:FB:input;6:GND:power_in"
+            },
+            "prefix": "U",
+            "value": "IC"
+        },
+        {
+            "generator": "resnet",
+            "id": "resistor_network4",
+            "keywords": "resistor array network sip bussed",
+            "label": "above",
+            "name": "Resistor Network (4)",
+            "params": {
+                "n": 4
+            },
+            "prefix": "RN",
+            "value": "4x10k"
+        },
+        {
+            "generator": "resnet",
+            "id": "resistor_network8",
+            "keywords": "resistor array network sip bussed",
+            "label": "above",
+            "name": "Resistor Network (8)",
+            "params": {
+                "n": 8
+            },
+            "prefix": "RN",
+            "value": "8x10k"
+        }
+    ]
+}

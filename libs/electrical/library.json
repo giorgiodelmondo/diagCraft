@@ -1,0 +1,11 @@
+{
+    "categories": [
+        "switchgear",
+        "machines",
+        "distribution",
+        "control"
+    ],
+    "id": "electrical",
+    "name": "Electrical & Power",
+    "order": 20
+}

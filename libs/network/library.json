@@ -1,0 +1,13 @@
+{
+    "categories": [
+        "endpoints",
+        "switching",
+        "wireless",
+        "infrastructure",
+        "industrial",
+        "links"
+    ],
+    "id": "network",
+    "name": "Network Equipment",
+    "order": 40
+}

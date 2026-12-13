@@ -1,0 +1,779 @@
+{
+    "id": "distribution",
+    "name": "Distribution & Protection",
+    "symbols": [
+        {
+            "generator": "busbar",
+            "id": "busbar_2",
+            "keywords": "busbar bus bar switchboard feeder 2",
+            "name": "Busbar (2 feeders)",
+            "params": {
+                "n": 2
+            },
+            "prefix": "BB",
+            "value": "BUS"
+        },
+        {
+            "generator": "busbar",
+            "id": "busbar_3",
+            "keywords": "busbar bus bar switchboard feeder 3",
+            "name": "Busbar (3 feeders)",
+            "params": {
+                "n": 3
+            },
+            "prefix": "BB",
+            "value": "BUS"
+        },
+        {
+            "generator": "busbar",
+            "id": "busbar_4",
+            "keywords": "busbar bus bar switchboard feeder 4",
+            "name": "Busbar (4 feeders)",
+            "params": {
+                "n": 4
+            },
+            "prefix": "BB",
+            "value": "BUS"
+        },
+        {
+            "generator": "busbar",
+            "id": "busbar_6",
+            "keywords": "busbar bus bar switchboard feeder 6",
+            "name": "Busbar (6 feeders)",
+            "params": {
+                "n": 6
+            },
+            "prefix": "BB",
+            "value": "BUS"
+        },
+        {
+            "generator": "busbar",
+            "id": "busbar_8",
+            "keywords": "busbar bus bar switchboard feeder 8",
+            "name": "Busbar (8 feeders)",
+            "params": {
+                "n": 8
+            },
+            "prefix": "BB",
+            "value": "BUS"
+        },
+        {
+            "generator": "ansi_relay",
+            "id": "relay_21",
+            "keywords": "protection relay ansi device number ieee c37.2 21 distance",
+            "label": "right",
+            "name": "Protection Relay 21 (Distance)",
+            "params": {
+                "code": "21"
+            },
+            "prefix": "R",
+            "value": "21"
+        },
+        {
+            "generator": "ansi_relay",
+            "id": "relay_25",
+            "keywords": "protection relay ansi device number ieee c37.2 25 synchronism check",
+            "label": "right",
+            "name": "Protection Relay 25 (Synchronism Check)",
+            "params": {
+                "code": "25"
+            },
+            "prefix": "R",
+            "value": "25"
+        },
+        {
+            "generator": "ansi_relay",
+            "id": "relay_27",
+            "keywords": "protection relay ansi device number ieee c37.2 27 undervoltage",
+            "label": "right",
+            "name": "Protection Relay 27 (Undervoltage)",
+            "params": {
+                "code": "27"
+            },
+            "prefix": "R",
+            "value": "27"
+        },
+        {
+            "generator": "ansi_relay",
+            "id": "relay_32",
+            "keywords": "protection relay ansi device number ieee c37.2 32 directional power",
+            "label": "right",
+            "name": "Protection Relay 32 (Directional Power)",
+            "params": {
+                "code": "32"
+            },
+            "prefix": "R",
+            "value": "32"
+        },
+        {
+            "generator": "ansi_relay",
+            "id": "relay_46",
+            "keywords": "protection relay ansi device number ieee c37.2 46 negative sequence",
+            "label": "right",
+            "name": "Protection Relay 46 (Negative Sequence)",
+            "params": {
+                "code": "46"
+            },
+            "prefix": "R",
+            "value": "46"
+        },
+        {
+            "generator": "ansi_relay",
+            "id": "relay_49",
+            "keywords": "protection relay ansi device number ieee c37.2 49 thermal",
+            "label": "right",
+            "name": "Protection Relay 49 (Thermal)",
+            "params": {
+                "code": "49"
+            },
+            "prefix": "R",
+            "value": "49"
+        },
+        {
+            "generator": "ansi_relay",
+            "id": "relay_50",
+            "keywords": "protection relay ansi device number ieee c37.2 50 instantaneous overcurrent",
+            "label": "right",
+            "name": "Protection Relay 50 (Instantaneous Overcurrent)",
+            "params": {
+                "code": "50"
+            },
+            "prefix": "R",
+            "value": "50"
+        },
+        {
+            "generator": "ansi_relay",
+            "id": "relay_51",
+            "keywords": "protection relay ansi device number ieee c37.2 51 time overcurrent",
+            "label": "right",
+            "name": "Protection Relay 51 (Time Overcurrent)",
+            "params": {
+                "code": "51"
+            },
+            "prefix": "R",
+            "value": "51"
+        },
+        {
+            "generator": "ansi_relay",
+            "id": "relay_50_51",
+            "keywords": "protection relay ansi device number ieee c37.2 50/51 overcurrent",
+            "label": "right",
+            "name": "Protection Relay 50/51 (Overcurrent)",
+            "params": {
+                "code": "50/51"
+            },
+            "prefix": "R",
+            "value": "50/51"
+        },
+        {
+            "generator": "ansi_relay",
+            "id": "relay_50N",
+            "keywords": "protection relay ansi device number ieee c37.2 50N earth fault (inst.)",
+            "label": "right",
+            "name": "Protection Relay 50N (Earth Fault (inst.))",
+            "params": {
+                "code": "50N"
+            },
+            "prefix": "R",
+            "value": "50N"
+        },
+        {
+            "generator": "ansi_relay",
+            "id": "relay_51N",
+            "keywords": "protection relay ansi device number ieee c37.2 51N earth fault (time)",
+            "label": "right",
+            "name": "Protection Relay 51N (Earth Fault (time))",
+            "params": {
+                "code": "51N"
+            },
+            "prefix": "R",
+            "value": "51N"
+        },
+        {
+            "generator": "ansi_relay",
+            "id": "relay_59",
+            "keywords": "protection relay ansi device number ieee c37.2 59 overvoltage",
+            "label": "right",
+            "name": "Protection Relay 59 (Overvoltage)",
+            "params": {
+                "code": "59"
+            },
+            "prefix": "R",
+            "value": "59"
+        },
+        {
+            "generator": "ansi_relay",
+            "id": "relay_67",
+            "keywords": "protection relay ansi device number ieee c37.2 67 directional overcurrent",
+            "label": "right",
+            "name": "Protection Relay 67 (Directional Overcurrent)",
+            "params": {
+                "code": "67"
+            },
+            "prefix": "R",
+            "value": "67"
+        },
+        {
+            "generator": "ansi_relay",
+            "id": "relay_79",
+            "keywords": "protection relay ansi device number ieee c37.2 79 auto-reclose",
+            "label": "right",
+            "name": "Protection Relay 79 (Auto-Reclose)",
+            "params": {
+                "code": "79"
+            },
+            "prefix": "R",
+            "value": "79"
+        },
+        {
+            "generator": "ansi_relay",
+            "id": "relay_81",
+            "keywords": "protection relay ansi device number ieee c37.2 81 frequency",
+            "label": "right",
+            "name": "Protection Relay 81 (Frequency)",
+            "params": {
+                "code": "81"
+            },
+            "prefix": "R",
+            "value": "81"
+        },
+        {
+            "generator": "ansi_relay",
+            "id": "relay_86",
+            "keywords": "protection relay ansi device number ieee c37.2 86 lockout",
+            "label": "right",
+            "name": "Protection Relay 86 (Lockout)",
+            "params": {
+                "code": "86"
+            },
+            "prefix": "R",
+            "value": "86"
+        },
+        {
+            "generator": "ansi_relay",
+            "id": "relay_87",
+            "keywords": "protection relay ansi device number ieee c37.2 87 differential",
+            "label": "right",
+            "name": "Protection Relay 87 (Differential)",
+            "params": {
+                "code": "87"
+            },
+            "prefix": "R",
+            "value": "87"
+        },
+        {
+            "generator": "ansi_relay",
+            "id": "relay_87T",
+            "keywords": "protection relay ansi device number ieee c37.2 87T transformer differential",
+            "label": "right",
+            "name": "Protection Relay 87T (Transformer Differential)",
+            "params": {
+                "code": "87T"
+            },
+            "prefix": "R",
+            "value": "87T"
+        },
+        {
+            "generator": "ansi_relay",
+            "id": "relay_87B",
+            "keywords": "protection relay ansi device number ieee c37.2 87B bus differential",
+            "label": "right",
+            "name": "Protection Relay 87B (Bus Differential)",
+            "params": {
+                "code": "87B"
+            },
+            "prefix": "R",
+            "value": "87B"
+        },
+        {
+            "generator": "ansi_relay",
+            "id": "relay_50BF",
+            "keywords": "protection relay ansi device number ieee c37.2 50BF breaker failure",
+            "label": "right",
+            "name": "Protection Relay 50BF (Breaker Failure)",
+            "params": {
+                "code": "50BF"
+            },
+            "prefix": "R",
+            "value": "50BF"
+        },
+        {
+            "graphics": [
+                {
+                    "circle": [
+                        5.08,
+                        5.08,
+                        3.556
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "at": [
+                        5.08,
+                        5.08
+                    ],
+                    "h": 1,
+                    "text": "kWh"
+                },
+                {
+                    "d": "M0 5.08 L1.524 5.08"
+                },
+                {
+                    "d": "M8.636 5.08 L10.16 5.08"
+                }
+            ],
+            "id": "meter_kwh",
+            "keywords": "energy meter kwh revenue metering",
+            "label": "right",
+            "name": "Energy Meter",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "2"
+                }
+            ],
+            "prefix": "P",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "kWh"
+        },
+        {
+            "graphics": [
+                {
+                    "circle": [
+                        5.08,
+                        5.08,
+                        3.556
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "at": [
+                        5.08,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "V"
+                },
+                {
+                    "d": "M0 5.08 L1.524 5.08"
+                },
+                {
+                    "d": "M8.636 5.08 L10.16 5.08"
+                }
+            ],
+            "id": "meter_v",
+            "keywords": "meter panel instrument voltmeter",
+            "label": "right",
+            "name": "Voltmeter",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "2"
+                }
+            ],
+            "prefix": "P",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "V"
+        },
+        {
+            "graphics": [
+                {
+                    "circle": [
+                        5.08,
+                        5.08,
+                        3.556
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "at": [
+                        5.08,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "A"
+                },
+                {
+                    "d": "M0 5.08 L1.524 5.08"
+                },
+                {
+                    "d": "M8.636 5.08 L10.16 5.08"
+                }
+            ],
+            "id": "meter_a",
+            "keywords": "meter panel instrument ammeter",
+            "label": "right",
+            "name": "Ammeter",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "2"
+                }
+            ],
+            "prefix": "P",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "A"
+        },
+        {
+            "graphics": [
+                {
+                    "circle": [
+                        5.08,
+                        5.08,
+                        3.556
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "at": [
+                        5.08,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "W"
+                },
+                {
+                    "d": "M0 5.08 L1.524 5.08"
+                },
+                {
+                    "d": "M8.636 5.08 L10.16 5.08"
+                }
+            ],
+            "id": "meter_w",
+            "keywords": "meter panel instrument wattmeter",
+            "label": "right",
+            "name": "Wattmeter",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "2"
+                }
+            ],
+            "prefix": "P",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "W"
+        },
+        {
+            "graphics": [
+                {
+                    "circle": [
+                        5.08,
+                        5.08,
+                        3.556
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "at": [
+                        5.08,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "Hz"
+                },
+                {
+                    "d": "M0 5.08 L1.524 5.08"
+                },
+                {
+                    "d": "M8.636 5.08 L10.16 5.08"
+                }
+            ],
+            "id": "meter_hz",
+            "keywords": "meter panel instrument frequency meter",
+            "label": "right",
+            "name": "Frequency Meter",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "2"
+                }
+            ],
+            "prefix": "P",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "Hz"
+        },
+        {
+            "graphics": [
+                {
+                    "circle": [
+                        5.08,
+                        5.08,
+                        3.556
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "at": [
+                        5.08,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "cosφ"
+                },
+                {
+                    "d": "M0 5.08 L1.524 5.08"
+                },
+                {
+                    "d": "M8.636 5.08 L10.16 5.08"
+                }
+            ],
+            "id": "meter_pf",
+            "keywords": "meter panel instrument power factor meter",
+            "label": "right",
+            "name": "Power Factor Meter",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "2"
+                }
+            ],
+            "prefix": "P",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "cosφ"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 3.81"
+                },
+                {
+                    "d": "M2.54 3.81 L7.62 3.81 L5.08 7.62 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M5.08 7.62 L5.08 10.16"
+                }
+            ],
+            "id": "cable_termination",
+            "keywords": "cable termination sealing end pothead",
+            "label": "right",
+            "name": "Cable Termination",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "number": "2"
+                }
+            ],
+            "prefix": "W",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "TERM"
+        },
+        {
+            "id": "ground_power",
+            "keywords": "earth ground grounding electrode",
+            "label": "none",
+            "name": "Earth (power)",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "PE",
+                    "number": "1"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                10.16,
+                5.08
+            ],
+            "styles": {
+                "ansi": [
+                    {
+                        "d": "M5.08 0 L5.08 1.6"
+                    },
+                    {
+                        "d": "M3.48 1.6 L6.68 1.6 L5.08 3.2 Z"
+                    }
+                ],
+                "iec": [
+                    {
+                        "d": "M5.08 0 L5.08 1.6"
+                    },
+                    {
+                        "d": "M3.48 1.6 L6.68 1.6"
+                    },
+                    {
+                        "d": "M4.08 2.3 L6.08 2.3"
+                    },
+                    {
+                        "d": "M4.68 3 L5.48 3"
+                    }
+                ]
+            },
+            "value": "PE"
+        },
+        {
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.524,
+                        1.524,
+                        7.112,
+                        7.112
+                    ]
+                },
+                {
+                    "dot": [
+                        5.08,
+                        5.08,
+                        0.5
+                    ]
+                },
+                {
+                    "d": "M0 5.08 L1.524 5.08"
+                },
+                {
+                    "d": "M8.636 5.08 L10.16 5.08"
+                },
+                {
+                    "d": "M5.08 8.636 L5.08 10.16"
+                }
+            ],
+            "id": "junction_box",
+            "keywords": "junction box enclosure distribution",
+            "label": "right",
+            "name": "Junction Box",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "2"
+                },
+                {
+                    "at": [
+                        5.08,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "number": "3"
+                }
+            ],
+            "prefix": "X",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "JB"
+        }
+    ]
+}

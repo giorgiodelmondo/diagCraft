@@ -1,0 +1,485 @@
+{
+    "id": "misc",
+    "name": "Indicators & Electromechanical",
+    "symbols": [
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 3.81"
+                },
+                {
+                    "d": "M5.08 11.43 L5.08 15.24"
+                },
+                {
+                    "circle": [
+                        5.08,
+                        7.62,
+                        3.81
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M2.38 4.92 L7.78 10.32"
+                },
+                {
+                    "d": "M7.78 4.92 L2.38 10.32"
+                }
+            ],
+            "id": "lamp",
+            "keywords": "lamp bulb indicator light",
+            "label": "right",
+            "name": "Lamp",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "2"
+                }
+            ],
+            "prefix": "LA",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "value": "12V"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M2.54 0 L2.54 5.08"
+                },
+                {
+                    "d": "M7.62 15.24 L7.62 7.9197"
+                },
+                {
+                    "d": "M1.27 5.08 A3.81 3.81 0 0 0 8.89 5.08 Z",
+                    "fill": "bg"
+                }
+            ],
+            "id": "buzzer",
+            "keywords": "buzzer beeper piezo sounder",
+            "label": "right",
+            "name": "Buzzer",
+            "pins": [
+                {
+                    "at": [
+                        2.54,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "+",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        7.62,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "name": "-",
+                    "number": "2"
+                }
+            ],
+            "prefix": "BZ",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "value": "Buzzer"
+        },
+        {
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.524,
+                        5.08,
+                        2.286,
+                        5.08
+                    ]
+                },
+                {
+                    "d": "M3.81 5.08 L7.62 2.032 L7.62 13.208 L3.81 10.16 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M2.54 0 L2.54 5.08"
+                },
+                {
+                    "d": "M2.54 15.24 L2.54 10.16"
+                }
+            ],
+            "id": "speaker",
+            "keywords": "speaker loudspeaker audio",
+            "label": "right",
+            "name": "Loudspeaker",
+            "pins": [
+                {
+                    "at": [
+                        2.54,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        2.54,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "2"
+                }
+            ],
+            "prefix": "LS",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "value": "8R"
+        },
+        {
+            "graphics": [
+                {
+                    "circle": [
+                        5.08,
+                        7.62,
+                        3.302
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M1.778 4.318 L1.778 10.922"
+                },
+                {
+                    "d": "M7.62 0 L7.62 5.08"
+                },
+                {
+                    "d": "M7.62 10.16 L7.62 15.24"
+                }
+            ],
+            "id": "microphone",
+            "keywords": "microphone electret audio",
+            "label": "right",
+            "name": "Microphone",
+            "pins": [
+                {
+                    "at": [
+                        7.62,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "+",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        7.62,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "name": "-",
+                    "number": "2"
+                }
+            ],
+            "prefix": "MK",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "value": "Mic"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 3.81"
+                },
+                {
+                    "d": "M5.08 11.43 L5.08 15.24"
+                },
+                {
+                    "circle": [
+                        5.08,
+                        7.62,
+                        3.81
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "at": [
+                        5.08,
+                        7.32
+                    ],
+                    "h": 2,
+                    "text": "M"
+                },
+                {
+                    "d": "M3.88 9.52 L6.28 9.52"
+                }
+            ],
+            "id": "motor_dc",
+            "keywords": "motor dc brushed",
+            "label": "right",
+            "name": "DC Motor",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "2"
+                }
+            ],
+            "prefix": "M",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "value": "M"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 3.81"
+                },
+                {
+                    "d": "M5.08 11.43 L5.08 15.24"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        3.556,
+                        3.81,
+                        3.048,
+                        7.62
+                    ]
+                },
+                {
+                    "d": "M3.556 5.715 L6.604 5.715"
+                },
+                {
+                    "d": "M3.556 7.62 L6.604 7.62"
+                },
+                {
+                    "d": "M3.556 9.525 L6.604 9.525"
+                }
+            ],
+            "id": "heater",
+            "keywords": "heater heating element",
+            "label": "right",
+            "name": "Heater",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "2"
+                }
+            ],
+            "prefix": "R",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "value": "Heater"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 10.16 L5.08 0.762"
+                },
+                {
+                    "d": "M2.032 0.762 L5.08 4.064 L8.128 0.762"
+                }
+            ],
+            "id": "antenna_generic",
+            "keywords": "antenna aerial radio",
+            "label": "right",
+            "name": "Antenna",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "number": "1"
+                }
+            ],
+            "prefix": "AE",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "ANT"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M2.54 0 L2.54 10.16"
+                },
+                {
+                    "d": "M7.62 15.24 L7.62 11.176"
+                },
+                {
+                    "d": "M2.54 10.16 L5.08 11.684"
+                },
+                {
+                    "d": "M7.62 11.176 L5.08 11.684"
+                },
+                {
+                    "dot": [
+                        5.08,
+                        11.684,
+                        0.35
+                    ]
+                }
+            ],
+            "id": "thermocouple",
+            "keywords": "thermocouple temperature sensor",
+            "label": "right",
+            "name": "Thermocouple",
+            "pins": [
+                {
+                    "at": [
+                        2.54,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "+",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        7.62,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "name": "-",
+                    "number": "2"
+                }
+            ],
+            "prefix": "TC",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "value": "K"
+        },
+        {
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        2.54,
+                        0,
+                        15.24,
+                        7.62
+                    ]
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        2.54
+                    ],
+                    "h": 1.2,
+                    "text": "VCC"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "GND"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        16.98,
+                        2.54
+                    ],
+                    "h": 1.2,
+                    "text": "OUT"
+                }
+            ],
+            "id": "hall_sensor",
+            "keywords": "hall effect magnetic sensor",
+            "label": "above",
+            "name": "Hall Sensor",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        2.54
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "VCC",
+                    "number": "1",
+                    "type": "power_in"
+                },
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "GND",
+                    "number": "3",
+                    "type": "power_in"
+                },
+                {
+                    "at": [
+                        20.32,
+                        2.54
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "OUT",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                20.32,
+                7.62
+            ],
+            "value": "A1302"
+        }
+    ]
+}

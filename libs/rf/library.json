@@ -1,0 +1,16 @@
+{
+    "categories": [
+        "amplifiers",
+        "mixers",
+        "sources",
+        "filters",
+        "passive",
+        "switches",
+        "antennas",
+        "lines",
+        "system"
+    ],
+    "id": "rf",
+    "name": "RF & Microwave",
+    "order": 30
+}

@@ -1,0 +1,1776 @@
+{
+    "id": "probes",
+    "name": "Probes & RF Accessories",
+    "symbols": [
+        {
+            "data": {
+                "AssetTag": "",
+                "Attenuation": "10:1",
+                "Bandwidth": "500 MHz",
+                "CalDue": "",
+                "Manufacturer": "",
+                "Model": "",
+                "Serial": ""
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L2.032 5.08"
+                },
+                {
+                    "d": "M2.032 5.08 L3.556 4.58 L3.556 5.58 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M3.956 3.683 L9.76 3.683 A0.4 0.4 0 0 1 10.16 4.083 L10.16 6.077 A0.4 0.4 0 0 1 9.76 6.477 L3.956 6.477 A0.4 0.4 0 0 1 3.556 6.077 L3.556 4.083 A0.4 0.4 0 0 1 3.956 3.683 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M10.16 3.048 L10.16 7.112"
+                },
+                {
+                    "d": "M10.914 3.556 L16.264 3.556 A0.5 0.5 0 0 1 16.764 4.056 L16.764 6.104 A0.5 0.5 0 0 1 16.264 6.604 L10.914 6.604 A0.5 0.5 0 0 1 10.414 6.104 L10.414 4.056 A0.5 0.5 0 0 1 10.914 3.556 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M16.764 5.08 C19.812 8.636 23.876 2.032 26.416 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        26.416,
+                        3.81,
+                        2.54,
+                        2.54
+                    ]
+                },
+                {
+                    "d": "M28.956 5.08 L30.48 5.08"
+                },
+                {
+                    "at": [
+                        13.462,
+                        5.08
+                    ],
+                    "h": 0.7,
+                    "text": "10:1"
+                },
+                {
+                    "d": "M6.604 6.477 Q6.604 9.96 3.048 9.96"
+                },
+                {
+                    "d": "M2.54 10.16 L2.54 9.906"
+                }
+            ],
+            "id": "passive_probe",
+            "keywords": "passive probe 10x 10:1 scope probe oscilloscope probe instrument accessory",
+            "label": "below",
+            "name": "Passive Probe 10:1",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "Tip",
+                    "number": "TIP",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        30.48,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "BNC out",
+                    "number": "OUT",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        2.54,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "name": "Ground lead",
+                    "number": "GND",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "PR",
+            "size": [
+                30.48,
+                10.16
+            ],
+            "value": "10:1"
+        },
+        {
+            "data": {
+                "AssetTag": "",
+                "Attenuation": "10:1",
+                "Bandwidth": "4 GHz",
+                "CalDue": "",
+                "Manufacturer": "",
+                "Model": "",
+                "Serial": ""
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L2.032 5.08"
+                },
+                {
+                    "d": "M2.032 5.08 L3.556 4.58 L3.556 5.58 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M3.956 3.683 L8.744 3.683 A0.4 0.4 0 0 1 9.144 4.083 L9.144 6.077 A0.4 0.4 0 0 1 8.744 6.477 L3.956 6.477 A0.4 0.4 0 0 1 3.556 6.077 L3.556 4.083 A0.4 0.4 0 0 1 3.956 3.683 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M9.144 3.048 L9.144 7.112"
+                },
+                {
+                    "d": "M9.898 3.556 L17.788 3.556 A0.5 0.5 0 0 1 18.288 4.056 L18.288 6.104 A0.5 0.5 0 0 1 17.788 6.604 L9.898 6.604 A0.5 0.5 0 0 1 9.398 6.104 L9.398 4.056 A0.5 0.5 0 0 1 9.898 3.556 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M18.288 5.08 C21.336 8.636 23.876 2.032 26.416 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        26.416,
+                        3.81,
+                        2.54,
+                        2.54
+                    ]
+                },
+                {
+                    "d": "M28.956 5.08 L30.48 5.08"
+                },
+                {
+                    "at": [
+                        13.716,
+                        5.08
+                    ],
+                    "h": 0.8,
+                    "text": "ACT"
+                },
+                {
+                    "d": "M6.096 6.477 Q6.096 9.96 3.048 9.96"
+                },
+                {
+                    "d": "M2.54 10.16 L2.54 9.906"
+                }
+            ],
+            "id": "active_probe",
+            "keywords": "active probe fet probe high impedance low capacitance scope probe instrument accessory",
+            "label": "below",
+            "name": "Active Probe",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "Tip",
+                    "number": "TIP",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        30.48,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "Probe interface",
+                    "number": "OUT",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        2.54,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "name": "Ground lead",
+                    "number": "GND",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "PR",
+            "size": [
+                30.48,
+                10.16
+            ],
+            "value": "Active"
+        },
+        {
+            "data": {
+                "AssetTag": "",
+                "Attenuation": "50:1 / 500:1",
+                "Bandwidth": "100 MHz",
+                "CalDue": "",
+                "Manufacturer": "",
+                "Model": "",
+                "Serial": ""
+            },
+            "graphics": [
+                {
+                    "d": "M0 2.54 L2.54 2.54"
+                },
+                {
+                    "d": "M0 7.62 L2.54 7.62"
+                },
+                {
+                    "d": "M2.54 2.54 L5.08 4.064"
+                },
+                {
+                    "d": "M2.54 7.62 L5.08 6.096"
+                },
+                {
+                    "at": [
+                        1.524,
+                        1.524
+                    ],
+                    "h": 0.7,
+                    "text": "+"
+                },
+                {
+                    "at": [
+                        1.524,
+                        6.604
+                    ],
+                    "h": 0.7,
+                    "text": "-"
+                },
+                {
+                    "d": "M5.58 2.794 L17.788 2.794 A0.5 0.5 0 0 1 18.288 3.294 L18.288 6.866 A0.5 0.5 0 0 1 17.788 7.366 L5.58 7.366 A0.5 0.5 0 0 1 5.08 6.866 L5.08 3.294 A0.5 0.5 0 0 1 5.58 2.794 Z",
+                    "fill": "bg"
+                },
+                {
+                    "at": [
+                        11.684,
+                        5.08
+                    ],
+                    "h": 0.8,
+                    "text": "DIFF"
+                },
+                {
+                    "d": "M18.288 5.08 C21.336 8.636 23.876 2.032 26.416 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        26.416,
+                        3.81,
+                        2.54,
+                        2.54
+                    ]
+                },
+                {
+                    "d": "M28.956 5.08 L30.48 5.08"
+                }
+            ],
+            "id": "differential_probe",
+            "keywords": "differential probe high voltage isolated diff probe scope probe instrument accessory",
+            "label": "below",
+            "name": "Differential Probe",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        2.54
+                    ],
+                    "dir": "left",
+                    "name": "+IN",
+                    "number": "IN_P",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "name": "-IN",
+                    "number": "IN_N",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        30.48,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "BNC out",
+                    "number": "OUT",
+                    "type": "output"
+                }
+            ],
+            "prefix": "PR",
+            "size": [
+                30.48,
+                10.16
+            ],
+            "value": "Diff"
+        },
+        {
+            "data": {
+                "AssetTag": "",
+                "Attenuation": "1000:1",
+                "Bandwidth": "75 MHz",
+                "CalDue": "",
+                "Manufacturer": "",
+                "Model": "",
+                "Serial": ""
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L2.032 5.08"
+                },
+                {
+                    "d": "M2.032 5.08 L3.556 4.58 L3.556 5.58 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M3.956 3.683 L12.3 3.683 A0.4 0.4 0 0 1 12.7 4.083 L12.7 6.077 A0.4 0.4 0 0 1 12.3 6.477 L3.956 6.477 A0.4 0.4 0 0 1 3.556 6.077 L3.556 4.083 A0.4 0.4 0 0 1 3.956 3.683 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M12.7 3.048 L12.7 7.112"
+                },
+                {
+                    "d": "M13.454 3.556 L17.28 3.556 A0.5 0.5 0 0 1 17.78 4.056 L17.78 6.104 A0.5 0.5 0 0 1 17.28 6.604 L13.454 6.604 A0.5 0.5 0 0 1 12.954 6.104 L12.954 4.056 A0.5 0.5 0 0 1 13.454 3.556 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M17.78 5.08 C20.828 8.636 23.876 2.032 26.416 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        26.416,
+                        3.81,
+                        2.54,
+                        2.54
+                    ]
+                },
+                {
+                    "d": "M28.956 5.08 L30.48 5.08"
+                },
+                {
+                    "at": [
+                        8.128,
+                        5.08
+                    ],
+                    "h": 0.8,
+                    "text": "HV"
+                },
+                {
+                    "d": "M4.572 3.683 L4.572 6.477"
+                },
+                {
+                    "d": "M5.588 3.683 L5.588 6.477"
+                },
+                {
+                    "d": "M10.668 6.477 Q10.668 9.96 3.048 9.96"
+                },
+                {
+                    "d": "M2.54 10.16 L2.54 9.906"
+                }
+            ],
+            "id": "hv_probe",
+            "keywords": "high voltage probe hv 1000:1 scope probe instrument accessory",
+            "label": "below",
+            "name": "High-Voltage Probe",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "Tip",
+                    "number": "TIP",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        30.48,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "BNC out",
+                    "number": "OUT",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        2.54,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "name": "Ground lead",
+                    "number": "GND",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "PR",
+            "size": [
+                30.48,
+                10.16
+            ],
+            "value": "HV"
+        },
+        {
+            "data": {
+                "AssetTag": "",
+                "Bandwidth": "50 MHz",
+                "CalDue": "",
+                "Manufacturer": "",
+                "Model": "",
+                "Range": "30 A",
+                "Serial": ""
+            },
+            "graphics": [
+                {
+                    "d": "M5.588 1.016 A4.064 4.064 0 1 0 5.588 9.144 L5.588 7.62 A2.54 2.54 0 1 1 5.588 2.54 Z",
+                    "fill": "bg"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        5.588,
+                        1.016,
+                        7.62,
+                        8.128
+                    ]
+                },
+                {
+                    "at": [
+                        9.398,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "A"
+                },
+                {
+                    "d": "M13.208 5.08 C17.78 8.636 23.876 2.032 26.416 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        26.416,
+                        3.81,
+                        2.54,
+                        2.54
+                    ]
+                },
+                {
+                    "d": "M28.956 5.08 L30.48 5.08"
+                }
+            ],
+            "id": "current_probe",
+            "keywords": "current probe clamp ac dc hall current clamp scope probe instrument accessory",
+            "label": "below",
+            "name": "Current Probe (clamp)",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "Conductor (jaw)",
+                    "number": "TIP",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        30.48,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "BNC out",
+                    "number": "OUT",
+                    "type": "output"
+                }
+            ],
+            "prefix": "PR",
+            "size": [
+                30.48,
+                10.16
+            ],
+            "value": "I-probe"
+        },
+        {
+            "data": {
+                "AssetTag": "",
+                "CalDue": "",
+                "FrequencyRange": "30 MHz - 3 GHz",
+                "Manufacturer": "",
+                "Model": "",
+                "Serial": ""
+            },
+            "graphics": [
+                {
+                    "circle": [
+                        3.81,
+                        5.08,
+                        2.794
+                    ]
+                },
+                {
+                    "d": "M6.604 5.08 L17.78 5.08"
+                },
+                {
+                    "d": "M6.604 4.318 L17.78 4.318"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        17.78,
+                        3.81,
+                        3.048,
+                        2.54
+                    ]
+                },
+                {
+                    "d": "M20.828 5.08 Q24.13 7.62 26.416 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        26.416,
+                        3.81,
+                        2.54,
+                        2.54
+                    ]
+                },
+                {
+                    "d": "M28.956 5.08 L30.48 5.08"
+                }
+            ],
+            "id": "near_field_probe",
+            "keywords": "near field probe h field loop e field emc sniffer emi probe instrument accessory",
+            "label": "below",
+            "name": "Near-Field Probe (H-field loop)",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "Field (loop)",
+                    "number": "TIP",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        30.48,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "SMA out",
+                    "number": "OUT",
+                    "type": "output"
+                }
+            ],
+            "prefix": "PR",
+            "size": [
+                30.48,
+                10.16
+            ],
+            "value": "H-probe"
+        },
+        {
+            "data": {
+                "AssetTag": "",
+                "CalDue": "",
+                "FrequencyRange": "9 kHz - 30 MHz",
+                "Manufacturer": "",
+                "Model": "",
+                "Serial": "",
+                "Standard": "CISPR 16-1-2"
+            },
+            "graphics": [
+                {
+                    "d": "M0.6 0 L24.8 0 A0.6 0.6 0 0 1 25.4 0.6 L25.4 14.64 A0.6 0.6 0 0 1 24.8 15.24 L0.6 15.24 A0.6 0.6 0 0 1 0 14.64 L0 0.6 A0.6 0.6 0 0 1 0.6 0 Z",
+                    "fill": "bg"
+                },
+                {
+                    "at": [
+                        12.7,
+                        3.556
+                    ],
+                    "h": 1.3,
+                    "text": "LISN"
+                },
+                {
+                    "at": [
+                        12.7,
+                        6.604
+                    ],
+                    "h": 0.65,
+                    "text": "50uH / 50 Ohm"
+                },
+                {
+                    "d": "M10.16 8.636 A0.5927 0.5927 0 0 1 10.16 9.8213 A0.5927 0.5927 0 0 1 10.16 11.0067 A0.5927 0.5927 0 0 1 10.16 12.192"
+                },
+                {
+                    "d": "M10.16 8.128 L10.16 8.636"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        4.28,
+                        1.6,
+                        1.6
+                    ]
+                },
+                {
+                    "dot": [
+                        0.8,
+                        4.68,
+                        0.18
+                    ]
+                },
+                {
+                    "dot": [
+                        0.8,
+                        5.48,
+                        0.18
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        9.36,
+                        1.6,
+                        1.6
+                    ]
+                },
+                {
+                    "dot": [
+                        0.8,
+                        9.76,
+                        0.18
+                    ]
+                },
+                {
+                    "dot": [
+                        0.8,
+                        10.56,
+                        0.18
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        23.8,
+                        4.28,
+                        1.6,
+                        1.6
+                    ]
+                },
+                {
+                    "dot": [
+                        24.6,
+                        4.68,
+                        0.18
+                    ]
+                },
+                {
+                    "dot": [
+                        24.6,
+                        5.48,
+                        0.18
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        23.8,
+                        9.36,
+                        1.6,
+                        1.6
+                    ]
+                },
+                {
+                    "dot": [
+                        24.6,
+                        9.76,
+                        0.18
+                    ]
+                },
+                {
+                    "dot": [
+                        24.6,
+                        10.56,
+                        0.18
+                    ]
+                },
+                {
+                    "circle": [
+                        15.24,
+                        14.39,
+                        0.75
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "circle": [
+                        15.24,
+                        14.39,
+                        0.4
+                    ]
+                },
+                {
+                    "dot": [
+                        15.24,
+                        14.39,
+                        0.12
+                    ]
+                },
+                {
+                    "d": "M6.72 15.24 L8.52 15.24 L8.27 14.34 L6.97 14.34 Z",
+                    "fill": "bg"
+                },
+                {
+                    "circle": [
+                        12.7,
+                        0.75,
+                        0.6
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "dot": [
+                        12.7,
+                        0.75,
+                        0.28
+                    ]
+                }
+            ],
+            "id": "lisn",
+            "keywords": "lisn line impedance stabilization network artificial mains network amn emc conducted emissions instrument accessory",
+            "label": "below",
+            "name": "LISN",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "Mains L",
+                    "number": "MAINS_L",
+                    "type": "power_in"
+                },
+                {
+                    "at": [
+                        0,
+                        10.16
+                    ],
+                    "dir": "left",
+                    "name": "Mains N",
+                    "number": "MAINS_N",
+                    "type": "power_in"
+                },
+                {
+                    "at": [
+                        25.4,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "EUT L",
+                    "number": "EUT_L",
+                    "type": "power_out"
+                },
+                {
+                    "at": [
+                        25.4,
+                        10.16
+                    ],
+                    "dir": "right",
+                    "name": "EUT N",
+                    "number": "EUT_N",
+                    "type": "power_out"
+                },
+                {
+                    "at": [
+                        15.24,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "name": "RF out (to receiver)",
+                    "number": "RF_OUT",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        7.62,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "name": "Line select",
+                    "number": "CTRL",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        12.7,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "PE / ground",
+                    "number": "PE",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "TE",
+            "size": [
+                25.4,
+                15.24
+            ],
+            "value": "LISN"
+        },
+        {
+            "data": {
+                "AssetTag": "",
+                "Attenuation": "10 dB",
+                "CalDue": "",
+                "FrequencyRange": "DC - 18 GHz",
+                "Manufacturer": "",
+                "Model": "",
+                "Serial": ""
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.524 5.08"
+                },
+                {
+                    "d": "M13.716 5.08 L15.24 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.524,
+                        3.556,
+                        2.032,
+                        3.048
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        11.684,
+                        3.556,
+                        2.032,
+                        3.048
+                    ]
+                },
+                {
+                    "d": "M3.956 2.54 L11.284 2.54 A0.4 0.4 0 0 1 11.684 2.94 L11.684 7.22 A0.4 0.4 0 0 1 11.284 7.62 L3.956 7.62 A0.4 0.4 0 0 1 3.556 7.22 L3.556 2.94 A0.4 0.4 0 0 1 3.956 2.54 Z",
+                    "fill": "bg"
+                },
+                {
+                    "at": [
+                        7.62,
+                        5.08
+                    ],
+                    "h": 0.85,
+                    "text": "10dB"
+                }
+            ],
+            "id": "attenuator_fixed",
+            "keywords": "coaxial attenuator fixed pad rf 10 db 20 db sma n test accessory",
+            "label": "below",
+            "name": "Coaxial Attenuator (fixed)",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "PORT1",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        15.24,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "PORT2",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "AT",
+            "size": [
+                15.24,
+                10.16
+            ],
+            "value": "10 dB"
+        },
+        {
+            "data": {
+                "AssetTag": "",
+                "Attenuation": "0 - 110 dB",
+                "CalDue": "",
+                "FrequencyRange": "DC - 26.5 GHz",
+                "Manufacturer": "",
+                "Model": "",
+                "Serial": ""
+            },
+            "graphics": [
+                {
+                    "d": "M0.6 0 L19.72 0 A0.6 0.6 0 0 1 20.32 0.6 L20.32 12.1 A0.6 0.6 0 0 1 19.72 12.7 L0.6 12.7 A0.6 0.6 0 0 1 0 12.1 L0 0.6 A0.6 0.6 0 0 1 0.6 0 Z",
+                    "fill": "bg"
+                },
+                {
+                    "rect": [
+                        0.889,
+                        10.16,
+                        1.27,
+                        1.27
+                    ]
+                },
+                {
+                    "circle": [
+                        7.112,
+                        6.604,
+                        2.794
+                    ]
+                },
+                {
+                    "circle": [
+                        7.112,
+                        6.604,
+                        1.524
+                    ]
+                },
+                {
+                    "d": "M7.112 6.604 L7.112 3.81"
+                },
+                {
+                    "circle": [
+                        14.224,
+                        6.604,
+                        2.032
+                    ]
+                },
+                {
+                    "d": "M14.224 6.604 L15.748 5.08"
+                },
+                {
+                    "at": [
+                        7.112,
+                        10.414
+                    ],
+                    "h": 0.6,
+                    "text": "x10"
+                },
+                {
+                    "at": [
+                        14.224,
+                        10.414
+                    ],
+                    "h": 0.6,
+                    "text": "x1"
+                },
+                {
+                    "circle": [
+                        0.95,
+                        7.62,
+                        0.85
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "circle": [
+                        0.95,
+                        7.62,
+                        0.55
+                    ]
+                },
+                {
+                    "circle": [
+                        0.95,
+                        7.62,
+                        0.22
+                    ]
+                },
+                {
+                    "circle": [
+                        19.37,
+                        7.62,
+                        0.85
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "circle": [
+                        19.37,
+                        7.62,
+                        0.55
+                    ]
+                },
+                {
+                    "circle": [
+                        19.37,
+                        7.62,
+                        0.22
+                    ]
+                }
+            ],
+            "id": "step_attenuator",
+            "keywords": "step attenuator programmable manual attenuator rf 0-110 db instrument test equipment",
+            "label": "below",
+            "name": "Step Attenuator (manual / programmable)",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "number": "PORT1"
+                },
+                {
+                    "at": [
+                        20.32,
+                        7.62
+                    ],
+                    "dir": "right",
+                    "number": "PORT2"
+                }
+            ],
+            "prefix": "AT",
+            "size": [
+                20.32,
+                12.7
+            ],
+            "value": "0-110 dB"
+        },
+        {
+            "data": {
+                "AssetTag": "",
+                "CalDue": "",
+                "FrequencyRange": "10 MHz - 18 GHz",
+                "Manufacturer": "",
+                "MaxVoltage": "50 V",
+                "Model": "",
+                "Serial": ""
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.524 5.08"
+                },
+                {
+                    "d": "M13.716 5.08 L15.24 5.08"
+                },
+                {
+                    "d": "M1.924 3.048 L13.316 3.048 A0.4 0.4 0 0 1 13.716 3.448 L13.716 6.712 A0.4 0.4 0 0 1 13.316 7.112 L1.924 7.112 A0.4 0.4 0 0 1 1.524 6.712 L1.524 3.448 A0.4 0.4 0 0 1 1.924 3.048 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M2.54 5.08 L7.112 5.08"
+                },
+                {
+                    "d": "M8.128 5.08 L12.7 5.08"
+                },
+                {
+                    "d": "M7.112 3.81 L7.112 6.35"
+                },
+                {
+                    "d": "M8.128 3.81 L8.128 6.35"
+                }
+            ],
+            "id": "dc_block",
+            "keywords": "dc block blocking capacitor inner outer rf test accessory",
+            "label": "below",
+            "name": "DC Block",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "PORT1",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        15.24,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "PORT2",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "TE",
+            "size": [
+                15.24,
+                10.16
+            ],
+            "value": "DC block"
+        },
+        {
+            "data": {
+                "AssetTag": "",
+                "CalDue": "",
+                "FrequencyRange": "10 MHz - 26.5 GHz",
+                "Manufacturer": "",
+                "MaxCurrent": "500 mA",
+                "Model": "",
+                "Serial": ""
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.524 5.08"
+                },
+                {
+                    "d": "M13.716 5.08 L15.24 5.08"
+                },
+                {
+                    "d": "M1.924 2.032 L13.316 2.032 A0.4 0.4 0 0 1 13.716 2.432 L13.716 10.776 A0.4 0.4 0 0 1 13.316 11.176 L1.924 11.176 A0.4 0.4 0 0 1 1.524 10.776 L1.524 2.432 A0.4 0.4 0 0 1 1.924 2.032 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M2.54 5.08 L5.588 5.08"
+                },
+                {
+                    "d": "M5.588 3.81 L5.588 6.35"
+                },
+                {
+                    "d": "M6.604 3.81 L6.604 6.35"
+                },
+                {
+                    "d": "M6.604 5.08 L12.7 5.08"
+                },
+                {
+                    "dot": [
+                        9.652,
+                        5.08,
+                        0.3
+                    ]
+                },
+                {
+                    "d": "M9.652 5.08 A0.6773 0.6773 0 0 1 9.652 6.4347 A0.6773 0.6773 0 0 1 9.652 7.7893 A0.6773 0.6773 0 0 1 9.652 9.144"
+                },
+                {
+                    "d": "M9.652 9.144 L9.652 11.176"
+                },
+                {
+                    "d": "M7.62 11.176 L7.62 15.24"
+                },
+                {
+                    "d": "M7.62 15.24 L7.62 11.176"
+                },
+                {
+                    "d": "M7.62 11.176 L9.652 11.176"
+                }
+            ],
+            "id": "bias_tee",
+            "keywords": "bias tee dc feed rf choke test accessory",
+            "label": "below",
+            "name": "Bias Tee",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "RF",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        15.24,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "RF+DC",
+                    "number": "RF_DC",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        7.62,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "name": "DC bias",
+                    "number": "DC",
+                    "type": "power_in"
+                }
+            ],
+            "prefix": "TE",
+            "size": [
+                15.24,
+                15.24
+            ],
+            "value": "Bias tee"
+        },
+        {
+            "data": {
+                "AssetTag": "",
+                "CalDue": "",
+                "Coupling": "20 dB",
+                "Directivity": "35 dB",
+                "FrequencyRange": "1 - 18 GHz",
+                "Manufacturer": "",
+                "Model": "",
+                "Serial": ""
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.524 5.08"
+                },
+                {
+                    "d": "M18.796 5.08 L20.32 5.08"
+                },
+                {
+                    "d": "M1.924 2.032 L18.396 2.032 A0.4 0.4 0 0 1 18.796 2.432 L18.796 11.284 A0.4 0.4 0 0 1 18.396 11.684 L1.924 11.684 A0.4 0.4 0 0 1 1.524 11.284 L1.524 2.432 A0.4 0.4 0 0 1 1.924 2.032 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M1.524 5.08 L18.796 5.08"
+                },
+                {
+                    "d": "M5.08 7.62 L15.24 7.62"
+                },
+                {
+                    "d": "M14.224 7.62 L13.424 7.97 L13.424 7.27 Z",
+                    "fill": "solid"
+                },
+                {
+                    "d": "M15.24 7.62 L15.24 11.684"
+                },
+                {
+                    "d": "M5.08 7.62 L5.08 11.684"
+                },
+                {
+                    "at": [
+                        10.16,
+                        10.16
+                    ],
+                    "h": 0.7,
+                    "text": "-20dB"
+                },
+                {
+                    "d": "M15.24 15.24 L15.24 11.684"
+                },
+                {
+                    "d": "M15.8029 11.309 L15.24 11.634 L14.6771 11.309 L14.6771 10.659 L15.24 10.334 L15.8029 10.659 Z",
+                    "fill": "bg"
+                },
+                {
+                    "circle": [
+                        15.24,
+                        10.984,
+                        0.3
+                    ]
+                },
+                {
+                    "dot": [
+                        15.24,
+                        10.984,
+                        0.1
+                    ]
+                },
+                {
+                    "d": "M5.08 15.24 L5.08 11.684"
+                },
+                {
+                    "d": "M5.6429 11.309 L5.08 11.634 L4.5171 11.309 L4.5171 10.659 L5.08 10.334 L5.6429 10.659 Z",
+                    "fill": "bg"
+                },
+                {
+                    "circle": [
+                        5.08,
+                        10.984,
+                        0.3
+                    ]
+                },
+                {
+                    "dot": [
+                        5.08,
+                        10.984,
+                        0.1
+                    ]
+                }
+            ],
+            "id": "directional_coupler",
+            "keywords": "directional coupler test fixture coupled port sampling reflectometer bridge test accessory",
+            "label": "below",
+            "name": "Directional Coupler (test fixture)",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "IN",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        20.32,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "OUT",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        15.24,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "name": "Coupled (fwd)",
+                    "number": "CPL",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "name": "Coupled (rev) / ISO",
+                    "number": "CPL_REV",
+                    "type": "output"
+                }
+            ],
+            "prefix": "TE",
+            "size": [
+                20.32,
+                15.24
+            ],
+            "value": "20 dB"
+        },
+        {
+            "data": {
+                "AssetTag": "",
+                "CalDue": "",
+                "FrequencyRange": "DC - 18 GHz",
+                "Manufacturer": "",
+                "Model": "",
+                "Serial": ""
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.524 5.08"
+                },
+                {
+                    "d": "M2.024 2.54 L8.136 2.54 A0.5 0.5 0 0 1 8.636 3.04 L8.636 7.12 A0.5 0.5 0 0 1 8.136 7.62 L2.024 7.62 A0.5 0.5 0 0 1 1.524 7.12 L1.524 3.04 A0.5 0.5 0 0 1 2.024 2.54 Z",
+                    "fill": "bg"
+                },
+                {
+                    "at": [
+                        5.08,
+                        5.08
+                    ],
+                    "h": 0.9,
+                    "text": "50"
+                }
+            ],
+            "id": "termination",
+            "keywords": "termination load 50 ohm terminator dummy load matched test accessory",
+            "label": "below",
+            "name": "Termination 50 Ohm",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "PORT",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "TE",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "50 Ohm"
+        },
+        {
+            "data": {
+                "AssetTag": "",
+                "CalDue": "",
+                "FrequencyRange": "DC - 26.5 GHz",
+                "Length": "1 m",
+                "Manufacturer": "",
+                "Model": "",
+                "Serial": ""
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        3.81,
+                        3.556,
+                        2.54
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        26.924,
+                        3.81,
+                        3.556,
+                        2.54
+                    ]
+                },
+                {
+                    "d": "M3.556 5.08 C10.16 0.508 20.32 9.652 26.924 5.08"
+                }
+            ],
+            "id": "rf_cable",
+            "keywords": "test cable phase stable coax cable assembly rf vna cable test accessory",
+            "label": "below",
+            "name": "Test Cable (phase stable)",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "PORT1",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        30.48,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "PORT2",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "W",
+            "size": [
+                30.48,
+                10.16
+            ],
+            "value": "Test cable"
+        },
+        {
+            "data": {
+                "AssetTag": "",
+                "CalDue": "",
+                "Connector": "3.5 mm",
+                "FrequencyRange": "DC - 26.5 GHz",
+                "Manufacturer": "",
+                "Model": "",
+                "Serial": ""
+            },
+            "graphics": [
+                {
+                    "d": "M0.6 1.524 L29.88 1.524 A0.6 0.6 0 0 1 30.48 2.124 L30.48 14.64 A0.6 0.6 0 0 1 29.88 15.24 L0.6 15.24 A0.6 0.6 0 0 1 0 14.64 L0 2.124 A0.6 0.6 0 0 1 0.6 1.524 Z",
+                    "fill": "bg"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        11.43,
+                        0,
+                        7.62,
+                        1.524
+                    ]
+                },
+                {
+                    "circle": [
+                        3.81,
+                        6.604,
+                        2.286
+                    ]
+                },
+                {
+                    "circle": [
+                        3.81,
+                        6.604,
+                        1.143
+                    ]
+                },
+                {
+                    "at": [
+                        3.81,
+                        11.43
+                    ],
+                    "h": 1,
+                    "text": "S"
+                },
+                {
+                    "circle": [
+                        11.43,
+                        6.604,
+                        2.286
+                    ]
+                },
+                {
+                    "circle": [
+                        11.43,
+                        6.604,
+                        1.143
+                    ]
+                },
+                {
+                    "at": [
+                        11.43,
+                        11.43
+                    ],
+                    "h": 1,
+                    "text": "O"
+                },
+                {
+                    "circle": [
+                        19.05,
+                        6.604,
+                        2.286
+                    ]
+                },
+                {
+                    "circle": [
+                        19.05,
+                        6.604,
+                        1.143
+                    ]
+                },
+                {
+                    "at": [
+                        19.05,
+                        11.43
+                    ],
+                    "h": 1,
+                    "text": "L"
+                },
+                {
+                    "circle": [
+                        26.67,
+                        6.604,
+                        2.286
+                    ]
+                },
+                {
+                    "circle": [
+                        26.67,
+                        6.604,
+                        1.143
+                    ]
+                },
+                {
+                    "at": [
+                        26.67,
+                        11.43
+                    ],
+                    "h": 1,
+                    "text": "T"
+                }
+            ],
+            "id": "cal_kit",
+            "keywords": "calibration kit cal kit solt short open load thru vna standards instrument accessory",
+            "label": "below",
+            "name": "Calibration Kit (SOLT)",
+            "pins": [
+                {
+                    "at": [
+                        15.24,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "name": "Kit",
+                    "number": "KIT"
+                }
+            ],
+            "prefix": "TE",
+            "size": [
+                30.48,
+                15.24
+            ],
+            "value": "Cal kit"
+        },
+        {
+            "data": {
+                "AssetTag": "",
+                "CalDue": "",
+                "FrequencyRange": "300 kHz - 26.5 GHz",
+                "Manufacturer": "",
+                "Model": "",
+                "Serial": ""
+            },
+            "graphics": [
+                {
+                    "d": "M0.6 0 L19.72 0 A0.6 0.6 0 0 1 20.32 0.6 L20.32 9.56 A0.6 0.6 0 0 1 19.72 10.16 L0.6 10.16 A0.6 0.6 0 0 1 0 9.56 L0 0.6 A0.6 0.6 0 0 1 0.6 0 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M0.3 2.286 L20.02 2.286"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        19.82,
+                        1.143
+                    ],
+                    "h": 0.6,
+                    "text": "REAR"
+                },
+                {
+                    "rect": [
+                        0.889,
+                        7.62,
+                        1.27,
+                        1.27
+                    ]
+                },
+                {
+                    "at": [
+                        10.16,
+                        4.064
+                    ],
+                    "h": 1,
+                    "text": "ECAL"
+                },
+                {
+                    "circle": [
+                        5.08,
+                        9.21,
+                        0.85
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "circle": [
+                        5.08,
+                        9.21,
+                        0.55
+                    ]
+                },
+                {
+                    "circle": [
+                        5.08,
+                        9.21,
+                        0.22
+                    ]
+                },
+                {
+                    "at": [
+                        5.08,
+                        7.56
+                    ],
+                    "h": 0.7,
+                    "text": "A"
+                },
+                {
+                    "circle": [
+                        15.24,
+                        9.21,
+                        0.85
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "circle": [
+                        15.24,
+                        9.21,
+                        0.55
+                    ]
+                },
+                {
+                    "circle": [
+                        15.24,
+                        9.21,
+                        0.22
+                    ]
+                },
+                {
+                    "at": [
+                        15.24,
+                        7.56
+                    ],
+                    "h": 0.7,
+                    "text": "B"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        9.51,
+                        0,
+                        1.3,
+                        0.6
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        9.76,
+                        0.1,
+                        0.8,
+                        0.2
+                    ]
+                }
+            ],
+            "id": "ecal_module",
+            "keywords": "ecal electronic calibration module automatic vna calibration instrument test equipment",
+            "label": "below",
+            "name": "Electronic Calibration Module",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "name": "Port A",
+                    "number": "A",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        15.24,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "name": "Port B",
+                    "number": "B",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        10.16,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "USB",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "TE",
+            "size": [
+                20.32,
+                10.16
+            ],
+            "value": "ECal"
+        }
+    ]
+}

@@ -1,0 +1,20 @@
+{
+    "categories": [
+        "passives",
+        "diodes",
+        "transistors",
+        "analog",
+        "logic",
+        "digital",
+        "ics",
+        "connectors",
+        "switches",
+        "transformers",
+        "sources",
+        "power",
+        "misc"
+    ],
+    "id": "electronics",
+    "name": "Electronics",
+    "order": 10
+}

@@ -1,0 +1,1644 @@
+{
+    "id": "industrial",
+    "name": "Industrial & Timing",
+    "symbols": [
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "generator": "din_switch",
+            "id": "industrial_switch_5",
+            "keywords": "industrial ethernet switch din rail hardened ot profinet ethernet/ip 5 network",
+            "label": "right",
+            "name": "Industrial Ethernet Switch 5-port",
+            "params": {
+                "n": 5,
+                "sfp": 0
+            },
+            "prefix": "SW",
+            "value": "Ind. switch"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "generator": "din_switch",
+            "id": "industrial_switch_8",
+            "keywords": "industrial ethernet switch din rail hardened ot profinet ethernet/ip 8 network",
+            "label": "right",
+            "name": "Industrial Ethernet Switch 8-port",
+            "params": {
+                "n": 8,
+                "sfp": 2
+            },
+            "prefix": "SW",
+            "value": "Ind. switch"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 2,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.016,
+                        0,
+                        13.208,
+                        25.4
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        7.62,
+                        1.016,
+                        10.16
+                    ]
+                },
+                {
+                    "at": [
+                        7.62,
+                        3.556
+                    ],
+                    "h": 0.95,
+                    "text": "FB/ETH"
+                },
+                {
+                    "circle": [
+                        3.556,
+                        6.604,
+                        0.2
+                    ]
+                },
+                {
+                    "circle": [
+                        4.456,
+                        6.604,
+                        0.2
+                    ]
+                },
+                {
+                    "circle": [
+                        5.356,
+                        6.604,
+                        0.2
+                    ]
+                },
+                {
+                    "circle": [
+                        6.256,
+                        6.604,
+                        0.2
+                    ]
+                },
+                {
+                    "d": "M4.064 13.208 L11.176 13.208"
+                },
+                {
+                    "d": "M11.176 13.208 L10.576 13.448 L10.576 12.968 Z",
+                    "fill": "solid"
+                },
+                {
+                    "d": "M11.176 15.748 L4.064 15.748"
+                },
+                {
+                    "d": "M4.064 15.748 L4.664 15.508 L4.664 15.988 Z",
+                    "fill": "solid"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        4.33,
+                        24.2,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        4.78,
+                        24.2,
+                        0.6,
+                        0.35
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        9.41,
+                        24.2,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        9.86,
+                        24.2,
+                        0.6,
+                        0.35
+                    ]
+                },
+                {
+                    "d": "M6.72 0 L8.52 0 L8.27 0.9 L6.97 0.9 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M15.24 12.7 L14.224 12.7"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        12.624,
+                        11.9,
+                        1.6,
+                        1.6
+                    ]
+                },
+                {
+                    "dot": [
+                        13.424,
+                        12.3,
+                        0.18
+                    ]
+                },
+                {
+                    "dot": [
+                        13.424,
+                        13.1,
+                        0.18
+                    ]
+                }
+            ],
+            "id": "fieldbus_gateway",
+            "keywords": "fieldbus gateway profibus profinet modbus ethercat canopen protocol converter ot network",
+            "label": "right",
+            "name": "Fieldbus Gateway",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        25.4
+                    ],
+                    "dir": "down",
+                    "number": "eth0",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        10.16,
+                        25.4
+                    ],
+                    "dir": "down",
+                    "number": "eth1",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        7.62,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "PROFIBUS / RS-485",
+                    "number": "fieldbus",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        15.24,
+                        12.7
+                    ],
+                    "dir": "right",
+                    "number": "power",
+                    "type": "power_in"
+                }
+            ],
+            "prefix": "GW",
+            "size": [
+                15.24,
+                25.4
+            ],
+            "value": "Fieldbus GW"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 1,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.016,
+                        0,
+                        13.208,
+                        25.4
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        7.62,
+                        1.016,
+                        10.16
+                    ]
+                },
+                {
+                    "at": [
+                        7.62,
+                        3.556
+                    ],
+                    "h": 0.95,
+                    "text": "SER/ETH"
+                },
+                {
+                    "circle": [
+                        3.556,
+                        6.604,
+                        0.2
+                    ]
+                },
+                {
+                    "circle": [
+                        4.456,
+                        6.604,
+                        0.2
+                    ]
+                },
+                {
+                    "circle": [
+                        5.356,
+                        6.604,
+                        0.2
+                    ]
+                },
+                {
+                    "circle": [
+                        6.256,
+                        6.604,
+                        0.2
+                    ]
+                },
+                {
+                    "at": [
+                        7.62,
+                        13.716
+                    ],
+                    "h": 0.75,
+                    "text": "RS485"
+                },
+                {
+                    "d": "M7.62 15.748 L7.62 19.304"
+                },
+                {
+                    "d": "M7.62 19.304 L7.38 18.704 L7.86 18.704 Z",
+                    "fill": "solid"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        6.87,
+                        24.2,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        7.32,
+                        24.2,
+                        0.6,
+                        0.35
+                    ]
+                },
+                {
+                    "d": "M4.18 0 L5.98 0 L5.73 0.9 L4.43 0.9 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M9.26 0 L11.06 0 L10.81 0.9 L9.51 0.9 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M15.24 12.7 L14.224 12.7"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        12.624,
+                        11.9,
+                        1.6,
+                        1.6
+                    ]
+                },
+                {
+                    "dot": [
+                        13.424,
+                        12.3,
+                        0.18
+                    ]
+                },
+                {
+                    "dot": [
+                        13.424,
+                        13.1,
+                        0.18
+                    ]
+                }
+            ],
+            "id": "serial_device_server",
+            "keywords": "serial device server rs-232 rs-485 to ethernet converter modbus gateway network",
+            "label": "right",
+            "name": "Serial Device Server",
+            "pins": [
+                {
+                    "at": [
+                        7.62,
+                        25.4
+                    ],
+                    "dir": "down",
+                    "number": "eth0",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "RS-232",
+                    "number": "serial1",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        10.16,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "RS-485",
+                    "number": "serial2",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        15.24,
+                        12.7
+                    ],
+                    "dir": "right",
+                    "number": "power",
+                    "type": "power_in"
+                }
+            ],
+            "prefix": "GW",
+            "size": [
+                15.24,
+                25.4
+            ],
+            "value": "Serial srv"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 1,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.016,
+                        0,
+                        13.208,
+                        25.4
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        7.62,
+                        1.016,
+                        10.16
+                    ]
+                },
+                {
+                    "at": [
+                        7.62,
+                        3.556
+                    ],
+                    "h": 0.95,
+                    "text": "MODBUS"
+                },
+                {
+                    "circle": [
+                        3.556,
+                        6.604,
+                        0.2
+                    ]
+                },
+                {
+                    "circle": [
+                        4.456,
+                        6.604,
+                        0.2
+                    ]
+                },
+                {
+                    "circle": [
+                        5.356,
+                        6.604,
+                        0.2
+                    ]
+                },
+                {
+                    "circle": [
+                        6.256,
+                        6.604,
+                        0.2
+                    ]
+                },
+                {
+                    "at": [
+                        7.62,
+                        18.288
+                    ],
+                    "h": 0.8,
+                    "text": "TCP"
+                },
+                {
+                    "at": [
+                        7.62,
+                        12.192
+                    ],
+                    "h": 0.8,
+                    "text": "RTU"
+                },
+                {
+                    "d": "M7.62 13.716 L7.62 16.764"
+                },
+                {
+                    "d": "M7.62 16.764 L7.38 16.164 L7.86 16.164 Z",
+                    "fill": "solid"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        6.87,
+                        24.2,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        7.32,
+                        24.2,
+                        0.6,
+                        0.35
+                    ]
+                },
+                {
+                    "d": "M6.72 0 L8.52 0 L8.27 0.9 L6.97 0.9 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M15.24 12.7 L14.224 12.7"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        12.624,
+                        11.9,
+                        1.6,
+                        1.6
+                    ]
+                },
+                {
+                    "dot": [
+                        13.424,
+                        12.3,
+                        0.18
+                    ]
+                },
+                {
+                    "dot": [
+                        13.424,
+                        13.1,
+                        0.18
+                    ]
+                }
+            ],
+            "id": "protocol_converter",
+            "keywords": "modbus gateway tcp rtu protocol converter industrial network",
+            "label": "right",
+            "name": "Modbus Gateway",
+            "pins": [
+                {
+                    "at": [
+                        7.62,
+                        25.4
+                    ],
+                    "dir": "down",
+                    "number": "eth0",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        7.62,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "RTU",
+                    "number": "rs485",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        15.24,
+                        12.7
+                    ],
+                    "dir": "right",
+                    "number": "power",
+                    "type": "power_in"
+                }
+            ],
+            "prefix": "GW",
+            "size": [
+                15.24,
+                25.4
+            ],
+            "value": "Modbus GW"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 2,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.016,
+                        0,
+                        13.208,
+                        25.4
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        7.62,
+                        1.016,
+                        10.16
+                    ]
+                },
+                {
+                    "at": [
+                        7.62,
+                        3.556
+                    ],
+                    "h": 0.95,
+                    "text": "I/O"
+                },
+                {
+                    "circle": [
+                        3.556,
+                        6.604,
+                        0.2
+                    ]
+                },
+                {
+                    "circle": [
+                        4.456,
+                        6.604,
+                        0.2
+                    ]
+                },
+                {
+                    "circle": [
+                        5.356,
+                        6.604,
+                        0.2
+                    ]
+                },
+                {
+                    "circle": [
+                        6.256,
+                        6.604,
+                        0.2
+                    ]
+                },
+                {
+                    "rect": [
+                        3.048,
+                        10.16,
+                        9.144,
+                        1.27
+                    ]
+                },
+                {
+                    "rect": [
+                        3.048,
+                        12.192,
+                        9.144,
+                        1.27
+                    ]
+                },
+                {
+                    "rect": [
+                        3.048,
+                        14.224,
+                        9.144,
+                        1.27
+                    ]
+                },
+                {
+                    "rect": [
+                        3.048,
+                        16.256,
+                        9.144,
+                        1.27
+                    ]
+                },
+                {
+                    "rect": [
+                        3.048,
+                        18.288,
+                        9.144,
+                        1.27
+                    ]
+                },
+                {
+                    "rect": [
+                        3.048,
+                        20.32,
+                        9.144,
+                        1.27
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        4.33,
+                        24.2,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        4.78,
+                        24.2,
+                        0.6,
+                        0.35
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        9.41,
+                        24.2,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        9.86,
+                        24.2,
+                        0.6,
+                        0.35
+                    ]
+                },
+                {
+                    "d": "M15.24 12.7 L14.224 12.7"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        12.624,
+                        11.9,
+                        1.6,
+                        1.6
+                    ]
+                },
+                {
+                    "dot": [
+                        13.424,
+                        12.3,
+                        0.18
+                    ]
+                },
+                {
+                    "dot": [
+                        13.424,
+                        13.1,
+                        0.18
+                    ]
+                }
+            ],
+            "id": "remote_io",
+            "keywords": "remote io i/o station distributed io profinet ethercat coupler network",
+            "label": "right",
+            "name": "Remote I/O Station",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        25.4
+                    ],
+                    "dir": "down",
+                    "number": "eth0",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        10.16,
+                        25.4
+                    ],
+                    "dir": "down",
+                    "number": "eth1",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        15.24,
+                        12.7
+                    ],
+                    "dir": "right",
+                    "number": "power",
+                    "type": "power_in"
+                }
+            ],
+            "prefix": "IO",
+            "size": [
+                15.24,
+                25.4
+            ],
+            "value": "Remote I/O"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 5,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        5.08,
+                        25.4,
+                        10.16
+                    ]
+                },
+                {
+                    "d": "M0.9 5.08 L0.9 15.24"
+                },
+                {
+                    "d": "M24.5 5.08 L24.5 15.24"
+                },
+                {
+                    "circle": [
+                        0.45,
+                        10.16,
+                        0.22
+                    ]
+                },
+                {
+                    "circle": [
+                        24.95,
+                        10.16,
+                        0.22
+                    ]
+                },
+                {
+                    "circle": [
+                        7.62,
+                        10.16,
+                        3.556
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M7.62 10.16 L7.62 7.6708"
+                },
+                {
+                    "d": "M7.62 10.16 L9.398 10.8712"
+                },
+                {
+                    "dot": [
+                        7.62,
+                        10.16,
+                        0.2845
+                    ]
+                },
+                {
+                    "d": "M7.62 7.3863 L7.62 6.7818"
+                },
+                {
+                    "d": "M9.1491 7.5116 L9.3091 7.2344"
+                },
+                {
+                    "d": "M10.2684 8.6309 L10.5456 8.4709"
+                },
+                {
+                    "d": "M10.3937 10.16 L10.9982 10.16"
+                },
+                {
+                    "d": "M10.2684 11.6891 L10.5456 11.8491"
+                },
+                {
+                    "d": "M9.1491 12.8084 L9.3091 13.0856"
+                },
+                {
+                    "d": "M7.62 12.9337 L7.62 13.5382"
+                },
+                {
+                    "d": "M6.0909 12.8084 L5.9309 13.0856"
+                },
+                {
+                    "d": "M4.9716 11.6891 L4.6944 11.8491"
+                },
+                {
+                    "d": "M4.8463 10.16 L4.2418 10.16"
+                },
+                {
+                    "d": "M4.9716 8.6309 L4.6944 8.4709"
+                },
+                {
+                    "d": "M6.0909 7.5116 L5.9309 7.2344"
+                },
+                {
+                    "at": [
+                        17.78,
+                        10.16
+                    ],
+                    "h": 1,
+                    "text": "PTP GM"
+                },
+                {
+                    "d": "M20.828 3.048 A2.032 2.032 0 0 1 24.892 3.048 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M22.86 3.048 L22.86 5.08"
+                },
+                {
+                    "d": "M22.86 0 L22.86 1.016"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        14.49,
+                        14.04,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        14.94,
+                        14.04,
+                        0.6,
+                        0.35
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        17.03,
+                        14.04,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        17.48,
+                        14.04,
+                        0.6,
+                        0.35
+                    ]
+                },
+                {
+                    "circle": [
+                        20.32,
+                        14.39,
+                        0.75
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "circle": [
+                        20.32,
+                        14.39,
+                        0.4
+                    ]
+                },
+                {
+                    "dot": [
+                        20.32,
+                        14.39,
+                        0.12
+                    ]
+                },
+                {
+                    "circle": [
+                        22.86,
+                        14.39,
+                        0.75
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "circle": [
+                        22.86,
+                        14.39,
+                        0.4
+                    ]
+                },
+                {
+                    "dot": [
+                        22.86,
+                        14.39,
+                        0.12
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        9.36,
+                        1.6,
+                        1.6
+                    ]
+                },
+                {
+                    "dot": [
+                        0.8,
+                        9.76,
+                        0.18
+                    ]
+                },
+                {
+                    "dot": [
+                        0.8,
+                        10.56,
+                        0.18
+                    ]
+                }
+            ],
+            "id": "ptp_grandmaster",
+            "keywords": "gps ptp grandmaster ieee 1588 gnss timing clock gm boundary clock network",
+            "label": "below",
+            "name": "GPS / PTP Grandmaster",
+            "pins": [
+                {
+                    "at": [
+                        22.86,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "GNSS ANT",
+                    "number": "ant",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        15.24,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "name": "PTP",
+                    "number": "eth0",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        17.78,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "eth1",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        20.32,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "name": "1PPS OUT",
+                    "number": "pps",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        22.86,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "name": "10 MHz OUT",
+                    "number": "ref10m",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        0,
+                        10.16
+                    ],
+                    "dir": "left",
+                    "number": "power",
+                    "type": "power_in"
+                }
+            ],
+            "prefix": "TS",
+            "size": [
+                25.4,
+                15.24
+            ],
+            "value": "PTP GM"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 3,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        5.08,
+                        25.4,
+                        10.16
+                    ]
+                },
+                {
+                    "d": "M0.9 5.08 L0.9 15.24"
+                },
+                {
+                    "d": "M24.5 5.08 L24.5 15.24"
+                },
+                {
+                    "circle": [
+                        0.45,
+                        10.16,
+                        0.22
+                    ]
+                },
+                {
+                    "circle": [
+                        24.95,
+                        10.16,
+                        0.22
+                    ]
+                },
+                {
+                    "circle": [
+                        7.62,
+                        10.16,
+                        3.556
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M7.62 10.16 L7.62 7.6708"
+                },
+                {
+                    "d": "M7.62 10.16 L9.398 10.8712"
+                },
+                {
+                    "dot": [
+                        7.62,
+                        10.16,
+                        0.2845
+                    ]
+                },
+                {
+                    "d": "M7.62 7.3863 L7.62 6.7818"
+                },
+                {
+                    "d": "M9.1491 7.5116 L9.3091 7.2344"
+                },
+                {
+                    "d": "M10.2684 8.6309 L10.5456 8.4709"
+                },
+                {
+                    "d": "M10.3937 10.16 L10.9982 10.16"
+                },
+                {
+                    "d": "M10.2684 11.6891 L10.5456 11.8491"
+                },
+                {
+                    "d": "M9.1491 12.8084 L9.3091 13.0856"
+                },
+                {
+                    "d": "M7.62 12.9337 L7.62 13.5382"
+                },
+                {
+                    "d": "M6.0909 12.8084 L5.9309 13.0856"
+                },
+                {
+                    "d": "M4.9716 11.6891 L4.6944 11.8491"
+                },
+                {
+                    "d": "M4.8463 10.16 L4.2418 10.16"
+                },
+                {
+                    "d": "M4.9716 8.6309 L4.6944 8.4709"
+                },
+                {
+                    "d": "M6.0909 7.5116 L5.9309 7.2344"
+                },
+                {
+                    "at": [
+                        17.78,
+                        10.16
+                    ],
+                    "h": 1,
+                    "text": "NTP"
+                },
+                {
+                    "d": "M20.828 3.048 A2.032 2.032 0 0 1 24.892 3.048 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M22.86 3.048 L22.86 5.08"
+                },
+                {
+                    "d": "M22.86 0 L22.86 1.016"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        14.49,
+                        14.04,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        14.94,
+                        14.04,
+                        0.6,
+                        0.35
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        17.03,
+                        14.04,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        17.48,
+                        14.04,
+                        0.6,
+                        0.35
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        9.36,
+                        1.6,
+                        1.6
+                    ]
+                },
+                {
+                    "dot": [
+                        0.8,
+                        9.76,
+                        0.18
+                    ]
+                },
+                {
+                    "dot": [
+                        0.8,
+                        10.56,
+                        0.18
+                    ]
+                }
+            ],
+            "id": "time_server",
+            "keywords": "ntp time server stratum 1 clock sync network",
+            "label": "below",
+            "name": "NTP Time Server",
+            "pins": [
+                {
+                    "at": [
+                        22.86,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "GNSS ANT",
+                    "number": "ant",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        15.24,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "eth0",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        17.78,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "eth1",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        0,
+                        10.16
+                    ],
+                    "dir": "left",
+                    "number": "power",
+                    "type": "power_in"
+                }
+            ],
+            "prefix": "TS",
+            "size": [
+                25.4,
+                15.24
+            ],
+            "value": "NTP"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 4,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        5.08,
+                        25.4,
+                        10.16
+                    ]
+                },
+                {
+                    "d": "M0.9 5.08 L0.9 15.24"
+                },
+                {
+                    "d": "M24.5 5.08 L24.5 15.24"
+                },
+                {
+                    "circle": [
+                        0.45,
+                        10.16,
+                        0.22
+                    ]
+                },
+                {
+                    "circle": [
+                        24.95,
+                        10.16,
+                        0.22
+                    ]
+                },
+                {
+                    "circle": [
+                        7.62,
+                        10.16,
+                        3.556
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M7.62 10.16 L7.62 7.6708"
+                },
+                {
+                    "d": "M7.62 10.16 L9.398 10.8712"
+                },
+                {
+                    "dot": [
+                        7.62,
+                        10.16,
+                        0.2845
+                    ]
+                },
+                {
+                    "d": "M7.62 7.3863 L7.62 6.7818"
+                },
+                {
+                    "d": "M9.1491 7.5116 L9.3091 7.2344"
+                },
+                {
+                    "d": "M10.2684 8.6309 L10.5456 8.4709"
+                },
+                {
+                    "d": "M10.3937 10.16 L10.9982 10.16"
+                },
+                {
+                    "d": "M10.2684 11.6891 L10.5456 11.8491"
+                },
+                {
+                    "d": "M9.1491 12.8084 L9.3091 13.0856"
+                },
+                {
+                    "d": "M7.62 12.9337 L7.62 13.5382"
+                },
+                {
+                    "d": "M6.0909 12.8084 L5.9309 13.0856"
+                },
+                {
+                    "d": "M4.9716 11.6891 L4.6944 11.8491"
+                },
+                {
+                    "d": "M4.8463 10.16 L4.2418 10.16"
+                },
+                {
+                    "d": "M4.9716 8.6309 L4.6944 8.4709"
+                },
+                {
+                    "d": "M6.0909 7.5116 L5.9309 7.2344"
+                },
+                {
+                    "at": [
+                        17.78,
+                        10.16
+                    ],
+                    "h": 1,
+                    "text": "PTP BC"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        11.95,
+                        14.04,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        12.4,
+                        14.04,
+                        0.6,
+                        0.35
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        14.49,
+                        14.04,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        14.94,
+                        14.04,
+                        0.6,
+                        0.35
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        17.03,
+                        14.04,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        17.48,
+                        14.04,
+                        0.6,
+                        0.35
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        19.57,
+                        14.04,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        20.02,
+                        14.04,
+                        0.6,
+                        0.35
+                    ]
+                }
+            ],
+            "id": "ptp_boundary_clock",
+            "keywords": "ptp boundary clock transparent clock ieee 1588 timing switch network",
+            "label": "below",
+            "name": "PTP Boundary / Transparent Clock",
+            "pins": [
+                {
+                    "at": [
+                        12.7,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "name": "slave",
+                    "number": "eth0",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        15.24,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "name": "master",
+                    "number": "eth1",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        17.78,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "name": "master",
+                    "number": "eth2",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        20.32,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "name": "master",
+                    "number": "eth3",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "TS",
+            "size": [
+                25.4,
+                15.24
+            ],
+            "value": "PTP BC"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 1,
+                "Speed": "",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "d": "M1.524 5.588 A3.556 3.556 0 0 1 8.636 5.588 Z",
+                    "fill": "bg"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        4.064,
+                        5.588,
+                        2.032,
+                        2.54
+                    ]
+                },
+                {
+                    "d": "M5.08 8.128 L5.08 11.176"
+                },
+                {
+                    "d": "M5.08 12.7 L5.08 11.176"
+                },
+                {
+                    "circle": [
+                        5.08,
+                        10.226,
+                        0.85
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "circle": [
+                        5.08,
+                        10.226,
+                        0.55
+                    ]
+                },
+                {
+                    "circle": [
+                        5.08,
+                        10.226,
+                        0.22
+                    ]
+                }
+            ],
+            "id": "gnss_antenna",
+            "keywords": "gnss gps antenna timing roof mushroom network",
+            "label": "below",
+            "name": "GNSS Antenna",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        12.7
+                    ],
+                    "dir": "down",
+                    "name": "RF (N)",
+                    "number": "rf",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "ANT",
+            "size": [
+                10.16,
+                12.7
+            ],
+            "value": "GNSS"
+        }
+    ]
+}

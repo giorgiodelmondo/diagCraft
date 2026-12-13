@@ -1,0 +1,869 @@
+{
+    "id": "control",
+    "name": "Control & Industrial",
+    "symbols": [
+        {
+            "generator": "terminal_block",
+            "id": "terminal_block_2",
+            "keywords": "terminal block strip din rail 2",
+            "label": "above",
+            "name": "Terminal Block (2)",
+            "params": {
+                "n": 2
+            },
+            "prefix": "X",
+            "value": "X2"
+        },
+        {
+            "generator": "terminal_block",
+            "id": "terminal_block_4",
+            "keywords": "terminal block strip din rail 4",
+            "label": "above",
+            "name": "Terminal Block (4)",
+            "params": {
+                "n": 4
+            },
+            "prefix": "X",
+            "value": "X4"
+        },
+        {
+            "generator": "terminal_block",
+            "id": "terminal_block_6",
+            "keywords": "terminal block strip din rail 6",
+            "label": "above",
+            "name": "Terminal Block (6)",
+            "params": {
+                "n": 6
+            },
+            "prefix": "X",
+            "value": "X6"
+        },
+        {
+            "generator": "terminal_block",
+            "id": "terminal_block_8",
+            "keywords": "terminal block strip din rail 8",
+            "label": "above",
+            "name": "Terminal Block (8)",
+            "params": {
+                "n": 8
+            },
+            "prefix": "X",
+            "value": "X8"
+        },
+        {
+            "generator": "terminal_block",
+            "id": "terminal_block_12",
+            "keywords": "terminal block strip din rail 12",
+            "label": "above",
+            "name": "Terminal Block (12)",
+            "params": {
+                "n": 12
+            },
+            "prefix": "X",
+            "value": "X12"
+        },
+        {
+            "graphics": [
+                {
+                    "circle": [
+                        2.54,
+                        2.54,
+                        1.143
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M0 2.54 L1.397 2.54"
+                },
+                {
+                    "d": "M3.683 2.54 L5.08 2.54"
+                }
+            ],
+            "id": "terminal",
+            "keywords": "terminal connection point",
+            "label": "right",
+            "name": "Terminal",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        2.54
+                    ],
+                    "dir": "left",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        2.54
+                    ],
+                    "dir": "right",
+                    "number": "2"
+                }
+            ],
+            "prefix": "X",
+            "size": [
+                5.08,
+                5.08
+            ],
+            "value": "1"
+        },
+        {
+            "generator": "plc_io",
+            "id": "plc_di8",
+            "keywords": "plc i/o module programmable logic controller iec 61131 di",
+            "label": "above",
+            "name": "PLC Digital Inputs 8",
+            "params": {
+                "kind": "DI",
+                "n": 8
+            },
+            "prefix": "A",
+            "value": "DI8"
+        },
+        {
+            "generator": "plc_io",
+            "id": "plc_di16",
+            "keywords": "plc i/o module programmable logic controller iec 61131 di",
+            "label": "above",
+            "name": "PLC Digital Inputs 16",
+            "params": {
+                "kind": "DI",
+                "n": 16
+            },
+            "prefix": "A",
+            "value": "DI16"
+        },
+        {
+            "generator": "plc_io",
+            "id": "plc_do8",
+            "keywords": "plc i/o module programmable logic controller iec 61131 do",
+            "label": "above",
+            "name": "PLC Digital Outputs 8",
+            "params": {
+                "kind": "DO",
+                "n": 8
+            },
+            "prefix": "A",
+            "value": "DO8"
+        },
+        {
+            "generator": "plc_io",
+            "id": "plc_do16",
+            "keywords": "plc i/o module programmable logic controller iec 61131 do",
+            "label": "above",
+            "name": "PLC Digital Outputs 16",
+            "params": {
+                "kind": "DO",
+                "n": 16
+            },
+            "prefix": "A",
+            "value": "DO16"
+        },
+        {
+            "generator": "plc_io",
+            "id": "plc_ai4",
+            "keywords": "plc i/o module programmable logic controller iec 61131 ai",
+            "label": "above",
+            "name": "PLC Analog Inputs 4",
+            "params": {
+                "kind": "AI",
+                "n": 4
+            },
+            "prefix": "A",
+            "value": "AI4"
+        },
+        {
+            "generator": "plc_io",
+            "id": "plc_ao4",
+            "keywords": "plc i/o module programmable logic controller iec 61131 ao",
+            "label": "above",
+            "name": "PLC Analog Outputs 4",
+            "params": {
+                "kind": "AO",
+                "n": 4
+            },
+            "prefix": "A",
+            "value": "AO4"
+        },
+        {
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        17.78,
+                        12.7
+                    ]
+                },
+                {
+                    "at": [
+                        10.16,
+                        7.62
+                    ],
+                    "h": 1.8,
+                    "text": "CPU"
+                },
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M0 10.16 L1.27 10.16"
+                },
+                {
+                    "d": "M19.05 7.62 L20.32 7.62"
+                },
+                {
+                    "at": [
+                        3.048,
+                        5.08
+                    ],
+                    "h": 1,
+                    "text": "L+"
+                },
+                {
+                    "at": [
+                        3.048,
+                        10.16
+                    ],
+                    "h": 1,
+                    "text": "M"
+                },
+                {
+                    "at": [
+                        16.764,
+                        7.62
+                    ],
+                    "h": 1,
+                    "text": "BUS"
+                }
+            ],
+            "id": "plc_cpu",
+            "keywords": "plc cpu controller",
+            "label": "above",
+            "name": "PLC CPU",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "L+",
+                    "type": "power_in"
+                },
+                {
+                    "at": [
+                        0,
+                        10.16
+                    ],
+                    "dir": "left",
+                    "number": "M",
+                    "type": "power_in"
+                },
+                {
+                    "at": [
+                        20.32,
+                        7.62
+                    ],
+                    "dir": "right",
+                    "number": "BUS",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "A",
+            "size": [
+                20.32,
+                15.24
+            ],
+            "value": "CPU"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 4.572"
+                },
+                {
+                    "d": "M5.08 10.668 L5.08 15.24"
+                },
+                {
+                    "circle": [
+                        5.08,
+                        7.62,
+                        3.048
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M2.921 5.461 L7.239 9.779"
+                },
+                {
+                    "d": "M7.239 5.461 L2.921 9.779"
+                }
+            ],
+            "id": "lamp_indicator",
+            "keywords": "pilot light indicator lamp signal",
+            "label": "right",
+            "name": "Indicator Lamp",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "2"
+                }
+            ],
+            "prefix": "H",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "value": "H1"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 5.08"
+                },
+                {
+                    "d": "M5.08 10.16 L5.08 15.24"
+                },
+                {
+                    "d": "M5.08 10.16 L1.905 5.588"
+                },
+                {
+                    "d": "M3.556 7.874 L1.016 7.874"
+                },
+                {
+                    "d": "M1.016 7.112 L1.016 8.636"
+                }
+            ],
+            "id": "pushbutton_start",
+            "keywords": "push button start normally open momentary",
+            "label": "right",
+            "name": "Push Button NO (start)",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "2"
+                }
+            ],
+            "prefix": "S",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "value": "START"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 5.08"
+                },
+                {
+                    "d": "M5.08 10.16 L5.08 15.24"
+                },
+                {
+                    "d": "M5.08 10.16 L7.366 4.68"
+                },
+                {
+                    "d": "M5.08 5.08 L6.858 5.08"
+                },
+                {
+                    "d": "M6.223 7.874 L2.54 7.874"
+                },
+                {
+                    "d": "M2.54 7.112 L2.54 8.636"
+                }
+            ],
+            "id": "pushbutton_stop",
+            "keywords": "push button stop normally closed",
+            "label": "right",
+            "name": "Push Button NC (stop)",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "2"
+                }
+            ],
+            "prefix": "S",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "value": "STOP"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 5.08"
+                },
+                {
+                    "d": "M5.08 10.16 L5.08 15.24"
+                },
+                {
+                    "d": "M5.08 10.16 L7.366 4.68"
+                },
+                {
+                    "d": "M5.08 5.08 L6.858 5.08"
+                },
+                {
+                    "d": "M6.223 7.874 L2.54 7.874"
+                },
+                {
+                    "d": "M2.54 6.604 A1.27 1.27 0 0 0 2.54 9.144"
+                }
+            ],
+            "id": "emergency_stop",
+            "keywords": "emergency stop estop mushroom",
+            "label": "right",
+            "name": "Emergency Stop",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "2"
+                }
+            ],
+            "prefix": "S",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "value": "E-STOP"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 5.08"
+                },
+                {
+                    "d": "M5.08 10.16 L5.08 15.24"
+                },
+                {
+                    "d": "M5.08 10.16 L1.905 5.588"
+                },
+                {
+                    "d": "M3.556 7.874 L1.016 7.874"
+                },
+                {
+                    "d": "M1.778 7.112 L1.016 7.112 L1.016 8.636 L0.254 8.636"
+                }
+            ],
+            "id": "selector_switch",
+            "keywords": "selector switch rotary manual",
+            "label": "right",
+            "name": "Selector Switch",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "2"
+                }
+            ],
+            "prefix": "S",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "value": "SEL"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 5.08"
+                },
+                {
+                    "d": "M5.08 10.16 L5.08 15.24"
+                },
+                {
+                    "d": "M5.08 10.16 L1.905 5.588"
+                },
+                {
+                    "d": "M1.905 5.588 L1.016 6.604 L1.905 7.62"
+                }
+            ],
+            "id": "limit_switch",
+            "keywords": "limit switch position mechanical",
+            "label": "right",
+            "name": "Limit Switch",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "2"
+                }
+            ],
+            "prefix": "S",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "value": "LS"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 5.08"
+                },
+                {
+                    "d": "M5.08 10.16 L5.08 15.24"
+                },
+                {
+                    "d": "M5.08 10.16 L1.905 5.588"
+                },
+                {
+                    "d": "M3.556 7.874 L1.524 7.874"
+                },
+                {
+                    "d": "M1.524 6.858 L1.524 8.89 L0.508 8.89 L0.508 6.858 Z"
+                }
+            ],
+            "id": "pressure_switch",
+            "keywords": "pressure switch process",
+            "label": "right",
+            "name": "Pressure Switch",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "2"
+                }
+            ],
+            "prefix": "S",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "value": "PS"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 6.096"
+                },
+                {
+                    "d": "M5.08 9.144 L5.08 15.24"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        2.794,
+                        6.096,
+                        4.572,
+                        3.048
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        2.794,
+                        6.096,
+                        1.27,
+                        3.048
+                    ]
+                }
+            ],
+            "id": "timer_relay",
+            "keywords": "timer relay delay on off",
+            "label": "right",
+            "name": "Timer Relay Coil",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "A1",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "name": "A2",
+                    "number": "2"
+                }
+            ],
+            "prefix": "K",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "value": "KT"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 6.096"
+                },
+                {
+                    "d": "M5.08 9.144 L5.08 15.24"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        4.064,
+                        6.096,
+                        2.032,
+                        3.048
+                    ]
+                },
+                {
+                    "d": "M6.096 6.096 L8.636 4.572 L8.636 10.668 L6.096 9.144 Z"
+                }
+            ],
+            "id": "horn",
+            "keywords": "horn siren alarm audible",
+            "label": "right",
+            "name": "Horn / Siren",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "2"
+                }
+            ],
+            "prefix": "H",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "value": "HORN"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 6.096"
+                },
+                {
+                    "d": "M5.08 9.144 L5.08 15.24"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        2.794,
+                        6.096,
+                        4.572,
+                        3.048
+                    ]
+                },
+                {
+                    "d": "M2.794 9.144 L7.366 6.096"
+                }
+            ],
+            "id": "valve_solenoid",
+            "keywords": "solenoid valve actuator",
+            "label": "right",
+            "name": "Solenoid Valve",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "2"
+                }
+            ],
+            "prefix": "Y",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "value": "YV"
+        },
+        {
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "d": "M8.89 2.794 L11.176 5.08 L8.89 7.366 Z"
+                },
+                {
+                    "d": "M0 2.54 L1.27 2.54"
+                },
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M0 7.62 L1.27 7.62"
+                },
+                {
+                    "at": [
+                        2.54,
+                        2.54
+                    ],
+                    "h": 0.9,
+                    "text": "+"
+                },
+                {
+                    "at": [
+                        2.54,
+                        5.08
+                    ],
+                    "h": 0.9,
+                    "text": "Q"
+                },
+                {
+                    "at": [
+                        2.54,
+                        7.62
+                    ],
+                    "h": 0.9,
+                    "text": "-"
+                }
+            ],
+            "id": "sensor_proximity",
+            "keywords": "proximity sensor inductive capacitive 3-wire pnp npn",
+            "label": "above",
+            "name": "Proximity Sensor",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        2.54
+                    ],
+                    "dir": "left",
+                    "name": "+",
+                    "number": "BN",
+                    "type": "power_in"
+                },
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "Q",
+                    "number": "BK",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "name": "-",
+                    "number": "BU",
+                    "type": "power_in"
+                }
+            ],
+            "prefix": "B",
+            "size": [
+                15.24,
+                10.16
+            ],
+            "value": "PNP"
+        }
+    ]
+}

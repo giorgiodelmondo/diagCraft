@@ -1,0 +1,764 @@
+{
+    "id": "mixers",
+    "name": "Mixers & Modulators",
+    "symbols": [
+        {
+            "data": {
+                "Frequency": "0.5-3 GHz",
+                "Gain": -7,
+                "IIP3": 15,
+                "IP1dB": 5,
+                "LO": "2.33 GHz",
+                "NF": 7,
+                "Side": "low"
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "d": "M5.08 8.89 L5.08 10.16"
+                },
+                {
+                    "circle": [
+                        5.08,
+                        5.08,
+                        3.81
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M2.3859 2.3859 L7.7741 7.7741"
+                },
+                {
+                    "d": "M7.7741 2.3859 L2.3859 7.7741"
+                }
+            ],
+            "id": "mixer",
+            "keywords": "mixer dbm double balanced downconverter upconverter",
+            "name": "Mixer (double balanced)",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "RF",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "IF",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        5.08,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "number": "LO",
+                    "type": "input"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "DBM"
+        },
+        {
+            "data": {
+                "Gain": -6,
+                "IIP3": 8,
+                "IP1dB": -2,
+                "LO": "2.33 GHz",
+                "NF": 6.5,
+                "Side": "low"
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "d": "M5.08 8.89 L5.08 10.16"
+                },
+                {
+                    "circle": [
+                        5.08,
+                        5.08,
+                        3.81
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M2.3859 2.3859 L7.7741 7.7741"
+                },
+                {
+                    "d": "M7.7741 2.3859 L2.3859 7.7741"
+                }
+            ],
+            "id": "mixer_single",
+            "keywords": "mixer single balanced",
+            "name": "Mixer (single balanced)",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "RF",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "IF",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        5.08,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "number": "LO",
+                    "type": "input"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "SBM"
+        },
+        {
+            "data": {
+                "Gain": 8,
+                "IIP3": 12,
+                "IP1dB": 2,
+                "LO": "2.33 GHz",
+                "NF": 10,
+                "Side": "low"
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "d": "M5.08 8.89 L5.08 10.16"
+                },
+                {
+                    "circle": [
+                        5.08,
+                        5.08,
+                        3.81
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M2.3859 2.3859 L7.7741 7.7741"
+                },
+                {
+                    "d": "M7.7741 2.3859 L2.3859 7.7741"
+                }
+            ],
+            "id": "mixer_active",
+            "keywords": "active mixer gilbert cell",
+            "name": "Active Mixer",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "RF",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "IF",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        5.08,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "number": "LO",
+                    "type": "input"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "MIX"
+        },
+        {
+            "data": {
+                "Gain": -12,
+                "IIP3": 10,
+                "IP1dB": 0,
+                "LO": "1.165 GHz",
+                "LOMult": 2,
+                "NF": 12,
+                "Side": "low"
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "d": "M5.08 8.89 L5.08 10.16"
+                },
+                {
+                    "circle": [
+                        5.08,
+                        5.08,
+                        3.81
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M2.3859 2.3859 L7.7741 7.7741"
+                },
+                {
+                    "d": "M7.7741 2.3859 L2.3859 7.7741"
+                },
+                {
+                    "at": [
+                        5.08,
+                        0.508
+                    ],
+                    "h": 0.9,
+                    "text": "2x"
+                }
+            ],
+            "id": "mixer_harmonic",
+            "keywords": "harmonic mixer subharmonic",
+            "name": "Harmonic Mixer",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "RF",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "IF",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        5.08,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "number": "LO",
+                    "type": "input"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "HM"
+        },
+        {
+            "data": {
+                "Gain": 4,
+                "IIP3": 20,
+                "IP1dB": 10,
+                "LO": "2.4 GHz",
+                "NF": 12
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        2.54,
+                        1.27,
+                        10.16,
+                        12.7
+                    ]
+                },
+                {
+                    "circle": [
+                        6.096,
+                        4.318,
+                        1.524
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M5.0184 3.2404 L7.1736 5.3956"
+                },
+                {
+                    "d": "M7.1736 3.2404 L5.0184 5.3956"
+                },
+                {
+                    "circle": [
+                        6.096,
+                        10.922,
+                        1.524
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M5.0184 9.8444 L7.1736 11.9996"
+                },
+                {
+                    "d": "M7.1736 9.8444 L5.0184 11.9996"
+                },
+                {
+                    "at": [
+                        9.652,
+                        7.62
+                    ],
+                    "h": 0.9,
+                    "text": "90°"
+                },
+                {
+                    "d": "M0 7.62 L2.54 7.62"
+                },
+                {
+                    "d": "M12.7 5.08 L15.24 5.08"
+                },
+                {
+                    "d": "M12.7 10.16 L15.24 10.16"
+                },
+                {
+                    "d": "M7.62 13.97 L7.62 15.24"
+                },
+                {
+                    "at": [
+                        11.684,
+                        5.08
+                    ],
+                    "h": 1,
+                    "text": "I"
+                },
+                {
+                    "at": [
+                        11.684,
+                        10.16
+                    ],
+                    "h": 1,
+                    "text": "Q"
+                }
+            ],
+            "id": "mixer_iq",
+            "keywords": "iq mixer demodulator quadrature downconverter zero-if",
+            "name": "IQ Demodulator",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "number": "RF",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        15.24,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "I",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        15.24,
+                        10.16
+                    ],
+                    "dir": "right",
+                    "number": "Q",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        7.62,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "LO",
+                    "type": "input"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                15.24,
+                15.24
+            ],
+            "value": "IQ DEMOD"
+        },
+        {
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        2.54,
+                        1.27,
+                        10.16,
+                        12.7
+                    ]
+                },
+                {
+                    "circle": [
+                        6.096,
+                        4.318,
+                        1.524
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M5.0184 3.2404 L7.1736 5.3956"
+                },
+                {
+                    "d": "M7.1736 3.2404 L5.0184 5.3956"
+                },
+                {
+                    "circle": [
+                        6.096,
+                        10.922,
+                        1.524
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M5.0184 9.8444 L7.1736 11.9996"
+                },
+                {
+                    "d": "M7.1736 9.8444 L5.0184 11.9996"
+                },
+                {
+                    "at": [
+                        9.652,
+                        7.62
+                    ],
+                    "h": 0.9,
+                    "text": "90°"
+                },
+                {
+                    "d": "M0 7.62 L2.54 7.62"
+                },
+                {
+                    "d": "M12.7 5.08 L15.24 5.08"
+                },
+                {
+                    "d": "M12.7 10.16 L15.24 10.16"
+                },
+                {
+                    "d": "M7.62 13.97 L7.62 15.24"
+                },
+                {
+                    "at": [
+                        11.684,
+                        5.08
+                    ],
+                    "h": 1,
+                    "text": "I"
+                },
+                {
+                    "at": [
+                        11.684,
+                        10.16
+                    ],
+                    "h": 1,
+                    "text": "Q"
+                }
+            ],
+            "id": "modulator_iq",
+            "keywords": "iq modulator quadrature upconverter",
+            "name": "IQ Modulator",
+            "pins": [
+                {
+                    "at": [
+                        15.24,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "I",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        15.24,
+                        10.16
+                    ],
+                    "dir": "right",
+                    "number": "Q",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "number": "RF",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        7.62,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "LO",
+                    "type": "input"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                15.24,
+                15.24
+            ],
+            "value": "IQ MOD"
+        },
+        {
+            "data": {
+                "Gain": -8,
+                "IIP3": 18,
+                "IP1dB": 8,
+                "ImageRej": 30,
+                "LO": "2.33 GHz",
+                "NF": 9,
+                "Side": "low"
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        2.54,
+                        1.27,
+                        10.16,
+                        12.7
+                    ]
+                },
+                {
+                    "circle": [
+                        6.096,
+                        4.318,
+                        1.524
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M5.0184 3.2404 L7.1736 5.3956"
+                },
+                {
+                    "d": "M7.1736 3.2404 L5.0184 5.3956"
+                },
+                {
+                    "circle": [
+                        6.096,
+                        10.922,
+                        1.524
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M5.0184 9.8444 L7.1736 11.9996"
+                },
+                {
+                    "d": "M7.1736 9.8444 L5.0184 11.9996"
+                },
+                {
+                    "at": [
+                        9.652,
+                        7.62
+                    ],
+                    "h": 0.9,
+                    "text": "90°"
+                },
+                {
+                    "d": "M0 7.62 L2.54 7.62"
+                },
+                {
+                    "d": "M12.7 5.08 L15.24 5.08"
+                },
+                {
+                    "d": "M12.7 10.16 L15.24 10.16"
+                },
+                {
+                    "d": "M7.62 13.97 L7.62 15.24"
+                },
+                {
+                    "at": [
+                        11.684,
+                        5.08
+                    ],
+                    "h": 1,
+                    "text": "I"
+                },
+                {
+                    "at": [
+                        11.684,
+                        10.16
+                    ],
+                    "h": 1,
+                    "text": "Q"
+                }
+            ],
+            "id": "mixer_ir",
+            "keywords": "image reject mixer hartley weaver",
+            "name": "Image Reject Mixer",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "number": "RF",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        15.24,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "I",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        15.24,
+                        10.16
+                    ],
+                    "dir": "right",
+                    "number": "Q",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        7.62,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "LO",
+                    "type": "input"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                15.24,
+                15.24
+            ],
+            "value": "IRM"
+        },
+        {
+            "graphics": [
+                {
+                    "circle": [
+                        5.08,
+                        5.08,
+                        3.048
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M0 5.08 L2.032 5.08"
+                },
+                {
+                    "d": "M8.128 5.08 L10.16 5.08"
+                },
+                {
+                    "d": "M5.08 8.128 L5.08 10.16"
+                },
+                {
+                    "d": "M3.556 5.08 L6.604 5.08"
+                },
+                {
+                    "d": "M5.08 3.556 L5.08 6.604"
+                }
+            ],
+            "id": "summer",
+            "keywords": "summer adder combiner sigma",
+            "name": "Summer / Adder",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "A",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "OUT",
+                    "number": "2",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        5.08,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "name": "B",
+                    "number": "3",
+                    "type": "input"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "SUM"
+        }
+    ]
+}

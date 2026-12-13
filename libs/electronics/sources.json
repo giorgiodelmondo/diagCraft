@@ -1,0 +1,690 @@
+{
+    "id": "sources",
+    "name": "Sources",
+    "symbols": [
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 3.81"
+                },
+                {
+                    "d": "M5.08 11.43 L5.08 15.24"
+                }
+            ],
+            "id": "vsource_dc",
+            "keywords": "voltage source dc supply",
+            "label": "right",
+            "name": "Voltage Source DC",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "+",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "name": "-",
+                    "number": "2"
+                }
+            ],
+            "prefix": "V",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "styles": {
+                "ansi": [
+                    {
+                        "circle": [
+                            5.08,
+                            7.62,
+                            3.81
+                        ],
+                        "fill": "bg"
+                    },
+                    {
+                        "at": [
+                            5.08,
+                            6.02
+                        ],
+                        "h": 1.4,
+                        "text": "+"
+                    },
+                    {
+                        "at": [
+                            5.08,
+                            9.22
+                        ],
+                        "h": 1.4,
+                        "text": "-"
+                    }
+                ],
+                "iec": [
+                    {
+                        "circle": [
+                            5.08,
+                            7.62,
+                            3.81
+                        ],
+                        "fill": "bg"
+                    },
+                    {
+                        "d": "M5.08 3.81 L5.08 11.43"
+                    }
+                ]
+            },
+            "value": "5V"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 3.81"
+                },
+                {
+                    "d": "M5.08 11.43 L5.08 15.24"
+                }
+            ],
+            "id": "isource_dc",
+            "keywords": "current source",
+            "label": "right",
+            "name": "Current Source DC",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "+",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "name": "-",
+                    "number": "2"
+                }
+            ],
+            "prefix": "I",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "styles": {
+                "ansi": [
+                    {
+                        "circle": [
+                            5.08,
+                            7.62,
+                            3.81
+                        ],
+                        "fill": "bg"
+                    },
+                    {
+                        "d": "M5.08 9.82 L5.08 5.42"
+                    },
+                    {
+                        "d": "M5.08 5.42 L5.48 6.42 L4.68 6.42 Z",
+                        "fill": "solid"
+                    }
+                ],
+                "iec": [
+                    {
+                        "circle": [
+                            5.08,
+                            7.62,
+                            3.81
+                        ],
+                        "fill": "bg"
+                    },
+                    {
+                        "d": "M1.27 7.62 L8.89 7.62"
+                    }
+                ]
+            },
+            "value": "1mA"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 3.81"
+                },
+                {
+                    "d": "M5.08 11.43 L5.08 15.24"
+                },
+                {
+                    "circle": [
+                        5.08,
+                        7.62,
+                        3.81
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M3.08 7.62 C3.8 6.29 4.36 6.29 5.08 7.62 C5.8 8.95 6.36 8.95 7.08 7.62"
+                }
+            ],
+            "id": "vsource_ac",
+            "keywords": "ac source sine signal generator",
+            "label": "right",
+            "name": "Voltage Source AC",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "+",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "name": "-",
+                    "number": "2"
+                }
+            ],
+            "prefix": "V",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "value": "1V 1kHz"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 3.81"
+                },
+                {
+                    "d": "M5.08 11.43 L5.08 15.24"
+                },
+                {
+                    "circle": [
+                        5.08,
+                        7.62,
+                        3.81
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M2.88 8.62 L4.08 8.62 L4.08 6.62 L6.08 6.62 L6.08 8.62 L7.28 8.62"
+                }
+            ],
+            "id": "vsource_pulse",
+            "keywords": "pulse square clock source",
+            "label": "right",
+            "name": "Pulse Source",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "+",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "name": "-",
+                    "number": "2"
+                }
+            ],
+            "prefix": "V",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "value": "PULSE"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 3.81"
+                },
+                {
+                    "d": "M5.08 11.43 L5.08 15.24"
+                },
+                {
+                    "d": "M5.08 3.81 L8.89 7.62 L5.08 11.43 L1.27 7.62 Z",
+                    "fill": "bg"
+                },
+                {
+                    "at": [
+                        5.08,
+                        6.22
+                    ],
+                    "h": 1.2,
+                    "text": "+"
+                },
+                {
+                    "at": [
+                        5.08,
+                        9.02
+                    ],
+                    "h": 1.2,
+                    "text": "-"
+                }
+            ],
+            "id": "vsource_controlled",
+            "keywords": "vcvs ccvs dependent controlled source",
+            "label": "right",
+            "name": "Controlled Voltage Source",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "+",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "name": "-",
+                    "number": "2"
+                }
+            ],
+            "prefix": "E",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "value": "VCVS"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 3.81"
+                },
+                {
+                    "d": "M5.08 11.43 L5.08 15.24"
+                },
+                {
+                    "d": "M5.08 3.81 L8.89 7.62 L5.08 11.43 L1.27 7.62 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M5.08 9.62 L5.08 5.62"
+                },
+                {
+                    "d": "M5.08 5.62 L5.44 6.52 L4.72 6.52 Z",
+                    "fill": "solid"
+                }
+            ],
+            "id": "isource_controlled",
+            "keywords": "vccs cccs dependent controlled source",
+            "label": "right",
+            "name": "Controlled Current Source",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "+",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "name": "-",
+                    "number": "2"
+                }
+            ],
+            "prefix": "G",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "value": "VCCS"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 6.604"
+                },
+                {
+                    "d": "M5.08 7.504 L5.08 15.24"
+                },
+                {
+                    "d": "M3.18 6.604 L6.98 6.604"
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        4.13,
+                        7.154,
+                        1.9,
+                        0.35
+                    ]
+                },
+                {
+                    "at": [
+                        7.28,
+                        5.588
+                    ],
+                    "h": 1.2,
+                    "text": "+"
+                }
+            ],
+            "id": "battery_cell",
+            "keywords": "battery cell primary",
+            "label": "right",
+            "name": "Battery Cell",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "+",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "name": "-",
+                    "number": "2"
+                }
+            ],
+            "prefix": "BT",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "value": "1.5V"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 5.588"
+                },
+                {
+                    "d": "M5.08 9.688 L5.08 15.24"
+                },
+                {
+                    "d": "M3.18 5.588 L6.98 5.588"
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        4.13,
+                        6.138,
+                        1.9,
+                        0.35
+                    ]
+                },
+                {
+                    "d": "M3.18 7.188 L6.98 7.188"
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        4.13,
+                        7.738,
+                        1.9,
+                        0.35
+                    ]
+                },
+                {
+                    "d": "M3.18 8.788 L6.98 8.788"
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        4.13,
+                        9.338,
+                        1.9,
+                        0.35
+                    ]
+                },
+                {
+                    "at": [
+                        7.28,
+                        4.572
+                    ],
+                    "h": 1.2,
+                    "text": "+"
+                }
+            ],
+            "id": "battery",
+            "keywords": "battery pack multi cell",
+            "label": "right",
+            "name": "Battery (multi-cell)",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "+",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "name": "-",
+                    "number": "2"
+                }
+            ],
+            "prefix": "BT",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "value": "9V"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 6.604"
+                },
+                {
+                    "d": "M5.08 7.504 L5.08 15.24"
+                },
+                {
+                    "d": "M3.18 6.604 L6.98 6.604"
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        4.13,
+                        7.154,
+                        1.9,
+                        0.35
+                    ]
+                },
+                {
+                    "d": "M0.508 3.556 L1.2858 4.3338"
+                },
+                {
+                    "d": "M1.2858 4.3338 L0.5787 4.051 L1.003 3.6267 Z",
+                    "fill": "solid"
+                },
+                {
+                    "d": "M1.408 3.556 L2.1858 4.3338"
+                },
+                {
+                    "d": "M2.1858 4.3338 L1.4787 4.051 L1.903 3.6267 Z",
+                    "fill": "solid"
+                }
+            ],
+            "id": "solar_cell",
+            "keywords": "solar photovoltaic pv cell",
+            "label": "right",
+            "name": "Solar Cell",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "+",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "name": "-",
+                    "number": "2"
+                }
+            ],
+            "prefix": "SC",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "value": "PV"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 3.81"
+                },
+                {
+                    "d": "M5.08 11.43 L5.08 15.24"
+                },
+                {
+                    "circle": [
+                        5.08,
+                        7.62,
+                        3.81
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "at": [
+                        5.08,
+                        7.62
+                    ],
+                    "h": 2,
+                    "text": "V"
+                }
+            ],
+            "id": "voltmeter",
+            "keywords": "voltmeter meter measurement",
+            "label": "right",
+            "name": "Voltmeter",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "2"
+                }
+            ],
+            "prefix": "M",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "value": "V"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 3.81"
+                },
+                {
+                    "d": "M5.08 11.43 L5.08 15.24"
+                },
+                {
+                    "circle": [
+                        5.08,
+                        7.62,
+                        3.81
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "at": [
+                        5.08,
+                        7.62
+                    ],
+                    "h": 2,
+                    "text": "A"
+                }
+            ],
+            "id": "ammeter",
+            "keywords": "ammeter current meter measurement",
+            "label": "right",
+            "name": "Ammeter",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "2"
+                }
+            ],
+            "prefix": "M",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "value": "A"
+        }
+    ]
+}

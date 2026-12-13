@@ -1,0 +1,1421 @@
+{
+    "id": "connectors",
+    "name": "Connectors",
+    "symbols": [
+        {
+            "generator": "header",
+            "id": "header_1x02",
+            "keywords": "header connector pin strip male 2-pin",
+            "label": "right",
+            "name": "Pin Header 1x2",
+            "params": {
+                "pins": 2,
+                "rows": 1
+            },
+            "prefix": "J",
+            "value": "Conn_01x02"
+        },
+        {
+            "generator": "header",
+            "id": "header_1x03",
+            "keywords": "header connector pin strip male 3-pin",
+            "label": "right",
+            "name": "Pin Header 1x3",
+            "params": {
+                "pins": 3,
+                "rows": 1
+            },
+            "prefix": "J",
+            "value": "Conn_01x03"
+        },
+        {
+            "generator": "header",
+            "id": "header_1x04",
+            "keywords": "header connector pin strip male 4-pin",
+            "label": "right",
+            "name": "Pin Header 1x4",
+            "params": {
+                "pins": 4,
+                "rows": 1
+            },
+            "prefix": "J",
+            "value": "Conn_01x04"
+        },
+        {
+            "generator": "header",
+            "id": "header_1x05",
+            "keywords": "header connector pin strip male 5-pin",
+            "label": "right",
+            "name": "Pin Header 1x5",
+            "params": {
+                "pins": 5,
+                "rows": 1
+            },
+            "prefix": "J",
+            "value": "Conn_01x05"
+        },
+        {
+            "generator": "header",
+            "id": "header_1x06",
+            "keywords": "header connector pin strip male 6-pin",
+            "label": "right",
+            "name": "Pin Header 1x6",
+            "params": {
+                "pins": 6,
+                "rows": 1
+            },
+            "prefix": "J",
+            "value": "Conn_01x06"
+        },
+        {
+            "generator": "header",
+            "id": "header_1x07",
+            "keywords": "header connector pin strip male 7-pin",
+            "label": "right",
+            "name": "Pin Header 1x7",
+            "params": {
+                "pins": 7,
+                "rows": 1
+            },
+            "prefix": "J",
+            "value": "Conn_01x07"
+        },
+        {
+            "generator": "header",
+            "id": "header_1x08",
+            "keywords": "header connector pin strip male 8-pin",
+            "label": "right",
+            "name": "Pin Header 1x8",
+            "params": {
+                "pins": 8,
+                "rows": 1
+            },
+            "prefix": "J",
+            "value": "Conn_01x08"
+        },
+        {
+            "generator": "header",
+            "id": "header_1x09",
+            "keywords": "header connector pin strip male 9-pin",
+            "label": "right",
+            "name": "Pin Header 1x9",
+            "params": {
+                "pins": 9,
+                "rows": 1
+            },
+            "prefix": "J",
+            "value": "Conn_01x09"
+        },
+        {
+            "generator": "header",
+            "id": "header_1x10",
+            "keywords": "header connector pin strip male 10-pin",
+            "label": "right",
+            "name": "Pin Header 1x10",
+            "params": {
+                "pins": 10,
+                "rows": 1
+            },
+            "prefix": "J",
+            "value": "Conn_01x10"
+        },
+        {
+            "generator": "header",
+            "id": "header_2x03",
+            "keywords": "header connector dual row idc box 6-pin",
+            "label": "right",
+            "name": "Pin Header 2x3",
+            "params": {
+                "pins": 6,
+                "rows": 2
+            },
+            "prefix": "J",
+            "value": "Conn_02x03"
+        },
+        {
+            "generator": "header",
+            "id": "header_2x04",
+            "keywords": "header connector dual row idc box 8-pin",
+            "label": "right",
+            "name": "Pin Header 2x4",
+            "params": {
+                "pins": 8,
+                "rows": 2
+            },
+            "prefix": "J",
+            "value": "Conn_02x04"
+        },
+        {
+            "generator": "header",
+            "id": "header_2x05",
+            "keywords": "header connector dual row idc box 10-pin",
+            "label": "right",
+            "name": "Pin Header 2x5",
+            "params": {
+                "pins": 10,
+                "rows": 2
+            },
+            "prefix": "J",
+            "value": "Conn_02x05"
+        },
+        {
+            "generator": "header",
+            "id": "header_2x08",
+            "keywords": "header connector dual row idc box 16-pin",
+            "label": "right",
+            "name": "Pin Header 2x8",
+            "params": {
+                "pins": 16,
+                "rows": 2
+            },
+            "prefix": "J",
+            "value": "Conn_02x08"
+        },
+        {
+            "generator": "header",
+            "id": "header_2x10",
+            "keywords": "header connector dual row idc box 20-pin",
+            "label": "right",
+            "name": "Pin Header 2x10",
+            "params": {
+                "pins": 20,
+                "rows": 2
+            },
+            "prefix": "J",
+            "value": "Conn_02x10"
+        },
+        {
+            "generator": "header",
+            "id": "header_2x20",
+            "keywords": "header connector dual row idc box 40-pin",
+            "label": "right",
+            "name": "Pin Header 2x20",
+            "params": {
+                "pins": 40,
+                "rows": 2
+            },
+            "prefix": "J",
+            "value": "Conn_02x20"
+        },
+        {
+            "generator": "terminal",
+            "id": "screw_terminal_2",
+            "keywords": "screw terminal block wire connector",
+            "label": "right",
+            "name": "Screw Terminal 2-pole",
+            "params": {
+                "pins": 2
+            },
+            "prefix": "J",
+            "value": "Screw_2"
+        },
+        {
+            "generator": "terminal",
+            "id": "screw_terminal_3",
+            "keywords": "screw terminal block wire connector",
+            "label": "right",
+            "name": "Screw Terminal 3-pole",
+            "params": {
+                "pins": 3
+            },
+            "prefix": "J",
+            "value": "Screw_3"
+        },
+        {
+            "generator": "terminal",
+            "id": "screw_terminal_4",
+            "keywords": "screw terminal block wire connector",
+            "label": "right",
+            "name": "Screw Terminal 4-pole",
+            "params": {
+                "pins": 4
+            },
+            "prefix": "J",
+            "value": "Screw_4"
+        },
+        {
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        2.54,
+                        0,
+                        20.32,
+                        15.24
+                    ]
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        2.54
+                    ],
+                    "h": 1.2,
+                    "text": "VBUS"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "D-"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        7.62
+                    ],
+                    "h": 1.2,
+                    "text": "D+"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        10.16
+                    ],
+                    "h": 1.2,
+                    "text": "GND"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        12.7
+                    ],
+                    "h": 1.2,
+                    "text": "SHIELD"
+                }
+            ],
+            "id": "usb_b",
+            "keywords": "usb connector type b",
+            "label": "above",
+            "name": "USB-B Connector",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        2.54
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "VBUS",
+                    "number": "1",
+                    "type": "power_out"
+                },
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "D-",
+                    "number": "2",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "D+",
+                    "number": "3",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        0,
+                        10.16
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "GND",
+                    "number": "4",
+                    "type": "power_out"
+                },
+                {
+                    "at": [
+                        0,
+                        12.7
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "SHIELD",
+                    "number": "5"
+                }
+            ],
+            "prefix": "J",
+            "size": [
+                25.4,
+                15.24
+            ],
+            "value": "USB_B"
+        },
+        {
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        2.54,
+                        0,
+                        15.24,
+                        15.24
+                    ]
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        2.54
+                    ],
+                    "h": 1.2,
+                    "text": "VBUS"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "D-"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        7.62
+                    ],
+                    "h": 1.2,
+                    "text": "D+"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        10.16
+                    ],
+                    "h": 1.2,
+                    "text": "ID"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        12.7
+                    ],
+                    "h": 1.2,
+                    "text": "GND"
+                }
+            ],
+            "id": "usb_micro",
+            "keywords": "usb micro connector",
+            "label": "above",
+            "name": "USB Micro-B Connector",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        2.54
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "VBUS",
+                    "number": "1",
+                    "type": "power_out"
+                },
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "D-",
+                    "number": "2",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "D+",
+                    "number": "3",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        0,
+                        10.16
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "ID",
+                    "number": "4"
+                },
+                {
+                    "at": [
+                        0,
+                        12.7
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "GND",
+                    "number": "5",
+                    "type": "power_out"
+                }
+            ],
+            "prefix": "J",
+            "size": [
+                20.32,
+                15.24
+            ],
+            "value": "USB_Micro"
+        },
+        {
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        2.54,
+                        0,
+                        15.24,
+                        22.86
+                    ]
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        2.54
+                    ],
+                    "h": 1.2,
+                    "text": "VBUS"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "CC1"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        7.62
+                    ],
+                    "h": 1.2,
+                    "text": "CC2"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        10.16
+                    ],
+                    "h": 1.2,
+                    "text": "D+"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        12.7
+                    ],
+                    "h": 1.2,
+                    "text": "D-"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        15.24
+                    ],
+                    "h": 1.2,
+                    "text": "SBU1"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        17.78
+                    ],
+                    "h": 1.2,
+                    "text": "SBU2"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        20.32
+                    ],
+                    "h": 1.2,
+                    "text": "GND"
+                }
+            ],
+            "id": "usb_c",
+            "keywords": "usb type c connector receptacle",
+            "label": "above",
+            "name": "USB-C Connector (USB 2.0)",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        2.54
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "VBUS",
+                    "number": "1",
+                    "type": "power_out"
+                },
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "CC1",
+                    "number": "2",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "CC2",
+                    "number": "3",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        0,
+                        10.16
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "D+",
+                    "number": "4",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        0,
+                        12.7
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "D-",
+                    "number": "5",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        0,
+                        15.24
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "SBU1",
+                    "number": "6"
+                },
+                {
+                    "at": [
+                        0,
+                        17.78
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "SBU2",
+                    "number": "7"
+                },
+                {
+                    "at": [
+                        0,
+                        20.32
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "GND",
+                    "number": "8",
+                    "type": "power_out"
+                }
+            ],
+            "prefix": "J",
+            "size": [
+                20.32,
+                22.86
+            ],
+            "value": "USB_C"
+        },
+        {
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        2.54,
+                        0,
+                        15.24,
+                        22.86
+                    ]
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        2.54
+                    ],
+                    "h": 1.2,
+                    "text": "TD+"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "TD-"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        7.62
+                    ],
+                    "h": 1.2,
+                    "text": "RD+"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        10.16
+                    ],
+                    "h": 1.2,
+                    "text": "NC1"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        12.7
+                    ],
+                    "h": 1.2,
+                    "text": "NC2"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        15.24
+                    ],
+                    "h": 1.2,
+                    "text": "RD-"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        17.78
+                    ],
+                    "h": 1.2,
+                    "text": "NC3"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        20.32
+                    ],
+                    "h": 1.2,
+                    "text": "NC4"
+                }
+            ],
+            "id": "rj45",
+            "keywords": "rj45 ethernet 8p8c modular jack",
+            "label": "above",
+            "name": "RJ45 Connector",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        2.54
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "TD+",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "TD-",
+                    "number": "2"
+                },
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "RD+",
+                    "number": "3"
+                },
+                {
+                    "at": [
+                        0,
+                        10.16
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "NC1",
+                    "number": "4"
+                },
+                {
+                    "at": [
+                        0,
+                        12.7
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "NC2",
+                    "number": "5"
+                },
+                {
+                    "at": [
+                        0,
+                        15.24
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "RD-",
+                    "number": "6"
+                },
+                {
+                    "at": [
+                        0,
+                        17.78
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "NC3",
+                    "number": "7"
+                },
+                {
+                    "at": [
+                        0,
+                        20.32
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "NC4",
+                    "number": "8"
+                }
+            ],
+            "prefix": "J",
+            "size": [
+                20.32,
+                22.86
+            ],
+            "value": "RJ45"
+        },
+        {
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        2.54,
+                        0,
+                        10.16,
+                        25.4
+                    ]
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        2.54
+                    ],
+                    "h": 1.2,
+                    "text": "1"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "2"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        7.62
+                    ],
+                    "h": 1.2,
+                    "text": "3"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        10.16
+                    ],
+                    "h": 1.2,
+                    "text": "4"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        12.7
+                    ],
+                    "h": 1.2,
+                    "text": "5"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        15.24
+                    ],
+                    "h": 1.2,
+                    "text": "6"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        17.78
+                    ],
+                    "h": 1.2,
+                    "text": "7"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        20.32
+                    ],
+                    "h": 1.2,
+                    "text": "8"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        22.86
+                    ],
+                    "h": 1.2,
+                    "text": "9"
+                }
+            ],
+            "id": "dsub9",
+            "keywords": "dsub db9 de9 serial rs232 connector",
+            "label": "above",
+            "name": "D-Sub 9 Connector",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        2.54
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "number": "2"
+                },
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "number": "3"
+                },
+                {
+                    "at": [
+                        0,
+                        10.16
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "number": "4"
+                },
+                {
+                    "at": [
+                        0,
+                        12.7
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "number": "5"
+                },
+                {
+                    "at": [
+                        0,
+                        15.24
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "number": "6"
+                },
+                {
+                    "at": [
+                        0,
+                        17.78
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "number": "7"
+                },
+                {
+                    "at": [
+                        0,
+                        20.32
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "number": "8"
+                },
+                {
+                    "at": [
+                        0,
+                        22.86
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "number": "9"
+                }
+            ],
+            "prefix": "J",
+            "size": [
+                15.24,
+                25.4
+            ],
+            "value": "DB9"
+        },
+        {
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        2.54,
+                        0,
+                        15.24,
+                        17.78
+                    ]
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        2.54
+                    ],
+                    "h": 1.2,
+                    "text": "VREF"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "SWDIO"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        7.62
+                    ],
+                    "h": 1.2,
+                    "text": "SWCLK"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        10.16
+                    ],
+                    "h": 1.2,
+                    "text": "SWO"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        12.7
+                    ],
+                    "h": 1.2,
+                    "text": "NRST"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        15.24
+                    ],
+                    "h": 1.2,
+                    "text": "GND"
+                }
+            ],
+            "id": "jtag_10",
+            "keywords": "jtag swd debug cortex connector",
+            "label": "above",
+            "name": "JTAG / SWD Connector",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        2.54
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "VREF",
+                    "number": "1",
+                    "type": "power_in"
+                },
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "SWDIO",
+                    "number": "2",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "SWCLK",
+                    "number": "3",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        0,
+                        10.16
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "SWO",
+                    "number": "4",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        12.7
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "NRST",
+                    "number": "5",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        0,
+                        15.24
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "GND",
+                    "number": "6",
+                    "type": "power_in"
+                }
+            ],
+            "prefix": "J",
+            "size": [
+                20.32,
+                17.78
+            ],
+            "value": "SWD_10"
+        },
+        {
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.524,
+                        1.524,
+                        6.604,
+                        3.556
+                    ]
+                },
+                {
+                    "d": "M8.128 2.54 L15.24 2.54"
+                },
+                {
+                    "d": "M15.24 7.62 L10.16 7.62 L9.144 6.096 L8.128 7.62"
+                },
+                {
+                    "d": "M8.128 7.62 L2.54 7.62"
+                },
+                {
+                    "d": "M2.54 7.62 L2.54 5.08"
+                }
+            ],
+            "id": "barrel_jack",
+            "keywords": "dc power jack barrel",
+            "label": "above",
+            "name": "DC Barrel Jack",
+            "pins": [
+                {
+                    "at": [
+                        15.24,
+                        2.54
+                    ],
+                    "dir": "right",
+                    "name": "+",
+                    "number": "1",
+                    "type": "power_out"
+                },
+                {
+                    "at": [
+                        15.24,
+                        7.62
+                    ],
+                    "dir": "right",
+                    "name": "-",
+                    "number": "2",
+                    "type": "power_out"
+                }
+            ],
+            "prefix": "J",
+            "size": [
+                15.24,
+                10.16
+            ],
+            "value": "Barrel_Jack"
+        },
+        {
+            "graphics": [
+                {
+                    "circle": [
+                        5.08,
+                        5.08,
+                        3.048
+                    ]
+                },
+                {
+                    "d": "M0 5.08 L3.556 5.08"
+                },
+                {
+                    "dot": [
+                        5.08,
+                        5.08,
+                        0.5
+                    ]
+                },
+                {
+                    "d": "M5.08 8.128 L5.08 10.16"
+                }
+            ],
+            "id": "coax_connector",
+            "keywords": "coax bnc sma rf connector",
+            "label": "right",
+            "name": "Coaxial Connector",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "In",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "name": "Ext",
+                    "number": "2"
+                }
+            ],
+            "prefix": "J",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "BNC"
+        },
+        {
+            "graphics": [
+                {
+                    "circle": [
+                        2.54,
+                        2.032,
+                        1.27
+                    ]
+                },
+                {
+                    "d": "M2.54 3.302 L2.54 7.62"
+                }
+            ],
+            "id": "test_point",
+            "keywords": "test point probe measurement",
+            "label": "right",
+            "name": "Test Point",
+            "pins": [
+                {
+                    "at": [
+                        2.54,
+                        7.62
+                    ],
+                    "dir": "down",
+                    "number": "1"
+                }
+            ],
+            "prefix": "TP",
+            "size": [
+                5.08,
+                7.62
+            ],
+            "value": "TP"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M0 2.54 L3.048 2.54"
+                },
+                {
+                    "d": "M7.112 2.54 L10.16 2.54"
+                },
+                {
+                    "circle": [
+                        3.556,
+                        2.54,
+                        0.635
+                    ]
+                },
+                {
+                    "circle": [
+                        6.604,
+                        2.54,
+                        0.635
+                    ]
+                },
+                {
+                    "d": "M3.048 1.27 Q5.08 -0.254 7.112 1.27"
+                }
+            ],
+            "id": "jumper2",
+            "keywords": "jumper link bridge",
+            "name": "Jumper 2-pin",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        2.54
+                    ],
+                    "dir": "left",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        10.16,
+                        2.54
+                    ],
+                    "dir": "right",
+                    "number": "2"
+                }
+            ],
+            "prefix": "JP",
+            "size": [
+                10.16,
+                5.08
+            ],
+            "value": "Jumper"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M0 2.54 L3.302 2.54"
+                },
+                {
+                    "d": "M6.858 2.54 L10.16 2.54"
+                },
+                {
+                    "d": "M4.826 1.016 L4.826 4.064 A1.524 1.524 0 0 1 4.826 1.016 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M5.334 1.016 L5.334 4.064 A1.524 1.524 0 0 0 5.334 1.016 Z",
+                    "fill": "bg"
+                }
+            ],
+            "id": "solder_jumper",
+            "keywords": "solder bridge jumper pad",
+            "name": "Solder Jumper",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        2.54
+                    ],
+                    "dir": "left",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        10.16,
+                        2.54
+                    ],
+                    "dir": "right",
+                    "number": "2"
+                }
+            ],
+            "prefix": "JP",
+            "size": [
+                10.16,
+                5.08
+            ],
+            "value": "SolderJumper"
+        }
+    ]
+}

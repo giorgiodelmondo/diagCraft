@@ -1,0 +1,15 @@
+{
+    "categories": [
+        "oscilloscopes",
+        "spectrum",
+        "network_analyzers",
+        "sources",
+        "dc_power",
+        "comms_timing",
+        "probes",
+        "chambers"
+    ],
+    "id": "instruments",
+    "name": "Test & Measurement",
+    "order": 50
+}

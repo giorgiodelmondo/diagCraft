@@ -1,0 +1,2461 @@
+{
+    "id": "digital",
+    "name": "Digital ICs",
+    "symbols": [
+        {
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        2.54,
+                        2.54,
+                        15.24,
+                        10.16
+                    ]
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.14,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "D"
+                },
+                {
+                    "d": "M2.54 9.56 L3.44 10.16 L2.54 10.76"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        17.18,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "Q"
+                },
+                {
+                    "circle": [
+                        18.28,
+                        10.16,
+                        0.5
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M18.78 10.16 L20.32 10.16"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        17.18,
+                        10.16
+                    ],
+                    "h": 1.2,
+                    "text": "Q"
+                },
+                {
+                    "d": "M16.38 9.21 L17.18 9.21"
+                },
+                {
+                    "at": [
+                        10.16,
+                        3.44
+                    ],
+                    "h": 1.2,
+                    "text": "S"
+                },
+                {
+                    "at": [
+                        10.16,
+                        11.8
+                    ],
+                    "h": 1.2,
+                    "text": "R"
+                }
+            ],
+            "id": "dff",
+            "keywords": "d flip flop register latch edge",
+            "name": "D Flip-Flop",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "D",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        10.16
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "CLK",
+                    "number": "2",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        20.32,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "Q",
+                    "number": "3",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        20.32,
+                        10.16
+                    ],
+                    "dir": "right",
+                    "name": "~Q",
+                    "number": "4",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        10.16,
+                        0
+                    ],
+                    "dir": "up",
+                    "length": 2.54,
+                    "name": "S",
+                    "number": "5",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "length": 2.54,
+                    "name": "R",
+                    "number": "6",
+                    "type": "input"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                20.32,
+                15.24
+            ],
+            "value": "74HC74"
+        },
+        {
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        2.54,
+                        2.54,
+                        15.24,
+                        10.16
+                    ]
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.14,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "J"
+                },
+                {
+                    "d": "M2.54 7.02 L3.44 7.62 L2.54 8.22"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.14,
+                        10.16
+                    ],
+                    "h": 1.2,
+                    "text": "K"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        17.18,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "Q"
+                },
+                {
+                    "circle": [
+                        18.28,
+                        10.16,
+                        0.5
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M18.78 10.16 L20.32 10.16"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        17.18,
+                        10.16
+                    ],
+                    "h": 1.2,
+                    "text": "Q"
+                },
+                {
+                    "d": "M16.38 9.21 L17.18 9.21"
+                },
+                {
+                    "at": [
+                        10.16,
+                        3.44
+                    ],
+                    "h": 1.2,
+                    "text": "S"
+                },
+                {
+                    "at": [
+                        10.16,
+                        11.8
+                    ],
+                    "h": 1.2,
+                    "text": "R"
+                }
+            ],
+            "id": "jkff",
+            "keywords": "jk flip flop",
+            "name": "JK Flip-Flop",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "J",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "CLK",
+                    "number": "2",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        10.16
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "K",
+                    "number": "3",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        20.32,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "Q",
+                    "number": "4",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        20.32,
+                        10.16
+                    ],
+                    "dir": "right",
+                    "name": "~Q",
+                    "number": "5",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        10.16,
+                        0
+                    ],
+                    "dir": "up",
+                    "length": 2.54,
+                    "name": "S",
+                    "number": "6",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "length": 2.54,
+                    "name": "R",
+                    "number": "7",
+                    "type": "input"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                20.32,
+                15.24
+            ],
+            "value": "74HC107"
+        },
+        {
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        2.54,
+                        2.54,
+                        15.24,
+                        10.16
+                    ]
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.14,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "T"
+                },
+                {
+                    "d": "M2.54 9.56 L3.44 10.16 L2.54 10.76"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        17.18,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "Q"
+                },
+                {
+                    "circle": [
+                        18.28,
+                        10.16,
+                        0.5
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M18.78 10.16 L20.32 10.16"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        17.18,
+                        10.16
+                    ],
+                    "h": 1.2,
+                    "text": "Q"
+                },
+                {
+                    "d": "M16.38 9.21 L17.18 9.21"
+                },
+                {
+                    "at": [
+                        10.16,
+                        11.8
+                    ],
+                    "h": 1.2,
+                    "text": "R"
+                }
+            ],
+            "id": "tff",
+            "keywords": "toggle flip flop divider",
+            "name": "T Flip-Flop",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "T",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        10.16
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "CLK",
+                    "number": "2",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        20.32,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "Q",
+                    "number": "3",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        20.32,
+                        10.16
+                    ],
+                    "dir": "right",
+                    "name": "~Q",
+                    "number": "4",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        10.16,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "length": 2.54,
+                    "name": "R",
+                    "number": "5",
+                    "type": "input"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                20.32,
+                15.24
+            ],
+            "value": ""
+        },
+        {
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        2.54,
+                        2.54,
+                        15.24,
+                        10.16
+                    ]
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.14,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "S"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.14,
+                        10.16
+                    ],
+                    "h": 1.2,
+                    "text": "R"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        17.18,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "Q"
+                },
+                {
+                    "circle": [
+                        18.28,
+                        10.16,
+                        0.5
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M18.78 10.16 L20.32 10.16"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        17.18,
+                        10.16
+                    ],
+                    "h": 1.2,
+                    "text": "Q"
+                },
+                {
+                    "d": "M16.38 9.21 L17.18 9.21"
+                }
+            ],
+            "id": "srlatch",
+            "keywords": "sr rs latch set reset",
+            "name": "SR Latch",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "S",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        10.16
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "R",
+                    "number": "2",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        20.32,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "Q",
+                    "number": "3",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        20.32,
+                        10.16
+                    ],
+                    "dir": "right",
+                    "name": "~Q",
+                    "number": "4",
+                    "type": "output"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                20.32,
+                15.24
+            ],
+            "value": "74HC279"
+        },
+        {
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        2.54,
+                        2.54,
+                        15.24,
+                        10.16
+                    ]
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.14,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "D"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.14,
+                        10.16
+                    ],
+                    "h": 1.2,
+                    "text": "EN"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        17.18,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "Q"
+                },
+                {
+                    "circle": [
+                        18.28,
+                        10.16,
+                        0.5
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M18.78 10.16 L20.32 10.16"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        17.18,
+                        10.16
+                    ],
+                    "h": 1.2,
+                    "text": "Q"
+                },
+                {
+                    "d": "M16.38 9.21 L17.18 9.21"
+                }
+            ],
+            "id": "dlatch",
+            "keywords": "d latch transparent",
+            "name": "D Latch",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "D",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        10.16
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "EN",
+                    "number": "2",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        20.32,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "Q",
+                    "number": "3",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        20.32,
+                        10.16
+                    ],
+                    "dir": "right",
+                    "name": "~Q",
+                    "number": "4",
+                    "type": "output"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                20.32,
+                15.24
+            ],
+            "value": "74HC75"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 2.54 L10.16 5.08 L10.16 10.16 L5.08 12.7 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M0 5.08 L5.08 5.08"
+                },
+                {
+                    "d": "M0 10.16 L5.08 10.16"
+                },
+                {
+                    "d": "M10.16 7.62 L15.24 7.62"
+                },
+                {
+                    "d": "M7.62 15.24 L7.62 11.43"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        5.68,
+                        5.08
+                    ],
+                    "h": 1.1,
+                    "text": "0"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        5.68,
+                        10.16
+                    ],
+                    "h": 1.1,
+                    "text": "1"
+                }
+            ],
+            "id": "mux2",
+            "keywords": "mux multiplexer selector 2:1",
+            "name": "Multiplexer 2:1",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "I0",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        10.16
+                    ],
+                    "dir": "left",
+                    "name": "I1",
+                    "number": "2",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        15.24,
+                        7.62
+                    ],
+                    "dir": "right",
+                    "name": "Y",
+                    "number": "3",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        7.62,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "name": "S",
+                    "number": "4",
+                    "type": "input"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                15.24,
+                15.24
+            ],
+            "value": "74HC157"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 2.54 L10.16 6.35 L10.16 13.97 L5.08 17.78 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M10.16 10.16 L15.24 10.16"
+                },
+                {
+                    "d": "M7.62 20.32 L7.62 15.875"
+                },
+                {
+                    "d": "M0 5.08 L5.08 5.08"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        5.68,
+                        5.08
+                    ],
+                    "h": 1.1,
+                    "text": "0"
+                },
+                {
+                    "d": "M0 7.62 L5.08 7.62"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        5.68,
+                        7.62
+                    ],
+                    "h": 1.1,
+                    "text": "1"
+                },
+                {
+                    "d": "M0 10.16 L5.08 10.16"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        5.68,
+                        10.16
+                    ],
+                    "h": 1.1,
+                    "text": "2"
+                },
+                {
+                    "d": "M0 12.7 L5.08 12.7"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        5.68,
+                        12.7
+                    ],
+                    "h": 1.1,
+                    "text": "3"
+                },
+                {
+                    "d": "M10.16 20.32 L10.16 13.97"
+                }
+            ],
+            "id": "mux4",
+            "keywords": "mux multiplexer selector 4:1",
+            "name": "Multiplexer 4:1",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "I0",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "name": "I1",
+                    "number": "2",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        10.16
+                    ],
+                    "dir": "left",
+                    "name": "I2",
+                    "number": "3",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        12.7
+                    ],
+                    "dir": "left",
+                    "name": "I3",
+                    "number": "4",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        15.24,
+                        10.16
+                    ],
+                    "dir": "right",
+                    "name": "Y",
+                    "number": "5",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        7.62,
+                        20.32
+                    ],
+                    "dir": "down",
+                    "name": "S0",
+                    "number": "6",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        20.32
+                    ],
+                    "dir": "down",
+                    "name": "S1",
+                    "number": "7",
+                    "type": "input"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                15.24,
+                20.32
+            ],
+            "value": "74HC153"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 5.08 L10.16 2.54 L10.16 12.7 L5.08 10.16 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M0 7.62 L5.08 7.62"
+                },
+                {
+                    "d": "M10.16 5.08 L15.24 5.08"
+                },
+                {
+                    "d": "M10.16 10.16 L15.24 10.16"
+                },
+                {
+                    "d": "M7.62 15.24 L7.62 11.43"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        9.56,
+                        5.08
+                    ],
+                    "h": 1.1,
+                    "text": "0"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        9.56,
+                        10.16
+                    ],
+                    "h": 1.1,
+                    "text": "1"
+                }
+            ],
+            "id": "demux2",
+            "keywords": "demux demultiplexer decoder",
+            "name": "Demultiplexer 1:2",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "name": "I",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        15.24,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "Y0",
+                    "number": "2",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        15.24,
+                        10.16
+                    ],
+                    "dir": "right",
+                    "name": "Y1",
+                    "number": "3",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        7.62,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "name": "S",
+                    "number": "4",
+                    "type": "input"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                15.24,
+                15.24
+            ],
+            "value": "74HC139"
+        },
+        {
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        2.54,
+                        0,
+                        15.24,
+                        22.86
+                    ]
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        2.54
+                    ],
+                    "h": 1.2,
+                    "text": "A0"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "A1"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        7.62
+                    ],
+                    "h": 1.2,
+                    "text": "A2"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        10.16
+                    ],
+                    "h": 1.2,
+                    "text": "~E1"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        12.7
+                    ],
+                    "h": 1.2,
+                    "text": "~E2"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        15.24
+                    ],
+                    "h": 1.2,
+                    "text": "E3"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        16.98,
+                        2.54
+                    ],
+                    "h": 1.2,
+                    "text": "~Y0"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        16.98,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "~Y1"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        16.98,
+                        7.62
+                    ],
+                    "h": 1.2,
+                    "text": "~Y2"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        16.98,
+                        10.16
+                    ],
+                    "h": 1.2,
+                    "text": "~Y3"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        16.98,
+                        12.7
+                    ],
+                    "h": 1.2,
+                    "text": "~Y4"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        16.98,
+                        15.24
+                    ],
+                    "h": 1.2,
+                    "text": "~Y5"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        16.98,
+                        17.78
+                    ],
+                    "h": 1.2,
+                    "text": "~Y6"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        16.98,
+                        20.32
+                    ],
+                    "h": 1.2,
+                    "text": "~Y7"
+                }
+            ],
+            "id": "decoder_3to8",
+            "keywords": "decoder demultiplexer 3:8 138",
+            "label": "above",
+            "name": "Decoder 3-to-8",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        2.54
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "A0",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "A1",
+                    "number": "2",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "A2",
+                    "number": "3",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        10.16
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "~E1",
+                    "number": "4",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        12.7
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "~E2",
+                    "number": "5",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        15.24
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "E3",
+                    "number": "6",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        20.32,
+                        2.54
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "~Y0",
+                    "number": "15",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        20.32,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "~Y1",
+                    "number": "14",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        20.32,
+                        7.62
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "~Y2",
+                    "number": "13",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        20.32,
+                        10.16
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "~Y3",
+                    "number": "12",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        20.32,
+                        12.7
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "~Y4",
+                    "number": "11",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        20.32,
+                        15.24
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "~Y5",
+                    "number": "10",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        20.32,
+                        17.78
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "~Y6",
+                    "number": "9",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        20.32,
+                        20.32
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "~Y7",
+                    "number": "7",
+                    "type": "output"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                20.32,
+                22.86
+            ],
+            "value": "74HC138"
+        },
+        {
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        2.54,
+                        0,
+                        15.24,
+                        25.4
+                    ]
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        2.54
+                    ],
+                    "h": 1.2,
+                    "text": "CLK"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "~MR"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        7.62
+                    ],
+                    "h": 1.2,
+                    "text": "~PE"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        10.16
+                    ],
+                    "h": 1.2,
+                    "text": "CEP"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        12.7
+                    ],
+                    "h": 1.2,
+                    "text": "CET"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        15.24
+                    ],
+                    "h": 1.2,
+                    "text": "D0"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        17.78
+                    ],
+                    "h": 1.2,
+                    "text": "D1"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        20.32
+                    ],
+                    "h": 1.2,
+                    "text": "D2"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        22.86
+                    ],
+                    "h": 1.2,
+                    "text": "D3"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        16.98,
+                        2.54
+                    ],
+                    "h": 1.2,
+                    "text": "Q0"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        16.98,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "Q1"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        16.98,
+                        7.62
+                    ],
+                    "h": 1.2,
+                    "text": "Q2"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        16.98,
+                        10.16
+                    ],
+                    "h": 1.2,
+                    "text": "Q3"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        16.98,
+                        12.7
+                    ],
+                    "h": 1.2,
+                    "text": "TC"
+                }
+            ],
+            "id": "counter_4bit",
+            "keywords": "counter binary synchronous 161",
+            "label": "above",
+            "name": "4-bit Binary Counter",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        2.54
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "CLK",
+                    "number": "2",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "~MR",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "~PE",
+                    "number": "9",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        10.16
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "CEP",
+                    "number": "7",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        12.7
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "CET",
+                    "number": "10",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        15.24
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "D0",
+                    "number": "3",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        17.78
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "D1",
+                    "number": "4",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        20.32
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "D2",
+                    "number": "5",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        22.86
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "D3",
+                    "number": "6",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        20.32,
+                        2.54
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "Q0",
+                    "number": "14",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        20.32,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "Q1",
+                    "number": "13",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        20.32,
+                        7.62
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "Q2",
+                    "number": "12",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        20.32,
+                        10.16
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "Q3",
+                    "number": "11",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        20.32,
+                        12.7
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "TC",
+                    "number": "15",
+                    "type": "output"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                20.32,
+                25.4
+            ],
+            "value": "74HC161"
+        },
+        {
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        2.54,
+                        0,
+                        15.24,
+                        25.4
+                    ]
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        2.54
+                    ],
+                    "h": 1.2,
+                    "text": "DS"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "SHCP"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        7.62
+                    ],
+                    "h": 1.2,
+                    "text": "STCP"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        10.16
+                    ],
+                    "h": 1.2,
+                    "text": "~MR"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        12.7
+                    ],
+                    "h": 1.2,
+                    "text": "~OE"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        16.98,
+                        2.54
+                    ],
+                    "h": 1.2,
+                    "text": "Q0"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        16.98,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "Q1"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        16.98,
+                        7.62
+                    ],
+                    "h": 1.2,
+                    "text": "Q2"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        16.98,
+                        10.16
+                    ],
+                    "h": 1.2,
+                    "text": "Q3"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        16.98,
+                        12.7
+                    ],
+                    "h": 1.2,
+                    "text": "Q4"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        16.98,
+                        15.24
+                    ],
+                    "h": 1.2,
+                    "text": "Q5"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        16.98,
+                        17.78
+                    ],
+                    "h": 1.2,
+                    "text": "Q6"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        16.98,
+                        20.32
+                    ],
+                    "h": 1.2,
+                    "text": "Q7"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        16.98,
+                        22.86
+                    ],
+                    "h": 1.2,
+                    "text": "Q7S"
+                }
+            ],
+            "id": "shift_register",
+            "keywords": "shift register serial parallel 595 sipo",
+            "label": "above",
+            "name": "8-bit Shift Register",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        2.54
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "DS",
+                    "number": "14",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "SHCP",
+                    "number": "11",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "STCP",
+                    "number": "12",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        10.16
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "~MR",
+                    "number": "10",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        12.7
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "~OE",
+                    "number": "13",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        20.32,
+                        2.54
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "Q0",
+                    "number": "15",
+                    "type": "tri_state"
+                },
+                {
+                    "at": [
+                        20.32,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "Q1",
+                    "number": "1",
+                    "type": "tri_state"
+                },
+                {
+                    "at": [
+                        20.32,
+                        7.62
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "Q2",
+                    "number": "2",
+                    "type": "tri_state"
+                },
+                {
+                    "at": [
+                        20.32,
+                        10.16
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "Q3",
+                    "number": "3",
+                    "type": "tri_state"
+                },
+                {
+                    "at": [
+                        20.32,
+                        12.7
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "Q4",
+                    "number": "4",
+                    "type": "tri_state"
+                },
+                {
+                    "at": [
+                        20.32,
+                        15.24
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "Q5",
+                    "number": "5",
+                    "type": "tri_state"
+                },
+                {
+                    "at": [
+                        20.32,
+                        17.78
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "Q6",
+                    "number": "6",
+                    "type": "tri_state"
+                },
+                {
+                    "at": [
+                        20.32,
+                        20.32
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "Q7",
+                    "number": "7",
+                    "type": "tri_state"
+                },
+                {
+                    "at": [
+                        20.32,
+                        22.86
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "Q7S",
+                    "number": "9",
+                    "type": "output"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                20.32,
+                25.4
+            ],
+            "value": "74HC595"
+        },
+        {
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        2.54,
+                        2.54,
+                        15.24,
+                        17.78
+                    ]
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        7.62
+                    ],
+                    "h": 1.2,
+                    "text": "A0"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        10.16
+                    ],
+                    "h": 1.2,
+                    "text": "A1"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        12.7
+                    ],
+                    "h": 1.2,
+                    "text": "A2"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        15.24
+                    ],
+                    "h": 1.2,
+                    "text": "WP"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        16.98,
+                        7.62
+                    ],
+                    "h": 1.2,
+                    "text": "SDA"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        16.98,
+                        10.16
+                    ],
+                    "h": 1.2,
+                    "text": "SCL"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        10.16,
+                        3.34
+                    ],
+                    "h": 1.2,
+                    "rot": -90,
+                    "text": "VCC"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        10.16,
+                        19.52
+                    ],
+                    "h": 1.2,
+                    "rot": -90,
+                    "text": "GND"
+                }
+            ],
+            "id": "eeprom_i2c",
+            "keywords": "eeprom memory i2c",
+            "label": "above",
+            "name": "I2C EEPROM",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "A0",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        10.16
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "A1",
+                    "number": "2",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        12.7
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "A2",
+                    "number": "3",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        15.24
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "WP",
+                    "number": "7",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        20.32,
+                        7.62
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "SDA",
+                    "number": "5",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        20.32,
+                        10.16
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "SCL",
+                    "number": "6",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        0
+                    ],
+                    "dir": "up",
+                    "length": 2.54,
+                    "name": "VCC",
+                    "number": "8",
+                    "type": "power_in"
+                },
+                {
+                    "at": [
+                        10.16,
+                        22.86
+                    ],
+                    "dir": "down",
+                    "length": 2.54,
+                    "name": "GND",
+                    "number": "4",
+                    "type": "power_in"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                20.32,
+                22.86
+            ],
+            "value": "24LC256"
+        },
+        {
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        2.54,
+                        2.54,
+                        15.24,
+                        25.4
+                    ]
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        7.62
+                    ],
+                    "h": 1.2,
+                    "text": "RESET"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        10.16
+                    ],
+                    "h": 1.2,
+                    "text": "XTAL1"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        12.7
+                    ],
+                    "h": 1.2,
+                    "text": "XTAL2"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        15.24
+                    ],
+                    "h": 1.2,
+                    "text": "PA0"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        17.78
+                    ],
+                    "h": 1.2,
+                    "text": "PA1"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        20.32
+                    ],
+                    "h": 1.2,
+                    "text": "PA2"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        3.34,
+                        22.86
+                    ],
+                    "h": 1.2,
+                    "text": "PA3"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        16.98,
+                        7.62
+                    ],
+                    "h": 1.2,
+                    "text": "TX"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        16.98,
+                        10.16
+                    ],
+                    "h": 1.2,
+                    "text": "RX"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        16.98,
+                        12.7
+                    ],
+                    "h": 1.2,
+                    "text": "SCL"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        16.98,
+                        15.24
+                    ],
+                    "h": 1.2,
+                    "text": "SDA"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        16.98,
+                        17.78
+                    ],
+                    "h": 1.2,
+                    "text": "MOSI"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        16.98,
+                        20.32
+                    ],
+                    "h": 1.2,
+                    "text": "MISO"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        16.98,
+                        22.86
+                    ],
+                    "h": 1.2,
+                    "text": "SCK"
+                },
+                {
+                    "align": "r",
+                    "at": [
+                        10.16,
+                        3.34
+                    ],
+                    "h": 1.2,
+                    "rot": -90,
+                    "text": "VDD"
+                },
+                {
+                    "align": "l",
+                    "at": [
+                        10.16,
+                        27.14
+                    ],
+                    "h": 1.2,
+                    "rot": -90,
+                    "text": "GND"
+                }
+            ],
+            "id": "mcu_generic",
+            "keywords": "mcu microcontroller processor",
+            "label": "above",
+            "name": "Microcontroller (generic)",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "RESET",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        10.16
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "XTAL1",
+                    "number": "2",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        0,
+                        12.7
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "XTAL2",
+                    "number": "3",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        0,
+                        15.24
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "PA0",
+                    "number": "4",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        0,
+                        17.78
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "PA1",
+                    "number": "5",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        0,
+                        20.32
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "PA2",
+                    "number": "6",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        0,
+                        22.86
+                    ],
+                    "dir": "left",
+                    "length": 2.54,
+                    "name": "PA3",
+                    "number": "7",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        20.32,
+                        7.62
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "TX",
+                    "number": "8",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        20.32,
+                        10.16
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "RX",
+                    "number": "9",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        20.32,
+                        12.7
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "SCL",
+                    "number": "10",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        20.32,
+                        15.24
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "SDA",
+                    "number": "11",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        20.32,
+                        17.78
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "MOSI",
+                    "number": "12",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        20.32,
+                        20.32
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "MISO",
+                    "number": "13",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        20.32,
+                        22.86
+                    ],
+                    "dir": "right",
+                    "length": 2.54,
+                    "name": "SCK",
+                    "number": "14",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        10.16,
+                        0
+                    ],
+                    "dir": "up",
+                    "length": 2.54,
+                    "name": "VDD",
+                    "number": "15",
+                    "type": "power_in"
+                },
+                {
+                    "at": [
+                        10.16,
+                        30.48
+                    ],
+                    "dir": "down",
+                    "length": 2.54,
+                    "name": "GND",
+                    "number": "16",
+                    "type": "power_in"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                20.32,
+                30.479999999999997
+            ],
+            "value": "MCU"
+        }
+    ]
+}

@@ -1,0 +1,224 @@
+{
+    "id": "switches",
+    "name": "RF Switches",
+    "symbols": [
+        {
+            "data": {
+                "Gain": -0.8,
+                "NF": 0.8
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L2.54 5.08"
+                },
+                {
+                    "d": "M7.62 5.08 L10.16 5.08"
+                },
+                {
+                    "d": "M2.54 5.08 L7.366 3.58"
+                },
+                {
+                    "circle": [
+                        2.54,
+                        5.08,
+                        0.3
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "circle": [
+                        7.62,
+                        5.08,
+                        0.3
+                    ],
+                    "fill": "bg"
+                }
+            ],
+            "id": "switch_spst",
+            "keywords": "rf switch spst on off",
+            "label": "below",
+            "name": "RF Switch SPST",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "IN",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "OUT",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "SW",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "SPST"
+        },
+        {
+            "data": {
+                "Gain": -0.8,
+                "NF": 0.8
+            },
+            "generator": "spnt",
+            "id": "switch_spdt",
+            "keywords": "rf switch spdt transfer",
+            "name": "RF Switch SPDT",
+            "params": {
+                "n": 2,
+                "rf": 1
+            },
+            "prefix": "SW",
+            "value": "SPDT"
+        },
+        {
+            "data": {
+                "Gain": -1,
+                "NF": 1
+            },
+            "generator": "spnt",
+            "id": "switch_sp3t",
+            "keywords": "rf switch sp3t selector",
+            "name": "RF Switch SP3T",
+            "params": {
+                "n": 3,
+                "rf": 1
+            },
+            "prefix": "SW",
+            "value": "SP3T"
+        },
+        {
+            "data": {
+                "Gain": -1,
+                "NF": 1
+            },
+            "generator": "spnt",
+            "id": "switch_sp4t",
+            "keywords": "rf switch sp4t selector",
+            "name": "RF Switch SP4T",
+            "params": {
+                "n": 4,
+                "rf": 1
+            },
+            "prefix": "SW",
+            "value": "SP4T"
+        },
+        {
+            "data": {
+                "Gain": -1,
+                "NF": 1
+            },
+            "generator": "spnt",
+            "id": "switch_sp6t",
+            "keywords": "rf switch sp6t selector",
+            "name": "RF Switch SP6T",
+            "params": {
+                "n": 6,
+                "rf": 1
+            },
+            "prefix": "SW",
+            "value": "SP6T"
+        },
+        {
+            "data": {
+                "Gain": -1,
+                "NF": 1
+            },
+            "generator": "spnt",
+            "id": "switch_sp8t",
+            "keywords": "rf switch sp8t selector",
+            "name": "RF Switch SP8T",
+            "params": {
+                "n": 8,
+                "rf": 1
+            },
+            "prefix": "SW",
+            "value": "SP8T"
+        },
+        {
+            "graphics": [
+                {
+                    "circle": [
+                        5.08,
+                        5.08,
+                        3.81
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M0 2.54 L2.286 2.54"
+                },
+                {
+                    "d": "M0 7.62 L2.286 7.62"
+                },
+                {
+                    "d": "M7.874 2.54 L10.16 2.54"
+                },
+                {
+                    "d": "M7.874 7.62 L10.16 7.62"
+                },
+                {
+                    "d": "M2.286 2.54 Q5.08 4.572 7.874 2.54"
+                },
+                {
+                    "d": "M2.286 7.62 Q5.08 5.588 7.874 7.62"
+                }
+            ],
+            "id": "switch_transfer",
+            "keywords": "transfer switch dpdt baypass",
+            "name": "Transfer Switch (DPDT)",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        2.54
+                    ],
+                    "dir": "left",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "number": "2"
+                },
+                {
+                    "at": [
+                        10.16,
+                        2.54
+                    ],
+                    "dir": "right",
+                    "number": "3"
+                },
+                {
+                    "at": [
+                        10.16,
+                        7.62
+                    ],
+                    "dir": "right",
+                    "number": "4"
+                }
+            ],
+            "prefix": "SW",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "XFER"
+        }
+    ]
+}

@@ -1,0 +1,4082 @@
+{
+    "id": "switching",
+    "name": "Switching & Routing",
+    "symbols": [
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "generator": "switch",
+            "id": "switch_unmanaged_5",
+            "keywords": "unmanaged switch desktop dumb switch soho network",
+            "label": "below",
+            "name": "Unmanaged Switch 5-port",
+            "params": {
+                "layer": 0,
+                "n": 5,
+                "poe": 0,
+                "sfp": 0
+            },
+            "prefix": "SW",
+            "value": "switch"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "generator": "switch",
+            "id": "switch_8",
+            "keywords": "switch l2 layer 2 access managed network",
+            "label": "below",
+            "name": "Switch 8-port",
+            "params": {
+                "layer": 2,
+                "n": 8,
+                "poe": 0,
+                "sfp": 2
+            },
+            "prefix": "SW",
+            "value": "L2 switch"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "generator": "switch",
+            "id": "switch_24",
+            "keywords": "switch l2 layer 2 access managed edge network",
+            "label": "below",
+            "name": "Switch 24-port",
+            "params": {
+                "layer": 2,
+                "n": 24,
+                "poe": 0,
+                "sfp": 4
+            },
+            "prefix": "SW",
+            "value": "L2 switch"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "generator": "switch",
+            "id": "switch_48",
+            "keywords": "switch l2 layer 2 access managed edge network",
+            "label": "below",
+            "name": "Switch 48-port",
+            "params": {
+                "layer": 2,
+                "n": 48,
+                "poe": 0,
+                "sfp": 4
+            },
+            "prefix": "SW",
+            "value": "L2 switch"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "generator": "switch",
+            "id": "switch_poe_8",
+            "keywords": "poe switch power over ethernet 802.3at 802.3bt access network",
+            "label": "below",
+            "name": "PoE Switch 8-port",
+            "params": {
+                "layer": 2,
+                "n": 8,
+                "poe": 1,
+                "sfp": 2
+            },
+            "prefix": "SW",
+            "value": "L2 PoE switch"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "generator": "switch",
+            "id": "switch_poe_24",
+            "keywords": "poe switch power over ethernet access network",
+            "label": "below",
+            "name": "PoE Switch 24-port",
+            "params": {
+                "layer": 2,
+                "n": 24,
+                "poe": 1,
+                "sfp": 4
+            },
+            "prefix": "SW",
+            "value": "L2 PoE switch"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "generator": "switch",
+            "id": "switch_poe_48",
+            "keywords": "poe switch power over ethernet access network",
+            "label": "below",
+            "name": "PoE Switch 48-port",
+            "params": {
+                "layer": 2,
+                "n": 48,
+                "poe": 1,
+                "sfp": 4
+            },
+            "prefix": "SW",
+            "value": "L2 PoE switch"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "generator": "switch",
+            "id": "switch_l3_24",
+            "keywords": "l3 layer 3 switch multilayer routing switch distribution network",
+            "label": "below",
+            "name": "Layer 3 Switch 24-port",
+            "params": {
+                "layer": 3,
+                "n": 24,
+                "poe": 0,
+                "sfp": 4
+            },
+            "prefix": "SW",
+            "value": "L3 switch"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "generator": "switch",
+            "id": "switch_l3_48",
+            "keywords": "l3 layer 3 switch multilayer routing switch distribution network",
+            "label": "below",
+            "name": "Layer 3 Switch 48-port",
+            "params": {
+                "layer": 3,
+                "n": 48,
+                "poe": 0,
+                "sfp": 4
+            },
+            "prefix": "SW",
+            "value": "L3 switch"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Speed": "25G/100G",
+                "VLAN": ""
+            },
+            "generator": "switch",
+            "id": "switch_tor_48",
+            "keywords": "tor top of rack switch leaf data center 25g 100g spine network",
+            "label": "below",
+            "name": "Top-of-Rack Switch 48+6",
+            "params": {
+                "layer": 3,
+                "n": 0,
+                "qsfp": 6,
+                "sfp": 48
+            },
+            "prefix": "SW",
+            "value": "L3 switch"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Speed": "100G",
+                "VLAN": ""
+            },
+            "generator": "switch",
+            "id": "switch_core",
+            "keywords": "core switch spine chassis backbone 100g 400g data center network",
+            "label": "below",
+            "name": "Core / Spine Switch",
+            "params": {
+                "layer": 3,
+                "n": 0,
+                "qsfp": 16,
+                "sfp": 0
+            },
+            "prefix": "SW",
+            "value": "L3 switch"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 5,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "d": "M3.048 7.62 A9.652 4.064 0 0 1 22.352 7.62 L22.352 13.716 A9.652 4.064 0 0 1 3.048 13.716 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M3.048 7.62 A9.652 4.064 0 0 1 22.352 7.62 A9.652 4.064 0 0 1 3.048 7.62 Z"
+                },
+                {
+                    "d": "M10.2997 4.4196 L12.0599 6.7665"
+                },
+                {
+                    "d": "M12.0599 6.7665 L11.1623 6.2536 L11.6752 5.5697 Z",
+                    "fill": "solid"
+                },
+                {
+                    "d": "M15.1003 10.8204 L13.3401 8.4735"
+                },
+                {
+                    "d": "M13.3401 8.4735 L14.2377 8.9864 L13.7248 9.6703 Z",
+                    "fill": "solid"
+                },
+                {
+                    "d": "M13.3401 6.7665 L15.1003 4.4196"
+                },
+                {
+                    "d": "M15.1003 4.4196 L14.7156 5.6165 L14.2026 4.9325 Z",
+                    "fill": "solid"
+                },
+                {
+                    "d": "M12.0599 8.4735 L10.2997 10.8204"
+                },
+                {
+                    "d": "M10.2997 10.8204 L10.6844 9.6235 L11.1974 10.3075 Z",
+                    "fill": "solid"
+                },
+                {
+                    "d": "M0 10.16 L3.048 10.16"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        3.048,
+                        9.41,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        3.898,
+                        9.86,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "d": "M7.62 17.78 L7.62 17.1716"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        6.87,
+                        15.9716,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        7.32,
+                        15.9716,
+                        0.6,
+                        0.35
+                    ]
+                },
+                {
+                    "d": "M10.16 17.78 L10.16 17.6368"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        9.41,
+                        16.4368,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        9.86,
+                        16.4368,
+                        0.6,
+                        0.35
+                    ]
+                },
+                {
+                    "d": "M15.24 17.78 L15.24 17.6368"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        14.49,
+                        16.4368,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        14.94,
+                        16.4368,
+                        0.6,
+                        0.35
+                    ]
+                },
+                {
+                    "d": "M17.78 17.78 L17.78 17.1716"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        17.03,
+                        15.9716,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        17.48,
+                        15.9716,
+                        0.6,
+                        0.35
+                    ]
+                },
+                {
+                    "d": "M25.4 10.16 L22.352 10.16"
+                },
+                {
+                    "d": "M22.352 9.26 L22.352 11.06 L21.452 10.81 L21.452 9.51 Z",
+                    "fill": "bg"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        11.9,
+                        16.18,
+                        1.6,
+                        1.6
+                    ]
+                },
+                {
+                    "dot": [
+                        12.3,
+                        16.98,
+                        0.18
+                    ]
+                },
+                {
+                    "dot": [
+                        13.1,
+                        16.98,
+                        0.18
+                    ]
+                }
+            ],
+            "id": "router",
+            "keywords": "router gateway layer 3 l3 routing network",
+            "label": "below",
+            "name": "Router",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        10.16
+                    ],
+                    "dir": "left",
+                    "name": "WAN",
+                    "number": "wan",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        7.62,
+                        17.78
+                    ],
+                    "dir": "down",
+                    "number": "lan1",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        10.16,
+                        17.78
+                    ],
+                    "dir": "down",
+                    "number": "lan2",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        15.24,
+                        17.78
+                    ],
+                    "dir": "down",
+                    "number": "lan3",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        17.78,
+                        17.78
+                    ],
+                    "dir": "down",
+                    "number": "lan4",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        25.4,
+                        10.16
+                    ],
+                    "dir": "right",
+                    "number": "console",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        12.7,
+                        17.78
+                    ],
+                    "dir": "down",
+                    "number": "power",
+                    "type": "power_in"
+                }
+            ],
+            "prefix": "R",
+            "size": [
+                25.4,
+                17.78
+            ],
+            "value": "Router"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 4,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "d": "M3.048 7.62 A9.652 4.064 0 0 1 22.352 7.62 L22.352 13.716 A9.652 4.064 0 0 1 3.048 13.716 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M3.048 7.62 A9.652 4.064 0 0 1 22.352 7.62 A9.652 4.064 0 0 1 3.048 7.62 Z"
+                },
+                {
+                    "d": "M10.2997 4.4196 L12.0599 6.7665"
+                },
+                {
+                    "d": "M12.0599 6.7665 L11.1623 6.2536 L11.6752 5.5697 Z",
+                    "fill": "solid"
+                },
+                {
+                    "d": "M15.1003 10.8204 L13.3401 8.4735"
+                },
+                {
+                    "d": "M13.3401 8.4735 L14.2377 8.9864 L13.7248 9.6703 Z",
+                    "fill": "solid"
+                },
+                {
+                    "d": "M13.3401 6.7665 L15.1003 4.4196"
+                },
+                {
+                    "d": "M15.1003 4.4196 L14.7156 5.6165 L14.2026 4.9325 Z",
+                    "fill": "solid"
+                },
+                {
+                    "d": "M12.0599 8.4735 L10.2997 10.8204"
+                },
+                {
+                    "d": "M10.2997 10.8204 L10.6844 9.6235 L11.1974 10.3075 Z",
+                    "fill": "solid"
+                },
+                {
+                    "at": [
+                        12.7,
+                        13.1
+                    ],
+                    "h": 1,
+                    "text": "EDGE"
+                },
+                {
+                    "d": "M0 7.62 L3.048 7.62"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        3.048,
+                        6.87,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        3.898,
+                        7.32,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "d": "M0 12.7 L3.048 12.7"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        3.048,
+                        11.75,
+                        0.9,
+                        1.9
+                    ]
+                },
+                {
+                    "rect": [
+                        3.298,
+                        12.05,
+                        0.35,
+                        1.3
+                    ]
+                },
+                {
+                    "d": "M10.16 17.78 L10.16 17.6368"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        9.41,
+                        16.4368,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        9.86,
+                        16.4368,
+                        0.6,
+                        0.35
+                    ]
+                },
+                {
+                    "d": "M15.24 17.78 L15.24 17.6368"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        14.49,
+                        16.4368,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        14.94,
+                        16.4368,
+                        0.6,
+                        0.35
+                    ]
+                },
+                {
+                    "d": "M25.4 10.16 L22.352 10.16"
+                },
+                {
+                    "d": "M22.352 9.26 L22.352 11.06 L21.452 10.81 L21.452 9.51 Z",
+                    "fill": "bg"
+                }
+            ],
+            "id": "router_edge",
+            "keywords": "edge router branch cpe customer premises sd-wan network",
+            "label": "below",
+            "name": "Edge / Branch Router",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "name": "WAN1",
+                    "number": "wan1",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        0,
+                        12.7
+                    ],
+                    "dir": "left",
+                    "name": "WAN2 (SFP)",
+                    "number": "wan2",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        10.16,
+                        17.78
+                    ],
+                    "dir": "down",
+                    "number": "lan1",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        15.24,
+                        17.78
+                    ],
+                    "dir": "down",
+                    "number": "lan2",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        25.4,
+                        10.16
+                    ],
+                    "dir": "right",
+                    "number": "console",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "R",
+            "size": [
+                25.4,
+                17.78
+            ],
+            "value": "Edge router"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 8,
+                "Speed": "100G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "d": "M3.048 7.62 A12.192 4.064 0 0 1 27.432 7.62 L27.432 16.256 A12.192 4.064 0 0 1 3.048 16.256 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M3.048 7.62 A12.192 4.064 0 0 1 27.432 7.62 A12.192 4.064 0 0 1 3.048 7.62 Z"
+                },
+                {
+                    "d": "M12.8397 4.4196 L14.5999 6.7665"
+                },
+                {
+                    "d": "M14.5999 6.7665 L13.7023 6.2536 L14.2152 5.5697 Z",
+                    "fill": "solid"
+                },
+                {
+                    "d": "M17.6403 10.8204 L15.8801 8.4735"
+                },
+                {
+                    "d": "M15.8801 8.4735 L16.7777 8.9864 L16.2648 9.6703 Z",
+                    "fill": "solid"
+                },
+                {
+                    "d": "M15.8801 6.7665 L17.6403 4.4196"
+                },
+                {
+                    "d": "M17.6403 4.4196 L17.2556 5.6165 L16.7426 4.9325 Z",
+                    "fill": "solid"
+                },
+                {
+                    "d": "M14.5999 8.4735 L12.8397 10.8204"
+                },
+                {
+                    "d": "M12.8397 10.8204 L13.2244 9.6235 L13.7374 10.3075 Z",
+                    "fill": "solid"
+                },
+                {
+                    "at": [
+                        15.24,
+                        14.37
+                    ],
+                    "h": 1,
+                    "text": "CORE"
+                },
+                {
+                    "d": "M0 7.62 L3.048 7.62"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        3.048,
+                        6.52,
+                        1.1,
+                        2.2
+                    ]
+                },
+                {
+                    "rect": [
+                        3.348,
+                        6.82,
+                        0.45,
+                        1.6
+                    ]
+                },
+                {
+                    "d": "M0 12.7 L3.048 12.7"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        3.048,
+                        11.6,
+                        1.1,
+                        2.2
+                    ]
+                },
+                {
+                    "rect": [
+                        3.348,
+                        11.9,
+                        0.45,
+                        1.6
+                    ]
+                },
+                {
+                    "d": "M30.48 7.62 L27.432 7.62"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        26.332,
+                        6.52,
+                        1.1,
+                        2.2
+                    ]
+                },
+                {
+                    "rect": [
+                        26.682,
+                        6.82,
+                        0.45,
+                        1.6
+                    ]
+                },
+                {
+                    "d": "M30.48 12.7 L27.432 12.7"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        26.332,
+                        11.6,
+                        1.1,
+                        2.2
+                    ]
+                },
+                {
+                    "rect": [
+                        26.682,
+                        11.9,
+                        0.45,
+                        1.6
+                    ]
+                },
+                {
+                    "d": "M7.62 20.32 L7.62 19.4285"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        6.67,
+                        18.5285,
+                        1.9,
+                        0.9
+                    ]
+                },
+                {
+                    "rect": [
+                        6.97,
+                        18.8285,
+                        1.3,
+                        0.35
+                    ]
+                },
+                {
+                    "d": "M12.7 20.32 L12.7 20.2308"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        11.75,
+                        19.3308,
+                        1.9,
+                        0.9
+                    ]
+                },
+                {
+                    "rect": [
+                        12.05,
+                        19.6308,
+                        1.3,
+                        0.35
+                    ]
+                },
+                {
+                    "d": "M17.78 20.32 L17.78 20.2308"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        16.83,
+                        19.3308,
+                        1.9,
+                        0.9
+                    ]
+                },
+                {
+                    "rect": [
+                        17.13,
+                        19.6308,
+                        1.3,
+                        0.35
+                    ]
+                },
+                {
+                    "d": "M22.86 20.32 L22.86 19.4285"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        22.11,
+                        18.2285,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        22.56,
+                        18.2285,
+                        0.6,
+                        0.35
+                    ]
+                },
+                {
+                    "d": "M12.7 20.32 L12.7 20.2308"
+                },
+                {
+                    "d": "M11.8 20.2308 L13.6 20.2308 L13.35 19.3308 L12.05 19.3308 Z",
+                    "fill": "bg"
+                }
+            ],
+            "id": "router_core",
+            "keywords": "core router backbone provider p pe bgp mpls carrier network",
+            "label": "below",
+            "name": "Core Router",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "number": "qsfp1",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        0,
+                        12.7
+                    ],
+                    "dir": "left",
+                    "number": "qsfp2",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        30.48,
+                        7.62
+                    ],
+                    "dir": "right",
+                    "number": "qsfp3",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        30.48,
+                        12.7
+                    ],
+                    "dir": "right",
+                    "number": "qsfp4",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        7.62,
+                        20.32
+                    ],
+                    "dir": "down",
+                    "number": "sfp1",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        12.7,
+                        20.32
+                    ],
+                    "dir": "down",
+                    "number": "sfp2",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        17.78,
+                        20.32
+                    ],
+                    "dir": "down",
+                    "number": "sfp3",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        22.86,
+                        20.32
+                    ],
+                    "dir": "down",
+                    "number": "mgmt",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        12.7,
+                        20.32
+                    ],
+                    "dir": "down",
+                    "number": "console",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "R",
+            "size": [
+                30.48,
+                20.32
+            ],
+            "value": "Core router"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 4,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "dot": [
+                        19.304,
+                        1.016,
+                        0.3
+                    ]
+                },
+                {
+                    "d": "M19.304 6.604 L19.304 1.016"
+                },
+                {
+                    "dot": [
+                        6.096,
+                        1.016,
+                        0.3
+                    ]
+                },
+                {
+                    "d": "M6.096 6.604 L6.096 1.016"
+                },
+                {
+                    "d": "M3.048 7.62 A9.652 4.064 0 0 1 22.352 7.62 L22.352 13.716 A9.652 4.064 0 0 1 3.048 13.716 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M3.048 7.62 A9.652 4.064 0 0 1 22.352 7.62 A9.652 4.064 0 0 1 3.048 7.62 Z"
+                },
+                {
+                    "d": "M10.2997 4.4196 L12.0599 6.7665"
+                },
+                {
+                    "d": "M12.0599 6.7665 L11.1623 6.2536 L11.6752 5.5697 Z",
+                    "fill": "solid"
+                },
+                {
+                    "d": "M15.1003 10.8204 L13.3401 8.4735"
+                },
+                {
+                    "d": "M13.3401 8.4735 L14.2377 8.9864 L13.7248 9.6703 Z",
+                    "fill": "solid"
+                },
+                {
+                    "d": "M13.3401 6.7665 L15.1003 4.4196"
+                },
+                {
+                    "d": "M15.1003 4.4196 L14.7156 5.6165 L14.2026 4.9325 Z",
+                    "fill": "solid"
+                },
+                {
+                    "d": "M12.0599 8.4735 L10.2997 10.8204"
+                },
+                {
+                    "d": "M10.2997 10.8204 L10.6844 9.6235 L11.1974 10.3075 Z",
+                    "fill": "solid"
+                },
+                {
+                    "d": "M0 10.16 L3.048 10.16"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        3.048,
+                        9.41,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        3.898,
+                        9.86,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "d": "M10.16 17.78 L10.16 17.6368"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        9.41,
+                        16.4368,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        9.86,
+                        16.4368,
+                        0.6,
+                        0.35
+                    ]
+                },
+                {
+                    "d": "M15.24 17.78 L15.24 17.6368"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        14.49,
+                        16.4368,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        14.94,
+                        16.4368,
+                        0.6,
+                        0.35
+                    ]
+                },
+                {
+                    "dot": [
+                        12.7,
+                        2.794,
+                        0.105
+                    ]
+                },
+                {
+                    "d": "M12.403 2.497 A0.42 0.42 0 0 1 12.997 2.497"
+                },
+                {
+                    "d": "M12.0495 2.1435 A0.92 0.92 0 0 1 13.3505 2.1435"
+                }
+            ],
+            "id": "router_wireless",
+            "keywords": "wireless router wifi home soho cpe network",
+            "label": "below",
+            "name": "Wireless Router",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        10.16
+                    ],
+                    "dir": "left",
+                    "name": "WAN",
+                    "number": "wan",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        10.16,
+                        17.78
+                    ],
+                    "dir": "down",
+                    "number": "lan1",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        15.24,
+                        17.78
+                    ],
+                    "dir": "down",
+                    "number": "lan2",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        12.7,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "wlan0",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "R",
+            "size": [
+                25.4,
+                17.78
+            ],
+            "value": "Wi-Fi router"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 4,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        2.54,
+                        2.032,
+                        20.32,
+                        13.716
+                    ]
+                },
+                {
+                    "d": "M2.54 4.7752 L22.86 4.7752"
+                },
+                {
+                    "d": "M2.54 7.5184 L22.86 7.5184"
+                },
+                {
+                    "d": "M2.54 10.2616 L22.86 10.2616"
+                },
+                {
+                    "d": "M2.54 13.0048 L22.86 13.0048"
+                },
+                {
+                    "d": "M7.62 2.032 L7.62 4.7752"
+                },
+                {
+                    "d": "M12.7 2.032 L12.7 4.7752"
+                },
+                {
+                    "d": "M17.78 2.032 L17.78 4.7752"
+                },
+                {
+                    "d": "M5.08 4.7752 L5.08 7.5184"
+                },
+                {
+                    "d": "M10.16 4.7752 L10.16 7.5184"
+                },
+                {
+                    "d": "M15.24 4.7752 L15.24 7.5184"
+                },
+                {
+                    "d": "M20.32 4.7752 L20.32 7.5184"
+                },
+                {
+                    "d": "M7.62 7.5184 L7.62 10.2616"
+                },
+                {
+                    "d": "M12.7 7.5184 L12.7 10.2616"
+                },
+                {
+                    "d": "M17.78 7.5184 L17.78 10.2616"
+                },
+                {
+                    "d": "M5.08 10.2616 L5.08 13.0048"
+                },
+                {
+                    "d": "M10.16 10.2616 L10.16 13.0048"
+                },
+                {
+                    "d": "M15.24 10.2616 L15.24 13.0048"
+                },
+                {
+                    "d": "M20.32 10.2616 L20.32 13.0048"
+                },
+                {
+                    "d": "M7.62 13.0048 L7.62 15.748"
+                },
+                {
+                    "d": "M12.7 13.0048 L12.7 15.748"
+                },
+                {
+                    "d": "M17.78 13.0048 L17.78 15.748"
+                },
+                {
+                    "d": "M0 7.62 L2.54 7.62"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        2.54,
+                        6.87,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        3.39,
+                        7.32,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "d": "M25.4 7.62 L22.86 7.62"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        21.66,
+                        6.87,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        21.66,
+                        7.32,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "d": "M7.62 17.78 L7.62 15.748"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        6.87,
+                        14.548,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        7.32,
+                        14.548,
+                        0.6,
+                        0.35
+                    ]
+                },
+                {
+                    "d": "M17.78 17.78 L17.78 15.748"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        17.03,
+                        14.548,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        17.48,
+                        14.548,
+                        0.6,
+                        0.35
+                    ]
+                },
+                {
+                    "d": "M12.7 0 L12.7 2.032"
+                },
+                {
+                    "d": "M11.8 2.032 L13.6 2.032 L13.35 2.932 L12.05 2.932 Z",
+                    "fill": "bg"
+                }
+            ],
+            "id": "firewall",
+            "keywords": "firewall fw packet filter security perimeter network",
+            "label": "below",
+            "name": "Firewall",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "name": "OUTSIDE",
+                    "number": "outside",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        25.4,
+                        7.62
+                    ],
+                    "dir": "right",
+                    "name": "INSIDE",
+                    "number": "inside",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        7.62,
+                        17.78
+                    ],
+                    "dir": "down",
+                    "name": "DMZ",
+                    "number": "dmz",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        17.78,
+                        17.78
+                    ],
+                    "dir": "down",
+                    "number": "mgmt",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        12.7,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "console",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "FW",
+            "size": [
+                25.4,
+                17.78
+            ],
+            "value": "Firewall"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 7,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        2.54,
+                        2.032,
+                        20.32,
+                        13.716
+                    ]
+                },
+                {
+                    "d": "M2.54 4.7752 L22.86 4.7752"
+                },
+                {
+                    "d": "M2.54 7.5184 L22.86 7.5184"
+                },
+                {
+                    "d": "M2.54 10.2616 L22.86 10.2616"
+                },
+                {
+                    "d": "M2.54 13.0048 L22.86 13.0048"
+                },
+                {
+                    "d": "M7.62 2.032 L7.62 4.7752"
+                },
+                {
+                    "d": "M12.7 2.032 L12.7 4.7752"
+                },
+                {
+                    "d": "M17.78 2.032 L17.78 4.7752"
+                },
+                {
+                    "d": "M5.08 4.7752 L5.08 7.5184"
+                },
+                {
+                    "d": "M10.16 4.7752 L10.16 7.5184"
+                },
+                {
+                    "d": "M15.24 4.7752 L15.24 7.5184"
+                },
+                {
+                    "d": "M20.32 4.7752 L20.32 7.5184"
+                },
+                {
+                    "d": "M7.62 7.5184 L7.62 10.2616"
+                },
+                {
+                    "d": "M12.7 7.5184 L12.7 10.2616"
+                },
+                {
+                    "d": "M17.78 7.5184 L17.78 10.2616"
+                },
+                {
+                    "d": "M5.08 10.2616 L5.08 13.0048"
+                },
+                {
+                    "d": "M10.16 10.2616 L10.16 13.0048"
+                },
+                {
+                    "d": "M15.24 10.2616 L15.24 13.0048"
+                },
+                {
+                    "d": "M20.32 10.2616 L20.32 13.0048"
+                },
+                {
+                    "d": "M7.62 13.0048 L7.62 15.748"
+                },
+                {
+                    "d": "M12.7 13.0048 L12.7 15.748"
+                },
+                {
+                    "d": "M17.78 13.0048 L17.78 15.748"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        8.128,
+                        6.985,
+                        9.144,
+                        3.81
+                    ]
+                },
+                {
+                    "at": [
+                        12.7,
+                        8.89
+                    ],
+                    "h": 1.2,
+                    "text": "NGFW"
+                },
+                {
+                    "d": "M0 5.08 L2.54 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        2.54,
+                        4.33,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        3.39,
+                        4.78,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "d": "M0 10.16 L2.54 10.16"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        2.54,
+                        9.41,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        3.39,
+                        9.86,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "d": "M25.4 5.08 L22.86 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        21.66,
+                        4.33,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        21.66,
+                        4.78,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "d": "M25.4 10.16 L22.86 10.16"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        21.66,
+                        9.41,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        21.66,
+                        9.86,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "d": "M7.62 17.78 L7.62 15.748"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        6.87,
+                        14.548,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        7.32,
+                        14.548,
+                        0.6,
+                        0.35
+                    ]
+                },
+                {
+                    "d": "M12.7 17.78 L12.7 15.748"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        11.95,
+                        14.548,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        12.4,
+                        14.548,
+                        0.6,
+                        0.35
+                    ]
+                },
+                {
+                    "d": "M17.78 17.78 L17.78 15.748"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        17.03,
+                        14.548,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        17.48,
+                        14.548,
+                        0.6,
+                        0.35
+                    ]
+                },
+                {
+                    "d": "M12.7 0 L12.7 2.032"
+                },
+                {
+                    "d": "M11.8 2.032 L13.6 2.032 L13.35 2.932 L12.05 2.932 Z",
+                    "fill": "bg"
+                }
+            ],
+            "id": "ngfw",
+            "keywords": "ngfw next generation firewall utm application firewall ips security fw network",
+            "label": "below",
+            "name": "Next-Gen Firewall",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "wan1",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        0,
+                        10.16
+                    ],
+                    "dir": "left",
+                    "number": "wan2",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        25.4,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "lan1",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        25.4,
+                        10.16
+                    ],
+                    "dir": "right",
+                    "number": "lan2",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        7.62,
+                        17.78
+                    ],
+                    "dir": "down",
+                    "name": "DMZ",
+                    "number": "dmz",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        12.7,
+                        17.78
+                    ],
+                    "dir": "down",
+                    "name": "HA",
+                    "number": "ha",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        17.78,
+                        17.78
+                    ],
+                    "dir": "down",
+                    "number": "mgmt",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        12.7,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "console",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "FW",
+            "size": [
+                25.4,
+                17.78
+            ],
+            "value": "NGFW"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 3,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        2.54,
+                        2.032,
+                        20.32,
+                        13.716
+                    ]
+                },
+                {
+                    "d": "M2.54 4.7752 L22.86 4.7752"
+                },
+                {
+                    "d": "M2.54 7.5184 L22.86 7.5184"
+                },
+                {
+                    "d": "M2.54 10.2616 L22.86 10.2616"
+                },
+                {
+                    "d": "M2.54 13.0048 L22.86 13.0048"
+                },
+                {
+                    "d": "M7.62 2.032 L7.62 4.7752"
+                },
+                {
+                    "d": "M12.7 2.032 L12.7 4.7752"
+                },
+                {
+                    "d": "M17.78 2.032 L17.78 4.7752"
+                },
+                {
+                    "d": "M5.08 4.7752 L5.08 7.5184"
+                },
+                {
+                    "d": "M10.16 4.7752 L10.16 7.5184"
+                },
+                {
+                    "d": "M15.24 4.7752 L15.24 7.5184"
+                },
+                {
+                    "d": "M20.32 4.7752 L20.32 7.5184"
+                },
+                {
+                    "d": "M7.62 7.5184 L7.62 10.2616"
+                },
+                {
+                    "d": "M12.7 7.5184 L12.7 10.2616"
+                },
+                {
+                    "d": "M17.78 7.5184 L17.78 10.2616"
+                },
+                {
+                    "d": "M5.08 10.2616 L5.08 13.0048"
+                },
+                {
+                    "d": "M10.16 10.2616 L10.16 13.0048"
+                },
+                {
+                    "d": "M15.24 10.2616 L15.24 13.0048"
+                },
+                {
+                    "d": "M20.32 10.2616 L20.32 13.0048"
+                },
+                {
+                    "d": "M7.62 13.0048 L7.62 15.748"
+                },
+                {
+                    "d": "M12.7 13.0048 L12.7 15.748"
+                },
+                {
+                    "d": "M17.78 13.0048 L17.78 15.748"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        8.128,
+                        6.985,
+                        9.144,
+                        3.81
+                    ]
+                },
+                {
+                    "at": [
+                        12.7,
+                        8.89
+                    ],
+                    "h": 1.2,
+                    "text": "WAF"
+                },
+                {
+                    "d": "M0 7.62 L2.54 7.62"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        2.54,
+                        6.87,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        3.39,
+                        7.32,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "d": "M25.4 7.62 L22.86 7.62"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        21.66,
+                        6.87,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        21.66,
+                        7.32,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "d": "M12.7 17.78 L12.7 15.748"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        11.95,
+                        14.548,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        12.4,
+                        14.548,
+                        0.6,
+                        0.35
+                    ]
+                }
+            ],
+            "id": "waf",
+            "keywords": "waf web application firewall reverse proxy security network",
+            "label": "below",
+            "name": "Web Application Firewall",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "number": "eth0",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        25.4,
+                        7.62
+                    ],
+                    "dir": "right",
+                    "number": "eth1",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        12.7,
+                        17.78
+                    ],
+                    "dir": "down",
+                    "number": "mgmt",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "FW",
+            "size": [
+                25.4,
+                17.78
+            ],
+            "value": "WAF"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 6,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        0,
+                        25.4,
+                        12.7
+                    ]
+                },
+                {
+                    "d": "M1 0.4 L24.4 0.4 A0.6 0.6 0 0 1 25 1 L25 11.7 A0.6 0.6 0 0 1 24.4 12.3 L1 12.3 A0.6 0.6 0 0 1 0.4 11.7 L0.4 1 A0.6 0.6 0 0 1 1 0.4 Z"
+                },
+                {
+                    "d": "M5.08 6.35 L10.16 6.35"
+                },
+                {
+                    "dot": [
+                        10.16,
+                        6.35,
+                        0.35
+                    ]
+                },
+                {
+                    "d": "M10.16 6.35 L18.796 2.794"
+                },
+                {
+                    "d": "M18.796 2.794 L18.1781 3.3945 L17.9344 2.8027 Z",
+                    "fill": "solid"
+                },
+                {
+                    "d": "M10.16 6.35 L19.304 6.35"
+                },
+                {
+                    "d": "M19.304 6.35 L18.504 6.67 L18.504 6.03 Z",
+                    "fill": "solid"
+                },
+                {
+                    "d": "M10.16 6.35 L18.796 9.906"
+                },
+                {
+                    "d": "M18.796 9.906 L17.9344 9.8973 L18.1781 9.3055 Z",
+                    "fill": "solid"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        4.33,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        0.85,
+                        4.78,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        24.2,
+                        1.79,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        24.2,
+                        2.24,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        24.2,
+                        4.33,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        24.2,
+                        4.78,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        24.2,
+                        6.87,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        24.2,
+                        7.32,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        24.2,
+                        9.41,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        24.2,
+                        9.86,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        11.95,
+                        11.5,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        12.4,
+                        11.5,
+                        0.6,
+                        0.35
+                    ]
+                }
+            ],
+            "id": "load_balancer",
+            "keywords": "load balancer lb adc application delivery controller slb reverse proxy network",
+            "label": "below",
+            "name": "Load Balancer",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "VIP",
+                    "number": "vip",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        25.4,
+                        2.54
+                    ],
+                    "dir": "right",
+                    "number": "pool1",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        25.4,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "pool2",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        25.4,
+                        7.62
+                    ],
+                    "dir": "right",
+                    "number": "pool3",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        25.4,
+                        10.16
+                    ],
+                    "dir": "right",
+                    "number": "pool4",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        12.7,
+                        12.7
+                    ],
+                    "dir": "down",
+                    "number": "mgmt",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "LB",
+            "size": [
+                25.4,
+                12.7
+            ],
+            "value": "Load balancer"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 2,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        0,
+                        25.4,
+                        12.7
+                    ]
+                },
+                {
+                    "d": "M1 0.4 L24.4 0.4 A0.6 0.6 0 0 1 25 1 L25 11.7 A0.6 0.6 0 0 1 24.4 12.3 L1 12.3 A0.6 0.6 0 0 1 0.4 11.7 L0.4 1 A0.6 0.6 0 0 1 1 0.4 Z"
+                },
+                {
+                    "rect": [
+                        8.128,
+                        2.54,
+                        9.144,
+                        7.62
+                    ]
+                },
+                {
+                    "d": "M12.7 2.54 L12.7 10.16"
+                },
+                {
+                    "d": "M3.556 5.08 L11.684 5.08"
+                },
+                {
+                    "d": "M11.684 5.08 L10.984 5.36 L10.984 4.8 Z",
+                    "fill": "solid"
+                },
+                {
+                    "d": "M21.844 7.62 L13.716 7.62"
+                },
+                {
+                    "d": "M13.716 7.62 L14.416 7.34 L14.416 7.9 Z",
+                    "fill": "solid"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        4.33,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        0.85,
+                        4.78,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        24.2,
+                        4.33,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        24.2,
+                        4.78,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "d": "M11.8 12.7 L13.6 12.7 L13.35 11.8 L12.05 11.8 Z",
+                    "fill": "bg"
+                }
+            ],
+            "id": "gateway",
+            "keywords": "gateway protocol gateway border gateway nat network",
+            "label": "below",
+            "name": "Gateway",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "WAN",
+                    "number": "wan",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        25.4,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "LAN",
+                    "number": "lan",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        12.7,
+                        12.7
+                    ],
+                    "dir": "down",
+                    "number": "console",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "GW",
+            "size": [
+                25.4,
+                12.7
+            ],
+            "value": "Gateway"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 3,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        0,
+                        25.4,
+                        12.7
+                    ]
+                },
+                {
+                    "d": "M1 0.4 L24.4 0.4 A0.6 0.6 0 0 1 25 1 L25 11.7 A0.6 0.6 0 0 1 24.4 12.3 L1 12.3 A0.6 0.6 0 0 1 0.4 11.7 L0.4 1 A0.6 0.6 0 0 1 1 0.4 Z"
+                },
+                {
+                    "d": "M11.4808 4.826 L11.4808 4.0945 A1.2192 1.2192 0 0 1 13.9192 4.0945 L13.9192 4.826"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        10.668,
+                        4.826,
+                        4.064,
+                        3.048
+                    ]
+                },
+                {
+                    "dot": [
+                        12.7,
+                        6.1062,
+                        0.4064
+                    ]
+                },
+                {
+                    "d": "M12.7 6.1062 L12.7 7.0206"
+                },
+                {
+                    "d": "M3.048 8.128 L9.144 8.128"
+                },
+                {
+                    "d": "M16.256 8.128 L22.352 8.128"
+                },
+                {
+                    "d": "M3.048 4.064 L9.144 4.064"
+                },
+                {
+                    "d": "M16.256 4.064 L22.352 4.064"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        4.33,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        0.85,
+                        4.78,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        24.2,
+                        4.33,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        24.2,
+                        4.78,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        11.95,
+                        11.5,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        12.4,
+                        11.5,
+                        0.6,
+                        0.35
+                    ]
+                }
+            ],
+            "id": "vpn_concentrator",
+            "keywords": "vpn concentrator ipsec ssl vpn remote access tunnel network",
+            "label": "below",
+            "name": "VPN Concentrator",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "OUTSIDE",
+                    "number": "outside",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        25.4,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "INSIDE",
+                    "number": "inside",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        12.7,
+                        12.7
+                    ],
+                    "dir": "down",
+                    "number": "mgmt",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "VPN",
+            "size": [
+                25.4,
+                12.7
+            ],
+            "value": "VPN"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 3,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        0,
+                        25.4,
+                        12.7
+                    ]
+                },
+                {
+                    "d": "M1 0.4 L24.4 0.4 A0.6 0.6 0 0 1 25 1 L25 11.7 A0.6 0.6 0 0 1 24.4 12.3 L1 12.3 A0.6 0.6 0 0 1 0.4 11.7 L0.4 1 A0.6 0.6 0 0 1 1 0.4 Z"
+                },
+                {
+                    "d": "M6.096 6.35 A6.604 3.556 0 0 1 19.304 6.35 A6.604 3.556 0 0 1 6.096 6.35 Z"
+                },
+                {
+                    "circle": [
+                        12.7,
+                        6.35,
+                        2.286
+                    ]
+                },
+                {
+                    "dot": [
+                        12.7,
+                        6.35,
+                        0.5
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        4.33,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        0.85,
+                        4.78,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        24.2,
+                        4.33,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        24.2,
+                        4.78,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        11.95,
+                        11.5,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        12.4,
+                        11.5,
+                        0.6,
+                        0.35
+                    ]
+                }
+            ],
+            "id": "ids_ips",
+            "keywords": "ids ips intrusion detection prevention sensor security tap monitor network",
+            "label": "below",
+            "name": "IDS / IPS Sensor",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "eth0",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        25.4,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "eth1",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        12.7,
+                        12.7
+                    ],
+                    "dir": "down",
+                    "number": "mgmt",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "IPS",
+            "size": [
+                25.4,
+                12.7
+            ],
+            "value": "IPS"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 3,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        0,
+                        25.4,
+                        12.7
+                    ]
+                },
+                {
+                    "d": "M1 0.4 L24.4 0.4 A0.6 0.6 0 0 1 25 1 L25 11.7 A0.6 0.6 0 0 1 24.4 12.3 L1 12.3 A0.6 0.6 0 0 1 0.4 11.7 L0.4 1 A0.6 0.6 0 0 1 1 0.4 Z"
+                },
+                {
+                    "circle": [
+                        7.62,
+                        6.35,
+                        3.556
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M4.064 6.35 L11.176 6.35"
+                },
+                {
+                    "d": "M6.0198 6.35 A1.6002 3.556 0 0 1 9.2202 6.35 A1.6002 3.556 0 0 1 6.0198 6.35 Z"
+                },
+                {
+                    "d": "M7.62 2.794 L7.62 9.906"
+                },
+                {
+                    "d": "M4.5263 4.572 L10.7137 4.572"
+                },
+                {
+                    "d": "M4.5263 8.128 L10.7137 8.128"
+                },
+                {
+                    "d": "M12.192 6.35 L21.336 6.35"
+                },
+                {
+                    "d": "M21.336 6.35 L20.536 6.67 L20.536 6.03 Z",
+                    "fill": "solid"
+                },
+                {
+                    "rect": [
+                        15.24,
+                        3.81,
+                        3.556,
+                        5.08
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        4.33,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        0.85,
+                        4.78,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        24.2,
+                        4.33,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        24.2,
+                        4.78,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        11.95,
+                        11.5,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        12.4,
+                        11.5,
+                        0.6,
+                        0.35
+                    ]
+                }
+            ],
+            "id": "proxy_server",
+            "keywords": "proxy server web gateway swg secure web gateway content filter network",
+            "label": "below",
+            "name": "Proxy / Web Gateway",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "eth0",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        25.4,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "eth1",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        12.7,
+                        12.7
+                    ],
+                    "dir": "down",
+                    "number": "mgmt",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "PRX",
+            "size": [
+                25.4,
+                12.7
+            ],
+            "value": "Proxy"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 3,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        0,
+                        25.4,
+                        12.7
+                    ]
+                },
+                {
+                    "d": "M1 0.4 L24.4 0.4 A0.6 0.6 0 0 1 25 1 L25 11.7 A0.6 0.6 0 0 1 24.4 12.3 L1 12.3 A0.6 0.6 0 0 1 0.4 11.7 L0.4 1 A0.6 0.6 0 0 1 1 0.4 Z"
+                },
+                {
+                    "d": "M4.064 6.35 L20.828 6.35"
+                },
+                {
+                    "d": "M20.828 6.35 L19.928 6.71 L19.928 5.99 Z",
+                    "fill": "solid"
+                },
+                {
+                    "d": "M7.62 4.064 L17.78 4.064"
+                },
+                {
+                    "d": "M7.62 8.636 L17.78 8.636"
+                },
+                {
+                    "d": "M10.16 3.048 L15.24 3.048"
+                },
+                {
+                    "d": "M10.16 9.652 L15.24 9.652"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        4.33,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        0.85,
+                        4.78,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        24.2,
+                        4.33,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        24.2,
+                        4.78,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        11.95,
+                        11.5,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        12.4,
+                        11.5,
+                        0.6,
+                        0.35
+                    ]
+                }
+            ],
+            "id": "wan_optimizer",
+            "keywords": "wan optimizer optimization accelerator riverbed compression network",
+            "label": "below",
+            "name": "WAN Optimizer",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "WAN",
+                    "number": "wan",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        25.4,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "LAN",
+                    "number": "lan",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        12.7,
+                        12.7
+                    ],
+                    "dir": "down",
+                    "number": "mgmt",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "WOC",
+            "size": [
+                25.4,
+                12.7
+            ],
+            "value": "WAN opt"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 6,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        0,
+                        25.4,
+                        12.7
+                    ]
+                },
+                {
+                    "d": "M1 0.4 L24.4 0.4 A0.6 0.6 0 0 1 25 1 L25 11.7 A0.6 0.6 0 0 1 24.4 12.3 L1 12.3 A0.6 0.6 0 0 1 0.4 11.7 L0.4 1 A0.6 0.6 0 0 1 1 0.4 Z"
+                },
+                {
+                    "d": "M8.9002 8.3312 A1.5202 1.5202 0 0 1 8.2296 5.588 A1.6764 1.6764 0 0 1 10.4648 3.6068 A2.4689 2.4689 0 0 1 14.0411 2.8448 A2.1031 2.1031 0 0 1 16.9469 4.826 A1.905 1.905 0 0 1 16.7234 8.3312 Z"
+                },
+                {
+                    "at": [
+                        12.7,
+                        6.731
+                    ],
+                    "h": 1,
+                    "text": "SD"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        1.79,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        0.85,
+                        2.24,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        6.87,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        0.85,
+                        7.32,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        24.2,
+                        1.79,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        24.2,
+                        2.24,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        24.2,
+                        6.87,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        24.2,
+                        7.32,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        11.95,
+                        11.5,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        12.4,
+                        11.5,
+                        0.6,
+                        0.35
+                    ]
+                }
+            ],
+            "id": "sdwan_edge",
+            "keywords": "sd-wan sdwan edge appliance branch overlay network",
+            "label": "below",
+            "name": "SD-WAN Edge",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        2.54
+                    ],
+                    "dir": "left",
+                    "number": "wan1",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "number": "wan2",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        20.32,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "LTE",
+                    "number": "lte",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        25.4,
+                        2.54
+                    ],
+                    "dir": "right",
+                    "number": "lan1",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        25.4,
+                        7.62
+                    ],
+                    "dir": "right",
+                    "number": "lan2",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        12.7,
+                        12.7
+                    ],
+                    "dir": "down",
+                    "number": "mgmt",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "SDW",
+            "size": [
+                25.4,
+                12.7
+            ],
+            "value": "SD-WAN"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 5,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        0,
+                        25.4,
+                        12.7
+                    ]
+                },
+                {
+                    "d": "M1 0.4 L24.4 0.4 A0.6 0.6 0 0 1 25 1 L25 11.7 A0.6 0.6 0 0 1 24.4 12.3 L1 12.3 A0.6 0.6 0 0 1 0.4 11.7 L0.4 1 A0.6 0.6 0 0 1 1 0.4 Z"
+                },
+                {
+                    "d": "M3.81 6.35 L21.59 6.35"
+                },
+                {
+                    "dot": [
+                        12.7,
+                        6.35,
+                        0.4
+                    ]
+                },
+                {
+                    "at": [
+                        12.7,
+                        3.556
+                    ],
+                    "h": 1,
+                    "text": "HUB"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        4.33,
+                        11.5,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        4.78,
+                        11.5,
+                        0.6,
+                        0.35
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        9.41,
+                        11.5,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        9.86,
+                        11.5,
+                        0.6,
+                        0.35
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        14.49,
+                        11.5,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        14.94,
+                        11.5,
+                        0.6,
+                        0.35
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        19.57,
+                        11.5,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        20.02,
+                        11.5,
+                        0.6,
+                        0.35
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        11.95,
+                        0,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        12.4,
+                        0.85,
+                        0.6,
+                        0.35
+                    ]
+                }
+            ],
+            "id": "hub",
+            "keywords": "hub repeater shared ethernet legacy network",
+            "label": "below",
+            "name": "Hub / Repeater",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        12.7
+                    ],
+                    "dir": "down",
+                    "number": "port1",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        10.16,
+                        12.7
+                    ],
+                    "dir": "down",
+                    "number": "port2",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        15.24,
+                        12.7
+                    ],
+                    "dir": "down",
+                    "number": "port3",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        20.32,
+                        12.7
+                    ],
+                    "dir": "down",
+                    "number": "port4",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        12.7,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "uplink",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "HUB",
+            "size": [
+                25.4,
+                12.7
+            ],
+            "value": "Hub"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 1,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        0,
+                        25.4,
+                        12.7
+                    ]
+                },
+                {
+                    "d": "M1 0.4 L24.4 0.4 A0.6 0.6 0 0 1 25 1 L25 11.7 A0.6 0.6 0 0 1 24.4 12.3 L1 12.3 A0.6 0.6 0 0 1 0.4 11.7 L0.4 1 A0.6 0.6 0 0 1 1 0.4 Z"
+                },
+                {
+                    "d": "M5.08 6.604 C5.9944 5.407 6.7056 5.407 7.62 6.604 C8.5344 7.801 9.2456 7.801 10.16 6.604 C11.0744 5.407 11.7856 5.407 12.7 6.604 C13.6144 7.801 14.3256 7.801 15.24 6.604 C16.1544 5.407 16.8656 5.407 17.78 6.604 C18.6944 7.801 19.4056 7.801 20.32 6.604"
+                },
+                {
+                    "circle": [
+                        7.62,
+                        10.16,
+                        0.22
+                    ]
+                },
+                {
+                    "circle": [
+                        8.82,
+                        10.16,
+                        0.22
+                    ]
+                },
+                {
+                    "circle": [
+                        10.02,
+                        10.16,
+                        0.22
+                    ]
+                },
+                {
+                    "circle": [
+                        11.22,
+                        10.16,
+                        0.22
+                    ]
+                },
+                {
+                    "circle": [
+                        12.42,
+                        10.16,
+                        0.22
+                    ]
+                },
+                {
+                    "d": "M0 4.18 L0 5.98 L0.9 5.73 L0.9 4.43 Z",
+                    "fill": "bg"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        24.2,
+                        4.33,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        24.2,
+                        4.78,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        11.9,
+                        11.1,
+                        1.6,
+                        1.6
+                    ]
+                },
+                {
+                    "dot": [
+                        12.3,
+                        11.9,
+                        0.18
+                    ]
+                },
+                {
+                    "dot": [
+                        13.1,
+                        11.9,
+                        0.18
+                    ]
+                }
+            ],
+            "id": "modem",
+            "keywords": "modem dsl adsl vdsl broadband cpe network",
+            "label": "below",
+            "name": "Modem (DSL)",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "DSL (RJ11)",
+                    "number": "dsl",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        25.4,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "eth0",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        12.7,
+                        12.7
+                    ],
+                    "dir": "down",
+                    "number": "power",
+                    "type": "power_in"
+                }
+            ],
+            "prefix": "MDM",
+            "size": [
+                25.4,
+                12.7
+            ],
+            "value": "DSL modem"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 2,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        0,
+                        25.4,
+                        12.7
+                    ]
+                },
+                {
+                    "d": "M1 0.4 L24.4 0.4 A0.6 0.6 0 0 1 25 1 L25 11.7 A0.6 0.6 0 0 1 24.4 12.3 L1 12.3 A0.6 0.6 0 0 1 0.4 11.7 L0.4 1 A0.6 0.6 0 0 1 1 0.4 Z"
+                },
+                {
+                    "d": "M5.08 5.588 C5.9944 4.391 6.7056 4.391 7.62 5.588 C8.5344 6.785 9.2456 6.785 10.16 5.588 C11.0744 4.391 11.7856 4.391 12.7 5.588 C13.6144 6.785 14.3256 6.785 15.24 5.588 C16.1544 4.391 16.8656 4.391 17.78 5.588 C18.6944 6.785 19.4056 6.785 20.32 5.588"
+                },
+                {
+                    "at": [
+                        12.7,
+                        9.652
+                    ],
+                    "h": 0.8,
+                    "text": "DOCSIS"
+                },
+                {
+                    "circle": [
+                        0.85,
+                        5.08,
+                        0.75
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "circle": [
+                        0.85,
+                        5.08,
+                        0.4
+                    ]
+                },
+                {
+                    "dot": [
+                        0.85,
+                        5.08,
+                        0.12
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        24.2,
+                        4.33,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        24.2,
+                        4.78,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        11.9,
+                        11.1,
+                        1.6,
+                        1.6
+                    ]
+                },
+                {
+                    "dot": [
+                        12.3,
+                        11.9,
+                        0.18
+                    ]
+                },
+                {
+                    "dot": [
+                        13.1,
+                        11.9,
+                        0.18
+                    ]
+                }
+            ],
+            "id": "cable_modem",
+            "keywords": "cable modem docsis broadband hfc cpe network",
+            "label": "below",
+            "name": "Cable Modem",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "COAX (F)",
+                    "number": "coax",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        25.4,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "eth0",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        12.7,
+                        12.7
+                    ],
+                    "dir": "down",
+                    "number": "power",
+                    "type": "power_in"
+                }
+            ],
+            "prefix": "MDM",
+            "size": [
+                25.4,
+                12.7
+            ],
+            "value": "Cable modem"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 3,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        0,
+                        25.4,
+                        12.7
+                    ]
+                },
+                {
+                    "d": "M1 0.4 L24.4 0.4 A0.6 0.6 0 0 1 25 1 L25 11.7 A0.6 0.6 0 0 1 24.4 12.3 L1 12.3 A0.6 0.6 0 0 1 0.4 11.7 L0.4 1 A0.6 0.6 0 0 1 1 0.4 Z"
+                },
+                {
+                    "at": [
+                        12.7,
+                        4.064
+                    ],
+                    "h": 1.2,
+                    "text": "ONT"
+                },
+                {
+                    "circle": [
+                        7.62,
+                        8.636,
+                        0.22
+                    ]
+                },
+                {
+                    "circle": [
+                        8.82,
+                        8.636,
+                        0.22
+                    ]
+                },
+                {
+                    "circle": [
+                        10.02,
+                        8.636,
+                        0.22
+                    ]
+                },
+                {
+                    "circle": [
+                        11.22,
+                        8.636,
+                        0.22
+                    ]
+                },
+                {
+                    "circle": [
+                        12.42,
+                        8.636,
+                        0.22
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        4.08,
+                        1.4,
+                        2
+                    ]
+                },
+                {
+                    "circle": [
+                        0.7,
+                        4.63,
+                        0.3
+                    ]
+                },
+                {
+                    "circle": [
+                        0.7,
+                        5.53,
+                        0.3
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        24.2,
+                        1.79,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        24.2,
+                        2.24,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        24.2,
+                        6.87,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        24.2,
+                        7.32,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        11.9,
+                        11.1,
+                        1.6,
+                        1.6
+                    ]
+                },
+                {
+                    "dot": [
+                        12.3,
+                        11.9,
+                        0.18
+                    ]
+                },
+                {
+                    "dot": [
+                        13.1,
+                        11.9,
+                        0.18
+                    ]
+                }
+            ],
+            "id": "ont",
+            "keywords": "ont onu optical network terminal gpon xgs-pon ftth fiber cpe network",
+            "label": "below",
+            "name": "Optical Network Terminal",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "PON",
+                    "number": "pon",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        25.4,
+                        2.54
+                    ],
+                    "dir": "right",
+                    "number": "lan1",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        25.4,
+                        7.62
+                    ],
+                    "dir": "right",
+                    "number": "lan2",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        12.7,
+                        12.7
+                    ],
+                    "dir": "down",
+                    "number": "power",
+                    "type": "power_in"
+                }
+            ],
+            "prefix": "ONT",
+            "size": [
+                25.4,
+                12.7
+            ],
+            "value": "ONT"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 7,
+                "Speed": "2.5G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        0,
+                        25.4,
+                        12.7
+                    ]
+                },
+                {
+                    "d": "M1 0.4 L24.4 0.4 A0.6 0.6 0 0 1 25 1 L25 11.7 A0.6 0.6 0 0 1 24.4 12.3 L1 12.3 A0.6 0.6 0 0 1 0.4 11.7 L0.4 1 A0.6 0.6 0 0 1 1 0.4 Z"
+                },
+                {
+                    "at": [
+                        6.604,
+                        6.35
+                    ],
+                    "h": 1.2,
+                    "text": "OLT"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        11.7,
+                        11.3,
+                        2,
+                        1.4
+                    ]
+                },
+                {
+                    "circle": [
+                        12.25,
+                        12,
+                        0.3
+                    ]
+                },
+                {
+                    "circle": [
+                        13.15,
+                        12,
+                        0.3
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        14.24,
+                        11.3,
+                        2,
+                        1.4
+                    ]
+                },
+                {
+                    "circle": [
+                        14.79,
+                        12,
+                        0.3
+                    ]
+                },
+                {
+                    "circle": [
+                        15.69,
+                        12,
+                        0.3
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        16.78,
+                        11.3,
+                        2,
+                        1.4
+                    ]
+                },
+                {
+                    "circle": [
+                        17.33,
+                        12,
+                        0.3
+                    ]
+                },
+                {
+                    "circle": [
+                        18.23,
+                        12,
+                        0.3
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        19.32,
+                        11.3,
+                        2,
+                        1.4
+                    ]
+                },
+                {
+                    "circle": [
+                        19.87,
+                        12,
+                        0.3
+                    ]
+                },
+                {
+                    "circle": [
+                        20.77,
+                        12,
+                        0.3
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        4.13,
+                        0.9,
+                        1.9
+                    ]
+                },
+                {
+                    "rect": [
+                        0.25,
+                        4.43,
+                        0.35,
+                        1.3
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        6.67,
+                        0.9,
+                        1.9
+                    ]
+                },
+                {
+                    "rect": [
+                        0.25,
+                        6.97,
+                        0.35,
+                        1.3
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        11.95,
+                        0,
+                        1.5,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        12.4,
+                        0.85,
+                        0.6,
+                        0.35
+                    ]
+                }
+            ],
+            "id": "olt",
+            "keywords": "olt optical line terminal gpon headend fiber access network",
+            "label": "below",
+            "name": "Optical Line Terminal",
+            "pins": [
+                {
+                    "at": [
+                        12.7,
+                        12.7
+                    ],
+                    "dir": "down",
+                    "number": "pon1",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        15.24,
+                        12.7
+                    ],
+                    "dir": "down",
+                    "number": "pon2",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        17.78,
+                        12.7
+                    ],
+                    "dir": "down",
+                    "number": "pon3",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        20.32,
+                        12.7
+                    ],
+                    "dir": "down",
+                    "number": "pon4",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "uplink1",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "number": "uplink2",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        12.7,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "mgmt",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "OLT",
+            "size": [
+                25.4,
+                12.7
+            ],
+            "value": "OLT"
+        }
+    ]
+}

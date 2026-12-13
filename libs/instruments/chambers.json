@@ -1,0 +1,980 @@
+{
+    "id": "chambers",
+    "name": "Chambers & Antenna Test",
+    "symbols": [
+        {
+            "data": {
+                "AssetTag": "",
+                "CalDue": "",
+                "Humidity": "10-98 %RH",
+                "Manufacturer": "",
+                "Model": "",
+                "Serial": "",
+                "TemperatureRange": "-40 to +180 C"
+            },
+            "graphics": [
+                {
+                    "d": "M0.6 0 L29.88 0 A0.6 0.6 0 0 1 30.48 0.6 L30.48 24.8 A0.6 0.6 0 0 1 29.88 25.4 L0.6 25.4 A0.6 0.6 0 0 1 0 24.8 L0 0.6 A0.6 0.6 0 0 1 0.6 0 Z",
+                    "fill": "bg"
+                },
+                {
+                    "rect": [
+                        2.54,
+                        2.54,
+                        17.78,
+                        20.32
+                    ]
+                },
+                {
+                    "d": "M6.85 6.35 L16.01 6.35 A0.5 0.5 0 0 1 16.51 6.85 L16.51 16.01 A0.5 0.5 0 0 1 16.01 16.51 L6.85 16.51 A0.5 0.5 0 0 1 6.35 16.01 L6.35 6.85 A0.5 0.5 0 0 1 6.85 6.35 Z"
+                },
+                {
+                    "d": "M19.304 10.16 L19.304 15.24"
+                },
+                {
+                    "rect": [
+                        22.86,
+                        2.54,
+                        5.588,
+                        4.064
+                    ]
+                },
+                {
+                    "at": [
+                        25.654,
+                        4.572
+                    ],
+                    "h": 0.6,
+                    "text": "-40C"
+                },
+                {
+                    "circle": [
+                        25.654,
+                        10.16,
+                        1.524
+                    ]
+                },
+                {
+                    "circle": [
+                        23.876,
+                        14.224,
+                        0.2
+                    ]
+                },
+                {
+                    "circle": [
+                        24.576,
+                        14.224,
+                        0.2
+                    ]
+                },
+                {
+                    "circle": [
+                        25.276,
+                        14.224,
+                        0.2
+                    ]
+                },
+                {
+                    "at": [
+                        25.654,
+                        17.78
+                    ],
+                    "h": 0.6,
+                    "text": "+85C"
+                },
+                {
+                    "circle": [
+                        0.85,
+                        7.62,
+                        0.75
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "circle": [
+                        0.85,
+                        7.62,
+                        0.4
+                    ]
+                },
+                {
+                    "dot": [
+                        0.85,
+                        7.62,
+                        0.12
+                    ]
+                },
+                {
+                    "circle": [
+                        0.85,
+                        12.7,
+                        0.75
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "circle": [
+                        0.85,
+                        12.7,
+                        0.4
+                    ]
+                },
+                {
+                    "dot": [
+                        0.85,
+                        12.7,
+                        0.12
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        29.28,
+                        22.11,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        29.28,
+                        22.56,
+                        0.35,
+                        0.6
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        24.6,
+                        23.8,
+                        1.6,
+                        1.6
+                    ]
+                },
+                {
+                    "dot": [
+                        25,
+                        24.6,
+                        0.18
+                    ]
+                },
+                {
+                    "dot": [
+                        25.8,
+                        24.6,
+                        0.18
+                    ]
+                }
+            ],
+            "id": "climatic_chamber",
+            "keywords": "climatic chamber thermal chamber temperature humidity environmental test oven instrument test equipment",
+            "label": "below",
+            "name": "Climatic / Thermal Chamber",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "name": "Feed-through 1",
+                    "number": "FEEDTHRU1",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        0,
+                        12.7
+                    ],
+                    "dir": "left",
+                    "name": "Feed-through 2",
+                    "number": "FEEDTHRU2",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        10.16,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "Cable port",
+                    "number": "PORTHOLE",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        30.48,
+                        22.86
+                    ],
+                    "dir": "right",
+                    "number": "LAN",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        25.4,
+                        25.4
+                    ],
+                    "dir": "down",
+                    "number": "power",
+                    "type": "power_in"
+                }
+            ],
+            "prefix": "TE",
+            "size": [
+                30.48,
+                25.4
+            ],
+            "value": "Chamber"
+        },
+        {
+            "data": {
+                "AssetTag": "",
+                "CalDue": "",
+                "FrequencyRange": "30 MHz - 40 GHz",
+                "Manufacturer": "",
+                "Model": "",
+                "Serial": ""
+            },
+            "graphics": [
+                {
+                    "d": "M0.6 0 L29.88 0 A0.6 0.6 0 0 1 30.48 0.6 L30.48 24.8 A0.6 0.6 0 0 1 29.88 25.4 L0.6 25.4 A0.6 0.6 0 0 1 0 24.8 L0 0.6 A0.6 0.6 0 0 1 0.6 0 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M1.27 1.27 L3.0163 3.81 L4.7625 1.27"
+                },
+                {
+                    "d": "M1.27 24.13 L3.0163 21.59 L4.7625 24.13"
+                },
+                {
+                    "d": "M4.7625 1.27 L6.5088 3.81 L8.255 1.27"
+                },
+                {
+                    "d": "M4.7625 24.13 L6.5088 21.59 L8.255 24.13"
+                },
+                {
+                    "d": "M8.255 1.27 L10.0013 3.81 L11.7475 1.27"
+                },
+                {
+                    "d": "M8.255 24.13 L10.0013 21.59 L11.7475 24.13"
+                },
+                {
+                    "d": "M11.7475 1.27 L13.4938 3.81 L15.24 1.27"
+                },
+                {
+                    "d": "M11.7475 24.13 L13.4938 21.59 L15.24 24.13"
+                },
+                {
+                    "d": "M15.24 1.27 L16.9863 3.81 L18.7325 1.27"
+                },
+                {
+                    "d": "M15.24 24.13 L16.9863 21.59 L18.7325 24.13"
+                },
+                {
+                    "d": "M18.7325 1.27 L20.4788 3.81 L22.225 1.27"
+                },
+                {
+                    "d": "M18.7325 24.13 L20.4788 21.59 L22.225 24.13"
+                },
+                {
+                    "d": "M22.225 1.27 L23.9713 3.81 L25.7175 1.27"
+                },
+                {
+                    "d": "M22.225 24.13 L23.9713 21.59 L25.7175 24.13"
+                },
+                {
+                    "d": "M25.7175 1.27 L27.4638 3.81 L29.21 1.27"
+                },
+                {
+                    "d": "M25.7175 24.13 L27.4638 21.59 L29.21 24.13"
+                },
+                {
+                    "d": "M1.27 3.81 L3.81 5.2917 L1.27 6.7733"
+                },
+                {
+                    "d": "M29.21 3.81 L26.67 5.2917 L29.21 6.7733"
+                },
+                {
+                    "d": "M1.27 6.7733 L3.81 8.255 L1.27 9.7367"
+                },
+                {
+                    "d": "M29.21 6.7733 L26.67 8.255 L29.21 9.7367"
+                },
+                {
+                    "d": "M1.27 9.7367 L3.81 11.2183 L1.27 12.7"
+                },
+                {
+                    "d": "M29.21 9.7367 L26.67 11.2183 L29.21 12.7"
+                },
+                {
+                    "d": "M1.27 12.7 L3.81 14.1817 L1.27 15.6633"
+                },
+                {
+                    "d": "M29.21 12.7 L26.67 14.1817 L29.21 15.6633"
+                },
+                {
+                    "d": "M1.27 15.6633 L3.81 17.145 L1.27 18.6267"
+                },
+                {
+                    "d": "M29.21 15.6633 L26.67 17.145 L29.21 18.6267"
+                },
+                {
+                    "d": "M1.27 18.6267 L3.81 20.1083 L1.27 21.59"
+                },
+                {
+                    "d": "M29.21 18.6267 L26.67 20.1083 L29.21 21.59"
+                },
+                {
+                    "rect": [
+                        1.27,
+                        1.27,
+                        27.94,
+                        22.86
+                    ]
+                },
+                {
+                    "d": "M5.08 11.43 L9.144 9.144 L9.144 16.256 L5.08 13.97 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M5.08 12.7 L5.08 17.78"
+                },
+                {
+                    "d": "M17.78 17.78 A4.064 1.27 0 0 1 25.908 17.78 A4.064 1.27 0 0 1 17.78 17.78 Z"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        20.32,
+                        11.684,
+                        3.048,
+                        6.096
+                    ]
+                },
+                {
+                    "at": [
+                        21.844,
+                        14.732
+                    ],
+                    "h": 0.6,
+                    "text": "DUT"
+                },
+                {
+                    "d": "M11.0898 11.0673 A2.54 2.54 0 0 1 11.0898 14.3327"
+                },
+                {
+                    "d": "M12.2572 10.0877 A4.064 4.064 0 0 1 12.2572 15.3123"
+                },
+                {
+                    "circle": [
+                        0.95,
+                        12.7,
+                        0.85
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "circle": [
+                        0.95,
+                        12.7,
+                        0.55
+                    ]
+                },
+                {
+                    "circle": [
+                        0.95,
+                        12.7,
+                        0.22
+                    ]
+                },
+                {
+                    "circle": [
+                        29.53,
+                        12.7,
+                        0.85
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "circle": [
+                        29.53,
+                        12.7,
+                        0.55
+                    ]
+                },
+                {
+                    "circle": [
+                        29.53,
+                        12.7,
+                        0.22
+                    ]
+                },
+                {
+                    "d": "M21.96 25.4 L23.76 25.4 L23.51 24.5 L22.21 24.5 Z",
+                    "fill": "bg"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        6.82,
+                        23.8,
+                        1.6,
+                        1.6
+                    ]
+                },
+                {
+                    "dot": [
+                        7.22,
+                        24.6,
+                        0.18
+                    ]
+                },
+                {
+                    "dot": [
+                        8.02,
+                        24.6,
+                        0.18
+                    ]
+                }
+            ],
+            "id": "anechoic_chamber",
+            "keywords": "anechoic chamber emc ota antenna measurement absorber shielded room semi anechoic instrument test equipment",
+            "label": "below",
+            "name": "Anechoic Chamber",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        12.7
+                    ],
+                    "dir": "left",
+                    "name": "Measurement antenna",
+                    "number": "ANT",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        30.48,
+                        12.7
+                    ],
+                    "dir": "right",
+                    "name": "DUT feed-through",
+                    "number": "DUT",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        22.86,
+                        25.4
+                    ],
+                    "dir": "down",
+                    "name": "Positioner control",
+                    "number": "POSITIONER",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        7.62,
+                        25.4
+                    ],
+                    "dir": "down",
+                    "name": "Mains filter",
+                    "number": "FILTER",
+                    "type": "power_in"
+                }
+            ],
+            "prefix": "TE",
+            "size": [
+                30.48,
+                25.4
+            ],
+            "value": "Anechoic"
+        },
+        {
+            "data": {
+                "AssetTag": "",
+                "CalDue": "",
+                "FrequencyRange": "0.7 - 40 GHz",
+                "Manufacturer": "",
+                "Model": "",
+                "Serial": ""
+            },
+            "graphics": [
+                {
+                    "d": "M0.6 0 L29.88 0 A0.6 0.6 0 0 1 30.48 0.6 L30.48 24.8 A0.6 0.6 0 0 1 29.88 25.4 L0.6 25.4 A0.6 0.6 0 0 1 0 24.8 L0 0.6 A0.6 0.6 0 0 1 0.6 0 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M8.636 3.048 L21.844 3.048 L18.288 8.636 L12.192 8.636 Z",
+                    "fill": "bg"
+                },
+                {
+                    "at": [
+                        15.24,
+                        5.588
+                    ],
+                    "h": 1,
+                    "text": "AUT"
+                },
+                {
+                    "d": "M15.24 8.636 L15.24 12.7"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        11.684,
+                        12.7,
+                        7.112,
+                        4.064
+                    ]
+                },
+                {
+                    "at": [
+                        15.24,
+                        14.732
+                    ],
+                    "h": 0.7,
+                    "text": "EL"
+                },
+                {
+                    "d": "M15.24 16.764 L15.24 18.796"
+                },
+                {
+                    "d": "M7.62 20.066 A7.62 1.524 0 0 1 22.86 20.066 A7.62 1.524 0 0 1 7.62 20.066 Z",
+                    "fill": "bg"
+                },
+                {
+                    "at": [
+                        15.24,
+                        20.066
+                    ],
+                    "h": 0.7,
+                    "text": "AZ"
+                },
+                {
+                    "d": "M23.368 16.764 A3.048 3.048 0 0 1 23.368 22.86"
+                },
+                {
+                    "d": "M1.2629 5.405 L0.7 5.73 L0.1371 5.405 L0.1371 4.755 L0.7 4.43 L1.2629 4.755 Z",
+                    "fill": "bg"
+                },
+                {
+                    "circle": [
+                        0.7,
+                        5.08,
+                        0.3
+                    ]
+                },
+                {
+                    "dot": [
+                        0.7,
+                        5.08,
+                        0.1
+                    ]
+                },
+                {
+                    "d": "M30.48 14.34 L30.48 16.14 L29.58 15.89 L29.58 14.59 Z",
+                    "fill": "bg"
+                }
+            ],
+            "id": "antenna_positioner",
+            "keywords": "antenna under test aut positioner turntable azimuth elevation ota instrument test equipment",
+            "label": "below",
+            "name": "Antenna Under Test / Positioner",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "AUT RF",
+                    "number": "RF",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        30.48,
+                        15.24
+                    ],
+                    "dir": "right",
+                    "name": "Positioner control",
+                    "number": "CTRL",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "TE",
+            "size": [
+                30.48,
+                25.4
+            ],
+            "value": "AUT"
+        },
+        {
+            "data": {
+                "AssetTag": "",
+                "CalDue": "",
+                "FrequencyRange": "DC - 18 GHz",
+                "Manufacturer": "",
+                "Model": "",
+                "Serial": ""
+            },
+            "graphics": [
+                {
+                    "d": "M0.6 0 L29.88 0 A0.6 0.6 0 0 1 30.48 0.6 L30.48 19.72 A0.6 0.6 0 0 1 29.88 20.32 L0.6 20.32 A0.6 0.6 0 0 1 0 19.72 L0 0.6 A0.6 0.6 0 0 1 0.6 0 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M2.54 10.16 L27.94 2.032 L27.94 18.288 Z"
+                },
+                {
+                    "d": "M2.54 10.16 L27.94 10.16"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        15.24,
+                        11.176,
+                        3.556,
+                        3.048
+                    ]
+                },
+                {
+                    "at": [
+                        17.018,
+                        16.256
+                    ],
+                    "h": 0.6,
+                    "text": "EUT"
+                },
+                {
+                    "circle": [
+                        0.95,
+                        10.16,
+                        0.85
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "circle": [
+                        0.95,
+                        10.16,
+                        0.55
+                    ]
+                },
+                {
+                    "circle": [
+                        0.95,
+                        10.16,
+                        0.22
+                    ]
+                },
+                {
+                    "circle": [
+                        17.78,
+                        19.47,
+                        0.75
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "circle": [
+                        17.78,
+                        19.47,
+                        0.4
+                    ]
+                },
+                {
+                    "dot": [
+                        17.78,
+                        19.47,
+                        0.12
+                    ]
+                }
+            ],
+            "id": "gtem_cell",
+            "keywords": "gtem cell tem cell immunity emissions emc wedge instrument test equipment",
+            "label": "below",
+            "name": "GTEM Cell",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        10.16
+                    ],
+                    "dir": "left",
+                    "name": "RF input (apex)",
+                    "number": "RF",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        17.78,
+                        20.32
+                    ],
+                    "dir": "down",
+                    "name": "EUT feed-through",
+                    "number": "FEEDTHRU",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "TE",
+            "size": [
+                30.48,
+                20.32
+            ],
+            "value": "GTEM"
+        },
+        {
+            "data": {
+                "AssetTag": "",
+                "CalDue": "",
+                "Isolation": "> 80 dB",
+                "Manufacturer": "",
+                "Model": "",
+                "Serial": ""
+            },
+            "graphics": [
+                {
+                    "d": "M0.6 0 L24.8 0 A0.6 0.6 0 0 1 25.4 0.6 L25.4 17.18 A0.6 0.6 0 0 1 24.8 17.78 L0.6 17.78 A0.6 0.6 0 0 1 0 17.18 L0 0.6 A0.6 0.6 0 0 1 0.6 0 Z",
+                    "fill": "bg"
+                },
+                {
+                    "rect": [
+                        2.54,
+                        2.54,
+                        20.32,
+                        12.7
+                    ]
+                },
+                {
+                    "d": "M2.54 5.08 L22.86 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        8.89,
+                        8.128,
+                        7.62,
+                        5.08
+                    ]
+                },
+                {
+                    "at": [
+                        12.7,
+                        10.668
+                    ],
+                    "h": 0.8,
+                    "text": "DUT"
+                },
+                {
+                    "d": "M1.2629 7.945 L0.7 8.27 L0.1371 7.945 L0.1371 7.295 L0.7 6.97 L1.2629 7.295 Z",
+                    "fill": "bg"
+                },
+                {
+                    "circle": [
+                        0.7,
+                        7.62,
+                        0.3
+                    ]
+                },
+                {
+                    "dot": [
+                        0.7,
+                        7.62,
+                        0.1
+                    ]
+                },
+                {
+                    "d": "M1.2629 13.025 L0.7 13.35 L0.1371 13.025 L0.1371 12.375 L0.7 12.05 L1.2629 12.375 Z",
+                    "fill": "bg"
+                },
+                {
+                    "circle": [
+                        0.7,
+                        12.7,
+                        0.3
+                    ]
+                },
+                {
+                    "dot": [
+                        0.7,
+                        12.7,
+                        0.1
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        24.8,
+                        6.97,
+                        0.6,
+                        1.3
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        25.1,
+                        7.22,
+                        0.2,
+                        0.8
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        24.2,
+                        11.95,
+                        1.2,
+                        1.5
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        24.2,
+                        12.4,
+                        0.35,
+                        0.6
+                    ]
+                }
+            ],
+            "id": "shielded_box",
+            "keywords": "rf shielded box shield enclosure faraday cage isolation test box instrument test equipment",
+            "label": "below",
+            "name": "RF Shielded Test Box",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "name": "RF feed-through 1",
+                    "number": "RF1",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        0,
+                        12.7
+                    ],
+                    "dir": "left",
+                    "name": "RF feed-through 2",
+                    "number": "RF2",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        25.4,
+                        7.62
+                    ],
+                    "dir": "right",
+                    "name": "USB filter",
+                    "number": "USB",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        25.4,
+                        12.7
+                    ],
+                    "dir": "right",
+                    "name": "LAN filter",
+                    "number": "LAN",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "TE",
+            "size": [
+                25.4,
+                17.78
+            ],
+            "value": "Shield box"
+        },
+        {
+            "data": {
+                "AssetTag": "",
+                "CalDue": "",
+                "FrequencyRange": "1 - 18 GHz",
+                "Gain": "15 dBi",
+                "Manufacturer": "",
+                "Model": "",
+                "Serial": ""
+            },
+            "graphics": [
+                {
+                    "d": "M6.096 6.604 L18.796 1.524 L18.796 13.716 L6.096 8.636 Z",
+                    "fill": "bg"
+                },
+                {
+                    "d": "M6.096 7.62 L18.796 6.604"
+                },
+                {
+                    "d": "M6.096 7.62 L18.796 8.636"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        3.556,
+                        6.35,
+                        2.54,
+                        2.54
+                    ]
+                },
+                {
+                    "d": "M0 7.62 L3.556 7.62"
+                },
+                {
+                    "circle": [
+                        4.506,
+                        7.62,
+                        0.85
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "circle": [
+                        4.506,
+                        7.62,
+                        0.55
+                    ]
+                },
+                {
+                    "circle": [
+                        4.506,
+                        7.62,
+                        0.22
+                    ]
+                }
+            ],
+            "id": "reference_horn",
+            "keywords": "reference horn antenna standard gain horn double ridged emc instrument test equipment",
+            "label": "below",
+            "name": "Reference Horn Antenna",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "name": "RF (N)",
+                    "number": "RF",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "TE",
+            "size": [
+                20.32,
+                15.24
+            ],
+            "value": "Horn"
+        }
+    ]
+}

@@ -1,0 +1,1082 @@
+{
+    "id": "switchgear",
+    "name": "Switchgear",
+    "symbols": [
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 5.08"
+                },
+                {
+                    "d": "M5.08 10.16 L5.08 15.24"
+                }
+            ],
+            "id": "breaker",
+            "keywords": "circuit breaker cb mccb acb protection",
+            "label": "right",
+            "name": "Circuit Breaker",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "2"
+                }
+            ],
+            "prefix": "Q",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "styles": {
+                "ansi": [
+                    {
+                        "fill": "bg",
+                        "rect": [
+                            3.048,
+                            5.08,
+                            4.064,
+                            5.08
+                        ]
+                    }
+                ],
+                "iec": [
+                    {
+                        "d": "M5.08 10.16 L1.905 5.588"
+                    },
+                    {
+                        "d": "M4.48 4.48 L5.68 5.68"
+                    },
+                    {
+                        "d": "M5.68 4.48 L4.48 5.68"
+                    }
+                ]
+            },
+            "value": "CB"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 5.08"
+                },
+                {
+                    "d": "M5.08 10.16 L5.08 15.24"
+                }
+            ],
+            "id": "breaker_drawout",
+            "keywords": "draw out withdrawable breaker racked",
+            "label": "right",
+            "name": "Draw-out Circuit Breaker",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "2"
+                }
+            ],
+            "prefix": "Q",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "styles": {
+                "ansi": [
+                    {
+                        "fill": "bg",
+                        "rect": [
+                            3.048,
+                            5.08,
+                            4.064,
+                            5.08
+                        ]
+                    },
+                    {
+                        "d": "M4.38 2.794 L5.08 3.81 L5.78 2.794"
+                    },
+                    {
+                        "d": "M4.38 12.446 L5.08 11.43 L5.78 12.446"
+                    }
+                ],
+                "iec": [
+                    {
+                        "d": "M5.08 10.16 L1.905 5.588"
+                    },
+                    {
+                        "d": "M4.48 4.48 L5.68 5.68"
+                    },
+                    {
+                        "d": "M5.68 4.48 L4.48 5.68"
+                    },
+                    {
+                        "d": "M4.38 2.286 L5.08 3.302 L5.78 2.286"
+                    },
+                    {
+                        "d": "M4.38 12.954 L5.08 11.938 L5.78 12.954"
+                    }
+                ]
+            },
+            "value": "CB"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 5.08"
+                },
+                {
+                    "d": "M5.08 10.16 L5.08 15.24"
+                }
+            ],
+            "id": "mcb",
+            "keywords": "mcb miniature breaker thermal magnetic",
+            "label": "right",
+            "name": "Miniature Circuit Breaker",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "2"
+                }
+            ],
+            "prefix": "F",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "styles": {
+                "ansi": [
+                    {
+                        "fill": "bg",
+                        "rect": [
+                            3.048,
+                            5.08,
+                            4.064,
+                            5.08
+                        ]
+                    },
+                    {
+                        "at": [
+                            5.08,
+                            7.62
+                        ],
+                        "h": 0.8,
+                        "text": "MCB"
+                    }
+                ],
+                "iec": [
+                    {
+                        "d": "M5.08 10.16 L1.905 5.588"
+                    },
+                    {
+                        "d": "M4.48 4.48 L5.68 5.68"
+                    },
+                    {
+                        "d": "M5.68 4.48 L4.48 5.68"
+                    },
+                    {
+                        "fill": "none",
+                        "rect": [
+                            6.604,
+                            6.858,
+                            2.032,
+                            1.524
+                        ]
+                    },
+                    {
+                        "d": "M3.556 7.62 L6.604 7.62"
+                    }
+                ]
+            },
+            "value": "B16"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 5.08"
+                },
+                {
+                    "d": "M5.08 10.16 L5.08 15.24"
+                },
+                {
+                    "circle": [
+                        5.08,
+                        11.684,
+                        1.27
+                    ]
+                },
+                {
+                    "d": "M6.35 11.684 L8.382 11.684"
+                },
+                {
+                    "d": "M8.382 11.684 L8.382 7.62"
+                },
+                {
+                    "d": "M8.382 7.62 L4.318 7.62"
+                }
+            ],
+            "id": "rcd",
+            "keywords": "rcd rccb gfci elcb residual current earth leakage",
+            "label": "right",
+            "name": "Residual Current Device",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "2"
+                }
+            ],
+            "prefix": "F",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "styles": {
+                "ansi": [
+                    {
+                        "d": "M5.08 10.16 L1.905 5.588"
+                    },
+                    {
+                        "circle": [
+                            5.08,
+                            10.16,
+                            0.3
+                        ],
+                        "fill": "bg"
+                    },
+                    {
+                        "circle": [
+                            5.08,
+                            5.08,
+                            0.3
+                        ],
+                        "fill": "bg"
+                    }
+                ],
+                "iec": [
+                    {
+                        "d": "M5.08 10.16 L1.905 5.588"
+                    }
+                ]
+            },
+            "value": "30mA"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 5.08"
+                },
+                {
+                    "d": "M5.08 10.16 L5.08 15.24"
+                }
+            ],
+            "id": "disconnector",
+            "keywords": "disconnector isolator disconnect switch",
+            "label": "right",
+            "name": "Disconnector",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "2"
+                }
+            ],
+            "prefix": "Q",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "styles": {
+                "ansi": [
+                    {
+                        "d": "M5.08 10.16 L1.905 5.588"
+                    },
+                    {
+                        "circle": [
+                            5.08,
+                            10.16,
+                            0.35
+                        ],
+                        "fill": "bg"
+                    },
+                    {
+                        "circle": [
+                            5.08,
+                            5.08,
+                            0.35
+                        ],
+                        "fill": "bg"
+                    }
+                ],
+                "iec": [
+                    {
+                        "d": "M5.08 10.16 L1.905 5.588"
+                    },
+                    {
+                        "d": "M4.48 5.08 L5.68 5.08"
+                    }
+                ]
+            },
+            "value": "DS"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 5.08"
+                },
+                {
+                    "d": "M5.08 10.16 L5.08 15.24"
+                }
+            ],
+            "id": "load_break_switch",
+            "keywords": "load break switch switch disconnector",
+            "label": "right",
+            "name": "Load-Break Switch",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "2"
+                }
+            ],
+            "prefix": "Q",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "styles": {
+                "ansi": [
+                    {
+                        "d": "M5.08 10.16 L1.905 5.588"
+                    },
+                    {
+                        "circle": [
+                            5.08,
+                            10.16,
+                            0.35
+                        ],
+                        "fill": "bg"
+                    },
+                    {
+                        "circle": [
+                            5.08,
+                            5.08,
+                            0.35
+                        ],
+                        "fill": "bg"
+                    },
+                    {
+                        "at": [
+                            8.128,
+                            7.62
+                        ],
+                        "h": 0.9,
+                        "text": "LB"
+                    }
+                ],
+                "iec": [
+                    {
+                        "d": "M5.08 10.16 L1.905 5.588"
+                    },
+                    {
+                        "circle": [
+                            5.08,
+                            5.48,
+                            0.4
+                        ]
+                    }
+                ]
+            },
+            "value": "LBS"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 5.08"
+                },
+                {
+                    "d": "M5.08 10.16 L5.08 15.24"
+                }
+            ],
+            "id": "fuse_power",
+            "keywords": "fuse hrc power",
+            "label": "right",
+            "name": "Fuse (power)",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "2"
+                }
+            ],
+            "prefix": "F",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "styles": {
+                "ansi": [
+                    {
+                        "d": "M5.08 10.16 C3.48 8.636 6.68 6.604 5.08 5.08"
+                    }
+                ],
+                "iec": [
+                    {
+                        "fill": "bg",
+                        "rect": [
+                            3.937,
+                            5.08,
+                            2.286,
+                            5.08
+                        ]
+                    },
+                    {
+                        "d": "M5.08 5.08 L5.08 10.16"
+                    }
+                ]
+            },
+            "value": "100A"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 5.08"
+                },
+                {
+                    "d": "M5.08 10.16 L5.08 15.24"
+                }
+            ],
+            "id": "fuse_switch",
+            "keywords": "fuse switch disconnector switch fuse",
+            "label": "right",
+            "name": "Fuse Switch Disconnector",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "2"
+                }
+            ],
+            "prefix": "Q",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "styles": {
+                "ansi": [
+                    {
+                        "d": "M5.08 10.16 L1.905 5.588"
+                    },
+                    {
+                        "circle": [
+                            5.08,
+                            10.16,
+                            0.35
+                        ],
+                        "fill": "bg"
+                    },
+                    {
+                        "circle": [
+                            5.08,
+                            5.08,
+                            0.35
+                        ],
+                        "fill": "bg"
+                    },
+                    {
+                        "d": "M4.445 9.779 L2.413 6.731 L1.397 7.366 L3.429 10.414 Z"
+                    }
+                ],
+                "iec": [
+                    {
+                        "d": "M5.08 10.16 L1.905 5.588"
+                    },
+                    {
+                        "d": "M4.48 5.08 L5.68 5.08"
+                    },
+                    {
+                        "d": "M4.445 9.779 L2.413 6.731 L1.397 7.366 L3.429 10.414 Z"
+                    }
+                ]
+            },
+            "value": "FSD"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 15.24 L5.08 10.16"
+                },
+                {
+                    "d": "M5.08 10.16 L1.905 5.588"
+                },
+                {
+                    "d": "M5.08 5.08 L5.08 4.064"
+                },
+                {
+                    "d": "M3.48 4.064 L6.68 4.064"
+                },
+                {
+                    "d": "M4.08 3.364 L6.08 3.364"
+                },
+                {
+                    "d": "M4.68 2.664 L5.48 2.664"
+                }
+            ],
+            "id": "earthing_switch",
+            "keywords": "earthing switch grounding switch",
+            "label": "right",
+            "name": "Earthing Switch",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "1"
+                }
+            ],
+            "prefix": "Q",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "value": "ES"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 5.08"
+                },
+                {
+                    "d": "M5.08 10.16 L5.08 15.24"
+                }
+            ],
+            "id": "contactor_no",
+            "keywords": "contactor main contact normally open",
+            "label": "right",
+            "name": "Contactor Main Contact (NO)",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "2"
+                }
+            ],
+            "prefix": "K",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "styles": {
+                "ansi": [
+                    {
+                        "d": "M2.54 7.239 L7.62 7.239"
+                    },
+                    {
+                        "d": "M2.54 8.001 L7.62 8.001"
+                    },
+                    {
+                        "d": "M5.08 5.08 L5.08 7.239"
+                    },
+                    {
+                        "d": "M5.08 8.001 L5.08 10.16"
+                    }
+                ],
+                "iec": [
+                    {
+                        "d": "M5.08 10.16 L1.905 5.588"
+                    },
+                    {
+                        "d": "M4.58 5.08 A0.5 0.5 0 0 1 5.58 5.08"
+                    }
+                ]
+            },
+            "value": "KM"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 5.08"
+                },
+                {
+                    "d": "M5.08 10.16 L5.08 15.24"
+                }
+            ],
+            "id": "contact_no",
+            "keywords": "contact auxiliary normally open no",
+            "label": "right",
+            "name": "Auxiliary Contact (NO)",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "2"
+                }
+            ],
+            "prefix": "K",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "styles": {
+                "ansi": [
+                    {
+                        "d": "M2.54 7.239 L7.62 7.239"
+                    },
+                    {
+                        "d": "M2.54 8.001 L7.62 8.001"
+                    },
+                    {
+                        "d": "M5.08 5.08 L5.08 7.239"
+                    },
+                    {
+                        "d": "M5.08 8.001 L5.08 10.16"
+                    }
+                ],
+                "iec": [
+                    {
+                        "d": "M5.08 10.16 L1.905 5.588"
+                    }
+                ]
+            },
+            "value": "13-14"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 5.08"
+                },
+                {
+                    "d": "M5.08 10.16 L5.08 15.24"
+                }
+            ],
+            "id": "contact_nc",
+            "keywords": "contact auxiliary normally closed nc",
+            "label": "right",
+            "name": "Auxiliary Contact (NC)",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "2"
+                }
+            ],
+            "prefix": "K",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "styles": {
+                "ansi": [
+                    {
+                        "d": "M2.54 7.239 L7.62 7.239"
+                    },
+                    {
+                        "d": "M2.54 8.001 L7.62 8.001"
+                    },
+                    {
+                        "d": "M5.08 5.08 L5.08 7.239"
+                    },
+                    {
+                        "d": "M5.08 8.001 L5.08 10.16"
+                    },
+                    {
+                        "d": "M2.794 9.144 L7.366 6.096"
+                    }
+                ],
+                "iec": [
+                    {
+                        "d": "M5.08 10.16 L7.366 4.68"
+                    },
+                    {
+                        "d": "M5.08 5.08 L6.858 5.08"
+                    }
+                ]
+            },
+            "value": "21-22"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 6.096"
+                },
+                {
+                    "d": "M5.08 9.144 L5.08 15.24"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        2.794,
+                        6.096,
+                        4.572,
+                        3.048
+                    ]
+                }
+            ],
+            "id": "contactor_coil",
+            "keywords": "contactor coil relay coil a1 a2",
+            "label": "right",
+            "name": "Contactor Coil",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "A1",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "name": "A2",
+                    "number": "2"
+                }
+            ],
+            "prefix": "K",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "value": "KM"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 5.588"
+                },
+                {
+                    "d": "M5.08 9.652 L5.08 15.24"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        2.794,
+                        5.588,
+                        4.572,
+                        4.064
+                    ]
+                },
+                {
+                    "d": "M5.08 5.588 L5.08 6.604 L3.81 6.604 L3.81 8.636 L5.08 8.636 L5.08 9.652"
+                }
+            ],
+            "id": "overload_relay",
+            "keywords": "thermal overload relay motor protection ol",
+            "label": "right",
+            "name": "Thermal Overload Relay",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "2"
+                }
+            ],
+            "prefix": "F",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "value": "OL"
+        },
+        {
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        3.556,
+                        4.064,
+                        3.048,
+                        5.588
+                    ]
+                },
+                {
+                    "d": "M5.08 4.826 L5.08 8.128"
+                },
+                {
+                    "d": "M5.08 8.89 L4.68 8.09 L5.48 8.09 Z",
+                    "fill": "solid"
+                },
+                {
+                    "d": "M5.08 9.652 L5.08 11.252"
+                },
+                {
+                    "d": "M3.48 11.252 L6.68 11.252"
+                },
+                {
+                    "d": "M4.08 11.952 L6.08 11.952"
+                },
+                {
+                    "d": "M4.68 12.652 L5.48 12.652"
+                },
+                {
+                    "d": "M5.08 0 L5.08 4.064"
+                }
+            ],
+            "id": "surge_arrester",
+            "keywords": "surge arrester lightning spd mov",
+            "label": "right",
+            "name": "Surge Arrester",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "1"
+                }
+            ],
+            "prefix": "F",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "value": "SA"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 5.08"
+                },
+                {
+                    "d": "M5.08 10.16 L5.08 15.24"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        3.048,
+                        5.08,
+                        4.064,
+                        5.08
+                    ]
+                },
+                {
+                    "at": [
+                        5.08,
+                        7.62
+                    ],
+                    "h": 1.4,
+                    "text": "R"
+                }
+            ],
+            "id": "recloser",
+            "keywords": "recloser auto reclosing",
+            "label": "right",
+            "name": "Recloser",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "2"
+                }
+            ],
+            "prefix": "Q",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "value": "REC"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M5.08 0 L5.08 5.08"
+                },
+                {
+                    "d": "M5.08 10.16 L5.08 15.24"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        3.048,
+                        5.08,
+                        4.064,
+                        5.08
+                    ]
+                },
+                {
+                    "at": [
+                        5.08,
+                        7.62
+                    ],
+                    "h": 1.4,
+                    "text": "S"
+                }
+            ],
+            "id": "sectionalizer",
+            "keywords": "sectionalizer sectionaliser",
+            "label": "right",
+            "name": "Sectionalizer",
+            "pins": [
+                {
+                    "at": [
+                        5.08,
+                        0
+                    ],
+                    "dir": "up",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        5.08,
+                        15.24
+                    ],
+                    "dir": "down",
+                    "number": "2"
+                }
+            ],
+            "prefix": "Q",
+            "size": [
+                10.16,
+                15.24
+            ],
+            "value": "SEC"
+        }
+    ]
+}

@@ -1,0 +1,1299 @@
+{
+    "id": "links",
+    "name": "Ports, Links & Annotations",
+    "symbols": [
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 2,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "d": "M1.77 1.27 L8.39 1.27 A0.5 0.5 0 0 1 8.89 1.77 L8.89 8.39 A0.5 0.5 0 0 1 8.39 8.89 L1.77 8.89 A0.5 0.5 0 0 1 1.27 8.39 L1.27 1.77 A0.5 0.5 0 0 1 1.77 1.27 Z",
+                    "fill": "bg"
+                },
+                {
+                    "at": [
+                        5.08,
+                        7.62
+                    ],
+                    "h": 0.8,
+                    "text": "RJ45"
+                },
+                {
+                    "d": "M3.48 5.518 L3.48 3.518 L4.28 3.518 L4.28 3.018 L5.88 3.018 L5.88 3.518 L6.68 3.518 L6.68 5.518 Z"
+                },
+                {
+                    "d": "M4.08 5.518 L4.08 4.918"
+                },
+                {
+                    "d": "M4.68 5.518 L4.68 4.918"
+                },
+                {
+                    "d": "M5.28 5.518 L5.28 4.918"
+                },
+                {
+                    "d": "M5.88 5.518 L5.88 4.918"
+                },
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M10.16 5.08 L8.89 5.08"
+                }
+            ],
+            "id": "ethernet_port",
+            "keywords": "ethernet port rj45 jack copper socket wall outlet network",
+            "label": "none",
+            "name": "Ethernet Port (RJ45)",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "eth",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "eth",
+                    "number": "eth_b",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "RJ45"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 2,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "d": "M1.77 1.27 L8.39 1.27 A0.5 0.5 0 0 1 8.89 1.77 L8.89 8.39 A0.5 0.5 0 0 1 8.39 8.89 L1.77 8.89 A0.5 0.5 0 0 1 1.27 8.39 L1.27 1.77 A0.5 0.5 0 0 1 1.77 1.27 Z",
+                    "fill": "bg"
+                },
+                {
+                    "at": [
+                        5.08,
+                        7.62
+                    ],
+                    "h": 0.8,
+                    "text": "LC"
+                },
+                {
+                    "rect": [
+                        3.28,
+                        3.318,
+                        3.6,
+                        2
+                    ]
+                },
+                {
+                    "circle": [
+                        4.28,
+                        4.318,
+                        0.55
+                    ]
+                },
+                {
+                    "circle": [
+                        5.88,
+                        4.318,
+                        0.55
+                    ]
+                },
+                {
+                    "dot": [
+                        4.28,
+                        4.318,
+                        0.15
+                    ]
+                },
+                {
+                    "dot": [
+                        5.88,
+                        4.318,
+                        0.15
+                    ]
+                },
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M10.16 5.08 L8.89 5.08"
+                }
+            ],
+            "id": "fiber_port",
+            "keywords": "fiber port lc duplex optical socket network",
+            "label": "none",
+            "name": "Fiber Port (LC duplex)",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "fiber",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "fiber",
+                    "number": "fiber_b",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "LC"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 2,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "d": "M1.77 1.27 L8.39 1.27 A0.5 0.5 0 0 1 8.89 1.77 L8.89 8.39 A0.5 0.5 0 0 1 8.39 8.89 L1.77 8.89 A0.5 0.5 0 0 1 1.27 8.39 L1.27 1.77 A0.5 0.5 0 0 1 1.77 1.27 Z",
+                    "fill": "bg"
+                },
+                {
+                    "at": [
+                        5.08,
+                        7.62
+                    ],
+                    "h": 0.8,
+                    "text": "DB9"
+                },
+                {
+                    "d": "M3.18 3.318 L6.98 3.318 L6.48 5.318 L3.68 5.318 Z"
+                },
+                {
+                    "dot": [
+                        3.88,
+                        3.918,
+                        0.13
+                    ]
+                },
+                {
+                    "dot": [
+                        4.48,
+                        3.918,
+                        0.13
+                    ]
+                },
+                {
+                    "dot": [
+                        5.08,
+                        3.918,
+                        0.13
+                    ]
+                },
+                {
+                    "dot": [
+                        5.68,
+                        3.918,
+                        0.13
+                    ]
+                },
+                {
+                    "dot": [
+                        6.28,
+                        3.918,
+                        0.13
+                    ]
+                },
+                {
+                    "dot": [
+                        4.18,
+                        4.718,
+                        0.13
+                    ]
+                },
+                {
+                    "dot": [
+                        4.78,
+                        4.718,
+                        0.13
+                    ]
+                },
+                {
+                    "dot": [
+                        5.38,
+                        4.718,
+                        0.13
+                    ]
+                },
+                {
+                    "dot": [
+                        5.98,
+                        4.718,
+                        0.13
+                    ]
+                },
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M10.16 5.08 L8.89 5.08"
+                }
+            ],
+            "id": "serial_port",
+            "keywords": "serial port db9 rs-232 com console network",
+            "label": "none",
+            "name": "Serial Port (DB9)",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "serial",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "serial",
+                    "number": "serial_b",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "DB9"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 2,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "d": "M1.77 1.27 L13.47 1.27 A0.5 0.5 0 0 1 13.97 1.77 L13.97 8.39 A0.5 0.5 0 0 1 13.47 8.89 L1.77 8.89 A0.5 0.5 0 0 1 1.27 8.39 L1.27 1.77 A0.5 0.5 0 0 1 1.77 1.27 Z",
+                    "fill": "bg"
+                },
+                {
+                    "at": [
+                        7.62,
+                        7.62
+                    ],
+                    "h": 0.8,
+                    "text": "CONSOLE"
+                },
+                {
+                    "rect": [
+                        6.22,
+                        3.318,
+                        2.8,
+                        2
+                    ]
+                },
+                {
+                    "at": [
+                        7.62,
+                        4.318
+                    ],
+                    "h": 1,
+                    "text": ">_"
+                },
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M15.24 5.08 L13.97 5.08"
+                }
+            ],
+            "id": "console_port",
+            "keywords": "console port rollover rj45 management serial network",
+            "label": "none",
+            "name": "Console Port (RJ45)",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "console",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        15.24,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "console",
+                    "number": "console_b",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                15.24,
+                10.16
+            ],
+            "value": "CONSOLE"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 2,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "d": "M1.77 1.27 L8.39 1.27 A0.5 0.5 0 0 1 8.89 1.77 L8.89 8.39 A0.5 0.5 0 0 1 8.39 8.89 L1.77 8.89 A0.5 0.5 0 0 1 1.27 8.39 L1.27 1.77 A0.5 0.5 0 0 1 1.77 1.27 Z",
+                    "fill": "bg"
+                },
+                {
+                    "at": [
+                        5.08,
+                        7.62
+                    ],
+                    "h": 0.8,
+                    "text": "USB"
+                },
+                {
+                    "rect": [
+                        3.68,
+                        3.718,
+                        2.8,
+                        1.2
+                    ]
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        4.08,
+                        3.718,
+                        2,
+                        0.5
+                    ]
+                },
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M10.16 5.08 L8.89 5.08"
+                }
+            ],
+            "id": "usb_port",
+            "keywords": "usb port type a type c socket network",
+            "label": "none",
+            "name": "USB Port",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "usb",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "usb",
+                    "number": "usb_b",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "USB"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 2,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "d": "M1.77 1.27 L8.39 1.27 A0.5 0.5 0 0 1 8.89 1.77 L8.89 8.39 A0.5 0.5 0 0 1 8.39 8.89 L1.77 8.89 A0.5 0.5 0 0 1 1.27 8.39 L1.27 1.77 A0.5 0.5 0 0 1 1.77 1.27 Z",
+                    "fill": "bg"
+                },
+                {
+                    "at": [
+                        5.08,
+                        7.62
+                    ],
+                    "h": 0.8,
+                    "text": "COAX"
+                },
+                {
+                    "circle": [
+                        5.08,
+                        4.318,
+                        1.1
+                    ]
+                },
+                {
+                    "circle": [
+                        5.08,
+                        4.318,
+                        0.6
+                    ]
+                },
+                {
+                    "dot": [
+                        5.08,
+                        4.318,
+                        0.18
+                    ]
+                },
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M10.16 5.08 L8.89 5.08"
+                }
+            ],
+            "id": "coax_port",
+            "keywords": "coax port f connector bnc catv network",
+            "label": "none",
+            "name": "Coax Port (F / BNC)",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "coax",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "coax",
+                    "number": "coax_b",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "COAX"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 0,
+                "Speed": "",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "d": "M2.54 0.508 L13.716 0.508 L13.716 4.572 L2.54 4.572 L1.016 2.54 Z",
+                    "fill": "bg"
+                },
+                {
+                    "circle": [
+                        2.794,
+                        2.54,
+                        0.3
+                    ]
+                },
+                {
+                    "at": [
+                        8.636,
+                        2.54
+                    ],
+                    "h": 1,
+                    "text": "VLAN 10"
+                },
+                {
+                    "d": "M0 2.54 L1.016 2.54"
+                },
+                {
+                    "d": "M15.24 2.54 L13.716 2.54"
+                }
+            ],
+            "id": "vlan_tag",
+            "keywords": "vlan tag 802.1q label segment network",
+            "label": "none",
+            "name": "VLAN Tag",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        2.54
+                    ],
+                    "dir": "left",
+                    "name": "A",
+                    "number": "a",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        15.24,
+                        2.54
+                    ],
+                    "dir": "right",
+                    "name": "B",
+                    "number": "b",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                15.24,
+                5.08
+            ],
+            "value": "VLAN 10"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 0,
+                "Speed": "",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "d": "M2.54 0.508 L13.716 0.508 L13.716 4.572 L2.54 4.572 L1.016 2.54 Z",
+                    "fill": "bg"
+                },
+                {
+                    "circle": [
+                        2.794,
+                        2.54,
+                        0.3
+                    ]
+                },
+                {
+                    "at": [
+                        8.636,
+                        2.54
+                    ],
+                    "h": 1,
+                    "text": "TRUNK"
+                },
+                {
+                    "d": "M0 2.54 L1.016 2.54"
+                },
+                {
+                    "d": "M15.24 2.54 L13.716 2.54"
+                }
+            ],
+            "id": "trunk_tag",
+            "keywords": "trunk tag 802.1q tagged vlans allowed network",
+            "label": "none",
+            "name": "Trunk Tag",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        2.54
+                    ],
+                    "dir": "left",
+                    "name": "A",
+                    "number": "a",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        15.24,
+                        2.54
+                    ],
+                    "dir": "right",
+                    "name": "B",
+                    "number": "b",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                15.24,
+                5.08
+            ],
+            "value": "TRUNK"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 0,
+                "Speed": "",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "d": "M2.54 0.508 L11.176 0.508 L11.176 4.572 L2.54 4.572 L1.016 2.54 Z",
+                    "fill": "bg"
+                },
+                {
+                    "circle": [
+                        2.794,
+                        2.54,
+                        0.3
+                    ]
+                },
+                {
+                    "at": [
+                        7.366,
+                        2.54
+                    ],
+                    "h": 1,
+                    "text": "LAG"
+                },
+                {
+                    "d": "M0 2.54 L1.016 2.54"
+                },
+                {
+                    "d": "M12.7 2.54 L11.176 2.54"
+                }
+            ],
+            "id": "lag_tag",
+            "keywords": "lag lacp port channel bond etherchannel 802.3ad link aggregation network",
+            "label": "none",
+            "name": "LAG / Port-Channel Tag",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        2.54
+                    ],
+                    "dir": "left",
+                    "name": "A",
+                    "number": "a",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        12.7,
+                        2.54
+                    ],
+                    "dir": "right",
+                    "name": "B",
+                    "number": "b",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                12.7,
+                5.08
+            ],
+            "value": "LAG"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 0,
+                "Speed": "",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "d": "M2.54 0.508 L8.636 0.508 L8.636 4.572 L2.54 4.572 L1.016 2.54 Z",
+                    "fill": "bg"
+                },
+                {
+                    "circle": [
+                        2.794,
+                        2.54,
+                        0.3
+                    ]
+                },
+                {
+                    "at": [
+                        6.096,
+                        2.54
+                    ],
+                    "h": 1,
+                    "text": "10G"
+                },
+                {
+                    "d": "M0 2.54 L1.016 2.54"
+                },
+                {
+                    "d": "M10.16 2.54 L8.636 2.54"
+                }
+            ],
+            "id": "speed_tag",
+            "keywords": "link speed 1g 10g 25g 100g bandwidth label network",
+            "label": "none",
+            "name": "Link Speed Tag",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        2.54
+                    ],
+                    "dir": "left",
+                    "name": "A",
+                    "number": "a",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        10.16,
+                        2.54
+                    ],
+                    "dir": "right",
+                    "name": "B",
+                    "number": "b",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                10.16,
+                5.08
+            ],
+            "value": "10G"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 0,
+                "Speed": "",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "d": "M1.562 1.27 L23.838 1.27 A0.8 0.8 0 0 1 24.638 2.07 L24.638 5.55 A0.8 0.8 0 0 1 23.838 6.35 L1.562 6.35 A0.8 0.8 0 0 1 0.762 5.55 L0.762 2.07 A0.8 0.8 0 0 1 1.562 1.27 Z",
+                    "fill": "bg"
+                },
+                {
+                    "at": [
+                        12.7,
+                        3.81
+                    ],
+                    "h": 1,
+                    "text": "10.0.0.0/24"
+                },
+                {
+                    "d": "M12.7 0 L12.7 1.27"
+                },
+                {
+                    "d": "M12.7 7.62 L12.7 6.35"
+                },
+                {
+                    "d": "M0 2.54 L0.762 2.54"
+                },
+                {
+                    "d": "M25.4 2.54 L24.638 2.54"
+                }
+            ],
+            "id": "subnet_label",
+            "keywords": "subnet label cidr network address prefix ip range network",
+            "label": "none",
+            "name": "Subnet Label",
+            "pins": [
+                {
+                    "at": [
+                        12.7,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "N",
+                    "number": "n",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        12.7,
+                        7.62
+                    ],
+                    "dir": "down",
+                    "name": "S",
+                    "number": "s",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        0,
+                        2.54
+                    ],
+                    "dir": "left",
+                    "name": "W",
+                    "number": "w",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        25.4,
+                        2.54
+                    ],
+                    "dir": "right",
+                    "name": "E",
+                    "number": "e",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                25.4,
+                7.62
+            ],
+            "value": "10.0.0.0/24"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 0,
+                "Speed": "",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "d": "M1.562 1.27 L23.838 1.27 A0.8 0.8 0 0 1 24.638 2.07 L24.638 5.55 A0.8 0.8 0 0 1 23.838 6.35 L1.562 6.35 A0.8 0.8 0 0 1 0.762 5.55 L0.762 2.07 A0.8 0.8 0 0 1 1.562 1.27 Z",
+                    "fill": "bg"
+                },
+                {
+                    "at": [
+                        12.7,
+                        3.81
+                    ],
+                    "h": 1,
+                    "text": "192.168.1.1"
+                },
+                {
+                    "d": "M12.7 0 L12.7 1.27"
+                },
+                {
+                    "d": "M12.7 7.62 L12.7 6.35"
+                },
+                {
+                    "d": "M0 2.54 L0.762 2.54"
+                },
+                {
+                    "d": "M25.4 2.54 L24.638 2.54"
+                }
+            ],
+            "id": "ip_label",
+            "keywords": "ip address label host address network",
+            "label": "none",
+            "name": "IP Address Label",
+            "pins": [
+                {
+                    "at": [
+                        12.7,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "N",
+                    "number": "n",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        12.7,
+                        7.62
+                    ],
+                    "dir": "down",
+                    "name": "S",
+                    "number": "s",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        0,
+                        2.54
+                    ],
+                    "dir": "left",
+                    "name": "W",
+                    "number": "w",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        25.4,
+                        2.54
+                    ],
+                    "dir": "right",
+                    "name": "E",
+                    "number": "e",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                25.4,
+                7.62
+            ],
+            "value": "192.168.1.1"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 0,
+                "Speed": "",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "d": "M1.562 1.27 L13.678 1.27 A0.8 0.8 0 0 1 14.478 2.07 L14.478 5.55 A0.8 0.8 0 0 1 13.678 6.35 L1.562 6.35 A0.8 0.8 0 0 1 0.762 5.55 L0.762 2.07 A0.8 0.8 0 0 1 1.562 1.27 Z",
+                    "fill": "bg"
+                },
+                {
+                    "at": [
+                        7.62,
+                        3.81
+                    ],
+                    "h": 1,
+                    "text": "DMZ"
+                },
+                {
+                    "d": "M7.62 0 L7.62 1.27"
+                },
+                {
+                    "d": "M7.62 7.62 L7.62 6.35"
+                },
+                {
+                    "d": "M0 2.54 L0.762 2.54"
+                },
+                {
+                    "d": "M15.24 2.54 L14.478 2.54"
+                }
+            ],
+            "id": "zone_label",
+            "keywords": "security zone label dmz trust untrust segment network",
+            "label": "none",
+            "name": "Security Zone Label",
+            "pins": [
+                {
+                    "at": [
+                        7.62,
+                        0
+                    ],
+                    "dir": "up",
+                    "name": "N",
+                    "number": "n",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        7.62,
+                        7.62
+                    ],
+                    "dir": "down",
+                    "name": "S",
+                    "number": "s",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        0,
+                        2.54
+                    ],
+                    "dir": "left",
+                    "name": "W",
+                    "number": "w",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        15.24,
+                        2.54
+                    ],
+                    "dir": "right",
+                    "name": "E",
+                    "number": "e",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                15.24,
+                7.62
+            ],
+            "value": "DMZ"
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 2,
+                "Speed": "",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "d": "M0 2.54 L6.604 2.54 L9.144 0.508 L11.176 4.572 L13.716 2.54 L20.32 2.54"
+                }
+            ],
+            "id": "wireless_link",
+            "keywords": "wireless link radio lightning zigzag rf link network",
+            "label": "none",
+            "name": "Wireless Link",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        2.54
+                    ],
+                    "dir": "left",
+                    "name": "A",
+                    "number": "a",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        20.32,
+                        2.54
+                    ],
+                    "dir": "right",
+                    "name": "B",
+                    "number": "b",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                20.32,
+                5.08
+            ],
+            "value": ""
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 2,
+                "Speed": "",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L6.604 5.08"
+                },
+                {
+                    "d": "M13.716 5.08 L20.32 5.08"
+                },
+                {
+                    "circle": [
+                        10.16,
+                        5.08,
+                        3.556
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "circle": [
+                        10.16,
+                        5.08,
+                        2.286
+                    ]
+                },
+                {
+                    "circle": [
+                        10.16,
+                        5.08,
+                        1.016
+                    ]
+                }
+            ],
+            "id": "fiber_link",
+            "keywords": "fiber link optical cable spool dark fiber singlemode multimode network",
+            "label": "none",
+            "name": "Fiber Link (spool)",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "A",
+                    "number": "a",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        20.32,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "B",
+                    "number": "b",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                20.32,
+                10.16
+            ],
+            "value": ""
+        },
+        {
+            "data": {
+                "Hostname": "",
+                "IP": "",
+                "MAC": "",
+                "Model": "",
+                "Ports": 2,
+                "Speed": "1G",
+                "VLAN": ""
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        0,
+                        1.27,
+                        4.064,
+                        2.54
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        21.336,
+                        1.27,
+                        4.064,
+                        2.54
+                    ]
+                },
+                {
+                    "d": "M4.064 2.54 L21.336 2.54"
+                },
+                {
+                    "rect": [
+                        0.508,
+                        1.651,
+                        1.524,
+                        1.778
+                    ]
+                },
+                {
+                    "rect": [
+                        23.368,
+                        1.651,
+                        1.524,
+                        1.778
+                    ]
+                }
+            ],
+            "id": "ethernet_cable",
+            "keywords": "ethernet cable patch cord cat6 utp copper link network",
+            "label": "none",
+            "name": "Ethernet Cable",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        2.54
+                    ],
+                    "dir": "left",
+                    "name": "A",
+                    "number": "a",
+                    "type": "bidirectional"
+                },
+                {
+                    "at": [
+                        25.4,
+                        2.54
+                    ],
+                    "dir": "right",
+                    "name": "B",
+                    "number": "b",
+                    "type": "bidirectional"
+                }
+            ],
+            "prefix": "",
+            "size": [
+                25.4,
+                5.08
+            ],
+            "value": ""
+        }
+    ]
+}

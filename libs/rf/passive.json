@@ -1,0 +1,1569 @@
+{
+    "id": "passive",
+    "name": "Attenuators, Couplers & Dividers",
+    "symbols": [
+        {
+            "data": {
+                "Gain": -10,
+                "NF": 10
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "d": "M2.54 5.08 L2.9633 4.48 L3.81 5.68 L4.6567 4.48 L5.5033 5.68 L6.35 4.48 L7.1967 5.68 L7.62 5.08"
+                },
+                {
+                    "at": [
+                        5.08,
+                        7.62
+                    ],
+                    "h": 0.9,
+                    "text": "dB"
+                }
+            ],
+            "id": "attenuator",
+            "keywords": "attenuator pad fixed",
+            "label": "below",
+            "name": "Attenuator (fixed)",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "AT",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "10dB"
+        },
+        {
+            "data": {
+                "Gain": -6,
+                "NF": 6
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "d": "M2.54 5.08 L2.9633 4.48 L3.81 5.68 L4.6567 4.48 L5.5033 5.68 L6.35 4.48 L7.1967 5.68 L7.62 5.08"
+                },
+                {
+                    "d": "M2.032 8.128 L8.128 2.032"
+                },
+                {
+                    "d": "M8.128 2.032 L7.7886 2.824 L7.336 2.3714 Z",
+                    "fill": "solid"
+                }
+            ],
+            "id": "attenuator_variable",
+            "keywords": "variable attenuator voltage controlled vva",
+            "label": "below",
+            "name": "Variable Attenuator",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "AT",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "0-30dB"
+        },
+        {
+            "data": {
+                "Gain": -4,
+                "NF": 4
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "d": "M2.54 4.064 L2.9633 3.564 L3.81 4.564 L4.6567 3.564 L5.5033 4.564 L6.35 3.564 L7.1967 4.564 L7.62 4.064"
+                },
+                {
+                    "d": "M2.794 7.874 L4.064 7.874 L4.064 6.985 L5.334 6.985 L5.334 6.096 L6.604 6.096"
+                }
+            ],
+            "id": "attenuator_step",
+            "keywords": "step attenuator digital dsa",
+            "label": "below",
+            "name": "Step Attenuator",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "AT",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "0-31.5dB"
+        },
+        {
+            "data": {
+                "Coupling": -20,
+                "Gain": -0.3,
+                "NF": 0.3
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        12.7,
+                        7.62
+                    ]
+                },
+                {
+                    "d": "M0 5.08 L15.24 5.08"
+                },
+                {
+                    "d": "M3.81 7.366 L11.43 7.366"
+                },
+                {
+                    "d": "M11.43 7.366 L10.16 10.16"
+                },
+                {
+                    "d": "M10.922 7.366 L10.122 7.716 L10.122 7.016 Z",
+                    "fill": "solid"
+                },
+                {
+                    "d": "M3.81 7.366 L5.08 10.16"
+                },
+                {
+                    "fill": "solid",
+                    "rect": [
+                        4.445,
+                        9.144,
+                        1.27,
+                        1.016
+                    ]
+                }
+            ],
+            "id": "coupler_directional",
+            "keywords": "directional coupler sampling",
+            "name": "Directional Coupler",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "IN",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        15.24,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "OUT",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        10.16,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "number": "CPL",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        5.08,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "number": "ISO"
+                }
+            ],
+            "prefix": "DC",
+            "size": [
+                15.24,
+                10.16
+            ],
+            "value": "20dB"
+        },
+        {
+            "data": {
+                "Coupling": -20,
+                "Gain": -0.3,
+                "NF": 0.3
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        12.7,
+                        7.62
+                    ]
+                },
+                {
+                    "d": "M0 5.08 L15.24 5.08"
+                },
+                {
+                    "d": "M3.81 7.366 L11.43 7.366"
+                },
+                {
+                    "d": "M11.43 7.366 L10.16 10.16"
+                },
+                {
+                    "d": "M10.922 7.366 L10.122 7.716 L10.122 7.016 Z",
+                    "fill": "solid"
+                },
+                {
+                    "d": "M3.81 7.366 L5.08 10.16"
+                },
+                {
+                    "d": "M4.318 7.366 L5.118 7.016 L5.118 7.716 Z",
+                    "fill": "solid"
+                }
+            ],
+            "id": "coupler_dual",
+            "keywords": "dual directional coupler bidirectional forward reverse",
+            "name": "Dual-Directional Coupler",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "IN",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        15.24,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "OUT",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        10.16,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "number": "CPL",
+                    "type": "output"
+                },
+                {
+                    "at": [
+                        5.08,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "number": "REV",
+                    "type": "output"
+                }
+            ],
+            "prefix": "DC",
+            "size": [
+                15.24,
+                10.16
+            ],
+            "value": "20dB"
+        },
+        {
+            "data": {
+                "Gain": -3.2,
+                "NF": 3.2
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "d": "M0 2.54 L1.27 2.54"
+                },
+                {
+                    "d": "M0 7.62 L1.27 7.62"
+                },
+                {
+                    "d": "M8.89 2.54 L10.16 2.54"
+                },
+                {
+                    "d": "M8.89 7.62 L10.16 7.62"
+                },
+                {
+                    "at": [
+                        5.08,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "90°"
+                }
+            ],
+            "id": "hybrid_90",
+            "keywords": "90 degree hybrid quadrature coupler branchline lange",
+            "name": "90° Hybrid Coupler",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        2.54
+                    ],
+                    "dir": "left",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "number": "2"
+                },
+                {
+                    "at": [
+                        10.16,
+                        2.54
+                    ],
+                    "dir": "right",
+                    "number": "3"
+                },
+                {
+                    "at": [
+                        10.16,
+                        7.62
+                    ],
+                    "dir": "right",
+                    "number": "4"
+                }
+            ],
+            "prefix": "HY",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "90deg"
+        },
+        {
+            "data": {
+                "Gain": -3.2,
+                "NF": 3.2
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "d": "M0 2.54 L1.27 2.54"
+                },
+                {
+                    "d": "M0 7.62 L1.27 7.62"
+                },
+                {
+                    "d": "M8.89 2.54 L10.16 2.54"
+                },
+                {
+                    "d": "M8.89 7.62 L10.16 7.62"
+                },
+                {
+                    "at": [
+                        5.08,
+                        5.08
+                    ],
+                    "h": 1.2,
+                    "text": "180°"
+                }
+            ],
+            "id": "hybrid_180",
+            "keywords": "180 degree hybrid rat race magic tee",
+            "name": "180° Hybrid (Rat-Race)",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        2.54
+                    ],
+                    "dir": "left",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        0,
+                        7.62
+                    ],
+                    "dir": "left",
+                    "number": "2"
+                },
+                {
+                    "at": [
+                        10.16,
+                        2.54
+                    ],
+                    "dir": "right",
+                    "number": "3"
+                },
+                {
+                    "at": [
+                        10.16,
+                        7.62
+                    ],
+                    "dir": "right",
+                    "number": "4"
+                }
+            ],
+            "prefix": "HY",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "180deg"
+        },
+        {
+            "data": {
+                "Gain": -3.5,
+                "NF": 3.5
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "d": "M0 5.08 L4.064 5.08"
+                },
+                {
+                    "d": "M4.064 5.08 L7.112 2.54"
+                },
+                {
+                    "d": "M4.064 5.08 L7.112 7.62"
+                },
+                {
+                    "d": "M7.112 2.54 L10.16 2.54"
+                },
+                {
+                    "d": "M7.112 7.62 L10.16 7.62"
+                },
+                {
+                    "dot": [
+                        4.064,
+                        5.08,
+                        0.3
+                    ]
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        6.604,
+                        4.064,
+                        1.016,
+                        2.032
+                    ]
+                }
+            ],
+            "id": "splitter_wilkinson",
+            "keywords": "wilkinson power divider splitter combiner 2 way",
+            "name": "Wilkinson Splitter 2-way",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "S"
+                },
+                {
+                    "at": [
+                        10.16,
+                        2.54
+                    ],
+                    "dir": "right",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        10.16,
+                        7.62
+                    ],
+                    "dir": "right",
+                    "number": "2"
+                }
+            ],
+            "prefix": "PS",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "2W"
+        },
+        {
+            "data": {
+                "Gain": -5.271212547196624
+            },
+            "generator": "splitter",
+            "id": "splitter_3way",
+            "keywords": "splitter divider combiner n-way wilkinson 3 way",
+            "name": "Power Splitter 3-way",
+            "params": {
+                "n": 3
+            },
+            "prefix": "PS",
+            "value": "3W"
+        },
+        {
+            "data": {
+                "Gain": -6.520599913279624
+            },
+            "generator": "splitter",
+            "id": "splitter_4way",
+            "keywords": "splitter divider combiner n-way wilkinson 4 way",
+            "name": "Power Splitter 4-way",
+            "params": {
+                "n": 4
+            },
+            "prefix": "PS",
+            "value": "4W"
+        },
+        {
+            "data": {
+                "Gain": -9.530899869919436
+            },
+            "generator": "splitter",
+            "id": "splitter_8way",
+            "keywords": "splitter divider combiner n-way wilkinson 8 way",
+            "name": "Power Splitter 8-way",
+            "params": {
+                "n": 8
+            },
+            "prefix": "PS",
+            "value": "8W"
+        },
+        {
+            "data": {
+                "Gain": -0.8,
+                "NF": 0.8
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 2.54 L10.16 2.54"
+                },
+                {
+                    "d": "M8.89 7.62 L10.16 7.62"
+                },
+                {
+                    "d": "M3.556 2.54 A0.8467 0.8467 0 0 1 3.556 4.2333 A0.8467 0.8467 0 0 1 3.556 5.9267 A0.8467 0.8467 0 0 1 3.556 7.62"
+                },
+                {
+                    "d": "M6.604 2.54 A0.8467 0.8467 0 0 0 6.604 4.2333 A0.8467 0.8467 0 0 0 6.604 5.9267 A0.8467 0.8467 0 0 0 6.604 7.62"
+                },
+                {
+                    "d": "M1.27 5.08 L2.54 5.08"
+                },
+                {
+                    "d": "M2.54 5.08 L2.54 2.54"
+                },
+                {
+                    "d": "M2.54 2.54 L3.556 2.54"
+                },
+                {
+                    "d": "M6.604 2.54 L8.89 2.54"
+                },
+                {
+                    "d": "M6.604 7.62 L8.89 7.62"
+                }
+            ],
+            "id": "balun",
+            "keywords": "balun balanced unbalanced transformer",
+            "name": "Balun",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "UNBAL",
+                    "number": "U"
+                },
+                {
+                    "at": [
+                        10.16,
+                        2.54
+                    ],
+                    "dir": "right",
+                    "name": "BAL+",
+                    "number": "B+"
+                },
+                {
+                    "at": [
+                        10.16,
+                        7.62
+                    ],
+                    "dir": "right",
+                    "name": "BAL-",
+                    "number": "B-"
+                }
+            ],
+            "prefix": "T",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "1:1"
+        },
+        {
+            "data": {
+                "Gain": -0.4,
+                "NF": 0.4
+            },
+            "graphics": [
+                {
+                    "circle": [
+                        5.08,
+                        5.08,
+                        3.556
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M0 5.08 L1.524 5.08"
+                },
+                {
+                    "d": "M8.636 5.08 L10.16 5.08"
+                },
+                {
+                    "d": "M3.302 3.556 A2.159 2.159 0 1 1 3.302 6.604"
+                },
+                {
+                    "d": "M3.3528 6.604 L4.1016 6.7427 L3.7688 7.2419 Z",
+                    "fill": "solid"
+                },
+                {
+                    "d": "M5.08 8.636 L5.08 10.16"
+                }
+            ],
+            "id": "circulator",
+            "keywords": "circulator ferrite 3 port",
+            "name": "Circulator",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "2"
+                },
+                {
+                    "at": [
+                        5.08,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "number": "3"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "CIRC"
+        },
+        {
+            "data": {
+                "Gain": -0.4,
+                "NF": 0.4
+            },
+            "graphics": [
+                {
+                    "circle": [
+                        5.08,
+                        5.08,
+                        3.556
+                    ],
+                    "fill": "bg"
+                },
+                {
+                    "d": "M0 5.08 L1.524 5.08"
+                },
+                {
+                    "d": "M8.636 5.08 L10.16 5.08"
+                },
+                {
+                    "d": "M3.302 3.556 A2.159 2.159 0 1 1 3.302 6.604"
+                },
+                {
+                    "d": "M3.3528 6.604 L4.1016 6.7427 L3.7688 7.2419 Z",
+                    "fill": "solid"
+                },
+                {
+                    "d": "M5.08 8.636 L5.08 9.906"
+                },
+                {
+                    "d": "M4.064 9.906 L6.096 9.906"
+                }
+            ],
+            "id": "isolator",
+            "keywords": "isolator ferrite one way",
+            "name": "Isolator",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "1"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "2"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "ISO"
+        },
+        {
+            "data": {
+                "Gain": -0.3,
+                "NF": 0.3
+            },
+            "graphics": [
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        12.7,
+                        7.62
+                    ]
+                },
+                {
+                    "d": "M0 5.08 L6.604 5.08"
+                },
+                {
+                    "d": "M6.604 3.88 L6.604 6.28"
+                },
+                {
+                    "d": "M7.62 3.88 L7.62 6.28"
+                },
+                {
+                    "d": "M7.62 5.08 L15.24 5.08"
+                },
+                {
+                    "d": "M10.668 5.08 L10.668 5.588"
+                },
+                {
+                    "d": "M10.668 5.588 A0.5927 0.5927 0 0 1 10.668 6.7733 A0.5927 0.5927 0 0 1 10.668 7.9587 A0.5927 0.5927 0 0 1 10.668 9.144"
+                },
+                {
+                    "d": "M10.668 9.144 L7.62 9.144"
+                },
+                {
+                    "d": "M7.62 9.144 L7.62 10.16"
+                },
+                {
+                    "at": [
+                        4.064,
+                        7.62
+                    ],
+                    "h": 0.9,
+                    "text": "DC"
+                }
+            ],
+            "id": "bias_tee",
+            "keywords": "bias tee dc feed injector",
+            "name": "Bias Tee",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "RF"
+                },
+                {
+                    "at": [
+                        15.24,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "RF+DC",
+                    "number": "RFDC"
+                },
+                {
+                    "at": [
+                        7.62,
+                        10.16
+                    ],
+                    "dir": "down",
+                    "number": "DC"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                15.24,
+                10.16
+            ],
+            "value": "BIAS-T"
+        },
+        {
+            "data": {
+                "Gain": -0.2,
+                "NF": 0.2
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L4.445 5.08"
+                },
+                {
+                    "d": "M5.715 5.08 L10.16 5.08"
+                },
+                {
+                    "fill": "none",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "d": "M4.445 3.68 L4.445 6.48"
+                },
+                {
+                    "d": "M5.715 3.68 L5.715 6.48"
+                }
+            ],
+            "id": "dc_block",
+            "keywords": "dc block capacitor inner outer",
+            "label": "below",
+            "name": "DC Block",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "C",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "DCB"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M0 5.08 L3.81 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        3.81,
+                        4.38,
+                        3.81,
+                        1.4
+                    ]
+                },
+                {
+                    "d": "M7.62 5.08 L8.382 5.08"
+                },
+                {
+                    "d": "M8.382 3.68 L8.382 6.48"
+                },
+                {
+                    "d": "M9.017 4.18 L9.017 5.98"
+                },
+                {
+                    "d": "M9.652 4.68 L9.652 5.48"
+                }
+            ],
+            "id": "termination",
+            "keywords": "termination load dummy 50 ohm",
+            "label": "below",
+            "name": "Termination 50Ω",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "1"
+                }
+            ],
+            "prefix": "R",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "50R"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M0 5.08 L5.08 5.08"
+                },
+                {
+                    "d": "M5.08 3.48 L5.08 6.68"
+                },
+                {
+                    "d": "M5.842 4.08 L5.842 6.08"
+                },
+                {
+                    "d": "M6.604 4.68 L6.604 5.48"
+                }
+            ],
+            "id": "short",
+            "keywords": "short circuit ground reflect",
+            "label": "below",
+            "name": "Short Circuit",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "number": "1"
+                }
+            ],
+            "prefix": "E",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "SHORT"
+        },
+        {
+            "data": {
+                "Gain": -0.5,
+                "NF": 0.5
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "d": "M1.27 5.08 L8.89 5.08"
+                },
+                {
+                    "d": "M5.08 5.08 L5.08 5.969"
+                },
+                {
+                    "d": "M4.064 5.969 L6.096 5.969 L5.08 7.239 Z"
+                },
+                {
+                    "d": "M4.064 7.239 L6.096 7.239"
+                },
+                {
+                    "d": "M5.08 7.239 L5.08 8.128"
+                },
+                {
+                    "d": "M4.064 8.128 L6.096 8.128"
+                }
+            ],
+            "id": "limiter",
+            "keywords": "limiter pin diode protection receiver",
+            "label": "below",
+            "name": "Limiter",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "IN",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "OUT",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "LIM"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "d": "M3.81 3.464 L5.842 4.064 L3.81 4.664 Z",
+                    "fill": "solid"
+                },
+                {
+                    "d": "M5.842 3.464 L5.842 4.664"
+                },
+                {
+                    "d": "M2.286 4.064 L7.874 4.064"
+                },
+                {
+                    "at": [
+                        5.08,
+                        6.985
+                    ],
+                    "h": 0.9,
+                    "text": "DET"
+                }
+            ],
+            "id": "detector",
+            "keywords": "detector diode envelope power",
+            "label": "below",
+            "name": "Diode Detector",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "IN",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "OUT",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "DET"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "d": "M3.81 3.464 L5.842 4.064 L3.81 4.664 Z",
+                    "fill": "solid"
+                },
+                {
+                    "d": "M5.842 3.464 L5.842 4.664"
+                },
+                {
+                    "d": "M2.286 4.064 L7.874 4.064"
+                },
+                {
+                    "at": [
+                        5.08,
+                        6.985
+                    ],
+                    "h": 0.9,
+                    "text": "LOG"
+                }
+            ],
+            "id": "detector_log",
+            "keywords": "log detector rssi logarithmic",
+            "label": "below",
+            "name": "Log Detector",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "IN",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "OUT",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "LOGDET"
+        },
+        {
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "d": "M3.81 3.464 L5.842 4.064 L3.81 4.664 Z",
+                    "fill": "solid"
+                },
+                {
+                    "d": "M5.842 3.464 L5.842 4.664"
+                },
+                {
+                    "d": "M2.286 4.064 L7.874 4.064"
+                },
+                {
+                    "at": [
+                        5.08,
+                        6.985
+                    ],
+                    "h": 0.9,
+                    "text": "RMS"
+                }
+            ],
+            "id": "detector_rms",
+            "keywords": "rms power detector true rms",
+            "label": "below",
+            "name": "RMS Detector",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "IN",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "OUT",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "RMSDET"
+        },
+        {
+            "data": {
+                "Gain": -4,
+                "NF": 4
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "at": [
+                        5.08,
+                        5.08
+                    ],
+                    "h": 1.8,
+                    "text": "φ"
+                }
+            ],
+            "id": "phase_shifter",
+            "keywords": "phase shifter delay",
+            "label": "below",
+            "name": "Phase Shifter",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "IN",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "OUT",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "PS"
+        },
+        {
+            "data": {
+                "Gain": -5,
+                "NF": 5
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "at": [
+                        5.08,
+                        5.08
+                    ],
+                    "h": 1.8,
+                    "text": "φ"
+                },
+                {
+                    "d": "M1.778 8.382 L8.382 1.778"
+                },
+                {
+                    "d": "M8.382 1.778 L8.0426 2.57 L7.59 2.1174 Z",
+                    "fill": "solid"
+                }
+            ],
+            "id": "phase_shifter_variable",
+            "keywords": "variable phase shifter digital beam steering",
+            "label": "below",
+            "name": "Variable Phase Shifter",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "IN",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "OUT",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "VPS"
+        },
+        {
+            "data": {
+                "Gain": -2,
+                "NF": 2
+            },
+            "graphics": [
+                {
+                    "d": "M0 5.08 L1.27 5.08"
+                },
+                {
+                    "d": "M8.89 5.08 L10.16 5.08"
+                },
+                {
+                    "fill": "bg",
+                    "rect": [
+                        1.27,
+                        1.27,
+                        7.62,
+                        7.62
+                    ]
+                },
+                {
+                    "at": [
+                        5.08,
+                        5.08
+                    ],
+                    "h": 1.4,
+                    "text": "Δt"
+                }
+            ],
+            "id": "delay_line",
+            "keywords": "delay line time delay",
+            "label": "below",
+            "name": "Delay Line",
+            "pins": [
+                {
+                    "at": [
+                        0,
+                        5.08
+                    ],
+                    "dir": "left",
+                    "name": "IN",
+                    "number": "1",
+                    "type": "input"
+                },
+                {
+                    "at": [
+                        10.16,
+                        5.08
+                    ],
+                    "dir": "right",
+                    "name": "OUT",
+                    "number": "2",
+                    "type": "output"
+                }
+            ],
+            "prefix": "U",
+            "size": [
+                10.16,
+                10.16
+            ],
+            "value": "DLY"
+        }
+    ]
+}
