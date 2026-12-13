@@ -121,8 +121,8 @@ pub fn menu_of(command: DiagCommand) -> &'static str {
         | StraightConnector => "Arrange",
         InsertPage | DuplicatePage | DeletePage | MovePageLeft | MovePageRight | PreviousPage | NextPage => "Page",
         Grid | Rulers | SnapToGrid | Glue | AutoAnchors | AutoConnect | Inspector | ShapesPanel | Palette => "View",
-        SymbolStyleIec | SymbolStyleAnsi | ImportKicad | OpenStencil | ReloadLibraries | ScriptConsole | RunScript
-        | ReloadScripts => "Tools",
+        SymbolStyleIec | SymbolStyleAnsi | ImportKicad | OpenStencil | ReloadLibraries | ScriptConsole
+        | AssistantPanel | RunScript | ReloadScripts => "Tools",
         Annotate | AnnotateAll | Erc | SchematicPanel | CleanUpJunctions | LineJumps | PlaceNetLabel | PlaceGround
         | PlaceVcc | PlaceNoConnect | PlaceBusEntry | PlaceJunction | NetlistKicad | NetlistSpice | NetlistCsv
         | ExportBom | InsertWaveform | WaveSource => "Schematic",

@@ -17,6 +17,7 @@ workspace = true
 
 [dependencies]
 craft = { workspace = true, features = ["ui-app", "dialogs", "draw", "atomic", "print"] }
+diagcraft-assistant = { workspace = true }
 diagcraft-engine = { workspace = true }
 diagcraft-export = { workspace = true }
 diagcraft-io = { workspace = true }
@@ -25,6 +26,7 @@ diagcraft-library = { workspace = true }
 diagcraft-model = { workspace = true }
 diagcraft-scene = { workspace = true }
 diagcraft-schematic = { workspace = true }
+diagcraft-tools = { workspace = true }
 diagcraft-script = { workspace = true }
 diagcraft-vsdx = { workspace = true }
 diagcraft-wave = { workspace = true }

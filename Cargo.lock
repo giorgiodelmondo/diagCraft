@@ -2239,6 +2239,7 @@ name = "diagcraft"
 version = "0.1.0"
 dependencies = [
  "craft",
+ "diagcraft-assistant",
  "diagcraft-engine",
  "diagcraft-export",
  "diagcraft-io",
@@ -2248,6 +2249,7 @@ dependencies = [
  "diagcraft-scene",
  "diagcraft-schematic",
  "diagcraft-script",
+ "diagcraft-tools",
  "diagcraft-vsdx",
  "diagcraft-wave",
  "egui",

@@ -131,6 +131,8 @@ pub enum DiagCommand {
     ReloadLibraries,
     #[command(label = "Script Console", kind = "toggle", default = "Cmd+Shift+J")]
     ScriptConsole,
+    #[command(icon = "sparkles", label = "Assistant", kind = "toggle", default = "Cmd+Shift+A")]
+    AssistantPanel,
     #[command(label = "Run Script…")]
     RunScript,
     #[command(label = "Reload Startup Scripts")]

@@ -78,6 +78,9 @@ pub struct DiagCraft {
     /// The Rhai runtime and the Script Console.
     scripting: crate::scripting::Scripting,
     show_console: bool,
+    /// The Assistant panel and its conversation.
+    assistant: crate::assistant::AssistantPanel,
+    show_assistant: bool,
     /// The Inspector's page name field takes the focus in its next pass (a double click on a page tab).
     rename_page: bool,
     /// The Format Painter's source: its format goes to the next shapes selected.
@@ -135,6 +138,8 @@ impl DiagCraft {
             show_wave_source: false,
             scripting,
             show_console: false,
+            assistant: crate::assistant::AssistantPanel::new(load_catalog().0),
+            show_assistant: false,
             auto_connect: true,
             rename_page: false,
             painter: None,
@@ -183,6 +188,7 @@ impl DiagCraft {
     }
 
     fn replace(&mut self, document: Document, path: Option<PathBuf>) {
+        self.assistant.abort(&mut self.editor);
         self.recovery.forget();
         let (glue, anchors) = (self.editor.glue, self.editor.auto_anchors);
         self.editor = editor_over(document, self.snap);
@@ -525,6 +531,7 @@ impl DiagCraft {
             DiagCommand::OpenStencil => self.files.ask_open_stencil(),
             DiagCommand::ReloadLibraries => self.reload_libraries(),
             DiagCommand::ScriptConsole => self.show_console = !self.show_console,
+            DiagCommand::AssistantPanel => self.show_assistant = !self.show_assistant,
             DiagCommand::RunScript => self.files.ask_run_script(),
             DiagCommand::ReloadScripts => {
                 let failed = self.scripting.autoload(&mut self.editor);
@@ -620,6 +627,7 @@ impl DiagCraft {
             (DiagCommand::SchematicPanel, self.show_schematic),
             (DiagCommand::WaveSource, self.show_wave_source),
             (DiagCommand::ScriptConsole, self.show_console),
+            (DiagCommand::AssistantPanel, self.show_assistant),
             (DiagCommand::LineJumps, editor.router_options().jumps),
         ];
         for (command, on) in toggles {
@@ -731,6 +739,22 @@ pub fn editor_command(editor: &mut Editor, command: DiagCommand) -> bool {
     true
 }
 
+/// Commands that show or hide parts of the window: they run while the assistant edits.
+fn is_view_command(command: DiagCommand) -> bool {
+    use DiagCommand::*;
+    matches!(
+        command,
+        Grid | Rulers
+            | Inspector
+            | ShapesPanel
+            | SchematicPanel
+            | WaveSource
+            | ScriptConsole
+            | AssistantPanel
+            | Palette
+    )
+}
+
 fn signature(shapes: &[Shape]) -> String {
     String::from_utf8_lossy(&clipboard::write(shapes)).into_owned()
 }
@@ -780,7 +804,12 @@ impl ShellApp for DiagCraft {
         if let Some(deadline) = self.recovery.deadline() {
             ctx.request_repaint_after(deadline.saturating_duration_since(Instant::now()));
         }
-        self.pump_scripts();
+        if let Some(status) = self.assistant.pump(&mut self.editor) {
+            self.status = Some(status);
+        }
+        if !self.assistant.busy() {
+            self.pump_scripts();
+        }
         if std::mem::take(&mut self.close_now) {
             WindowHost::of(ctx).act(ViewportId::ROOT, WindowAction::Close);
         }
@@ -829,10 +858,17 @@ impl ShellApp for DiagCraft {
                 |ui, _, app: &mut DiagCraft| app.wave_source_panel(ui),
             )
             .end(
+                Slot::new("assistant").visible(self.show_assistant).size(SlotSize::Content),
+                |_| None,
+                |ui, _, app: &mut DiagCraft| app.assistant.panel(ui, &mut app.editor),
+            )
+            .end(
                 Slot::new("console").visible(self.show_console).size(SlotSize::Content),
                 |_| None,
                 |ui, _, app: &mut DiagCraft| {
-                    if app.scripting.panel(ui, &mut app.editor) == Some(crate::scripting::ConsoleAction::RunFile) {
+                    let runs = !app.assistant.busy();
+                    if app.scripting.panel(ui, &mut app.editor, runs) == Some(crate::scripting::ConsoleAction::RunFile)
+                    {
                         app.files.ask_run_script();
                     }
                 },
@@ -862,6 +898,7 @@ impl ShellApp for DiagCraft {
     }
 
     fn close_requested(&mut self) -> CloseDecision {
+        self.assistant.abort(&mut self.editor);
         if self.may_close || !self.modified() {
             self.recovery.forget();
             return CloseDecision::Close;
@@ -992,6 +1029,7 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) {
                     MenuItem::command(DiagCommand::ShapesPanel).check(app.show_shapes).show(ui);
                     MenuItem::command(DiagCommand::Inspector).check(app.show_inspector).show(ui);
                     Divider::horizontal().show(ui);
+                    MenuItem::command(DiagCommand::AssistantPanel).check(app.show_assistant).show(ui);
                     MenuItem::command(DiagCommand::Palette).show(ui);
                 }),
                 MenuTitle::new("&Tools", |ui| {
@@ -1146,6 +1184,38 @@ fn body(ui: &mut Ui, cx: &mut BodyCx<'_>, app: &mut DiagCraft) {
     }
     if let Some(action) = app.printing.show(ui, &app.editor) {
         app.print_action(action);
+    }
+    if app.assistant.busy() {
+        // the drawing is the assistant's until its turn ends: drop the edits, keep the panels
+        let mut refused = false;
+        while cx.take_step(false, false).is_some() {
+            refused = true;
+        }
+        while cx.take_command::<EditCommands>().is_some() {
+            refused = true;
+        }
+        while let Some((command, _)) = cx.take_command::<DiagCommand>() {
+            if is_view_command(command) {
+                app.command(command);
+            } else {
+                refused = true;
+            }
+        }
+        while cx.take_command::<Tool>().is_some() {}
+        if refused {
+            app.status = Some("The assistant is editing the drawing: wait for it or press Stop".into());
+        }
+        let look = Look {
+            tool: Tool::Pointer,
+            grid: app.show_grid.then_some(GRID_STEP),
+            rulers: app.show_rulers,
+            auto_connect: false,
+        };
+        ui.scope(|ui| {
+            ui.disable();
+            canvas::show(ui, &mut app.editor, &mut app.canvas, &mut app.schematic, look);
+        });
+        return;
     }
     let (can_undo, can_redo) = (app.editor.session.can_undo(), app.editor.session.can_redo());
     while let Some(step) = cx.take_step(can_undo, can_redo) {

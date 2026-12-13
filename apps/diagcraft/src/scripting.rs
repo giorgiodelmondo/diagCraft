@@ -230,7 +230,8 @@ impl Scripting {
     }
 
     /// The Script Console panel.
-    pub fn panel(&mut self, ui: &mut Ui, editor: &mut Editor) -> Option<ConsoleAction> {
+    /// `runs`: scripts may run now (not while the assistant edits the drawing).
+    pub fn panel(&mut self, ui: &mut Ui, editor: &mut Editor, runs: bool) -> Option<ConsoleAction> {
         let mut clicked = None;
         let mut submitted = false;
         let lines = lock(&self.shared).lines.clone();
@@ -283,7 +284,7 @@ impl Scripting {
                     text.show(ui);
                 }
             });
-        if submitted {
+        if submitted && runs {
             self.run_input(editor);
         }
         match clicked? {
