@@ -1,7 +1,10 @@
 //! diagcraft-engine integration tests (ported from lDiagrams test_core and test_edit).
 
+#![allow(clippy::unwrap_used, reason = "test helpers fail loudly")]
+
 mod commands;
 mod edit;
+mod editor;
 mod session;
 
 use diagcraft_model::kurbo::{Point, Size};

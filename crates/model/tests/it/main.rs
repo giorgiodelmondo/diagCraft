@@ -1,5 +1,7 @@
 //! Model tests, ported from lDiagrams tests/test_core.cpp (the parts that need no undo stack).
 
+#![allow(clippy::unwrap_used, reason = "test helpers fail loudly")]
+
 mod core;
 mod group;
 

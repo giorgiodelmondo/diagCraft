@@ -1,6 +1,8 @@
 //! Native format tests, ported from lDiagrams tests/test_core.cpp (nativeRoundTrip,
 //! autoSizeToggleAndNative) plus round trips of lDiagrams' own example documents.
 
+#![allow(clippy::unwrap_used, reason = "test helpers fail loudly")]
+
 use diagcraft_io::{clipboard, diagcraft, ldgt};
 use diagcraft_model::kurbo::{Point, Rect, Size};
 use diagcraft_model::{Cell, Document, Endpoint, GlueMode, Page, Shape, ShapeKind};

@@ -3,6 +3,8 @@
 //! The C++ engine tests drove recalculation through undo commands; here the edits are applied to
 //! the model directly and announced with `Engine::cells_changed`, which is what the commands did.
 
+#![allow(clippy::unwrap_used, reason = "test helpers fail loudly")]
+
 #[cfg(test)]
 mod engine;
 #[cfg(test)]

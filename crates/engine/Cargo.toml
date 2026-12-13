@@ -20,3 +20,4 @@ workspace = true
 
 [dependencies]
 diagcraft-model = { workspace = true }
+diagcraft-scene = { workspace = true }

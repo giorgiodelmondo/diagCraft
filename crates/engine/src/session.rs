@@ -40,6 +40,10 @@ pub struct Session {
     base_revision: u64,
     next_revision: u64,
     extra_bounds: ExtraBounds,
+    /// The document at the start of a live gesture ([`Session::begin_preview`]).
+    preview_base: Option<Document>,
+    /// Bumped on every change of the document, previews included (render caches).
+    generation: u64,
 }
 
 impl Default for Session {
@@ -64,6 +68,8 @@ impl Session {
             base_revision: 0,
             next_revision: 1,
             extra_bounds: no_extra,
+            preview_base: None,
+            generation: 0,
         }
     }
 
@@ -80,6 +86,58 @@ impl Session {
 
     pub fn document(&self) -> &Document {
         &self.doc
+    }
+
+    /// Changes whenever the document changes (edits, previews, undo, redo, reset).
+    pub fn generation(&self) -> u64 {
+        self.generation
+    }
+
+    /// Starts a live gesture (a drag): [`Session::preview`] shows states derived from the document
+    /// as it is now, [`Session::commit_preview`] keeps the last one as one undo step.
+    pub fn begin_preview(&mut self) {
+        if self.preview_base.is_none() {
+            self.preview_base = Some(self.doc.clone());
+        }
+    }
+
+    pub fn is_previewing(&self) -> bool {
+        self.preview_base.is_some()
+    }
+
+    /// Replaces the shown document with `f` applied to the gesture's starting document. Starts a
+    /// gesture when none is running.
+    pub fn preview<R>(&mut self, f: impl FnOnce(&mut Document) -> R) -> R {
+        self.begin_preview();
+        let mut doc = self.preview_base.clone().unwrap_or_default();
+        let result = f(&mut doc);
+        doc.update_auto_size(&self.extra_bounds);
+        if doc != self.doc {
+            self.doc = doc;
+            self.generation += 1;
+        }
+        result
+    }
+
+    /// Ends the gesture keeping what it shows, as one undo step labelled `label` (none when the
+    /// document is unchanged). Returns whether a step was recorded.
+    pub fn commit_preview(&mut self, label: &str) -> bool {
+        let Some(before) = self.preview_base.take() else { return false };
+        if before == self.doc {
+            return false;
+        }
+        self.push_step(label, before, None);
+        true
+    }
+
+    /// Ends the gesture restoring the document it started from.
+    pub fn cancel_preview(&mut self) {
+        if let Some(base) = self.preview_base.take()
+            && base != self.doc
+        {
+            self.doc = base;
+            self.generation += 1;
+        }
     }
 
     /// Changes the document as one undo step labelled `label`. Auto Size is re-applied after `f`.
@@ -109,12 +167,19 @@ impl Session {
     }
 
     fn edit_inner<R>(&mut self, label: &str, merge: Option<&str>, f: impl FnOnce(&mut Document) -> R) -> R {
+        self.cancel_preview();
         let before = self.doc.clone();
         let result = f(&mut self.doc);
         self.doc.update_auto_size(&self.extra_bounds);
-        if self.doc == before {
-            return result;
+        if self.doc != before {
+            self.push_step(label, before, merge);
         }
+        result
+    }
+
+    /// Records the change from `before` to the current document.
+    fn push_step(&mut self, label: &str, before: Document, merge: Option<&str>) {
+        self.generation += 1;
         let mergeable = merge.is_some()
             && self.redo.is_empty()
             && self.undo.last().is_some_and(|s| s.merge.as_deref() == merge && s.label == label);
@@ -136,7 +201,6 @@ impl Session {
             }
         }
         self.redo.clear();
-        result
     }
 
     fn bump(&mut self) -> u64 {
@@ -154,7 +218,9 @@ impl Session {
 
     /// Undoes the last step; false when there is none.
     pub fn undo(&mut self) -> bool {
+        self.cancel_preview();
         let Some(mut step) = self.undo.pop() else { return false };
+        self.generation += 1;
         step.merge = None;
         self.doc = step.before.clone();
         self.revision = self.undo.last().map_or(self.base_revision, |s| s.revision);
@@ -164,7 +230,9 @@ impl Session {
 
     /// Redoes the last undone step; false when there is none.
     pub fn redo(&mut self) -> bool {
+        self.cancel_preview();
         let Some(step) = self.redo.pop() else { return false };
+        self.generation += 1;
         self.doc = step.after.clone();
         self.revision = step.revision;
         self.undo.push(step);
@@ -206,6 +274,7 @@ impl Session {
 
     /// Replaces the document (open, revert): history cleared, unmodified.
     pub fn reset(&mut self, doc: Document) {
-        *self = Session { limit: self.limit, extra_bounds: self.extra_bounds, ..Session::new(doc) };
+        let generation = self.generation + 1;
+        *self = Session { limit: self.limit, extra_bounds: self.extra_bounds, generation, ..Session::new(doc) };
     }
 }

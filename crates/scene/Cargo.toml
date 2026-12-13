@@ -1,0 +1,22 @@
+[package]
+name = "diagcraft-scene"
+description = "DiagCraft display list: a page as fills, strokes, arrow heads and text blocks, shared by the canvas and the exporters; hit testing"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autotests = false
+
+[lib]
+test = false
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+diagcraft-model = { workspace = true }

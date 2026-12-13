@@ -2,15 +2,18 @@
 //!
 //! - [`edit`]: the Edit and Arrange operations as plain functions on a page;
 //! - [`pages`]: page commands;
-//! - [`Session`]: the document being edited, with snapshot undo/redo;
+//! - [`Session`]: the document being edited, with snapshot undo/redo and live previews;
+//! - [`Editor`]: the page shown, the selection and the Pointer tool's gestures;
 //! - [`CommandRegistry`]: every command once, searchable by the command palette.
 //!
 //! No UI: the canvas, scripts, the MCP server and the assistant all drive the same functions.
 
 pub mod commands;
 pub mod edit;
+mod editor;
 pub mod pages;
 mod session;
 
 pub use commands::{CommandRegistry, CommandSpec, Match};
+pub use editor::{Editor, Mods, PointerAt};
 pub use session::{ExtraBounds, Session};
