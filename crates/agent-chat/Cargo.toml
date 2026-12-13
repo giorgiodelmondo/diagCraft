@@ -1,0 +1,39 @@
+[package]
+name = "diagcraft-agent-chat"
+description = "DiagCraft's agent chat core (no UI): the Agent Client Protocol client that drives a coding agent the person already has (Claude Code, Codex, Gemini CLI, OpenCode, ...), agent discovery, the agent process, the tool gate, the conversation with its one-undo-step turns, and the chat settings"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autotests = false
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+
+# A scripted ACP agent for the tests and for checking the panel by hand: it never makes a model
+# request. Not shipped.
+[[bin]]
+name = "diagcraft-fake-acp-agent"
+path = "src/bin/fake_acp_agent.rs"
+test = false
+
+[lints]
+workspace = true
+
+[dependencies]
+diagcraft-assistant = { workspace = true }
+diagcraft-engine = { workspace = true }
+diagcraft-model = { workspace = true }
+diagcraft-tools = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+log = { workspace = true }
+
+[target.'cfg(unix)'.dependencies]
+# Ending the agent's process group (killpg); the system call, not a `kill` program.
+nix = { version = "0.29", default-features = false, features = ["signal", "process"] }
+
+[dev-dependencies]
+diagcraft-library = { workspace = true }

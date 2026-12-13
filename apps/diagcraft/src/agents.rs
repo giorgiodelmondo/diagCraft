@@ -15,7 +15,7 @@
 use craft::automation::ControlChannel;
 use craft::automation::agents::{AgentLink, AgentSwitch, LinkProblem, remove_stale_connection};
 use craft::automation::control::result_reply;
-use craft::control::agents::AgentFolders;
+use craft::control::agents::{AgentFolders, AgentSettings};
 use craft::ui::runtime::windows::WindowHost;
 use diagcraft_agents::{APP_ID, APP_NAME, AgentPrefs, Served, WINDOW_METHOD, agent_toolset, folder_roots, serve_tool};
 use diagcraft_engine::Editor;
@@ -66,6 +66,11 @@ impl Agents {
     /// The launcher's switch decides (the suite's `AI-MCP` flag is on); the app's own does nothing.
     pub fn launcher_decides(&self) -> bool {
         self.switch.mcp_flag()
+    }
+
+    /// craft's agent settings (control, folders, what happens when the window is closed).
+    pub fn settings(&self) -> &AgentSettings {
+        &self.prefs.settings
     }
 
     /// *Let AI Agents Use DiagCraft* is on.

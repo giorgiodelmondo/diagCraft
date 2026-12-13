@@ -2265,6 +2265,7 @@ name = "diagcraft"
 version = "0.1.0"
 dependencies = [
  "craft",
+ "diagcraft-agent-chat",
  "diagcraft-agents",
  "diagcraft-assistant",
  "diagcraft-engine",
@@ -2282,6 +2283,21 @@ dependencies = [
  "egui",
  "log",
  "raw-window-handle",
+ "serde_json",
+]
+
+[[package]]
+name = "diagcraft-agent-chat"
+version = "0.1.0"
+dependencies = [
+ "diagcraft-assistant",
+ "diagcraft-engine",
+ "diagcraft-library",
+ "diagcraft-model",
+ "diagcraft-tools",
+ "log",
+ "nix 0.29.0",
+ "serde",
  "serde_json",
 ]
 

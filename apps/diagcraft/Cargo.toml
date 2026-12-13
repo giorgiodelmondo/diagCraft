@@ -20,6 +20,7 @@ workspace = true
 # agent folders.
 craft = { workspace = true, features = ["ui-app", "dialogs", "draw", "atomic", "print", "automation-agents", "control-agents"] }
 diagcraft-agents = { workspace = true }
+diagcraft-agent-chat = { workspace = true }
 diagcraft-assistant = { workspace = true }
 diagcraft-engine = { workspace = true }
 diagcraft-export = { workspace = true }

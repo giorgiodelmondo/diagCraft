@@ -31,6 +31,7 @@ diagcraft-mcp = { path = "crates/mcp" }
 diagcraft-script = { path = "crates/script" }
 diagcraft-assistant = { path = "crates/assistant" }
 diagcraft-agents = { path = "crates/agents" }
+diagcraft-agent-chat = { path = "crates/agent-chat" }
 
 # The Craft framework: one dependency, one pin (docs/versioning.md in craft-libs).
 # Move the rev only in a dedicated change, together with the egui/winit patches below

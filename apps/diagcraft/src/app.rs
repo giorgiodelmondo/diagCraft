@@ -461,6 +461,7 @@ impl DiagCraft {
         self.shapes.catalog = catalog;
         self.shapes.reloaded();
         self.agents.libraries_changed();
+        self.assistant.libraries_changed(load_catalog().0);
         if !errors.is_empty() {
             self.files.tell_error("Reload Symbol Libraries", errors.join("\n"));
         }
@@ -814,7 +815,7 @@ impl ShellApp for DiagCraft {
         if let Some(deadline) = self.recovery.deadline() {
             ctx.request_repaint_after(deadline.saturating_duration_since(Instant::now()));
         }
-        if let Some(status) = self.assistant.pump(&mut self.editor) {
+        if let Some(status) = self.assistant.pump(ctx, &mut self.editor, &self.agents) {
             self.status = Some(status);
         }
         if !self.assistant.busy() {
@@ -926,6 +927,7 @@ impl ShellApp for DiagCraft {
         self.assistant.abort(&mut self.editor);
         if self.may_close || !self.modified() {
             self.recovery.forget();
+            self.assistant.close(&mut self.editor);
             self.agents.close();
             return CloseDecision::Close;
         }
