@@ -1,2 +1,5 @@
 /target
 *.pdb
+
+# Local planning notes
+/PLAN.md
