@@ -1,0 +1,32 @@
+[package]
+name = "diagcraft-assistant"
+description = "DiagCraft's in-app AI assistant core: Anthropic Messages API client (streaming SSE), the conversation and its tool loop over diagcraft-tools, API key storage, onboarding and per-document opt-in"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autotests = false
+
+[lib]
+test = false
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+diagcraft-engine = { workspace = true }
+diagcraft-library = { workspace = true }
+diagcraft-model = { workspace = true }
+diagcraft-tools = { workspace = true }
+serde_json = { workspace = true }
+log = { workspace = true }
+# HTTPS without an async runtime; the same version and TLS stack craft's updater uses (rustls with
+# ring, the OS certificate verifier).
+ureq = { version = "3.4", default-features = false, features = ["rustls", "platform-verifier"] }
+# The API key in the system keychain (Windows Credential Manager, macOS Keychain, Secret Service).
+keyring = { version = "3.6", default-features = false, features = ["apple-native", "windows-native", "async-secret-service", "async-io", "crypto-rust"] }

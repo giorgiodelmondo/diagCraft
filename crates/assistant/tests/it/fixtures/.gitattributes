@@ -1,0 +1,2 @@
+# Recorded streams are byte-exact (one uses CRLF line ends).
+*.sse -text
