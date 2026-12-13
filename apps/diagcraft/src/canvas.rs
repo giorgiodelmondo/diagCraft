@@ -152,7 +152,7 @@ pub fn show(ui: &mut Ui, editor: &mut Editor, state: &mut CanvasState, look: Loo
         if look.tool == Tool::Pointer && !editor.is_dragging() && state.text_edit.is_none() {
             transform_box(ui, body.rect, editor, &mut state.held_box);
         } else if state.held_box.take().is_some() {
-            editor.cancel_transform();
+            editor.cancel_preview();
         }
         if let Some(pass) = tool_pass(&body.env) {
             let host = ToolHost::new().momentary(&mut state.momentary);
@@ -308,11 +308,11 @@ fn transform_box(ui: &mut Ui, rect: egui::Rect, editor: &mut Editor, held: &mut 
                     Mixed::Mixed => held.map_or(shown, |(from, _)| from),
                 };
                 editor.preview_transform(&from.quad, &after.quad);
-                editor.commit_transform(label);
+                editor.commit_preview(label);
                 *held = None;
             }
             EditEvent::Cancel { .. } => {
-                editor.cancel_transform();
+                editor.cancel_preview();
                 *held = None;
             }
             EditEvent::Set { after, .. } => {

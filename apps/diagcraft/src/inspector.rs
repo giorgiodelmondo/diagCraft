@@ -1,0 +1,238 @@
+//! The Inspector: the properties of the selection (one shape's size and position, the format of
+//! one or several), or of the page when nothing is selected. Typed values are one undo step each; a
+//! colour being picked shows live and lands as one step.
+
+use craft::behavior::{EditEvent, IconId};
+use craft::color_ui::ui::{ColorPopover, PickedColor};
+use craft::theme::Srgba;
+use craft::ui::contract::{Bind, GlyphLabel, LabelKind, LabelScheme, Show as _, ShowContainer as _, SideLabel};
+use craft::ui::form::{Field, FieldGroup};
+use craft::ui::layout_components::Row;
+use craft::ui::patterns::panels::Inspector;
+use craft::ui::primitives::IconSpec;
+use craft::ui::runtime::env::{Label, LengthUnits, UnitKind};
+use craft::ui::sections::Section;
+use craft::ui::text::{NumberField, TextField};
+use diagcraft_engine::Editor;
+use diagcraft_model::kurbo::{Point, Size};
+use diagcraft_model::{CellValue, Color, names};
+use egui::Ui;
+
+/// The Inspector's width, points.
+pub const WIDTH: f32 = 280.0;
+/// The room kept clear at the Inspector's left and right edges, points.
+pub const PADDING: f32 = 8.0;
+
+/// What the Inspector's controls asked for this pass, applied after it is shown.
+enum Action {
+    Box { pin: Point, size: Size, angle: f64 },
+    Cell { label: &'static str, name: &'static str, value: CellValue },
+    PreviewCell { name: &'static str, value: CellValue },
+    Commit(&'static str),
+    Cancel,
+    RenamePage(String),
+}
+
+fn millimetres() -> LengthUnits {
+    LengthUnits::new(UnitKind::Millimetres, UnitKind::Millimetres, 96.0)
+}
+
+/// A labelled row holding a number field: `glyph` is a short label drawn beside the field (its name
+/// otherwise); `mm` makes it a length. The value typed this pass.
+fn field(ui: &mut Ui, name: &str, glyph: Option<&str>, value: f64, mm: bool) -> Option<f64> {
+    let side = match glyph {
+        Some(g) => SideLabel::new().kind(LabelKind::Glyph(GlyphLabel::caption(Label::from(g.to_owned())))).scrub(true),
+        None => SideLabel::new().scrub(true),
+    };
+    // The body may run more than once in a pass and only the run that reads the input reports the
+    // commit, so it is kept from whichever run has it.
+    let mut typed = None;
+    let _ = Field::new(Label::from(name.to_owned())).side(side).show(ui, |ui, _| {
+        let label = Label::from(name.to_owned());
+        let number = match mm {
+            true => NumberField::length(label, Bind::given(Some(value)), millimetres()),
+            false => NumberField::new(label, Bind::given(Some(value))),
+        };
+        if let Some(v) = number.scrub_by_label().show(ui).edit.events.committed().copied().flatten() {
+            typed = Some(v);
+        }
+    });
+    typed
+}
+
+/// A length field (mm) labelled `name`; the value typed this pass.
+fn length(ui: &mut Ui, name: &str, value: f64) -> Option<f64> {
+    field(ui, name, None, value, true)
+}
+
+/// A number field labelled `name`; the value typed this pass.
+fn number(ui: &mut Ui, name: &str, value: f64) -> Option<f64> {
+    field(ui, name, None, value, false)
+}
+
+/// Two glyph-labelled length fields sharing a row, as X and Y.
+fn pair(ui: &mut Ui, a: (&str, &str, f64), b: (&str, &str, f64)) -> [Option<f64>; 2] {
+    let mut out = [None, None];
+    let _ = Row::new().fill_width().show(ui, |ui, _| {
+        out[0] = out[0].or(field(ui, a.0, Some(a.1), a.2, true));
+        out[1] = out[1].or(field(ui, b.0, Some(b.1), b.2, true));
+    });
+    out
+}
+
+/// A group of labelled fields named `title`, its labels in the Inspector's scheme.
+fn group(ui: &mut Ui, title: &str, mut body: impl FnMut(&mut Ui)) {
+    let _ = FieldGroup::new(Label::from(title.to_owned())).labels(LabelScheme::Inspector).show(ui, |ui, _| body(ui));
+}
+
+fn srgba(c: Color) -> Srgba {
+    let f = |v: u8| f32::from(v) / 255.0;
+    Srgba::new(f(c.r), f(c.g), f(c.b), f(c.a))
+}
+
+fn hex(c: Srgba) -> CellValue {
+    let b = |v: f32| (v.clamp(0.0, 1.0) * 255.0).round() as u8;
+    CellValue::from(Color::rgb(b(c.r), b(c.g), b(c.b)).to_string())
+}
+
+/// A colour well over cell `name`: the picker's drags preview, its commits land as `label`.
+fn color(ui: &mut Ui, label: &'static str, name: &'static str, now: Color, actions: &mut Vec<Action>) {
+    let out = ColorPopover::new(label, Bind::given(PickedColor::rgb(srgba(now)))).show(ui);
+    for event in out.events.iter() {
+        match event {
+            EditEvent::Update { value, .. } => actions.push(Action::PreviewCell { name, value: hex(value.color) }),
+            EditEvent::Commit { after, .. } => {
+                actions.push(Action::PreviewCell { name, value: hex(after.color) });
+                actions.push(Action::Commit(label));
+            }
+            EditEvent::Set { after, .. } => actions.push(Action::Cell { label, name, value: hex(after.color) }),
+            EditEvent::Cancel { .. } => actions.push(Action::Cancel),
+            _ => {}
+        }
+    }
+}
+
+/// A labelled row holding whatever `body` shows.
+fn labelled(ui: &mut Ui, name: &str, mut body: impl FnMut(&mut Ui)) {
+    let _ = Field::new(Label::from(name.to_owned())).show(ui, |ui, _| body(ui));
+}
+
+/// The format rows of one or several shapes, read from `first`.
+fn format_rows(ui: &mut Ui, first: &diagcraft_model::Shape, actions: &mut Vec<Action>) {
+    let (fill, line, text) = (first.fill_color(), first.line_color(), first.text_color());
+    let (weight, size) = (first.line_weight(), first.char_size());
+    let _ = Section::fixed("Fill").show(ui, |ui, _| {
+        group(ui, "Fill", |ui| {
+            labelled(ui, "Colour", |ui| color(ui, "Fill Color", names::FILL_FOREGND, fill, actions))
+        });
+    });
+    let _ = Section::fixed("Line").show(ui, |ui, _| {
+        group(ui, "Line", |ui| {
+            labelled(ui, "Colour", |ui| color(ui, "Line Color", names::LINE_COLOR, line, actions));
+            if let Some(w) = length(ui, "Weight", weight) {
+                actions.push(Action::Cell { label: "Line Weight", name: names::LINE_WEIGHT, value: w.max(0.0).into() });
+            }
+        });
+    });
+    let _ = Section::fixed("Text").show(ui, |ui, _| {
+        group(ui, "Text", |ui| {
+            labelled(ui, "Colour", |ui| color(ui, "Text Color", names::CHAR_COLOR, text, actions));
+            if let Some(pt) = number(ui, "Size (pt)", size) {
+                actions.push(Action::Cell {
+                    label: "Font Size",
+                    name: names::CHAR_SIZE,
+                    value: pt.clamp(1.0, 400.0).into(),
+                });
+            }
+        });
+    });
+}
+
+/// Shows the Inspector of the editor's selection or page.
+pub fn show(ui: &mut Ui, editor: &mut Editor) {
+    let room = egui::Rect::from_min_size(ui.max_rect().min, egui::vec2(WIDTH, ui.max_rect().height()));
+    ui.allocate_rect(room, egui::Sense::hover());
+    let _ = ui.scope_builder(egui::UiBuilder::new().max_rect(room.shrink2(egui::vec2(PADDING, 0.0))), |ui| {
+        panel(ui, editor);
+    });
+}
+
+fn panel(ui: &mut Ui, editor: &mut Editor) {
+    let mut actions = Vec::new();
+    let selection = editor.selection();
+    let Some(page) = editor.page() else { return };
+    let shapes: Vec<_> = selection.iter().filter_map(|id| page.shape(*id)).collect();
+    let inspector = Inspector::new("Properties");
+    let _ = match shapes.as_slice() {
+        [] => {
+            let name = page.name.clone();
+            inspector.target(("page", editor.page_index())).header(name.clone()).kind("Page").show(ui, |ui, _| {
+                let _ = Section::fixed("Page").show(ui, |ui, _| {
+                    group(ui, "Page", |ui| {
+                        labelled(ui, "Name", |ui| {
+                            let out = TextField::new("Name", Bind::given(name.clone())).submits().show(ui);
+                            if let Some(new) = out.events.committed().filter(|n| !n.trim().is_empty()) {
+                                actions.push(Action::RenamePage(new.trim().to_owned()));
+                            }
+                        });
+                    });
+                });
+            })
+        }
+        [s] => {
+            let (pin, size, angle) = (s.pin(), s.size(), s.angle());
+            let connector = s.is_connector();
+            inspector
+                .target(("shape", s.id))
+                .header(s.kind.name().to_owned())
+                .icon(IconSpec::svg(IconId::new("settings")))
+                .show(ui, |ui, _| {
+                    if !connector {
+                        let _ = Section::fixed("Size & Position").show(ui, |ui, _| {
+                            let mut typed = [None; 5];
+                            group(ui, "Size & Position", |ui| {
+                                let [x, y] = pair(ui, ("X", "X", pin.x), ("Y", "Y", pin.y));
+                                let [w, h] = pair(ui, ("Width", "W", size.width), ("Height", "H", size.height));
+                                let a = number(ui, "Angle (°)", angle);
+                                for (slot, v) in typed.iter_mut().zip([x, y, w, h, a]) {
+                                    *slot = slot.or(v);
+                                }
+                            });
+                            if typed.iter().any(Option::is_some) {
+                                let [x, y, w, h, a] = typed;
+                                actions.push(Action::Box {
+                                    pin: Point::new(x.unwrap_or(pin.x), y.unwrap_or(pin.y)),
+                                    size: Size::new(w.unwrap_or(size.width), h.unwrap_or(size.height)),
+                                    angle: a.unwrap_or(angle),
+                                });
+                            }
+                        });
+                    }
+                    format_rows(ui, s, &mut actions);
+                })
+        }
+        [first, ..] => {
+            let count = shapes.len();
+            inspector.target("selection").header(format!("{count} shapes")).show(ui, |ui, _| {
+                format_rows(ui, first, &mut actions);
+            })
+        }
+    };
+    for action in actions {
+        match action {
+            Action::Box { pin, size, angle } => {
+                editor.set_selection_box(pin, size, angle);
+            }
+            Action::Cell { label, name, value } => editor.set_cell(label, name, Some(value)),
+            Action::PreviewCell { name, value } => editor.preview_cell(name, Some(value)),
+            Action::Commit(label) => {
+                editor.commit_preview(label);
+            }
+            Action::Cancel => editor.cancel_preview(),
+            Action::RenamePage(name) => {
+                let index = editor.page_index();
+                editor.rename_page(index, &name);
+            }
+        }
+    }
+}

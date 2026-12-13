@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+# Import oracles stay byte-for-byte as lDiagrams wrote them.
+*.ldgt -text

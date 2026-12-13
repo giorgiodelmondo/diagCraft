@@ -4,6 +4,7 @@
 use crate::canvas::{self, CanvasState, Look};
 use crate::commands::{DiagCommand, Tool};
 use crate::files::{After, Files, Step};
+use crate::inspector;
 use craft::behavior::IconId;
 use craft::behavior::edit_history::Step as HistoryStep;
 use craft::ui::bars::{Bar, BarKind};
@@ -18,7 +19,7 @@ use craft::ui::runtime::frame::{FrameInput, FrameOutput};
 use craft::ui::runtime::windows::{WindowAction, WindowHost};
 use craft::ui::shell::app::ShellApp;
 use craft::ui::shell::embed::CloseDecision;
-use craft::ui::shell::{AppShell, Slot, Title, TitleBar};
+use craft::ui::shell::{AppShell, Slot, SlotSize, Title, TitleBar};
 use craft::ui::tabs::{DocumentTab, DocumentTabs, DocumentTabsEvent};
 use diagcraft_engine::edit::{Align, Axis, ZOrder};
 use diagcraft_engine::{Editor, Session};
@@ -41,6 +42,7 @@ pub struct DiagCraft {
     tool: Tool,
     show_grid: bool,
     snap: bool,
+    show_inspector: bool,
     /// The Format Painter's source: its format goes to the next shapes selected.
     painter: Option<ShapeId>,
     /// The status bar's message.
@@ -69,6 +71,7 @@ impl DiagCraft {
             tool: Tool::Pointer,
             show_grid: true,
             snap: true,
+            show_inspector: true,
             painter: None,
             status: None,
             clip: None,
@@ -219,6 +222,7 @@ impl DiagCraft {
             DiagCommand::PreviousPage if page > 0 => editor.set_page(page - 1),
             DiagCommand::NextPage if page + 1 < pages => editor.set_page(page + 1),
             DiagCommand::Grid => self.show_grid = !self.show_grid,
+            DiagCommand::Inspector => self.show_inspector = !self.show_inspector,
             DiagCommand::SnapToGrid => {
                 self.snap = !self.snap;
                 editor.grid = self.snap.then_some(GRID_STEP);
@@ -306,6 +310,11 @@ impl ShellApp for DiagCraft {
             .title_bar(|_| None, |ui, _, app: &mut DiagCraft| title_bar(ui, app))
             .status(true, |_| None, |ui, _, app: &mut DiagCraft| status_bar(ui, app))
             .bottom(Slot::new("pages"), |_| None, |ui, _, app: &mut DiagCraft| page_tabs(ui, app))
+            .end(
+                Slot::new("inspector").visible(self.show_inspector).size(SlotSize::Content),
+                |_| None,
+                |ui, _, app: &mut DiagCraft| inspector::show(ui, &mut app.editor),
+            )
             .body_label("Diagram")
             .body(body)
             .show(ui, self);
@@ -411,6 +420,7 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) {
                     Divider::horizontal().show(ui);
                     MenuItem::command(DiagCommand::Grid).check(app.show_grid).show(ui);
                     MenuItem::command(DiagCommand::SnapToGrid).check(app.snap).show(ui);
+                    MenuItem::command(DiagCommand::Inspector).check(app.show_inspector).show(ui);
                 }),
                 MenuTitle::new("&Tools", |ui| {
                     for tool in Tool::ALL {

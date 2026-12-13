@@ -3,8 +3,8 @@
 //! drag is a live preview from the press, committed as one undo step.
 
 use crate::{Editor, edit};
-use diagcraft_model::group;
-use diagcraft_model::kurbo::{Affine, Point, Rect};
+use diagcraft_model::kurbo::{Affine, Point, Rect, Size};
+use diagcraft_model::{CellValue, group};
 
 /// A box's corners, clockwise from the top left.
 pub type Quad = [Point; 4];
@@ -15,6 +15,12 @@ const MIN_AREA: f64 = 1e-6;
 /// The corners of `r`, clockwise from the top left.
 pub fn rect_quad(r: Rect) -> Quad {
     [Point::new(r.x0, r.y0), Point::new(r.x1, r.y0), Point::new(r.x1, r.y1), Point::new(r.x0, r.y1)]
+}
+
+/// The box of a shape with this pin, size and angle (degrees, clockwise on screen).
+pub fn box_quad(pin: Point, size: Size, angle_deg: f64) -> Quad {
+    let turn = Affine::rotate_about(angle_deg.to_radians(), pin);
+    rect_quad(Rect::from_center_size(pin, size)).map(|p| turn * p)
 }
 
 /// The affine map of the unit square onto the parallelogram of `q` (corners 0, 1 and 3).
@@ -66,19 +72,38 @@ impl Editor {
         });
     }
 
-    /// Ends the transform as one undo step labelled `label`; whether anything changed.
-    pub fn commit_transform(&mut self, label: &str) -> bool {
+    /// Shows a cell of the selection set to `value` (a live preview: a colour being picked).
+    pub fn preview_cell(&mut self, name: &str, value: Option<CellValue>) {
+        let ids = self.selection.clone();
+        let index = self.page;
+        self.session.preview(|doc| {
+            if let Some(page) = doc.pages.get_mut(index) {
+                edit::set_cell(page, &ids, name, value);
+            }
+        });
+    }
+
+    /// Ends a live preview (a transform, a cell) as one undo step labelled `label`; whether
+    /// anything changed.
+    pub fn commit_preview(&mut self, label: &str) -> bool {
         self.session.commit_preview(label)
     }
 
-    /// Ends the transform restoring the selection.
-    pub fn cancel_transform(&mut self) {
+    /// Ends a live preview restoring the document.
+    pub fn cancel_preview(&mut self) {
         self.session.cancel_preview();
+    }
+
+    /// Moves, sizes and turns the one selected shape to this pin, size and angle, as one step.
+    pub fn set_selection_box(&mut self, pin: Point, size: Size, angle_deg: f64) -> bool {
+        let Some(from) = self.selection_box() else { return false };
+        let size = Size::new(size.width.max(0.01), size.height.max(0.01));
+        self.transform_selection("Size & Position", &from, &box_quad(pin, size, angle_deg))
     }
 
     /// Transforms the selection from box `from` to box `to` as one step.
     pub fn transform_selection(&mut self, label: &str, from: &Quad, to: &Quad) -> bool {
         self.preview_transform(from, to);
-        self.commit_transform(label)
+        self.commit_preview(label)
     }
 }

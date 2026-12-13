@@ -19,7 +19,7 @@ fn resize_one_shape_through_its_box() {
     let to: Quad = [from[0], from[1] + out, from[2] + out, from[3]];
     e.preview_transform(&from, &to);
     e.preview_transform(&from, &to); // previews start from the press, they do not add up
-    assert!(e.commit_transform("Resize"));
+    assert!(e.commit_preview("Resize"));
     let s = e.page().unwrap().shape(id).unwrap();
     assert!(near_pt(s.pin(), Point::new(55.0, 50.0)));
     assert!(near(s.size().width, 30.0) && near(s.size().height, 10.0));
@@ -52,7 +52,7 @@ fn several_shapes_scale_with_their_bounds_and_cancel_restores() {
     let steps = e.session.undo_count();
     e.preview_transform(&from, &rect_quad(Rect::new(5.0, 5.0, 65.0, 15.0)));
     assert!(near_pt(e.page().unwrap().shape(b).unwrap().pin(), Point::new(55.0, 10.0)));
-    e.cancel_transform();
+    e.cancel_preview();
     assert!(near_pt(e.page().unwrap().shape(b).unwrap().pin(), Point::new(30.0, 10.0)));
     assert_eq!(e.session.undo_count(), steps);
 }
@@ -63,4 +63,21 @@ fn a_straight_line_has_no_box() {
     let line = diagcraft_model::drawing::make_line(Point::new(0.0, 10.0), Point::new(40.0, 10.0));
     e.add_shapes("Draw Line", vec![line]);
     assert!(e.selection_box().is_none());
+}
+
+#[test]
+fn set_selection_box_and_preview_cells() {
+    use diagcraft_model::kurbo::Size;
+    use diagcraft_model::names;
+    let mut e = Editor::default();
+    let id = rect(&mut e, Rect::new(40.0, 45.0, 60.0, 55.0));
+    assert!(e.set_selection_box(Point::new(10.0, 20.0), Size::new(8.0, 4.0), 45.0));
+    let s = e.page().unwrap().shape(id).unwrap();
+    assert!(near_pt(s.pin(), Point::new(10.0, 20.0)) && near(s.size().width, 8.0) && near(s.angle(), 45.0));
+    let steps = e.session.undo_count();
+    e.preview_cell(names::FILL_FOREGND, Some("#ff0000".into()));
+    e.preview_cell(names::FILL_FOREGND, Some("#00ff00".into()));
+    assert!(e.commit_preview("Fill"));
+    assert_eq!(e.session.undo_count(), steps + 1);
+    assert_eq!(e.page().unwrap().shape(id).unwrap().fill_color().to_string(), "#00ff00");
 }

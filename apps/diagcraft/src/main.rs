@@ -6,6 +6,7 @@ mod app;
 mod canvas;
 mod commands;
 mod files;
+mod inspector;
 
 use craft::behavior::placement::Defaults;
 use craft::ui::shell::app::{AppSpec, run};
