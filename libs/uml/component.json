@@ -1,0 +1,1133 @@
+{
+    "id": "component",
+    "name": "Component & Deployment",
+    "symbols": [
+        {
+            "description": "A component",
+            "id": "component",
+            "keywords": "uml component module service part icon",
+            "name": "Component",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 22,
+                        "LeftMargin": 0.05905512,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 22,
+                        "PinY": 11,
+                        "RightMargin": 0.43307087,
+                        "TopMargin": 0.03937008,
+                        "Width": 44
+                    },
+                    "geometry": {
+                        "refHeight": 22,
+                        "refWidth": 44,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 44,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 44,
+                                        "y": 22
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 22
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "Width-9 mm",
+                                            "Y": "Height-2 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 35,
+                                        "y": 2
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-3 mm",
+                                            "Y": "Height-2 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 41,
+                                        "y": 2
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-3 mm",
+                                            "Y": "Height-10 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 41,
+                                        "y": 10
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-9 mm",
+                                            "Y": "Height-10 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 35,
+                                        "y": 10
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-9 mm",
+                                            "Y": "Height-8.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 35,
+                                        "y": 8.5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-9 mm",
+                                            "Y": "Height-6.5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 35,
+                                        "y": 6.5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-9 mm",
+                                            "Y": "Height-5.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 35,
+                                        "y": 5.5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-9 mm",
+                                            "Y": "Height-3.5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 35,
+                                        "y": 3.5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-9 mm",
+                                            "Y": "Height-2 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 35,
+                                        "y": 2
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "Width-10.5 mm",
+                                            "Y": "Height-3.5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 33.5,
+                                        "y": 3.5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-7.5 mm",
+                                            "Y": "Height-3.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 36.5,
+                                        "y": 3.5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-7.5 mm",
+                                            "Y": "Height-5.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 36.5,
+                                        "y": 5.5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-10.5 mm",
+                                            "Y": "Height-5.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 33.5,
+                                        "y": 5.5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-10.5 mm",
+                                            "Y": "Height-3.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 33.5,
+                                        "y": 3.5
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "Width-10.5 mm",
+                                            "Y": "Height-6.5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 33.5,
+                                        "y": 6.5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-7.5 mm",
+                                            "Y": "Height-6.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 36.5,
+                                        "y": 6.5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-7.5 mm",
+                                            "Y": "Height-8.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 36.5,
+                                        "y": 8.5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-10.5 mm",
+                                            "Y": "Height-8.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 33.5,
+                                        "y": 8.5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-10.5 mm",
+                                            "Y": "Height-6.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 33.5,
+                                        "y": 6.5
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "«component»\nComponent"
+                }
+            ]
+        },
+        {
+            "description": "An interface the component provides (ball)",
+            "id": "provided_interface",
+            "keywords": "uml provided interface lollipop ball realization",
+            "name": "Provided Interface",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 6,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 7,
+                        "PinY": 3,
+                        "User.ldTxtH": 5,
+                        "User.ldTxtW": 30,
+                        "User.ldTxtX": 11,
+                        "User.ldTxtY": -3.5,
+                        "Width": 14
+                    },
+                    "geometry": {
+                        "refHeight": 6,
+                        "refWidth": 14,
+                        "sections": [
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 3
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 8,
+                                        "y": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "rows": [
+                                    {
+                                        "a": 14,
+                                        "b": 3,
+                                        "c": 11,
+                                        "d": 6,
+                                        "t": "Ellipse",
+                                        "x": 11,
+                                        "y": 3
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Interface"
+                }
+            ]
+        },
+        {
+            "description": "An interface the component requires (socket)",
+            "id": "required_interface",
+            "keywords": "uml required interface socket cup usage",
+            "name": "Required Interface",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "Height": 8,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 5.5,
+                        "PinY": 4,
+                        "User.ldTxtH": 5,
+                        "User.ldTxtW": 30,
+                        "User.ldTxtX": 9,
+                        "User.ldTxtY": -3.5,
+                        "Width": 11
+                    },
+                    "geometry": {
+                        "refHeight": 8,
+                        "refWidth": 11,
+                        "sections": [
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 4
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 7,
+                                        "y": 4
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 11,
+                                        "y": 0
+                                    },
+                                    {
+                                        "a": 4,
+                                        "t": "ArcTo",
+                                        "x": 11,
+                                        "y": 8
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Interface"
+                }
+            ]
+        },
+        {
+            "description": "A port on the boundary of a component",
+            "id": "port",
+            "keywords": "uml port interaction point square",
+            "name": "Port",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 3.5,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 1.75,
+                        "PinY": 1.75,
+                        "Width": 3.5
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Rectangle"
+                }
+            ]
+        },
+        {
+            "description": "A node (computational resource)",
+            "id": "node",
+            "keywords": "uml deployment node server machine 3d box",
+            "name": "Node",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "CharStyle": 1,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 30,
+                        "LeftMargin": 0.05905512,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 25,
+                        "PinY": 15,
+                        "RightMargin": 0.25590551,
+                        "TopMargin": 0.23622047,
+                        "Width": 50
+                    },
+                    "geometry": {
+                        "refHeight": 30,
+                        "refWidth": 50,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "Y": "Height-5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 50,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 50,
+                                        "y": 25
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 45,
+                                        "y": 30
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 30
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "Height-5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 5
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "Y": "Height-5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-5 mm",
+                                            "Y": "Height-5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 45,
+                                        "y": 5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 45,
+                                        "y": 30
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-5 mm",
+                                            "Y": "Height-5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 45,
+                                        "y": 5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 50,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Node"
+                }
+            ]
+        },
+        {
+            "description": "A physical device",
+            "id": "device",
+            "keywords": "uml deployment device hardware node 3d box",
+            "name": "Device",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 30,
+                        "LeftMargin": 0.05905512,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 25,
+                        "PinY": 15,
+                        "RightMargin": 0.25590551,
+                        "TopMargin": 0.23622047,
+                        "Width": 50
+                    },
+                    "geometry": {
+                        "refHeight": 30,
+                        "refWidth": 50,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "Y": "Height-5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 50,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 50,
+                                        "y": 25
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 45,
+                                        "y": 30
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 30
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "Height-5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 5
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "Y": "Height-5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-5 mm",
+                                            "Y": "Height-5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 45,
+                                        "y": 5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 45,
+                                        "y": 30
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-5 mm",
+                                            "Y": "Height-5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 45,
+                                        "y": 5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 50,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "«device»\nDevice"
+                }
+            ]
+        },
+        {
+            "description": "An execution environment on a node",
+            "id": "execution_environment",
+            "keywords": "uml deployment execution environment runtime container os",
+            "name": "Execution Environment",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 30,
+                        "LeftMargin": 0.05905512,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 25,
+                        "PinY": 15,
+                        "RightMargin": 0.25590551,
+                        "TopMargin": 0.23622047,
+                        "Width": 50
+                    },
+                    "geometry": {
+                        "refHeight": 30,
+                        "refWidth": 50,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "Y": "Height-5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 50,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 50,
+                                        "y": 25
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 45,
+                                        "y": 30
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 30
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "Height-5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 5
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "Y": "Height-5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-5 mm",
+                                            "Y": "Height-5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 45,
+                                        "y": 5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 45,
+                                        "y": 30
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-5 mm",
+                                            "Y": "Height-5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 45,
+                                        "y": 5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 50,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "«executionEnvironment»\nEnvironment"
+                }
+            ]
+        },
+        {
+            "description": "An artifact (file) deployed to a node",
+            "id": "artifact",
+            "keywords": "uml deployment artifact file jar executable document",
+            "name": "Artifact",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 20,
+                        "LeftMargin": 0.05905512,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 20,
+                        "PinY": 10,
+                        "RightMargin": 0.35433071,
+                        "TopMargin": 0.03937008,
+                        "Width": 40
+                    },
+                    "geometry": {
+                        "refHeight": 20,
+                        "refWidth": 40,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 40,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 40,
+                                        "y": 20
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 20
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "Width-8 mm",
+                                            "Y": "Height-2 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 32,
+                                        "y": 2
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-5 mm",
+                                            "Y": "Height-2 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 35,
+                                        "y": 2
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-3 mm",
+                                            "Y": "Height-4 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 37,
+                                        "y": 4
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-3 mm",
+                                            "Y": "Height-10 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 37,
+                                        "y": 10
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-8 mm",
+                                            "Y": "Height-10 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 32,
+                                        "y": 10
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-8 mm",
+                                            "Y": "Height-2 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 32,
+                                        "y": 2
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "Width-5 mm",
+                                            "Y": "Height-2 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 35,
+                                        "y": 2
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-5 mm",
+                                            "Y": "Height-4 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 35,
+                                        "y": 4
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-3 mm",
+                                            "Y": "Height-4 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 37,
+                                        "y": 4
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "«artifact»\nfile.jar"
+                }
+            ]
+        },
+        {
+            "description": "Connects nodes that communicate",
+            "id": "communication_path",
+            "keywords": "uml deployment communication path link network association",
+            "name": "Communication Path",
+            "shapes": [
+                {
+                    "begin": {
+                        "mode": "free",
+                        "x": 0,
+                        "y": 0
+                    },
+                    "cells": {
+                        "BeginArrow": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 9,
+                        "EndArrow": 0,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "RouteStyle": "orthogonal"
+                    },
+                    "end": {
+                        "mode": "free",
+                        "x": 40,
+                        "y": 0
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Connector"
+                }
+            ]
+        },
+        {
+            "description": "Deploys an artifact to a node",
+            "id": "deploy",
+            "keywords": "uml deployment deploy dependency dashed",
+            "name": "Deployment",
+            "shapes": [
+                {
+                    "begin": {
+                        "mode": "free",
+                        "x": 0,
+                        "y": 0
+                    },
+                    "cells": {
+                        "BeginArrow": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 9,
+                        "EndArrow": 2,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 2,
+                        "LineWeight": 0.35,
+                        "RouteStyle": "orthogonal"
+                    },
+                    "end": {
+                        "mode": "free",
+                        "x": 40,
+                        "y": 0
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Connector",
+                    "text": "«deploy»"
+                }
+            ]
+        },
+        {
+            "description": "Wires a required interface to a provided one",
+            "id": "assembly",
+            "keywords": "uml assembly connector required provided wire",
+            "name": "Assembly",
+            "shapes": [
+                {
+                    "begin": {
+                        "mode": "free",
+                        "x": 0,
+                        "y": 0
+                    },
+                    "cells": {
+                        "BeginArrow": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 9,
+                        "EndArrow": 2,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "RouteStyle": "orthogonal"
+                    },
+                    "end": {
+                        "mode": "free",
+                        "x": 40,
+                        "y": 0
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Connector"
+                }
+            ]
+        }
+    ]
+}

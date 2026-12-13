@@ -1,0 +1,10 @@
+{
+    "categories": [
+        "states",
+        "pseudostates",
+        "transitions"
+    ],
+    "id": "statemachine",
+    "name": "State Machine",
+    "order": 70
+}

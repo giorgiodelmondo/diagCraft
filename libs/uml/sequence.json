@@ -1,0 +1,1523 @@
+{
+    "id": "sequence",
+    "name": "Sequence",
+    "symbols": [
+        {
+            "description": "A participant: head and dashed lifeline",
+            "id": "lifeline",
+            "keywords": "uml sequence lifeline participant object instance",
+            "name": "Lifeline",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "FillPattern": 0,
+                        "Height": 70,
+                        "LinePattern": 0,
+                        "PinX": 15,
+                        "PinY": 35,
+                        "Width": 30
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Group"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 10,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 15,
+                        "PinY": 5,
+                        "Width": 30
+                    },
+                    "id": "00000000-0000-4000-8000-000000000002",
+                    "kind": "Rectangle",
+                    "text": "object : Class"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 60,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 2,
+                        "LineWeight": 0.35,
+                        "PinX": 15,
+                        "PinY": 40,
+                        "Width": 2
+                    },
+                    "geometry": {
+                        "refHeight": 60,
+                        "refWidth": 2,
+                        "sections": [
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 1,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 1,
+                                        "y": 60
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000003",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "An actor and its dashed lifeline",
+            "id": "actor_lifeline",
+            "keywords": "uml sequence actor lifeline user participant",
+            "name": "Actor Lifeline",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "FillPattern": 0,
+                        "Height": 76,
+                        "LinePattern": 0,
+                        "PinX": 15,
+                        "PinY": 38,
+                        "Width": 10
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Group"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 20,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 15,
+                        "PinY": 10,
+                        "User.ldTxtH": 5,
+                        "User.ldTxtW": 30,
+                        "User.ldTxtX": 5,
+                        "User.ldTxtY": 23,
+                        "Width": 10
+                    },
+                    "geometry": {
+                        "refHeight": 20,
+                        "refWidth": 10,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "a": 7.6,
+                                        "b": 2.6,
+                                        "c": 5,
+                                        "d": 5.2,
+                                        "t": "Ellipse",
+                                        "x": 5,
+                                        "y": 2.6
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 5,
+                                        "y": 5.2
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 5,
+                                        "y": 13
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 8
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 10,
+                                        "y": 8
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 20
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 5,
+                                        "y": 13
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 10,
+                                        "y": 20
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000002",
+                    "kind": "Path",
+                    "text": "Actor"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 50,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 2,
+                        "LineWeight": 0.35,
+                        "PinX": 15,
+                        "PinY": 51,
+                        "Width": 2
+                    },
+                    "geometry": {
+                        "refHeight": 50,
+                        "refWidth": 2,
+                        "sections": [
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 1,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 1,
+                                        "y": 50
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000003",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "An execution specification on a lifeline",
+            "id": "activation",
+            "keywords": "uml sequence activation execution specification focus bar",
+            "name": "Activation",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 20,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 1.75,
+                        "PinY": 10,
+                        "Width": 3.5
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Rectangle"
+                }
+            ]
+        },
+        {
+            "description": "A call that waits for the reply",
+            "id": "message_sync",
+            "keywords": "uml sequence message synchronous call filled arrow",
+            "name": "Synchronous Message",
+            "shapes": [
+                {
+                    "begin": {
+                        "mode": "free",
+                        "x": 0,
+                        "y": 0
+                    },
+                    "cells": {
+                        "BeginArrow": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 9,
+                        "EndArrow": 1,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "RouteStyle": "straight"
+                    },
+                    "end": {
+                        "mode": "free",
+                        "x": 40,
+                        "y": 0
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Connector",
+                    "text": "message()"
+                }
+            ]
+        },
+        {
+            "description": "A signal or asynchronous call",
+            "id": "message_async",
+            "keywords": "uml sequence message asynchronous signal open arrow",
+            "name": "Asynchronous Message",
+            "shapes": [
+                {
+                    "begin": {
+                        "mode": "free",
+                        "x": 0,
+                        "y": 0
+                    },
+                    "cells": {
+                        "BeginArrow": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 9,
+                        "EndArrow": 2,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "RouteStyle": "straight"
+                    },
+                    "end": {
+                        "mode": "free",
+                        "x": 40,
+                        "y": 0
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Connector",
+                    "text": "signal"
+                }
+            ]
+        },
+        {
+            "description": "The reply to a synchronous call",
+            "id": "message_reply",
+            "keywords": "uml sequence reply return message dashed",
+            "name": "Reply Message",
+            "shapes": [
+                {
+                    "begin": {
+                        "mode": "free",
+                        "x": 0,
+                        "y": 0
+                    },
+                    "cells": {
+                        "BeginArrow": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 9,
+                        "EndArrow": 2,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 2,
+                        "LineWeight": 0.35,
+                        "RouteStyle": "straight"
+                    },
+                    "end": {
+                        "mode": "free",
+                        "x": 40,
+                        "y": 0
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Connector",
+                    "text": "result"
+                }
+            ]
+        },
+        {
+            "description": "Creates the participant at the end",
+            "id": "message_create",
+            "keywords": "uml sequence create message new instance dashed",
+            "name": "Create Message",
+            "shapes": [
+                {
+                    "begin": {
+                        "mode": "free",
+                        "x": 0,
+                        "y": 0
+                    },
+                    "cells": {
+                        "BeginArrow": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 9,
+                        "EndArrow": 2,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 2,
+                        "LineWeight": 0.35,
+                        "RouteStyle": "straight"
+                    },
+                    "end": {
+                        "mode": "free",
+                        "x": 40,
+                        "y": 0
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Connector",
+                    "text": "«create»"
+                }
+            ]
+        },
+        {
+            "description": "A message from a lifeline to itself",
+            "id": "message_self",
+            "keywords": "uml sequence self message recursion call itself",
+            "name": "Self Message",
+            "shapes": [
+                {
+                    "begin": {
+                        "mode": "free",
+                        "x": 0,
+                        "y": 0
+                    },
+                    "cells": {
+                        "BeginArrow": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 9,
+                        "EndArrow": 1,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "RouteStyle": "orthogonal",
+                        "User.ldWaypoints": "10,0;10,8"
+                    },
+                    "end": {
+                        "mode": "free",
+                        "x": 0,
+                        "y": 8
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Connector",
+                    "text": "self()"
+                }
+            ]
+        },
+        {
+            "description": "A message whose receiver is unknown",
+            "id": "message_lost",
+            "keywords": "uml sequence lost message filled circle",
+            "name": "Lost Message",
+            "shapes": [
+                {
+                    "begin": {
+                        "mode": "free",
+                        "x": 0,
+                        "y": 0
+                    },
+                    "cells": {
+                        "BeginArrow": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 9,
+                        "EndArrow": 20,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "RouteStyle": "straight"
+                    },
+                    "end": {
+                        "mode": "free",
+                        "x": 40,
+                        "y": 0
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Connector",
+                    "text": "lost"
+                }
+            ]
+        },
+        {
+            "description": "A message whose sender is unknown",
+            "id": "message_found",
+            "keywords": "uml sequence found message filled circle",
+            "name": "Found Message",
+            "shapes": [
+                {
+                    "begin": {
+                        "mode": "free",
+                        "x": 0,
+                        "y": 0
+                    },
+                    "cells": {
+                        "BeginArrow": 20,
+                        "CharColor": "#1f2329",
+                        "CharSize": 9,
+                        "EndArrow": 2,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "RouteStyle": "straight"
+                    },
+                    "end": {
+                        "mode": "free",
+                        "x": 40,
+                        "y": 0
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Connector",
+                    "text": "found"
+                }
+            ]
+        },
+        {
+            "description": "Alternatives, each with its guard",
+            "id": "fragment_alt",
+            "keywords": "uml sequence combined fragment alt alternative if else",
+            "name": "Alternative Fragment (alt)",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "FillPattern": 0,
+                        "Height": 50,
+                        "LinePattern": 0,
+                        "PinX": 40,
+                        "PinY": 25,
+                        "Width": 80
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Group"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "CharStyle": 1,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 50,
+                        "HorzAlign": 0,
+                        "LeftMargin": 0.05905512,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 40,
+                        "PinY": 25,
+                        "RightMargin": 0.03937008,
+                        "TopMargin": 0.03149606,
+                        "VerticalAlign": 0,
+                        "Width": 80
+                    },
+                    "geometry": {
+                        "refHeight": 50,
+                        "refWidth": 80,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 80,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 80,
+                                        "y": 50
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 50
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "Y": "Height-6 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 6
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "14 mm",
+                                            "Y": "Height-6 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 14,
+                                        "y": 6
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "17 mm",
+                                            "Y": "Height-3 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 17,
+                                        "y": 3
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "17 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 17,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000002",
+                    "kind": "Path",
+                    "text": "alt"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 2,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 2,
+                        "LineWeight": 0.35,
+                        "PinX": 40,
+                        "PinY": 25,
+                        "Width": 80
+                    },
+                    "geometry": {
+                        "refHeight": 2,
+                        "refWidth": 80,
+                        "sections": [
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 1
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 80,
+                                        "y": 1
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000003",
+                    "kind": "Path"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 9,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 6,
+                        "HorzAlign": 0,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 0,
+                        "LineWeight": 0.35,
+                        "PinX": 18,
+                        "PinY": 11,
+                        "Width": 30
+                    },
+                    "id": "00000000-0000-4000-8000-000000000004",
+                    "kind": "Text",
+                    "text": "[condition]"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 9,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 6,
+                        "HorzAlign": 0,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 0,
+                        "LineWeight": 0.35,
+                        "PinX": 18,
+                        "PinY": 30,
+                        "Width": 30
+                    },
+                    "id": "00000000-0000-4000-8000-000000000005",
+                    "kind": "Text",
+                    "text": "[else]"
+                }
+            ]
+        },
+        {
+            "description": "Repeats its content",
+            "id": "fragment_loop",
+            "keywords": "uml sequence combined fragment loop repeat while for",
+            "name": "Loop Fragment (loop)",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "FillPattern": 0,
+                        "Height": 40,
+                        "LinePattern": 0,
+                        "PinX": 40,
+                        "PinY": 20,
+                        "Width": 80
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Group"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "CharStyle": 1,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 40,
+                        "HorzAlign": 0,
+                        "LeftMargin": 0.05905512,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 40,
+                        "PinY": 20,
+                        "RightMargin": 0.03937008,
+                        "TopMargin": 0.03149606,
+                        "VerticalAlign": 0,
+                        "Width": 80
+                    },
+                    "geometry": {
+                        "refHeight": 40,
+                        "refWidth": 80,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 80,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 80,
+                                        "y": 40
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 40
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "Y": "Height-6 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 6
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "14 mm",
+                                            "Y": "Height-6 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 14,
+                                        "y": 6
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "17 mm",
+                                            "Y": "Height-3 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 17,
+                                        "y": 3
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "17 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 17,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000002",
+                    "kind": "Path",
+                    "text": "loop"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 9,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 6,
+                        "HorzAlign": 0,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 0,
+                        "LineWeight": 0.35,
+                        "PinX": 18,
+                        "PinY": 11,
+                        "Width": 30
+                    },
+                    "id": "00000000-0000-4000-8000-000000000003",
+                    "kind": "Text",
+                    "text": "[while condition]"
+                }
+            ]
+        },
+        {
+            "description": "Content that happens only when the guard holds",
+            "id": "fragment_opt",
+            "keywords": "uml sequence combined fragment opt optional if",
+            "name": "Option Fragment (opt)",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "FillPattern": 0,
+                        "Height": 40,
+                        "LinePattern": 0,
+                        "PinX": 40,
+                        "PinY": 20,
+                        "Width": 80
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Group"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "CharStyle": 1,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 40,
+                        "HorzAlign": 0,
+                        "LeftMargin": 0.05905512,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 40,
+                        "PinY": 20,
+                        "RightMargin": 0.03937008,
+                        "TopMargin": 0.03149606,
+                        "VerticalAlign": 0,
+                        "Width": 80
+                    },
+                    "geometry": {
+                        "refHeight": 40,
+                        "refWidth": 80,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 80,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 80,
+                                        "y": 40
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 40
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "Y": "Height-6 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 6
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "14 mm",
+                                            "Y": "Height-6 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 14,
+                                        "y": 6
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "17 mm",
+                                            "Y": "Height-3 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 17,
+                                        "y": 3
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "17 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 17,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000002",
+                    "kind": "Path",
+                    "text": "opt"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 9,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 6,
+                        "HorzAlign": 0,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 0,
+                        "LineWeight": 0.35,
+                        "PinX": 18,
+                        "PinY": 11,
+                        "Width": 30
+                    },
+                    "id": "00000000-0000-4000-8000-000000000003",
+                    "kind": "Text",
+                    "text": "[condition]"
+                }
+            ]
+        },
+        {
+            "description": "Operands that run in parallel",
+            "id": "fragment_par",
+            "keywords": "uml sequence combined fragment par parallel concurrent",
+            "name": "Parallel Fragment (par)",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "FillPattern": 0,
+                        "Height": 50,
+                        "LinePattern": 0,
+                        "PinX": 40,
+                        "PinY": 25,
+                        "Width": 80
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Group"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "CharStyle": 1,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 50,
+                        "HorzAlign": 0,
+                        "LeftMargin": 0.05905512,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 40,
+                        "PinY": 25,
+                        "RightMargin": 0.03937008,
+                        "TopMargin": 0.03149606,
+                        "VerticalAlign": 0,
+                        "Width": 80
+                    },
+                    "geometry": {
+                        "refHeight": 50,
+                        "refWidth": 80,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 80,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 80,
+                                        "y": 50
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 50
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "Y": "Height-6 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 6
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "14 mm",
+                                            "Y": "Height-6 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 14,
+                                        "y": 6
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "17 mm",
+                                            "Y": "Height-3 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 17,
+                                        "y": 3
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "17 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 17,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000002",
+                    "kind": "Path",
+                    "text": "par"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 2,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 2,
+                        "LineWeight": 0.35,
+                        "PinX": 40,
+                        "PinY": 25,
+                        "Width": 80
+                    },
+                    "geometry": {
+                        "refHeight": 2,
+                        "refWidth": 80,
+                        "sections": [
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 1
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 80,
+                                        "y": 1
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000003",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "The frame of an interaction",
+            "id": "interaction_frame",
+            "keywords": "uml sequence diagram frame sd interaction",
+            "name": "Interaction Frame (sd)",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "CharStyle": 1,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "Height": 70,
+                        "HorzAlign": 0,
+                        "LeftMargin": 0.05905512,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 50,
+                        "PinY": 35,
+                        "RightMargin": 0.03937008,
+                        "TopMargin": 0.03149606,
+                        "VerticalAlign": 0,
+                        "Width": 100
+                    },
+                    "geometry": {
+                        "refHeight": 70,
+                        "refWidth": 100,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 100,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 100,
+                                        "y": 70
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 70
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "Y": "Height-6 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 6
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "28 mm",
+                                            "Y": "Height-6 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 28,
+                                        "y": 6
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "31 mm",
+                                            "Y": "Height-3 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 31,
+                                        "y": 3
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "31 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 31,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "sd Interaction"
+                }
+            ]
+        },
+        {
+            "description": "Refers to another interaction",
+            "id": "interaction_use",
+            "keywords": "uml sequence interaction use ref reference",
+            "name": "Interaction Use (ref)",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "FillPattern": 0,
+                        "Height": 16,
+                        "LinePattern": 0,
+                        "PinX": 30,
+                        "PinY": 8,
+                        "Width": 60
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Group"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 16,
+                        "LeftMargin": 0.05905512,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 30,
+                        "PinY": 8,
+                        "RightMargin": 0.05905512,
+                        "TopMargin": 0.23622047,
+                        "Width": 60
+                    },
+                    "geometry": {
+                        "refHeight": 16,
+                        "refWidth": 60,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 60,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 60,
+                                        "y": 16
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 16
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "Y": "Height-6 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 6
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "9 mm",
+                                            "Y": "Height-6 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 9,
+                                        "y": 6
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "12 mm",
+                                            "Y": "Height-3 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 12,
+                                        "y": 3
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "12 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 12,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000002",
+                    "kind": "Path",
+                    "text": "Interaction"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.01968504,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "CharStyle": 1,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 6,
+                        "HorzAlign": 0,
+                        "LeftMargin": 0.05905512,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 0,
+                        "LineWeight": 0.35,
+                        "PinX": 5,
+                        "PinY": 3,
+                        "RightMargin": 0.01968504,
+                        "TopMargin": 0.01968504,
+                        "Width": 10
+                    },
+                    "id": "00000000-0000-4000-8000-000000000003",
+                    "kind": "Text",
+                    "text": "ref"
+                }
+            ]
+        },
+        {
+            "description": "The end of a lifeline",
+            "id": "destruction",
+            "keywords": "uml sequence destruction destroy delete end x stop",
+            "name": "Destruction",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "Height": 7,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.5,
+                        "PinX": 3.5,
+                        "PinY": 3.5,
+                        "Width": 7
+                    },
+                    "geometry": {
+                        "refHeight": 7,
+                        "refWidth": 7,
+                        "sections": [
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 7,
+                                        "y": 7
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 7,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 7
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        }
+    ]
+}

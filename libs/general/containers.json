@@ -1,0 +1,1114 @@
+{
+    "id": "containers",
+    "name": "Containers & Callouts",
+    "symbols": [
+        {
+            "description": "A box with a title bar",
+            "id": "container",
+            "keywords": "container group box title bar panel section",
+            "name": "Container",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "CharStyle": 1,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 40,
+                        "LeftMargin": 0.07874016,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 30,
+                        "PinY": 20,
+                        "RightMargin": 0.07874016,
+                        "TopMargin": 0.06299213,
+                        "VerticalAlign": 0,
+                        "Width": 60
+                    },
+                    "geometry": {
+                        "refHeight": 40,
+                        "refWidth": 60,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 60,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 60,
+                                        "y": 40
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 40
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "Y": "Height-8 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 8
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "Height-8 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 60,
+                                        "y": 8
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Container"
+                }
+            ]
+        },
+        {
+            "description": "A vertical lane with a header",
+            "id": "swimlane_vertical",
+            "keywords": "swimlane lane vertical column pool responsibility",
+            "name": "Swimlane (Vertical)",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "CharStyle": 1,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "Height": 90,
+                        "LeftMargin": 0.03937008,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 20,
+                        "PinY": 45,
+                        "RightMargin": 0.03937008,
+                        "TopMargin": 0.06299213,
+                        "VerticalAlign": 0,
+                        "Width": 40
+                    },
+                    "geometry": {
+                        "refHeight": 90,
+                        "refWidth": 40,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 40,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 40,
+                                        "y": 90
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 90
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "Y": "Height-8 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 8
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "Height-8 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 40,
+                                        "y": 8
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Lane"
+                }
+            ]
+        },
+        {
+            "description": "A horizontal lane with a header",
+            "id": "swimlane_horizontal",
+            "keywords": "swimlane lane horizontal row pool responsibility",
+            "name": "Swimlane (Horizontal)",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "FillPattern": 0,
+                        "Height": 36,
+                        "LinePattern": 0,
+                        "PinX": 50,
+                        "PinY": 18,
+                        "Width": 100
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Group"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 36,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 50,
+                        "PinY": 18,
+                        "Width": 100
+                    },
+                    "geometry": {
+                        "refHeight": 36,
+                        "refWidth": 100,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 100,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 100,
+                                        "y": 36
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 36
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "8 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 8,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "8 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 8,
+                                        "y": 36
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000002",
+                    "kind": "Path"
+                },
+                {
+                    "cells": {
+                        "Angle": -90,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "CharStyle": 1,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 8,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 0,
+                        "LineWeight": 0.35,
+                        "PinX": 4,
+                        "PinY": 18,
+                        "Width": 36
+                    },
+                    "id": "00000000-0000-4000-8000-000000000003",
+                    "kind": "Text",
+                    "text": "Lane"
+                }
+            ]
+        },
+        {
+            "description": "A frame with a name tag",
+            "id": "frame_titled",
+            "keywords": "frame titled frame boundary region tag",
+            "name": "Frame",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "Height": 45,
+                        "HorzAlign": 0,
+                        "LeftMargin": 0.05905512,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 35,
+                        "PinY": 22.5,
+                        "RightMargin": 0.03937008,
+                        "TopMargin": 0.03149606,
+                        "VerticalAlign": 0,
+                        "Width": 70
+                    },
+                    "geometry": {
+                        "refHeight": 45,
+                        "refWidth": 70,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 70,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 70,
+                                        "y": 45
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 45
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "Y": "Height-6 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 6
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "20 mm",
+                                            "Y": "Height-6 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 20,
+                                        "y": 6
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "23 mm",
+                                            "Y": "Height-3 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 23,
+                                        "y": 3
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "23 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 23,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Frame"
+                }
+            ]
+        },
+        {
+            "description": "A callout with a pointer",
+            "id": "callout_rect",
+            "keywords": "callout speech balloon bubble comment rectangular pointer",
+            "name": "Rectangular Callout",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.35433071,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 28,
+                        "LeftMargin": 0.03937008,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 20,
+                        "PinY": 14,
+                        "RightMargin": 0.03937008,
+                        "TopMargin": 0.03937008,
+                        "Width": 40
+                    },
+                    "geometry": {
+                        "refHeight": 28,
+                        "refWidth": 40,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 40,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "8 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 40,
+                                        "y": 20
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "8 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 16,
+                                        "y": 20
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 6,
+                                        "y": 28
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "8 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 10,
+                                        "y": 20
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "8 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 20
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "A rounded callout with a pointer",
+            "id": "callout_rounded",
+            "keywords": "callout speech balloon bubble comment rounded pointer",
+            "name": "Rounded Callout",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.35433071,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 28,
+                        "LeftMargin": 0.03937008,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 20,
+                        "PinY": 14,
+                        "RightMargin": 0.03937008,
+                        "TopMargin": 0.03937008,
+                        "Width": 40
+                    },
+                    "geometry": {
+                        "refHeight": 28,
+                        "refWidth": 40,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "3 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 3,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-3 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 37,
+                                        "y": 0
+                                    },
+                                    {
+                                        "a": -0.8787,
+                                        "f": {
+                                            "A": "-0.8787 mm",
+                                            "X": "Width",
+                                            "Y": "Height-3 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 40,
+                                        "y": 3
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "11 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 40,
+                                        "y": 17
+                                    },
+                                    {
+                                        "a": -0.8787,
+                                        "f": {
+                                            "A": "-0.8787 mm",
+                                            "X": "Width-3 mm",
+                                            "Y": "8 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 37,
+                                        "y": 20
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "8 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 16,
+                                        "y": 20
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 6,
+                                        "y": 28
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "8 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 10,
+                                        "y": 20
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "3 mm",
+                                            "Y": "8 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 3,
+                                        "y": 20
+                                    },
+                                    {
+                                        "a": -0.8787,
+                                        "f": {
+                                            "A": "-0.8787 mm",
+                                            "Y": "11 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 0,
+                                        "y": 17
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "Height-3 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 3
+                                    },
+                                    {
+                                        "a": -0.8787,
+                                        "f": {
+                                            "A": "-0.8787 mm",
+                                            "X": "3 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 3,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "A thought bubble",
+            "id": "callout_cloud",
+            "keywords": "callout cloud thought bubble think",
+            "name": "Cloud Callout",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.35433071,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 30,
+                        "LeftMargin": 0.11811024,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 20,
+                        "PinY": 15,
+                        "RightMargin": 0.03937008,
+                        "TopMargin": 0.03937008,
+                        "Width": 40
+                    },
+                    "geometry": {
+                        "refHeight": 30,
+                        "refWidth": 40,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 25.7283,
+                                        "y": 2.9752
+                                    },
+                                    {
+                                        "a": -3.0033,
+                                        "t": "ArcTo",
+                                        "x": 34.4474,
+                                        "y": 6.4483
+                                    },
+                                    {
+                                        "a": -1.9539,
+                                        "t": "ArcTo",
+                                        "x": 36.8742,
+                                        "y": 12.0512
+                                    },
+                                    {
+                                        "a": -2.2882,
+                                        "t": "ArcTo",
+                                        "x": 31.8734,
+                                        "y": 17.1622
+                                    },
+                                    {
+                                        "a": -3.3062,
+                                        "t": "ArcTo",
+                                        "x": 21.7847,
+                                        "y": 19.3899
+                                    },
+                                    {
+                                        "a": -3.3897,
+                                        "t": "ArcTo",
+                                        "x": 11.3289,
+                                        "y": 17.6918
+                                    },
+                                    {
+                                        "a": -2.4474,
+                                        "t": "ArcTo",
+                                        "x": 5.3983,
+                                        "y": 12.8626
+                                    },
+                                    {
+                                        "a": -1.8762,
+                                        "t": "ArcTo",
+                                        "x": 6.7679,
+                                        "y": 7.1618
+                                    },
+                                    {
+                                        "a": -2.857,
+                                        "t": "ArcTo",
+                                        "x": 14.7969,
+                                        "y": 3.257
+                                    },
+                                    {
+                                        "a": -3.4992,
+                                        "t": "ArcTo",
+                                        "x": 25.7283,
+                                        "y": 2.9752
+                                    }
+                                ]
+                            },
+                            {
+                                "rows": [
+                                    {
+                                        "a": 9.7,
+                                        "b": 24,
+                                        "c": 7.5,
+                                        "d": 25.6,
+                                        "t": "Ellipse",
+                                        "x": 7.5,
+                                        "y": 24
+                                    }
+                                ]
+                            },
+                            {
+                                "rows": [
+                                    {
+                                        "a": 4.8,
+                                        "b": 28.2,
+                                        "c": 3.5,
+                                        "d": 29.2,
+                                        "t": "Ellipse",
+                                        "x": 3.5,
+                                        "y": 28.2
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "A sticky note",
+            "id": "sticky_note",
+            "keywords": "sticky note post-it memo reminder yellow",
+            "name": "Sticky Note",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.07874016,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#fff3b0",
+                        "FillPattern": 1,
+                        "Height": 30,
+                        "HorzAlign": 0,
+                        "LeftMargin": 0.07874016,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 15,
+                        "PinY": 15,
+                        "RightMargin": 0.07874016,
+                        "TopMargin": 0.07874016,
+                        "VerticalAlign": 0,
+                        "Width": 30
+                    },
+                    "geometry": {
+                        "refHeight": 30,
+                        "refWidth": 30,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 30,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "6 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 30,
+                                        "y": 24
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-6 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 24,
+                                        "y": 30
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 30
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "6 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 30,
+                                        "y": 24
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-5 mm",
+                                            "Y": "5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 25,
+                                        "y": 25
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-6 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 24,
+                                        "y": 30
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Note"
+                }
+            ]
+        },
+        {
+            "description": "A drawing title block",
+            "id": "title_block",
+            "keywords": "title block drawing frame sheet revision author legend",
+            "name": "Title Block",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "FillPattern": 0,
+                        "Height": 30,
+                        "LinePattern": 0,
+                        "PinX": 45,
+                        "PinY": 15,
+                        "Width": 90
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Group"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 12,
+                        "CharStyle": 1,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 12,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 45,
+                        "PinY": 6,
+                        "Width": 90
+                    },
+                    "id": "00000000-0000-4000-8000-000000000002",
+                    "kind": "Rectangle",
+                    "text": "Title"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 8,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 9,
+                        "HorzAlign": 0,
+                        "LeftMargin": 0.03937008,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 15,
+                        "PinY": 16.5,
+                        "RightMargin": 0.03937008,
+                        "TopMargin": 0.03937008,
+                        "VerticalAlign": 0,
+                        "Width": 30
+                    },
+                    "id": "00000000-0000-4000-8000-000000000003",
+                    "kind": "Rectangle",
+                    "text": "Drawn by:"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 8,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 9,
+                        "HorzAlign": 0,
+                        "LeftMargin": 0.03937008,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 45,
+                        "PinY": 16.5,
+                        "RightMargin": 0.03937008,
+                        "TopMargin": 0.03937008,
+                        "VerticalAlign": 0,
+                        "Width": 30
+                    },
+                    "id": "00000000-0000-4000-8000-000000000004",
+                    "kind": "Rectangle",
+                    "text": "Date:"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 8,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 9,
+                        "HorzAlign": 0,
+                        "LeftMargin": 0.03937008,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 75,
+                        "PinY": 16.5,
+                        "RightMargin": 0.03937008,
+                        "TopMargin": 0.03937008,
+                        "VerticalAlign": 0,
+                        "Width": 30
+                    },
+                    "id": "00000000-0000-4000-8000-000000000005",
+                    "kind": "Rectangle",
+                    "text": "Rev:"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 8,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 9,
+                        "HorzAlign": 0,
+                        "LeftMargin": 0.03937008,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 30,
+                        "PinY": 25.5,
+                        "RightMargin": 0.03937008,
+                        "TopMargin": 0.03937008,
+                        "VerticalAlign": 0,
+                        "Width": 60
+                    },
+                    "id": "00000000-0000-4000-8000-000000000006",
+                    "kind": "Rectangle",
+                    "text": "Project:"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 8,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 9,
+                        "HorzAlign": 0,
+                        "LeftMargin": 0.03937008,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 75,
+                        "PinY": 25.5,
+                        "RightMargin": 0.03937008,
+                        "TopMargin": 0.03937008,
+                        "VerticalAlign": 0,
+                        "Width": 30
+                    },
+                    "id": "00000000-0000-4000-8000-000000000007",
+                    "kind": "Rectangle",
+                    "text": "Sheet 1 of 1"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "categories": [
+        "class",
+        "relationships",
+        "usecase",
+        "sequence",
+        "activity",
+        "component"
+    ],
+    "id": "uml",
+    "name": "UML",
+    "order": 60
+}

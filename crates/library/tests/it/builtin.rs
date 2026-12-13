@@ -14,7 +14,7 @@ use std::collections::HashSet;
 #[test]
 fn static_libraries_valid() {
     let (cat, errors, n) = load();
-    assert_eq!(n, 5); // electronics, electrical, rf, network, instruments
+    assert_eq!(n, 8); // electronics, electrical, rf, network, instruments; uml, statemachine, general (masters)
     for e in &errors {
         assert!(e.contains("generator"), "{e}");
     }
@@ -24,6 +24,9 @@ fn static_libraries_valid() {
     let mut variants = 0;
     for s in cat.symbols() {
         assert!(ids.insert(s.id.clone()), "{}", s.id);
+        if s.master.is_some() {
+            continue; // shape libraries: see masters.rs
+        }
         if !s.styles.is_empty() {
             assert!(s.styles.contains_key(&Style::Iec) && s.styles.contains_key(&Style::Ansi), "{}", s.id);
             assert_ne!(symbol_sections(s, Style::Iec), symbol_sections(s, Style::Ansi), "{}", s.id);

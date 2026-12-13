@@ -14,6 +14,9 @@ pub mod file;
 pub mod ldgt;
 mod schema;
 
+/// One shape's JSON as stored in a page (also the clipboard payload and library master shapes).
+pub use schema::{shape_from_json, shape_to_json};
+
 /// Why a file cannot be read or written.
 #[derive(Debug, thiserror::Error)]
 pub enum Error {

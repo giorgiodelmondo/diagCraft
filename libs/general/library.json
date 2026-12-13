@@ -1,0 +1,11 @@
+{
+    "categories": [
+        "flowchart",
+        "basic",
+        "arrows",
+        "containers"
+    ],
+    "id": "general",
+    "name": "General Shapes",
+    "order": 80
+}

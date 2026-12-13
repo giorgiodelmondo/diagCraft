@@ -1,0 +1,811 @@
+{
+    "id": "class",
+    "name": "Class",
+    "symbols": [
+        {
+            "description": "A class with name, attribute and operation compartments",
+            "id": "class",
+            "keywords": "uml class classifier attributes operations methods fields object oriented",
+            "name": "Class",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "FillPattern": 0,
+                        "Height": 30,
+                        "LinePattern": 0,
+                        "PinX": 22,
+                        "PinY": 15,
+                        "Width": 44
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Group"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "CharStyle": 1,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 8,
+                        "LeftMargin": 0.05905512,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 22,
+                        "PinY": 4,
+                        "RightMargin": 0.05905512,
+                        "TopMargin": 0.03937008,
+                        "Width": 44
+                    },
+                    "id": "00000000-0000-4000-8000-000000000002",
+                    "kind": "Rectangle",
+                    "text": "ClassName"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 11,
+                        "HorzAlign": 0,
+                        "LeftMargin": 0.05905512,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 22,
+                        "PinY": 13.5,
+                        "RightMargin": 0.05905512,
+                        "TopMargin": 0.03937008,
+                        "VerticalAlign": 0,
+                        "Width": 44
+                    },
+                    "id": "00000000-0000-4000-8000-000000000003",
+                    "kind": "Rectangle",
+                    "text": "+ attribute: Type"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 11,
+                        "HorzAlign": 0,
+                        "LeftMargin": 0.05905512,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 22,
+                        "PinY": 24.5,
+                        "RightMargin": 0.05905512,
+                        "TopMargin": 0.03937008,
+                        "VerticalAlign": 0,
+                        "Width": 44
+                    },
+                    "id": "00000000-0000-4000-8000-000000000004",
+                    "kind": "Rectangle",
+                    "text": "+ operation(): Type"
+                }
+            ]
+        },
+        {
+            "description": "A class showing only its name",
+            "id": "class_simple",
+            "keywords": "uml class simple name only collapsed",
+            "name": "Class (Name Only)",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "CharStyle": 1,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 10,
+                        "LeftMargin": 0.05905512,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 18,
+                        "PinY": 5,
+                        "RightMargin": 0.05905512,
+                        "TopMargin": 0.03937008,
+                        "Width": 36
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Rectangle",
+                    "text": "ClassName"
+                }
+            ]
+        },
+        {
+            "description": "An abstract class (name in italics)",
+            "id": "abstract_class",
+            "keywords": "uml abstract class italic classifier",
+            "name": "Abstract Class",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "FillPattern": 0,
+                        "Height": 30,
+                        "LinePattern": 0,
+                        "PinX": 22,
+                        "PinY": 15,
+                        "Width": 44
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Group"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "CharStyle": 3,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 8,
+                        "LeftMargin": 0.05905512,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 22,
+                        "PinY": 4,
+                        "RightMargin": 0.05905512,
+                        "TopMargin": 0.03937008,
+                        "Width": 44
+                    },
+                    "id": "00000000-0000-4000-8000-000000000002",
+                    "kind": "Rectangle",
+                    "text": "AbstractClass"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 11,
+                        "HorzAlign": 0,
+                        "LeftMargin": 0.05905512,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 22,
+                        "PinY": 13.5,
+                        "RightMargin": 0.05905512,
+                        "TopMargin": 0.03937008,
+                        "VerticalAlign": 0,
+                        "Width": 44
+                    },
+                    "id": "00000000-0000-4000-8000-000000000003",
+                    "kind": "Rectangle",
+                    "text": "# attribute: Type"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 11,
+                        "HorzAlign": 0,
+                        "LeftMargin": 0.05905512,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 22,
+                        "PinY": 24.5,
+                        "RightMargin": 0.05905512,
+                        "TopMargin": 0.03937008,
+                        "VerticalAlign": 0,
+                        "Width": 44
+                    },
+                    "id": "00000000-0000-4000-8000-000000000004",
+                    "kind": "Rectangle",
+                    "text": "+ operation(): Type"
+                }
+            ]
+        },
+        {
+            "description": "An interface with its operations",
+            "id": "interface",
+            "keywords": "uml interface contract protocol stereotype",
+            "name": "Interface",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "FillPattern": 0,
+                        "Height": 23,
+                        "LinePattern": 0,
+                        "PinX": 22,
+                        "PinY": 11.5,
+                        "Width": 44
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Group"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "CharStyle": 1,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 12,
+                        "LeftMargin": 0.05905512,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 22,
+                        "PinY": 6,
+                        "RightMargin": 0.05905512,
+                        "TopMargin": 0.03937008,
+                        "Width": 44
+                    },
+                    "id": "00000000-0000-4000-8000-000000000002",
+                    "kind": "Rectangle",
+                    "text": "«interface»\nInterfaceName"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 11,
+                        "HorzAlign": 0,
+                        "LeftMargin": 0.05905512,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 22,
+                        "PinY": 17.5,
+                        "RightMargin": 0.05905512,
+                        "TopMargin": 0.03937008,
+                        "VerticalAlign": 0,
+                        "Width": 44
+                    },
+                    "id": "00000000-0000-4000-8000-000000000003",
+                    "kind": "Rectangle",
+                    "text": "+ operation(): Type"
+                }
+            ]
+        },
+        {
+            "description": "An enumeration and its literals",
+            "id": "enumeration",
+            "keywords": "uml enumeration enum literals values",
+            "name": "Enumeration",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "FillPattern": 0,
+                        "Height": 27,
+                        "LinePattern": 0,
+                        "PinX": 20,
+                        "PinY": 13.5,
+                        "Width": 40
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Group"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "CharStyle": 1,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 12,
+                        "LeftMargin": 0.05905512,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 20,
+                        "PinY": 6,
+                        "RightMargin": 0.05905512,
+                        "TopMargin": 0.03937008,
+                        "Width": 40
+                    },
+                    "id": "00000000-0000-4000-8000-000000000002",
+                    "kind": "Rectangle",
+                    "text": "«enumeration»\nEnumName"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 15,
+                        "HorzAlign": 0,
+                        "LeftMargin": 0.05905512,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 20,
+                        "PinY": 19.5,
+                        "RightMargin": 0.05905512,
+                        "TopMargin": 0.03937008,
+                        "VerticalAlign": 0,
+                        "Width": 40
+                    },
+                    "id": "00000000-0000-4000-8000-000000000003",
+                    "kind": "Rectangle",
+                    "text": "LITERAL_A\nLITERAL_B\nLITERAL_C"
+                }
+            ]
+        },
+        {
+            "description": "A data type",
+            "id": "data_type",
+            "keywords": "uml data type datatype value type struct",
+            "name": "Data Type",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "FillPattern": 0,
+                        "Height": 23,
+                        "LinePattern": 0,
+                        "PinX": 20,
+                        "PinY": 11.5,
+                        "Width": 40
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Group"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "CharStyle": 1,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 12,
+                        "LeftMargin": 0.05905512,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 20,
+                        "PinY": 6,
+                        "RightMargin": 0.05905512,
+                        "TopMargin": 0.03937008,
+                        "Width": 40
+                    },
+                    "id": "00000000-0000-4000-8000-000000000002",
+                    "kind": "Rectangle",
+                    "text": "«dataType»\nTypeName"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 11,
+                        "HorzAlign": 0,
+                        "LeftMargin": 0.05905512,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 20,
+                        "PinY": 17.5,
+                        "RightMargin": 0.05905512,
+                        "TopMargin": 0.03937008,
+                        "VerticalAlign": 0,
+                        "Width": 40
+                    },
+                    "id": "00000000-0000-4000-8000-000000000003",
+                    "kind": "Rectangle",
+                    "text": "+ field: Type"
+                }
+            ]
+        },
+        {
+            "description": "An object with its slot values; the name is underlined",
+            "id": "object",
+            "keywords": "uml object instance specification slots values",
+            "name": "Object (Instance)",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "FillPattern": 0,
+                        "Height": 19,
+                        "LinePattern": 0,
+                        "PinX": 22,
+                        "PinY": 9.5,
+                        "Width": 44
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Group"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "CharStyle": 4,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 8,
+                        "LeftMargin": 0.05905512,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 22,
+                        "PinY": 4,
+                        "RightMargin": 0.05905512,
+                        "TopMargin": 0.03937008,
+                        "Width": 44
+                    },
+                    "id": "00000000-0000-4000-8000-000000000002",
+                    "kind": "Rectangle",
+                    "text": "object : ClassName"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 11,
+                        "HorzAlign": 0,
+                        "LeftMargin": 0.05905512,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 22,
+                        "PinY": 13.5,
+                        "RightMargin": 0.05905512,
+                        "TopMargin": 0.03937008,
+                        "VerticalAlign": 0,
+                        "Width": 44
+                    },
+                    "id": "00000000-0000-4000-8000-000000000003",
+                    "kind": "Rectangle",
+                    "text": "attribute = value"
+                }
+            ]
+        },
+        {
+            "description": "A package with its tab",
+            "id": "package",
+            "keywords": "uml package namespace folder module",
+            "name": "Package",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "CharStyle": 1,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 30,
+                        "LeftMargin": 0.05905512,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 22,
+                        "PinY": 15,
+                        "RightMargin": 0.05905512,
+                        "TopMargin": 0.23622047,
+                        "Width": 44
+                    },
+                    "geometry": {
+                        "refHeight": 30,
+                        "refWidth": 44,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 18,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "Height-5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 18,
+                                        "y": 5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "Height-5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 44,
+                                        "y": 5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 44,
+                                        "y": 30
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 30
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "Y": "Height-5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 5
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "Height-5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 18,
+                                        "y": 5
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Package"
+                }
+            ]
+        },
+        {
+            "description": "A comment with a folded corner",
+            "id": "note",
+            "keywords": "uml note comment annotation remark",
+            "name": "Note",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.05905512,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 20,
+                        "HorzAlign": 0,
+                        "LeftMargin": 0.05905512,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 18,
+                        "PinY": 10,
+                        "RightMargin": 0.19685039,
+                        "TopMargin": 0.05905512,
+                        "VerticalAlign": 0,
+                        "Width": 36
+                    },
+                    "geometry": {
+                        "refHeight": 20,
+                        "refWidth": 36,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 31,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "Height-5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 36,
+                                        "y": 5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 36,
+                                        "y": 20
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 20
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "Width-5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 31,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-5 mm",
+                                            "Y": "Height-5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 31,
+                                        "y": 5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "Height-5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 36,
+                                        "y": 5
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Note"
+                }
+            ]
+        },
+        {
+            "description": "A constraint in braces",
+            "id": "constraint",
+            "keywords": "uml constraint ocl rule invariant braces",
+            "name": "Constraint",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "Height": 8,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 0,
+                        "LineWeight": 0.35,
+                        "PinX": 18,
+                        "PinY": 4,
+                        "Width": 36
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Text",
+                    "text": "{constraint}"
+                }
+            ]
+        },
+        {
+            "description": "Attaches a note or constraint to an element",
+            "id": "anchor",
+            "keywords": "uml anchor note link comment connector dashed",
+            "name": "Comment Anchor",
+            "shapes": [
+                {
+                    "begin": {
+                        "mode": "free",
+                        "x": 0,
+                        "y": 0
+                    },
+                    "cells": {
+                        "BeginArrow": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 9,
+                        "EndArrow": 0,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 2,
+                        "LineWeight": 0.35,
+                        "RouteStyle": "straight"
+                    },
+                    "end": {
+                        "mode": "free",
+                        "x": 40,
+                        "y": 0
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Connector"
+                }
+            ]
+        }
+    ]
+}

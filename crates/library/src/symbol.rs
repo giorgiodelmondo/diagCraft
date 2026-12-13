@@ -501,6 +501,15 @@ pub fn symbol_from_json(o: &Map<String, Value>, library: &str, category: &str) -
     if let Some([w, h]) = numbers::<2>(o, "size") {
         s.size = Size::new(w, h);
     }
+    if let Some(shapes) = o.get("shapes") {
+        let master = master_from_json(shapes).map_err(fail)?;
+        s.size = master_size(&master);
+        s.master = Some(std::sync::Arc::new(master));
+        if !o.contains_key("label") {
+            s.label = "none".into();
+        }
+        return Ok(s);
+    }
     if s.is_parametric() && !o.contains_key("size") {
         return Ok(s); // filled in by the generator
     }
@@ -520,6 +529,31 @@ pub fn symbol_from_json(o: &Map<String, Value>, library: &str, category: &str) -
         }
     }
     Ok(s)
+}
+
+/// The master shapes of a symbol's `shapes` array (the `.diagcraft` page format of each shape).
+fn master_from_json(v: &Value) -> Result<Vec<diagcraft_model::Shape>, String> {
+    let Value::Array(a) = v else { return Err("\"shapes\" must be an array".into()) };
+    if a.is_empty() {
+        return Err("\"shapes\" is empty".into());
+    }
+    a.iter()
+        .enumerate()
+        .map(|(i, x)| {
+            x.as_object()
+                .and_then(diagcraft_io::shape_from_json)
+                .ok_or_else(|| format!("shape {}: not a shape (unknown kind?)", i + 1))
+        })
+        .collect()
+}
+
+/// The size of a master: the bounds of its shapes ([`crate::master_bounds`]), at least 1 mm each
+/// way (a straight connector is flat); 20 mm square when they have none.
+pub(crate) fn master_size(shapes: &[diagcraft_model::Shape]) -> Size {
+    crate::factory::master_bounds(shapes)
+        .map(|b| b.size())
+        .filter(|s| s.width.is_finite() && s.height.is_finite() && s.width.max(s.height) > 0.0)
+        .map_or(Size::new(20.0, 20.0), |s| Size::new(s.width.max(1.0), s.height.max(1.0)))
 }
 
 /// The JSON of one symbol, as in a category file.
@@ -545,6 +579,15 @@ pub fn symbol_to_json(s: &Symbol) -> Map<String, Value> {
     }
     if !s.data.is_empty() {
         o.insert("data".into(), Value::Object(s.data.clone()));
+    }
+    if let Some(master) = &s.master {
+        if s.label != "none" {
+            o.insert("label".into(), json!(s.label));
+        } else {
+            o.remove("label");
+        }
+        o.insert("shapes".into(), Value::Array(master.iter().map(diagcraft_io::shape_to_json).collect()));
+        return o;
     }
     if !s.size.is_zero_area() {
         o.insert("size".into(), json!([s.size.width, s.size.height]));
@@ -631,6 +674,42 @@ fn check_pins(s: &Symbol, grid: f64, add: &mut dyn FnMut(String)) {
     }
 }
 
+/// Checks of master shapes: at least one shape, finite boxes, `GroupId` and glue inside the master.
+fn check_master(master: &[diagcraft_model::Shape], add: &mut dyn FnMut(String)) {
+    if master.is_empty() {
+        add("master without shapes".into());
+    }
+    let ids: HashSet<diagcraft_model::ShapeId> = master.iter().map(|m| m.id).collect();
+    if ids.len() != master.len() {
+        add("master shapes with the same id".into());
+    }
+    for (i, m) in master.iter().enumerate() {
+        let n = i + 1;
+        if m.is_connector() {
+            let finite = m.ends.iter().all(|e| e.point.x.is_finite() && e.point.y.is_finite());
+            if !finite {
+                add(format!("shape {n}: connector end not finite"));
+            }
+            if m.ends.iter().filter_map(|e| e.glued_to()).any(|t| !ids.contains(&t)) {
+                add(format!("shape {n}: glued outside the master"));
+            }
+        } else {
+            let (p, size) = (m.pin(), m.size());
+            if !(p.x.is_finite() && p.y.is_finite() && size.width.is_finite() && size.height.is_finite()) {
+                add(format!("shape {n}: box not finite"));
+            }
+            if !(size.width > 0.0 && size.height > 0.0) && !m.is_group() {
+                add(format!("shape {n}: size must be positive"));
+            }
+        }
+        if let Some(g) = m.parent_group_id()
+            && !master.iter().any(|x| x.id == g && x.is_group())
+        {
+            add(format!("shape {n}: GroupId names no group of the master"));
+        }
+    }
+}
+
 /// Consistency checks: id and name, positive size, label placement, parseable items inside the box,
 /// both or no style variants, unique pin numbers, unit pin directions, pins inside the box. `grid`
 /// > 0 also requires pins on that grid (mm). Each problem reads `<symbol id>: <problem>`.
@@ -651,6 +730,10 @@ pub fn validate_symbol(s: &Symbol, grid: f64) -> Vec<String> {
     }
     if !LABELS.contains(&s.label.as_str()) {
         add(format!("unknown label placement \"{}\"", s.label));
+    }
+    if let Some(master) = &s.master {
+        check_master(master, &mut add);
+        return problems;
     }
     if s.graphics.is_empty() && s.styles.is_empty() && s.pins.is_empty() {
         add("no graphics".into());

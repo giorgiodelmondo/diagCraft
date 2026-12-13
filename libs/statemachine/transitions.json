@@ -1,0 +1,223 @@
+{
+    "id": "transitions",
+    "name": "Transitions & Notes",
+    "symbols": [
+        {
+            "description": "A transition labelled event [guard] / action",
+            "id": "transition",
+            "keywords": "state machine transition arrow event guard action trigger",
+            "name": "Transition",
+            "shapes": [
+                {
+                    "begin": {
+                        "mode": "free",
+                        "x": 0,
+                        "y": 0
+                    },
+                    "cells": {
+                        "BeginArrow": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 9,
+                        "EndArrow": 2,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "RouteStyle": "straight"
+                    },
+                    "end": {
+                        "mode": "free",
+                        "x": 40,
+                        "y": 0
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Connector",
+                    "text": "event [guard] / action"
+                }
+            ]
+        },
+        {
+            "description": "A transition back to the same state",
+            "id": "self_transition",
+            "keywords": "state machine self transition loop arrow event same state",
+            "name": "Self Transition",
+            "shapes": [
+                {
+                    "begin": {
+                        "mode": "free",
+                        "x": 0,
+                        "y": 0
+                    },
+                    "cells": {
+                        "BeginArrow": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 9,
+                        "EndArrow": 2,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "RouteStyle": "orthogonal",
+                        "User.ldWaypoints": "0,-8;14,-8"
+                    },
+                    "end": {
+                        "mode": "free",
+                        "x": 14,
+                        "y": 0
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Connector",
+                    "text": "event"
+                }
+            ]
+        },
+        {
+            "description": "A comment with a folded corner",
+            "id": "note",
+            "keywords": "state machine note comment annotation",
+            "name": "Note",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.05905512,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 20,
+                        "HorzAlign": 0,
+                        "LeftMargin": 0.05905512,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 18,
+                        "PinY": 10,
+                        "RightMargin": 0.19685039,
+                        "TopMargin": 0.05905512,
+                        "VerticalAlign": 0,
+                        "Width": 36
+                    },
+                    "geometry": {
+                        "refHeight": 20,
+                        "refWidth": 36,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 31,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "Height-5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 36,
+                                        "y": 5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 36,
+                                        "y": 20
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 20
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "Width-5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 31,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-5 mm",
+                                            "Y": "Height-5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 31,
+                                        "y": 5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "Height-5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 36,
+                                        "y": 5
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Note"
+                }
+            ]
+        },
+        {
+            "description": "Attaches a note to an element",
+            "id": "anchor",
+            "keywords": "state machine anchor note link comment dashed",
+            "name": "Comment Anchor",
+            "shapes": [
+                {
+                    "begin": {
+                        "mode": "free",
+                        "x": 0,
+                        "y": 0
+                    },
+                    "cells": {
+                        "BeginArrow": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 9,
+                        "EndArrow": 0,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 2,
+                        "LineWeight": 0.35,
+                        "RouteStyle": "straight"
+                    },
+                    "end": {
+                        "mode": "free",
+                        "x": 30,
+                        "y": 0
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Connector"
+                }
+            ]
+        }
+    ]
+}

@@ -10,7 +10,7 @@ use serde_json::{Value, json};
 use crate::compare::diff;
 use crate::libs_dir;
 
-const LIBS: [&str; 5] = ["electronics", "electrical", "rf", "network", "instruments"];
+const LIBS: [&str; 8] = ["electronics", "electrical", "rf", "network", "instruments", "uml", "statemachine", "general"];
 
 fn read_json(path: &Path) -> Value {
     serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap()

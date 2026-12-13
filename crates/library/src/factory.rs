@@ -6,7 +6,7 @@ use crate::geometry::{symbol_connection_points, symbol_sections};
 use crate::symbol::{PinType, Style, Symbol};
 use diagcraft_model::kurbo::{Point, Rect, Shape as _, Size};
 use diagcraft_model::{CellValue, Document, Page, Shape, ShapeKind, names};
-use diagcraft_model::{Endpoint, GlueMode, ShapeId};
+use diagcraft_model::{Endpoint, GlueMode, ShapeId, connector_waypoints, format_waypoints};
 use serde_json::{Map, Value};
 use std::collections::HashMap;
 
@@ -245,6 +245,11 @@ pub fn instantiate_master(s: &Symbol, center: Point) -> Vec<Shape> {
             let mut c = m.clone();
             c.id = ids.get(&m.id).copied().unwrap_or_default();
             if c.is_connector() {
+                let waypoints = connector_waypoints(&c);
+                if !waypoints.is_empty() {
+                    let moved: Vec<Point> = waypoints.into_iter().map(|p| p + delta).collect();
+                    c.set_value(names::WAYPOINTS, format_waypoints(&moved));
+                }
                 for end in &mut c.ends {
                     end.point += delta;
                     if end.mode == GlueMode::Free {
@@ -258,15 +263,37 @@ pub fn instantiate_master(s: &Symbol, center: Point) -> Vec<Shape> {
                 c.remove_cell(names::GROUP_ID);
             } else {
                 c.set_pin(m.pin() + delta);
+                // members point to the copy of their group; a group outside the master is dropped
+                if let Some(g) = m.parent_group_id() {
+                    match ids.get(&g) {
+                        Some(new) => c.set_value(names::GROUP_ID, new.to_string()),
+                        None => {
+                            c.remove_cell(names::GROUP_ID);
+                        }
+                    }
+                }
             }
             c
         })
         .collect()
 }
 
-/// The bounds of a master's shapes, connectors left out (mm).
+/// The bounds of a master's shapes (their outlines and boxes), connectors left out (mm); for a master
+/// of connectors only, the bounds of their stored ends.
 pub fn master_bounds(shapes: &[Shape]) -> Option<Rect> {
-    shapes.iter().filter(|s| !s.is_connector()).map(|s| s.outline().bounding_box()).reduce(|a, b| a.union(b))
+    let drawn = shapes
+        .iter()
+        .filter(|s| !s.is_connector())
+        .map(|s| s.outline().bounding_box().union(s.box_bounds()))
+        .reduce(|a, b| a.union(b));
+    drawn.or_else(|| {
+        shapes
+            .iter()
+            .filter(|s| s.is_connector())
+            .flat_map(|s| s.ends.iter().map(|e| e.point))
+            .map(|p| Rect::from_points(p, p))
+            .reduce(|a, b| a.union(b))
+    })
 }
 
 /// The symbol an instance shows, resolved with its stored parameters; `None` for shapes that are

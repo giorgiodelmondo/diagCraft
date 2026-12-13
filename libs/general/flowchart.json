@@ -1,0 +1,2294 @@
+{
+    "id": "flowchart",
+    "name": "Flowchart",
+    "symbols": [
+        {
+            "description": "Any processing step (ISO 5807 process)",
+            "id": "process",
+            "keywords": "flowchart process step action task operation box",
+            "name": "Process",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 18,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 15,
+                        "PinY": 9,
+                        "Width": 30
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Rectangle"
+                }
+            ]
+        },
+        {
+            "description": "A decision or switch with alternative exits",
+            "id": "decision",
+            "keywords": "flowchart decision condition branch if choice diamond question",
+            "name": "Decision",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 20,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 15,
+                        "PinY": 10,
+                        "Width": 30
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Diamond"
+                }
+            ]
+        },
+        {
+            "description": "Start or end of a flow",
+            "id": "terminator",
+            "keywords": "flowchart terminator start end begin stop terminal stadium pill",
+            "name": "Terminator",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 12,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 15,
+                        "PinY": 6,
+                        "Width": 30
+                    },
+                    "geometry": {
+                        "refHeight": 12,
+                        "refWidth": 30,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "Height*0.5"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 6,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-Height*0.5"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 24,
+                                        "y": 0
+                                    },
+                                    {
+                                        "a": -6,
+                                        "f": {
+                                            "A": "-Height*0.5",
+                                            "X": "Width-Height*0.5",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 24,
+                                        "y": 12
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Height*0.5",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 6,
+                                        "y": 12
+                                    },
+                                    {
+                                        "a": -6,
+                                        "f": {
+                                            "A": "-Height*0.5",
+                                            "X": "Height*0.5"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 6,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "Data input or output",
+            "id": "data",
+            "keywords": "flowchart data input output io parallelogram read write",
+            "name": "Data (Input/Output)",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 18,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 15,
+                        "PinY": 9,
+                        "Width": 30
+                    },
+                    "geometry": {
+                        "refHeight": 18,
+                        "refWidth": 30,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 30,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 25,
+                                        "y": 18
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 18
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 5,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "A process defined elsewhere (subroutine)",
+            "id": "predefined_process",
+            "keywords": "flowchart predefined process subroutine subprocess function call module",
+            "name": "Predefined Process",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 18,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 15,
+                        "PinY": 9,
+                        "Width": 30
+                    },
+                    "geometry": {
+                        "refHeight": 18,
+                        "refWidth": 30,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 30,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 30,
+                                        "y": 18
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 18
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "3 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 3,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "3 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 3,
+                                        "y": 18
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-3 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 27,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-3 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 27,
+                                        "y": 18
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "A human-readable document",
+            "id": "document",
+            "keywords": "flowchart document report paper printout file",
+            "name": "Document",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.15748031,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 20,
+                        "LeftMargin": 0.03937008,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 15,
+                        "PinY": 10,
+                        "RightMargin": 0.03937008,
+                        "TopMargin": 0.03937008,
+                        "Width": 30
+                    },
+                    "geometry": {
+                        "refHeight": 20,
+                        "refWidth": 30,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 30,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 30,
+                                        "y": 16.4
+                                    },
+                                    {
+                                        "a": 24,
+                                        "b": 12.8,
+                                        "c": 21,
+                                        "d": 12.8,
+                                        "t": "CubicTo",
+                                        "x": 15,
+                                        "y": 16.4
+                                    },
+                                    {
+                                        "a": 9,
+                                        "b": 20,
+                                        "c": 6,
+                                        "d": 20,
+                                        "t": "CubicTo",
+                                        "x": 0,
+                                        "y": 16.4
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "Several documents",
+            "id": "multi_document",
+            "keywords": "flowchart multiple documents multi document reports papers",
+            "name": "Multiple Documents",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.15748031,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 22,
+                        "LeftMargin": 0.03937008,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 15,
+                        "PinY": 11,
+                        "RightMargin": 0.19685039,
+                        "TopMargin": 0.15748031,
+                        "Width": 30
+                    },
+                    "geometry": {
+                        "refHeight": 22,
+                        "refWidth": 30,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 3
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 26,
+                                        "y": 3
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 26,
+                                        "y": 18.58
+                                    },
+                                    {
+                                        "a": 20.8,
+                                        "b": 15.16,
+                                        "c": 18.2,
+                                        "d": 15.16,
+                                        "t": "CubicTo",
+                                        "x": 13,
+                                        "y": 18.58
+                                    },
+                                    {
+                                        "a": 7.8,
+                                        "b": 22,
+                                        "c": 5.2,
+                                        "d": 22,
+                                        "t": "CubicTo",
+                                        "x": 0,
+                                        "y": 18.58
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 3
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 2,
+                                        "y": 3
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 2,
+                                        "y": 1.5
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 28,
+                                        "y": 1.5
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 28,
+                                        "y": 17
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 26,
+                                        "y": 17
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 4,
+                                        "y": 1.5
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 4,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 30,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 30,
+                                        "y": 15.5
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 28,
+                                        "y": 15.5
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "Data entered manually",
+            "id": "manual_input",
+            "keywords": "flowchart manual input keyboard entry typed",
+            "name": "Manual Input",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 18,
+                        "LeftMargin": 0.03937008,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 15,
+                        "PinY": 9,
+                        "RightMargin": 0.03937008,
+                        "TopMargin": 0.23622047,
+                        "Width": 30
+                    },
+                    "geometry": {
+                        "refHeight": 18,
+                        "refWidth": 30,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 6
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 30,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 30,
+                                        "y": 18
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 18
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 6
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "A process done by hand",
+            "id": "manual_operation",
+            "keywords": "flowchart manual operation offline human task trapezoid",
+            "name": "Manual Operation",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 18,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 15,
+                        "PinY": 9,
+                        "Width": 30
+                    },
+                    "geometry": {
+                        "refHeight": 18,
+                        "refWidth": 30,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 30,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 25,
+                                        "y": 18
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 5,
+                                        "y": 18
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "Preparation or initialization",
+            "id": "preparation",
+            "keywords": "flowchart preparation initialization setup hexagon loop init",
+            "name": "Preparation",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 16,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 15,
+                        "PinY": 8,
+                        "Width": 30
+                    },
+                    "geometry": {
+                        "refHeight": 16,
+                        "refWidth": 30,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 25,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 30,
+                                        "y": 8
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 25,
+                                        "y": 16
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 5,
+                                        "y": 16
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 8
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 5,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "A database (direct access storage)",
+            "id": "database",
+            "keywords": "flowchart database db stored data disk direct access storage cylinder",
+            "name": "Database",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 26,
+                        "LeftMargin": 0.03937008,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 12,
+                        "PinY": 13,
+                        "RightMargin": 0.03937008,
+                        "TopMargin": 0.31496063,
+                        "Width": 24
+                    },
+                    "geometry": {
+                        "refHeight": 26,
+                        "refWidth": 24,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "Y": "Height-3.5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 3.5
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "3.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 22.5
+                                    },
+                                    {
+                                        "a": 0,
+                                        "b": 27.1667,
+                                        "c": 24,
+                                        "d": 27.1667,
+                                        "f": {
+                                            "B": "-1.1667 mm",
+                                            "C": "Width",
+                                            "D": "-1.1667 mm",
+                                            "X": "Width",
+                                            "Y": "3.5 mm"
+                                        },
+                                        "t": "CubicTo",
+                                        "x": 24,
+                                        "y": 22.5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "Height-3.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 24,
+                                        "y": 3.5
+                                    },
+                                    {
+                                        "a": 24,
+                                        "b": -1.1667,
+                                        "c": 0,
+                                        "d": -1.1667,
+                                        "f": {
+                                            "A": "Width",
+                                            "B": "Height+1.1667 mm",
+                                            "D": "Height+1.1667 mm",
+                                            "Y": "Height-3.5 mm"
+                                        },
+                                        "t": "CubicTo",
+                                        "x": 0,
+                                        "y": 3.5
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "Y": "Height-3.5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 3.5
+                                    },
+                                    {
+                                        "a": 0,
+                                        "b": 8.1667,
+                                        "c": 24,
+                                        "d": 8.1667,
+                                        "f": {
+                                            "B": "Height-8.1667 mm",
+                                            "C": "Width",
+                                            "D": "Height-8.1667 mm",
+                                            "X": "Width",
+                                            "Y": "Height-3.5 mm"
+                                        },
+                                        "t": "CubicTo",
+                                        "x": 24,
+                                        "y": 3.5
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "Data stored in any form",
+            "id": "stored_data",
+            "keywords": "flowchart stored data storage generic store",
+            "name": "Stored Data",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 18,
+                        "LeftMargin": 0.19685039,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 15,
+                        "PinY": 9,
+                        "RightMargin": 0.19685039,
+                        "TopMargin": 0.03937008,
+                        "Width": 30
+                    },
+                    "geometry": {
+                        "refHeight": 18,
+                        "refWidth": 30,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 30,
+                                        "y": 0
+                                    },
+                                    {
+                                        "a": 4,
+                                        "f": {
+                                            "A": "4 mm",
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 30,
+                                        "y": 18
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 5,
+                                        "y": 18
+                                    },
+                                    {
+                                        "a": -4,
+                                        "f": {
+                                            "A": "-4 mm",
+                                            "X": "5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 5,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "Data held in internal memory",
+            "id": "internal_storage",
+            "keywords": "flowchart internal storage memory ram",
+            "name": "Internal Storage",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 20,
+                        "LeftMargin": 0.19685039,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 12,
+                        "PinY": 10,
+                        "RightMargin": 0.03937008,
+                        "TopMargin": 0.19685039,
+                        "Width": 24
+                    },
+                    "geometry": {
+                        "refHeight": 20,
+                        "refWidth": 24,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 24,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 24,
+                                        "y": 20
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 20
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "4 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 4,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "4 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 4,
+                                        "y": 20
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "Height-4 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 4
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "Height-4 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 24,
+                                        "y": 4
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "Direct access storage (drum)",
+            "id": "direct_access_storage",
+            "keywords": "flowchart direct access storage drum hard disk horizontal cylinder",
+            "name": "Direct Access Storage",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 16,
+                        "LeftMargin": 0.15748031,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 15,
+                        "PinY": 8,
+                        "RightMargin": 0.27559055,
+                        "TopMargin": 0.03937008,
+                        "Width": 30
+                    },
+                    "geometry": {
+                        "refHeight": 16,
+                        "refWidth": 30,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "3 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 3,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-3 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 27,
+                                        "y": 0
+                                    },
+                                    {
+                                        "a": 31,
+                                        "b": 0,
+                                        "c": 31,
+                                        "d": 16,
+                                        "f": {
+                                            "A": "Width+1 mm",
+                                            "C": "Width+1 mm",
+                                            "D": "0 mm",
+                                            "X": "Width-3 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "CubicTo",
+                                        "x": 27,
+                                        "y": 16
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "3 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 3,
+                                        "y": 16
+                                    },
+                                    {
+                                        "a": -1,
+                                        "b": 16,
+                                        "c": -1,
+                                        "d": 0,
+                                        "f": {
+                                            "A": "-1 mm",
+                                            "B": "0 mm",
+                                            "C": "-1 mm",
+                                            "X": "3 mm"
+                                        },
+                                        "t": "CubicTo",
+                                        "x": 3,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "Width-3 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 27,
+                                        "y": 0
+                                    },
+                                    {
+                                        "a": 23,
+                                        "b": 0,
+                                        "c": 23,
+                                        "d": 16,
+                                        "f": {
+                                            "A": "Width-7 mm",
+                                            "C": "Width-7 mm",
+                                            "D": "0 mm",
+                                            "X": "Width-3 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "CubicTo",
+                                        "x": 27,
+                                        "y": 16
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "Continues on another page",
+            "id": "off_page_reference",
+            "keywords": "flowchart off page reference connector continuation goto",
+            "name": "Off-page Reference",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.19685039,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 16,
+                        "LeftMargin": 0.03937008,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 8,
+                        "PinY": 8,
+                        "RightMargin": 0.03937008,
+                        "TopMargin": 0.03937008,
+                        "Width": 16
+                    },
+                    "geometry": {
+                        "refHeight": 16,
+                        "refWidth": 16,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 16,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 16,
+                                        "y": 10
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 8,
+                                        "y": 16
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 10
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "Joins flow lines on the same page",
+            "id": "on_page_connector",
+            "keywords": "flowchart on page connector reference circle junction label",
+            "name": "On-page Connector",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 9,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "LockAspect": 1,
+                        "PinX": 4.5,
+                        "PinY": 4.5,
+                        "Width": 9
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Ellipse"
+                }
+            ]
+        },
+        {
+            "description": "A wait or delay",
+            "id": "delay",
+            "keywords": "flowchart delay wait pause d shape",
+            "name": "Delay",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 16,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 13,
+                        "PinY": 8,
+                        "Width": 26
+                    },
+                    "geometry": {
+                        "refHeight": 16,
+                        "refWidth": 26,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-Height*0.5"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 18,
+                                        "y": 0
+                                    },
+                                    {
+                                        "a": -8,
+                                        "f": {
+                                            "A": "-Height*0.5",
+                                            "X": "Width-Height*0.5",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 18,
+                                        "y": 16
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 16
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "Information shown on a display",
+            "id": "display",
+            "keywords": "flowchart display screen monitor output show",
+            "name": "Display",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 16,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 15,
+                        "PinY": 8,
+                        "Width": 30
+                    },
+                    "geometry": {
+                        "refHeight": 16,
+                        "refWidth": 30,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 8
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "6 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 6,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-Height*0.375"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 24,
+                                        "y": 0
+                                    },
+                                    {
+                                        "a": -6,
+                                        "f": {
+                                            "A": "-Height*0.375",
+                                            "X": "Width-Height*0.375",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 24,
+                                        "y": 16
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "6 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 6,
+                                        "y": 16
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 8
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "Merges several sets into one",
+            "id": "merge",
+            "keywords": "flowchart merge triangle down combine storage offline",
+            "name": "Merge",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.23622047,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 16,
+                        "LeftMargin": 0.19685039,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 10,
+                        "PinY": 8,
+                        "RightMargin": 0.19685039,
+                        "TopMargin": 0.03937008,
+                        "Width": 20
+                    },
+                    "geometry": {
+                        "refHeight": 16,
+                        "refWidth": 20,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 20,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 10,
+                                        "y": 16
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "Extracts sets from one",
+            "id": "extract",
+            "keywords": "flowchart extract triangle up split",
+            "name": "Extract",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 16,
+                        "LeftMargin": 0.19685039,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 10,
+                        "PinY": 8,
+                        "RightMargin": 0.19685039,
+                        "TopMargin": 0.23622047,
+                        "Width": 20
+                    },
+                    "geometry": {
+                        "refHeight": 16,
+                        "refWidth": 20,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 10,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 20,
+                                        "y": 16
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 16
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 10,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "Start or end of a loop",
+            "id": "loop_limit",
+            "keywords": "flowchart loop limit begin end repeat iteration",
+            "name": "Loop Limit",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 16,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 15,
+                        "PinY": 8,
+                        "Width": 30
+                    },
+                    "geometry": {
+                        "refHeight": 16,
+                        "refWidth": 30,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "4 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 4,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-4 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 26,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "Height-4 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 30,
+                                        "y": 4
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 30,
+                                        "y": 16
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 16
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "Height-4 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 4
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "4 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 4,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "Collates sets",
+            "id": "collate",
+            "keywords": "flowchart collate hourglass order",
+            "name": "Collate",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 20,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 8,
+                        "PinY": 10,
+                        "Width": 16
+                    },
+                    "geometry": {
+                        "refHeight": 20,
+                        "refWidth": 16,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 16,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 20
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 16,
+                                        "y": 20
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "Sorts a set",
+            "id": "sort",
+            "keywords": "flowchart sort order arrange",
+            "name": "Sort",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 20,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 10,
+                        "PinY": 10,
+                        "Width": 20
+                    },
+                    "geometry": {
+                        "refHeight": 20,
+                        "refWidth": 20,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 10,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 20,
+                                        "y": 10
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 10,
+                                        "y": 20
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 10
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 10,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 10
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 20,
+                                        "y": 10
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "Data on a punched card",
+            "id": "card",
+            "keywords": "flowchart card punched card",
+            "name": "Punched Card",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 18,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 15,
+                        "PinY": 9,
+                        "Width": 30
+                    },
+                    "geometry": {
+                        "refHeight": 18,
+                        "refWidth": 30,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 30,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 30,
+                                        "y": 18
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 18
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "Height-5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 5,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "Data on punched tape",
+            "id": "paper_tape",
+            "keywords": "flowchart paper tape punched tape",
+            "name": "Punched Tape",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 18,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 15,
+                        "PinY": 9,
+                        "Width": 30
+                    },
+                    "geometry": {
+                        "refHeight": 18,
+                        "refWidth": 30,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 3
+                                    },
+                                    {
+                                        "a": 5,
+                                        "b": 6.5,
+                                        "c": 10,
+                                        "d": 6.5,
+                                        "t": "CubicTo",
+                                        "x": 15,
+                                        "y": 3
+                                    },
+                                    {
+                                        "a": 20,
+                                        "b": -0.5,
+                                        "c": 25,
+                                        "d": -0.5,
+                                        "t": "CubicTo",
+                                        "x": 30,
+                                        "y": 3
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 30,
+                                        "y": 15
+                                    },
+                                    {
+                                        "a": 25,
+                                        "b": 11.5,
+                                        "c": 20,
+                                        "d": 11.5,
+                                        "t": "CubicTo",
+                                        "x": 15,
+                                        "y": 15
+                                    },
+                                    {
+                                        "a": 10,
+                                        "b": 18.5,
+                                        "c": 5,
+                                        "d": 18.5,
+                                        "t": "CubicTo",
+                                        "x": 0,
+                                        "y": 15
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 3
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "Logical or of flows",
+            "id": "or",
+            "keywords": "flowchart or circle plus logic junction",
+            "name": "Or",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 12,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "LockAspect": 1,
+                        "PinX": 6,
+                        "PinY": 6,
+                        "Width": 12
+                    },
+                    "geometry": {
+                        "refHeight": 12,
+                        "refWidth": 12,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "a": 12,
+                                        "b": 6,
+                                        "c": 6,
+                                        "d": 12,
+                                        "t": "Ellipse",
+                                        "x": 6,
+                                        "y": 6
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 6,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 6,
+                                        "y": 12
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 6
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 12,
+                                        "y": 6
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "Logical and of flows",
+            "id": "summing_junction",
+            "keywords": "flowchart summing junction and circle cross logic",
+            "name": "Summing Junction",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 12,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "LockAspect": 1,
+                        "PinX": 6,
+                        "PinY": 6,
+                        "Width": 12
+                    },
+                    "geometry": {
+                        "refHeight": 12,
+                        "refWidth": 12,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "a": 12,
+                                        "b": 6,
+                                        "c": 6,
+                                        "d": 12,
+                                        "t": "Ellipse",
+                                        "x": 6,
+                                        "y": 6
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 1.757,
+                                        "y": 1.757
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 10.243,
+                                        "y": 10.243
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 10.243,
+                                        "y": 1.757
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 1.757,
+                                        "y": 10.243
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "A comment on a step",
+            "id": "annotation",
+            "keywords": "flowchart annotation comment note remark bracket",
+            "name": "Annotation",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "Height": 16,
+                        "HorzAlign": 0,
+                        "LeftMargin": 0.11811024,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 15,
+                        "PinY": 8,
+                        "RightMargin": 0.03937008,
+                        "TopMargin": 0.03937008,
+                        "Width": 30
+                    },
+                    "geometry": {
+                        "refHeight": 16,
+                        "refWidth": 30,
+                        "sections": [
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "4 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 4,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 16
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "4 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 4,
+                                        "y": 16
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Comment"
+                }
+            ]
+        },
+        {
+            "description": "Connects the steps of a flow",
+            "id": "flow_line",
+            "keywords": "flowchart flow line arrow connector link edge",
+            "name": "Flow Line",
+            "shapes": [
+                {
+                    "begin": {
+                        "mode": "free",
+                        "x": 0,
+                        "y": 0
+                    },
+                    "cells": {
+                        "BeginArrow": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 9,
+                        "EndArrow": 1,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "RouteStyle": "orthogonal"
+                    },
+                    "end": {
+                        "mode": "free",
+                        "x": 30,
+                        "y": 0
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Connector"
+                }
+            ]
+        }
+    ]
+}

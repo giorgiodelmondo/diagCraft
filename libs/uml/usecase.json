@@ -1,0 +1,254 @@
+{
+    "id": "usecase",
+    "name": "Use Case",
+    "symbols": [
+        {
+            "description": "An actor (stick figure) with its name below",
+            "id": "actor",
+            "keywords": "uml actor user role person stick figure",
+            "name": "Actor",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 20,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 5,
+                        "PinY": 10,
+                        "User.ldTxtH": 5,
+                        "User.ldTxtW": 30,
+                        "User.ldTxtX": 5,
+                        "User.ldTxtY": 23,
+                        "Width": 10
+                    },
+                    "geometry": {
+                        "refHeight": 20,
+                        "refWidth": 10,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "a": 7.6,
+                                        "b": 2.6,
+                                        "c": 5,
+                                        "d": 5.2,
+                                        "t": "Ellipse",
+                                        "x": 5,
+                                        "y": 2.6
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 5,
+                                        "y": 5.2
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 5,
+                                        "y": 13
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 8
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 10,
+                                        "y": 8
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 20
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 5,
+                                        "y": 13
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 10,
+                                        "y": 20
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Actor"
+                }
+            ]
+        },
+        {
+            "description": "A use case",
+            "id": "use_case",
+            "keywords": "uml use case usecase ellipse function goal",
+            "name": "Use Case",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 18,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 18,
+                        "PinY": 9,
+                        "Width": 36
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Ellipse",
+                    "text": "Use Case"
+                }
+            ]
+        },
+        {
+            "description": "The subject of the use cases",
+            "id": "system_boundary",
+            "keywords": "uml system boundary subject box scope",
+            "name": "System Boundary",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.05905512,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "CharStyle": 1,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "Height": 80,
+                        "LeftMargin": 0.05905512,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 30,
+                        "PinY": 40,
+                        "RightMargin": 0.05905512,
+                        "TopMargin": 0.05905512,
+                        "VerticalAlign": 0,
+                        "Width": 60
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Rectangle",
+                    "text": "System"
+                }
+            ]
+        },
+        {
+            "description": "The base use case includes the one at the end",
+            "id": "include",
+            "keywords": "uml include includes dependency dashed use case",
+            "name": "Include",
+            "shapes": [
+                {
+                    "begin": {
+                        "mode": "free",
+                        "x": 0,
+                        "y": 0
+                    },
+                    "cells": {
+                        "BeginArrow": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 9,
+                        "EndArrow": 2,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 2,
+                        "LineWeight": 0.35,
+                        "RouteStyle": "straight"
+                    },
+                    "end": {
+                        "mode": "free",
+                        "x": 40,
+                        "y": 0
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Connector",
+                    "text": "«include»"
+                }
+            ]
+        },
+        {
+            "description": "The use case extends the one at the end",
+            "id": "extend",
+            "keywords": "uml extend extends extension dashed use case",
+            "name": "Extend",
+            "shapes": [
+                {
+                    "begin": {
+                        "mode": "free",
+                        "x": 0,
+                        "y": 0
+                    },
+                    "cells": {
+                        "BeginArrow": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 9,
+                        "EndArrow": 2,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 2,
+                        "LineWeight": 0.35,
+                        "RouteStyle": "straight"
+                    },
+                    "end": {
+                        "mode": "free",
+                        "x": 40,
+                        "y": 0
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Connector",
+                    "text": "«extend»"
+                }
+            ]
+        },
+        {
+            "description": "Links an actor to a use case",
+            "id": "uc_association",
+            "keywords": "uml association communication actor use case line",
+            "name": "Communication",
+            "shapes": [
+                {
+                    "begin": {
+                        "mode": "free",
+                        "x": 0,
+                        "y": 0
+                    },
+                    "cells": {
+                        "BeginArrow": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 9,
+                        "EndArrow": 0,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "RouteStyle": "straight"
+                    },
+                    "end": {
+                        "mode": "free",
+                        "x": 40,
+                        "y": 0
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Connector"
+                }
+            ]
+        }
+    ]
+}

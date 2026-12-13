@@ -20,6 +20,7 @@ workspace = true
 
 [dependencies]
 craft = { workspace = true, features = ["settings"] }
+diagcraft-io = { workspace = true }
 diagcraft-labels = { workspace = true }
 diagcraft-model = { workspace = true }
 diagcraft-symgen = { workspace = true }
@@ -29,5 +30,5 @@ thiserror = { workspace = true }
 
 [dev-dependencies]
 diagcraft-engine = { workspace = true }
-diagcraft-io = { workspace = true }
 diagcraft-routing = { workspace = true }
+diagcraft-scene = { workspace = true }

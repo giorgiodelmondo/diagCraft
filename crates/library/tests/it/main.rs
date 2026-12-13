@@ -5,6 +5,7 @@ mod builtin;
 mod factory;
 mod geometry;
 mod golden;
+mod masters;
 mod parametric;
 mod search;
 mod stencil;

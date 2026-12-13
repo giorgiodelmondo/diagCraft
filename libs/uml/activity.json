@@ -1,0 +1,773 @@
+{
+    "id": "activity",
+    "name": "Activity",
+    "symbols": [
+        {
+            "description": "Where the activity starts",
+            "id": "initial",
+            "keywords": "uml activity initial node start begin black dot",
+            "name": "Initial Node",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#1f2329",
+                        "FillPattern": 1,
+                        "Height": 6,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "LockAspect": 1,
+                        "PinX": 3,
+                        "PinY": 3,
+                        "Width": 6
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Ellipse"
+                }
+            ]
+        },
+        {
+            "description": "Ends the whole activity",
+            "id": "activity_final",
+            "keywords": "uml activity final node end stop bullseye",
+            "name": "Activity Final",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#1f2329",
+                        "FillPattern": 1,
+                        "Height": 7,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "LockAspect": 1,
+                        "PinX": 3.5,
+                        "PinY": 3.5,
+                        "Width": 7
+                    },
+                    "geometry": {
+                        "refHeight": 7,
+                        "refWidth": 7,
+                        "sections": [
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "a": 7,
+                                        "b": 3.5,
+                                        "c": 3.5,
+                                        "d": 7,
+                                        "t": "Ellipse",
+                                        "x": 3.5,
+                                        "y": 3.5
+                                    }
+                                ]
+                            },
+                            {
+                                "rows": [
+                                    {
+                                        "a": 5.6,
+                                        "b": 3.5,
+                                        "c": 3.5,
+                                        "d": 5.6,
+                                        "t": "Ellipse",
+                                        "x": 3.5,
+                                        "y": 3.5
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "Ends one flow",
+            "id": "flow_final",
+            "keywords": "uml activity flow final end of flow circle cross",
+            "name": "Flow Final",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 7,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "LockAspect": 1,
+                        "PinX": 3.5,
+                        "PinY": 3.5,
+                        "Width": 7
+                    },
+                    "geometry": {
+                        "refHeight": 7,
+                        "refWidth": 7,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "a": 7,
+                                        "b": 3.5,
+                                        "c": 3.5,
+                                        "d": 7,
+                                        "t": "Ellipse",
+                                        "x": 3.5,
+                                        "y": 3.5
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 1.025,
+                                        "y": 1.025
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 5.975,
+                                        "y": 5.975
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 5.975,
+                                        "y": 1.025
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 1.025,
+                                        "y": 5.975
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "An action",
+            "id": "action",
+            "keywords": "uml activity action step task rounded",
+            "name": "Action",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 14,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 16,
+                        "PinY": 7,
+                        "Width": 32
+                    },
+                    "geometry": {
+                        "refHeight": 14,
+                        "refWidth": 32,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "3 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 3,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-3 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 29,
+                                        "y": 0
+                                    },
+                                    {
+                                        "a": -0.8787,
+                                        "f": {
+                                            "A": "-0.8787 mm",
+                                            "X": "Width",
+                                            "Y": "Height-3 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 32,
+                                        "y": 3
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "3 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 32,
+                                        "y": 11
+                                    },
+                                    {
+                                        "a": -0.8787,
+                                        "f": {
+                                            "A": "-0.8787 mm",
+                                            "X": "Width-3 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 29,
+                                        "y": 14
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "3 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 3,
+                                        "y": 14
+                                    },
+                                    {
+                                        "a": -0.8787,
+                                        "f": {
+                                            "A": "-0.8787 mm",
+                                            "Y": "3 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 0,
+                                        "y": 11
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "Height-3 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 3
+                                    },
+                                    {
+                                        "a": -0.8787,
+                                        "f": {
+                                            "A": "-0.8787 mm",
+                                            "X": "3 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 3,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Action"
+                }
+            ]
+        },
+        {
+            "description": "Chooses one outgoing flow, or merges flows",
+            "id": "decision",
+            "keywords": "uml activity decision merge branch diamond choice",
+            "name": "Decision / Merge",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 10,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 5,
+                        "PinY": 5,
+                        "Width": 10
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Diamond"
+                }
+            ]
+        },
+        {
+            "description": "Splits into concurrent flows, or joins them",
+            "id": "fork_join",
+            "keywords": "uml activity fork join bar synchronization parallel concurrency",
+            "name": "Fork / Join",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#1f2329",
+                        "FillPattern": 1,
+                        "Height": 2.5,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 20,
+                        "PinY": 1.25,
+                        "Width": 40
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Rectangle"
+                }
+            ]
+        },
+        {
+            "description": "An object flowing through the activity",
+            "id": "object_node",
+            "keywords": "uml activity object node data token pin",
+            "name": "Object Node",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 12,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 15,
+                        "PinY": 6,
+                        "Width": 30
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Rectangle",
+                    "text": "Object"
+                }
+            ]
+        },
+        {
+            "description": "Sends a signal",
+            "id": "send_signal",
+            "keywords": "uml activity send signal action event out",
+            "name": "Send Signal",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 14,
+                        "LeftMargin": 0.05905512,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 17,
+                        "PinY": 7,
+                        "RightMargin": 0.23622047,
+                        "TopMargin": 0.03937008,
+                        "Width": 34
+                    },
+                    "geometry": {
+                        "refHeight": 14,
+                        "refWidth": 34,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-6 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 28,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 34,
+                                        "y": 7
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-6 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 28,
+                                        "y": 14
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 14
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Send"
+                }
+            ]
+        },
+        {
+            "description": "Waits for an event",
+            "id": "accept_event",
+            "keywords": "uml activity accept event receive signal wait in",
+            "name": "Accept Event",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 14,
+                        "LeftMargin": 0.23622047,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 17,
+                        "PinY": 7,
+                        "RightMargin": 0.05905512,
+                        "TopMargin": 0.03937008,
+                        "Width": 34
+                    },
+                    "geometry": {
+                        "refHeight": 14,
+                        "refWidth": 34,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 34,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 34,
+                                        "y": 14
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 14
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "6 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 6,
+                                        "y": 7
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Event"
+                }
+            ]
+        },
+        {
+            "description": "Waits for a time",
+            "id": "time_event",
+            "keywords": "uml activity time event timer wait hourglass",
+            "name": "Time Event",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 10,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 4,
+                        "PinY": 5,
+                        "User.ldTxtH": 5,
+                        "User.ldTxtW": 24,
+                        "User.ldTxtX": 4,
+                        "User.ldTxtY": 13,
+                        "Width": 8
+                    },
+                    "geometry": {
+                        "refHeight": 10,
+                        "refWidth": 8,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 8,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 10
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 8,
+                                        "y": 10
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "time"
+                }
+            ]
+        },
+        {
+            "description": "A partition of the activity",
+            "id": "partition",
+            "keywords": "uml activity partition swimlane lane responsibility",
+            "name": "Partition (Swimlane)",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "CharStyle": 1,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "Height": 100,
+                        "LeftMargin": 0.03937008,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 25,
+                        "PinY": 50,
+                        "RightMargin": 0.03937008,
+                        "TopMargin": 0.06299213,
+                        "VerticalAlign": 0,
+                        "Width": 50
+                    },
+                    "geometry": {
+                        "refHeight": 100,
+                        "refWidth": 50,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 50,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 50,
+                                        "y": 100
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 100
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "Y": "Height-8 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 8
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "Height-8 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 50,
+                                        "y": 8
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Partition"
+                }
+            ]
+        },
+        {
+            "description": "Passes control to the next node",
+            "id": "control_flow",
+            "keywords": "uml activity control flow edge arrow",
+            "name": "Control Flow",
+            "shapes": [
+                {
+                    "begin": {
+                        "mode": "free",
+                        "x": 0,
+                        "y": 0
+                    },
+                    "cells": {
+                        "BeginArrow": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 9,
+                        "EndArrow": 2,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "RouteStyle": "orthogonal"
+                    },
+                    "end": {
+                        "mode": "free",
+                        "x": 30,
+                        "y": 0
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Connector"
+                }
+            ]
+        },
+        {
+            "description": "Passes objects to the next node",
+            "id": "object_flow",
+            "keywords": "uml activity object flow edge arrow data",
+            "name": "Object Flow",
+            "shapes": [
+                {
+                    "begin": {
+                        "mode": "free",
+                        "x": 0,
+                        "y": 0
+                    },
+                    "cells": {
+                        "BeginArrow": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 9,
+                        "EndArrow": 2,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "RouteStyle": "orthogonal"
+                    },
+                    "end": {
+                        "mode": "free",
+                        "x": 30,
+                        "y": 0
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Connector",
+                    "text": "[object]"
+                }
+            ]
+        }
+    ]
+}

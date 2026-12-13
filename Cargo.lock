@@ -2425,6 +2425,7 @@ dependencies = [
  "diagcraft-labels",
  "diagcraft-model",
  "diagcraft-routing",
+ "diagcraft-scene",
  "diagcraft-symgen",
  "regex",
  "serde_json",

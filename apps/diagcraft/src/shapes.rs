@@ -1,4 +1,4 @@
-﻿//! The Shapes panel: the symbol libraries of the catalog in library and category groups, or the
+//! The Shapes panel: the symbol libraries of the catalog in library and category groups, or the
 //! ranked results of a search across them, as tiles whose thumbnails are built the first time they
 //! show. A symbol is placed by dragging its tile onto the canvas, by a double click or Enter (in the
 //! middle of the view), or, when it is parametric, with Place with Parameters from its context menu.
@@ -289,27 +289,74 @@ fn build_thumb(catalog: &Catalog, s: &Symbol, style: Style) -> Option<Thumb> {
     (bounds.width() > 0.0 && bounds.height() > 0.0).then_some(Thumb { strokes: paths.stroke, bounds })
 }
 
-/// A stencil master's thumbnail: its shapes' strokes, connectors as straight lines.
+/// A master's thumbnail: its shapes' strokes (shapes without a line only count for the bounds);
+/// connectors through their waypoints, with their arrow heads and dashes.
 fn master_thumb(shapes: &[diagcraft_model::Shape]) -> Option<Thumb> {
     let mut strokes = BezPath::new();
     let mut bounds: Option<diagcraft_model::kurbo::Rect> = None;
     for shape in shapes {
         let path = if shape.is_connector() {
-            let mut p = BezPath::new();
-            p.move_to(shape.ends[0].point);
-            p.line_to(shape.ends[1].point);
-            p
+            connector_thumb(shape)
         } else {
             let mut shape = shape.clone();
             shape.text.clear();
-            shape.draw_paths().stroke
+            let b = shape.box_bounds();
+            bounds = Some(bounds.map_or(b, |u| u.union(b)));
+            if shape.line_pattern() == 0 { BezPath::new() } else { shape.draw_paths().stroke }
         };
+        if path.elements().is_empty() {
+            continue;
+        }
         let b = path.bounding_box();
         bounds = Some(bounds.map_or(b, |u| u.union(b)));
         strokes.extend(path);
     }
     let bounds = bounds?;
     (bounds.width() > 0.0 || bounds.height() > 0.0).then_some(Thumb { strokes, bounds })
+}
+
+/// A master connector's thumbnail: its stored ends joined through its waypoints, dashed when its
+/// line is, and the outlines of its arrow heads.
+fn connector_thumb(c: &diagcraft_model::Shape) -> BezPath {
+    use diagcraft_model::names;
+    let mut route = vec![c.ends[0].point];
+    route.extend(diagcraft_model::connector_waypoints(c));
+    route.push(c.ends[1].point);
+    let mut out = BezPath::new();
+    let length: f64 = route.windows(2).map(|w| (w[1] - w[0]).hypot()).sum();
+    // dashes sized to the thumbnail, not to the line weight
+    let dash = if c.line_pattern() >= 2 { length / 16.0 } else { 0.0 };
+    for w in route.windows(2) {
+        let (a, b) = (w[0], w[1]);
+        let len = (b - a).hypot();
+        if dash <= 0.0 || len <= 0.0 {
+            out.move_to(a);
+            out.line_to(b);
+            continue;
+        }
+        let mut t = 0.0;
+        while t < len {
+            out.move_to(a + (b - a) * (t / len));
+            out.line_to(a + (b - a) * ((t + dash).min(len) / len));
+            t += dash * 1.7;
+        }
+    }
+    let n = route.len();
+    let weight = (length / 40.0).max(0.2);
+    let heads = [(names::END_ARROW, route[n - 2], route[n - 1]), (names::BEGIN_ARROW, route[1], route[0])];
+    for (cell, from, to) in heads {
+        let style = c.number(cell).round() as i32;
+        let white = diagcraft_model::Color::WHITE;
+        for prim in diagcraft_scene::style::arrow_head(style, from, to, white, weight, white) {
+            match prim {
+                diagcraft_scene::Prim::Stroke { path, .. } | diagcraft_scene::Prim::Fill { path, .. } => {
+                    out.extend(path)
+                }
+                diagcraft_scene::Prim::Text(_) => {}
+            }
+        }
+    }
+    out
 }
 
 /// Paints `thumb` fitted into `rect`.
