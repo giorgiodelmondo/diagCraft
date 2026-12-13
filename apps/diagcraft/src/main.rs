@@ -14,6 +14,7 @@ mod palette;
 mod print;
 mod recovery;
 mod shapes;
+mod toolbar;
 
 use craft::behavior::placement::Defaults;
 use craft::ui::shell::app::{AppSpec, run};

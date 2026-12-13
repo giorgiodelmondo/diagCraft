@@ -13,10 +13,14 @@ use craft::behavior::edit_history::Step as HistoryStep;
 use craft::ui::bars::{Bar, BarKind};
 use craft::ui::buttons::IconButton;
 use craft::ui::canvas::ViewCommands;
+use craft::ui::contract::Tracked;
 use craft::ui::contract::{BodyCx, Props as _, Show as _, ShowContainer as _};
 use craft::ui::display::{Divider, Text};
 use craft::ui::menu::{MenuBar, MenuItem, MenuTitle};
-use craft::ui::runtime::commands::{ClipItem, ClipboardHandle, Commands as _, EditCommands};
+use craft::ui::runtime::commands::{
+    ClipItem, ClipboardHandle, CommandInput, CommandSet as _, CommandState, CommandStates, Commands as _, EditCommands,
+    FirePhase,
+};
 use craft::ui::runtime::env::{RootEnv, WindowKey};
 use craft::ui::runtime::frame::{FrameInput, FrameOutput};
 use craft::ui::runtime::windows::{WindowAction, WindowHost};
@@ -42,6 +46,8 @@ const POINTS_PER_MM: f64 = 96.0 / 25.4;
 /// The running app.
 pub struct DiagCraft {
     env: RootEnv,
+    /// The command states handed to the runtime each frame (toolbar and menu checks).
+    states: Tracked<CommandStates>,
     editor: Editor,
     canvas: CanvasState,
     files: Files,
@@ -85,6 +91,7 @@ impl DiagCraft {
         };
         DiagCraft {
             env: RootEnv::default(),
+            states: Tracked::default(),
             editor: editor_over(document, true),
             canvas: CanvasState::default(),
             files: Files::new(path),
@@ -459,6 +466,45 @@ impl DiagCraft {
 
     /// The Format Painter's second step: once other shapes are selected, they take the source's
     /// format.
+    /// The checked and enabled states of the commands the toolbar, the status bar and the menus show.
+    fn command_states(&self) -> CommandStates {
+        let editor = &self.editor;
+        let selected = editor.selection().len();
+        let mut s = CommandStates::new();
+        for tool in Tool::ALL {
+            s.set(tool, CommandState::new().checked(self.tool == tool));
+        }
+        let toggles = [
+            (DiagCommand::Grid, self.show_grid),
+            (DiagCommand::Rulers, self.show_rulers),
+            (DiagCommand::SnapToGrid, self.snap),
+            (DiagCommand::Glue, editor.glue),
+            (DiagCommand::AutoAnchors, editor.auto_anchors),
+            (DiagCommand::AutoConnect, self.auto_connect),
+            (DiagCommand::ShapesPanel, self.show_shapes),
+            (DiagCommand::Inspector, self.show_inspector),
+        ];
+        for (command, on) in toggles {
+            s.set(command, CommandState::new().checked(on));
+        }
+        s.set(EditCommands::Undo, CommandState::new().enabled(editor.session.can_undo()));
+        s.set(EditCommands::Redo, CommandState::new().enabled(editor.session.can_redo()));
+        for command in [EditCommands::Cut, EditCommands::Copy, EditCommands::Delete] {
+            s.set(command, CommandState::new().enabled(selected > 0));
+        }
+        s.set(DiagCommand::Group, CommandState::new().enabled(selected > 1));
+        for command in [
+            DiagCommand::Ungroup,
+            DiagCommand::BringToFront,
+            DiagCommand::SendToBack,
+            DiagCommand::RotateRight,
+            DiagCommand::FlipHorizontal,
+        ] {
+            s.set(command, CommandState::new().enabled(selected > 0));
+        }
+        s
+    }
+
     fn paint_format(&mut self) {
         let Some(source) = self.painter else { return };
         let selection = self.editor.selection();
@@ -494,7 +540,11 @@ fn editor_over(document: Document, snap: bool) -> Editor {
 
 impl ShellApp for DiagCraft {
     fn frame_input(&mut self) -> FrameInput {
-        FrameInput::new(self.env.clone())
+        let states = self.command_states();
+        if *self.states != states {
+            self.states.edit(|s| *s = states);
+        }
+        FrameInput::new(self.env.clone()).commands(CommandInput::new().states(&self.states))
     }
 
     fn logic(&mut self, ctx: &Context) {
@@ -528,6 +578,7 @@ impl ShellApp for DiagCraft {
             .window_title(title)
             .title_bar(|_| None, |ui, _, app: &mut DiagCraft| title_bar(ui, app))
             .status(true, |_| None, |ui, _, app: &mut DiagCraft| status_bar(ui, app))
+            .top(Slot::new("toolbar"), |_| None, |ui, _, _: &mut DiagCraft| crate::toolbar::main_toolbar(ui))
             .bottom(Slot::new("pages"), |_| None, |ui, _, app: &mut DiagCraft| page_tabs(ui, app))
             .start(
                 Slot::new("shapes").visible(self.show_shapes).size(SlotSize::Content),
@@ -549,7 +600,19 @@ impl ShellApp for DiagCraft {
             .show(ui, self);
     }
 
-    fn output(&mut self, _output: FrameOutput) {}
+    /// Commands fired after the body took its own (the status bar's toggles, drawn after the body).
+    fn output(&mut self, output: FrameOutput) {
+        for fired in output.fired {
+            if fired.phase != FirePhase::Press {
+                continue;
+            }
+            if let Some(command) = DiagCommand::from_ref(&fired.command) {
+                self.command(command);
+            } else if let Some(tool) = Tool::from_ref(&fired.command) {
+                self.set_tool(tool);
+            }
+        }
+    }
 
     fn close_requested(&mut self) -> CloseDecision {
         if self.may_close || !self.modified() {
@@ -757,6 +820,8 @@ fn status_bar(ui: &mut Ui, app: &DiagCraft) {
         Text::new(selection.clone()).show(ui);
         Divider::vertical().show(ui);
         Text::new(zoom.clone()).show(ui);
+        Divider::vertical().show(ui);
+        crate::toolbar::drawing_aids(ui);
         if let Some(message) = &app.status {
             Divider::vertical().show(ui);
             Text::new(message.clone()).show(ui);

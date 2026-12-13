@@ -7,73 +7,73 @@ use craft::ui::contract::CommandSet;
 #[command(prefix = "diag")]
 #[non_exhaustive]
 pub enum DiagCommand {
-    #[command(label = "New Drawing", default = "Cmd+N")]
+    #[command(icon = "new_file", label = "New Drawing", default = "Cmd+N")]
     New,
-    #[command(label = "Open…", default = "Cmd+O")]
+    #[command(icon = "folder_open", label = "Open…", default = "Cmd+O")]
     Open,
-    #[command(label = "Save", default = "Cmd+S")]
+    #[command(icon = "save", label = "Save", default = "Cmd+S")]
     Save,
     #[command(label = "Save As…", default = "Cmd+Shift+S")]
     SaveAs,
-    #[command(label = "Export…", default = "Cmd+E")]
+    #[command(icon = "export", label = "Export…", default = "Cmd+E")]
     Export,
     #[command(label = "Print…", default = "Cmd+P")]
     Print,
     #[command(label = "Print Preview…")]
     PrintPreview,
-    #[command(label = "Duplicate", default = "Cmd+D")]
+    #[command(icon = "copy", label = "Duplicate", default = "Cmd+D")]
     Duplicate,
-    #[command(label = "Group", default = "Cmd+G")]
+    #[command(icon = "link_layers", label = "Group", default = "Cmd+G")]
     Group,
-    #[command(label = "Ungroup", default = "Cmd+Shift+G")]
+    #[command(icon = "unlink", label = "Ungroup", default = "Cmd+Shift+G")]
     Ungroup,
-    #[command(label = "Bring to Front", default = "Cmd+Shift+F")]
+    #[command(icon = "arrow_up", label = "Bring to Front", default = "Cmd+Shift+F")]
     BringToFront,
-    #[command(label = "Send to Back", default = "Cmd+Shift+B")]
+    #[command(icon = "arrow_down", label = "Send to Back", default = "Cmd+Shift+B")]
     SendToBack,
     #[command(label = "Bring Forward")]
     BringForward,
     #[command(label = "Send Backward")]
     SendBackward,
-    #[command(label = "Align Left")]
+    #[command(icon = "align_edge_left", label = "Align Left")]
     AlignLeft,
-    #[command(label = "Align Center")]
+    #[command(icon = "align_edge_hcenter", label = "Align Center")]
     AlignCenter,
-    #[command(label = "Align Right")]
+    #[command(icon = "align_edge_right", label = "Align Right")]
     AlignRight,
-    #[command(label = "Align Top")]
+    #[command(icon = "align_edge_top", label = "Align Top")]
     AlignTop,
-    #[command(label = "Align Middle")]
+    #[command(icon = "align_edge_vcenter", label = "Align Middle")]
     AlignMiddle,
-    #[command(label = "Align Bottom")]
+    #[command(icon = "align_edge_bottom", label = "Align Bottom")]
     AlignBottom,
-    #[command(label = "Distribute Horizontally")]
+    #[command(icon = "distribute_horizontal", label = "Distribute Horizontally")]
     DistributeHorizontally,
-    #[command(label = "Distribute Vertically")]
+    #[command(icon = "distribute_vertical", label = "Distribute Vertically")]
     DistributeVertically,
-    #[command(label = "Rotate Right 90°", default = "Cmd+R")]
+    #[command(icon = "rotate_cw", label = "Rotate Right 90°", default = "Cmd+R")]
     RotateRight,
-    #[command(label = "Rotate Left 90°", default = "Cmd+L")]
+    #[command(icon = "rotate_ccw", label = "Rotate Left 90°", default = "Cmd+L")]
     RotateLeft,
-    #[command(label = "Flip Horizontal", default = "Cmd+H")]
+    #[command(icon = "flip_horizontal", label = "Flip Horizontal", default = "Cmd+H")]
     FlipHorizontal,
-    #[command(label = "Flip Vertical", default = "Cmd+J")]
+    #[command(icon = "flip_vertical", label = "Flip Vertical", default = "Cmd+J")]
     FlipVertical,
     #[command(label = "Reset Route")]
     ResetRoute,
-    #[command(label = "Right-Angle Connector")]
+    #[command(icon = "route_elbow", label = "Right-Angle Connector")]
     RightAngleConnector,
-    #[command(label = "Straight Connector")]
+    #[command(icon = "route_straight", label = "Straight Connector")]
     StraightConnector,
-    #[command(label = "Glue", kind = "toggle")]
+    #[command(icon = "link", label = "Glue", kind = "toggle")]
     Glue,
-    #[command(label = "Auto Anchor Points", kind = "toggle")]
+    #[command(icon = "target", label = "Auto Anchor Points", kind = "toggle")]
     AutoAnchors,
-    #[command(label = "AutoConnect", kind = "toggle")]
+    #[command(icon = "sparkles", label = "AutoConnect", kind = "toggle")]
     AutoConnect,
-    #[command(label = "Format Painter", default = "Cmd+Shift+P")]
+    #[command(icon = "brush", label = "Format Painter", default = "Cmd+Shift+P")]
     FormatPainter,
-    #[command(label = "Insert Page")]
+    #[command(icon = "square_plus", label = "Insert Page")]
     InsertPage,
     #[command(label = "Duplicate Page")]
     DuplicatePage,
@@ -87,15 +87,15 @@ pub enum DiagCommand {
     PreviousPage,
     #[command(label = "Next Page", default = "Cmd+PageDown")]
     NextPage,
-    #[command(label = "Grid", kind = "toggle")]
+    #[command(icon = "grid", label = "Grid", kind = "toggle")]
     Grid,
-    #[command(label = "Rulers", kind = "toggle", default = "Cmd+Shift+R")]
+    #[command(icon = "ruler", label = "Rulers", kind = "toggle", default = "Cmd+Shift+R")]
     Rulers,
-    #[command(label = "Snap to Grid", kind = "toggle")]
+    #[command(icon = "snap", label = "Snap to Grid", kind = "toggle")]
     SnapToGrid,
-    #[command(label = "Inspector", kind = "toggle", default = "F3")]
+    #[command(icon = "panel_right", label = "Inspector", kind = "toggle", default = "F3")]
     Inspector,
-    #[command(label = "Shapes", kind = "toggle", default = "F2")]
+    #[command(icon = "panel_left", label = "Shapes", kind = "toggle", default = "F2")]
     ShapesPanel,
     #[command(label = "Symbol Style: IEC 60617", kind = "toggle")]
     SymbolStyleIec,
@@ -107,7 +107,7 @@ pub enum DiagCommand {
     OpenStencil,
     #[command(label = "Reload Symbol Libraries")]
     ReloadLibraries,
-    #[command(label = "Command Palette…", default = "Cmd+K")]
+    #[command(icon = "search", label = "Command Palette…", default = "Cmd+K")]
     Palette,
 }
 
@@ -116,25 +116,25 @@ pub enum DiagCommand {
 #[command(prefix = "diagTool")]
 #[non_exhaustive]
 pub enum Tool {
-    #[command(label = "Pointer", kind = "tool", group = "tools", default = "V")]
+    #[command(icon = "pointer", label = "Pointer", kind = "tool", group = "tools", default = "V")]
     Pointer,
-    #[command(label = "Rectangle", kind = "tool", group = "tools", default = "R")]
+    #[command(icon = "rectangle", label = "Rectangle", kind = "tool", group = "tools", default = "R")]
     Rectangle,
-    #[command(label = "Ellipse", kind = "tool", group = "tools", default = "E")]
+    #[command(icon = "circle", label = "Ellipse", kind = "tool", group = "tools", default = "E")]
     Ellipse,
-    #[command(label = "Diamond", kind = "tool", group = "tools", default = "D")]
+    #[command(icon = "diamond", label = "Diamond", kind = "tool", group = "tools", default = "D")]
     Diamond,
-    #[command(label = "Text", kind = "tool", group = "tools", default = "T")]
+    #[command(icon = "text", label = "Text", kind = "tool", group = "tools", default = "T")]
     Text,
-    #[command(label = "Connector", kind = "tool", group = "tools", default = "C")]
+    #[command(icon = "route_elbow", label = "Connector", kind = "tool", group = "tools", default = "C")]
     Connector,
-    #[command(label = "Line", kind = "tool", group = "tools", default = "Cmd+6")]
+    #[command(icon = "slash", label = "Line", kind = "tool", group = "tools", default = "Cmd+6")]
     Line,
-    #[command(label = "Polyline", kind = "tool", group = "tools", default = "Cmd+4")]
+    #[command(icon = "zigzag", label = "Polyline", kind = "tool", group = "tools", default = "Cmd+4")]
     Polyline,
-    #[command(label = "Arc", kind = "tool", group = "tools", default = "Cmd+7")]
+    #[command(icon = "spline", label = "Arc", kind = "tool", group = "tools", default = "Cmd+7")]
     Arc,
-    #[command(label = "Freeform", kind = "tool", group = "tools", default = "Cmd+5")]
+    #[command(icon = "pencil", label = "Freeform", kind = "tool", group = "tools", default = "Cmd+5")]
     Freeform,
 }
 
