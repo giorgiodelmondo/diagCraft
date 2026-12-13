@@ -19,9 +19,11 @@ use craft::control::agents::AgentFolders;
 use craft::ui::runtime::windows::WindowHost;
 use diagcraft_agents::{APP_ID, APP_NAME, AgentPrefs, Served, WINDOW_METHOD, agent_toolset, folder_roots, serve_tool};
 use diagcraft_engine::Editor;
+use diagcraft_library::Catalog;
 use diagcraft_tools::{Roots, ToolSet};
 use egui::Context;
 use std::path::PathBuf;
+use std::sync::mpsc::{Receiver, TryRecvError};
 use std::sync::{Arc, OnceLock};
 
 /// The agents' side of the window.
@@ -36,6 +38,10 @@ pub struct Agents {
     channel: Option<ControlChannel>,
     /// The agents' tools and folders; made again after the settings or the libraries change.
     tools: Option<(ToolSet, AgentFolders)>,
+    /// The symbol libraries the tools use, loaded on a thread while agents may connect (loading
+    /// takes seconds, which the window must not wait for).
+    catalog: Option<Arc<Catalog>>,
+    loading: Option<Receiver<Catalog>>,
 }
 
 impl Agents {
@@ -54,7 +60,7 @@ impl Agents {
             }
         });
         let link = AgentLink::new(dir.clone(), format!("{APP_NAME} {}", env!("CARGO_PKG_VERSION")));
-        Agents { dir, prefs, switch, wake, link, channel: None, tools: None }
+        Agents { dir, prefs, switch, wake, link, channel: None, tools: None, catalog: None, loading: None }
     }
 
     /// The launcher's switch decides (the suite's `AI-MCP` flag is on); the app's own does nothing.
@@ -101,6 +107,42 @@ impl Agents {
     /// Forgets the tools, so the next call loads the symbol libraries again.
     pub fn libraries_changed(&mut self) {
         self.tools = None;
+        self.catalog = None;
+        self.loading = None;
+    }
+
+    /// The symbol libraries once loaded; starts loading them on a thread the first time. The
+    /// thread asks for a frame when it is done.
+    fn catalog(&mut self) -> Option<Arc<Catalog>> {
+        if self.catalog.is_some() {
+            return self.catalog.clone();
+        }
+        let Some(loading) = &self.loading else {
+            let (tx, rx) = std::sync::mpsc::channel();
+            let wake = self.wake.clone();
+            let spawned = std::thread::Builder::new().name("diagcraft-agent-catalog".into()).spawn(move || {
+                let _ = tx.send(crate::app::load_catalog().0);
+                if let Some(ctx) = wake.get() {
+                    ctx.request_repaint();
+                }
+            });
+            if let Err(error) = spawned {
+                log::warn!("agent symbol libraries: {error}");
+                self.catalog = Some(Arc::new(crate::app::load_catalog().0));
+                return self.catalog.clone();
+            }
+            self.loading = Some(rx);
+            return None;
+        };
+        match loading.try_recv() {
+            Ok(catalog) => {
+                self.loading = None;
+                self.catalog = Some(Arc::new(catalog));
+            }
+            Err(TryRecvError::Empty) => {}
+            Err(TryRecvError::Disconnected) => self.loading = None, // the next frame tries again
+        }
+        self.catalog.clone()
     }
 
     /// Follows the settings and answers the agents' requests; call each frame. `busy` says why
@@ -117,6 +159,10 @@ impl Agents {
         }
         if update.changed {
             self.tools = None;
+        }
+        // the requests wait in the channel (up to its reply deadline) until the libraries are in
+        if self.channel.is_some() && self.tools.is_none() && self.catalog().is_none() {
+            return None;
         }
         let mut edits = 0;
         while let Some(request) = self.channel.as_mut().and_then(ControlChannel::next_request) {
@@ -146,8 +192,8 @@ impl Agents {
                 self.link.note(LinkProblem::App(error));
                 Roots::default()
             });
-            let catalog = crate::app::load_catalog().0;
-            self.tools = Some((agent_toolset(Arc::new(catalog), roots), folders));
+            let Some(catalog) = self.catalog() else { return Err("the symbol libraries are still loading".to_owned()) };
+            self.tools = Some((agent_toolset(catalog, roots), folders));
         }
         let Some((tools, folders)) = &self.tools else { return Err("no tools".to_owned()) };
         serve_tool(tools, editor, folders, params, busy)
