@@ -9,6 +9,7 @@ mod connectors;
 mod docfile;
 mod export;
 mod files;
+mod formatbar;
 mod inspector;
 mod palette;
 mod print;

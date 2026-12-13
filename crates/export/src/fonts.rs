@@ -40,6 +40,15 @@ pub fn font_database() -> Arc<fontdb::Database> {
     fonts().db.clone()
 }
 
+/// The families of the installed fonts (and the bundled one), sorted, each once.
+pub fn font_families() -> Vec<String> {
+    let mut families: Vec<String> =
+        fonts().db.faces().filter_map(|f| f.families.first().map(|(name, _)| name.clone())).collect();
+    families.sort_by_key(|f| f.to_lowercase());
+    families.dedup();
+    families
+}
+
 /// usvg options with the export font database.
 pub(crate) fn svg_options() -> usvg::Options<'static> {
     let f = fonts();

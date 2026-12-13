@@ -70,6 +70,8 @@ fn menu_of(command: DiagCommand) -> &'static str {
     match command {
         New | Open | Save | SaveAs | Export | Print | PrintPreview => "File",
         Duplicate | FormatPainter => "Edit",
+        Bold | Italic | Underline | TextLeft | TextCenter | TextRight | TextJustify | TextTop | TextMiddle
+        | TextBottom | Bullets => "Format",
         Group
         | Ungroup
         | BringToFront

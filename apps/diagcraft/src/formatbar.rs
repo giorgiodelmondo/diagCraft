@@ -1,0 +1,244 @@
+//! The format toolbar under the main one: font and size, bold, italic and underline, text colour,
+//! text alignment and bullets, fill and line colour, line weight and pattern, and connector arrows.
+//! It shows the first selected shape's format and applies to the whole selection, one undo step
+//! per change (a colour being picked shows live).
+
+use crate::commands::DiagCommand;
+use craft::behavior::EditEvent;
+use craft::color_ui::ui::{ColorPopover, PickedColor};
+use craft::theme::Srgba;
+use craft::ui::bars::{Bar, BarItem, BarItems, BarKind};
+use craft::ui::contract::{Bind, Entry, Props as _, Show as _, ShowContainer as _};
+use craft::ui::display::Divider;
+use craft::ui::pickers::Select;
+use diagcraft_engine::Editor;
+use diagcraft_model::text::{self, HAlign, VAlign};
+use diagcraft_model::{CellValue, Color, Shape, names};
+use diagcraft_scene::style::{ARROW_STYLES, LINE_PATTERNS};
+use egui::Ui;
+
+/// Font sizes offered, points.
+const SIZES: [i32; 17] = [6, 7, 8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 48, 72];
+/// Line weights offered, hundredths of a millimetre.
+const WEIGHTS: [i32; 9] = [10, 18, 25, 35, 50, 70, 100, 140, 200];
+/// The font entry that removes `CharFont` (the application font).
+const DEFAULT_FONT: &str = "";
+
+/// What the bar's controls asked for this pass, applied after it is shown.
+enum Action {
+    Cell { label: &'static str, name: &'static str, value: Option<CellValue> },
+    Preview { name: &'static str, value: CellValue },
+    Commit(&'static str),
+    Cancel,
+}
+
+/// The installed font families, read once.
+pub struct Fonts {
+    entries: Vec<Entry<String>>,
+}
+
+impl Default for Fonts {
+    fn default() -> Self {
+        let mut entries = vec![Entry::new(DEFAULT_FONT.to_owned(), "Default font")];
+        entries.extend(diagcraft_export::font_families().into_iter().map(|f| Entry::new(f.clone(), f)));
+        Fonts { entries }
+    }
+}
+
+fn srgba(c: Color) -> Srgba {
+    let f = |v: u8| f32::from(v) / 255.0;
+    Srgba::new(f(c.r), f(c.g), f(c.b), f(c.a))
+}
+
+fn hex(c: Srgba) -> CellValue {
+    let b = |v: f32| (v.clamp(0.0, 1.0) * 255.0).round() as u8;
+    CellValue::from(Color::rgb(b(c.r), b(c.g), b(c.b)).to_string())
+}
+
+/// A colour well over cell `name`: drags preview, a commit lands as `label`.
+fn color(ui: &mut Ui, label: &'static str, name: &'static str, now: Color, on: bool, actions: &mut Vec<Action>) {
+    let picked = Bind::given(PickedColor::rgb(srgba(now)));
+    let out = ui.add_enabled_ui(on, |ui| ColorPopover::new(label, picked).show(ui)).inner;
+    for event in out.events.iter() {
+        match event {
+            EditEvent::Update { value, .. } => actions.push(Action::Preview { name, value: hex(value.color) }),
+            EditEvent::Commit { after, .. } => {
+                actions.push(Action::Preview { name, value: hex(after.color) });
+                actions.push(Action::Commit(label));
+            }
+            EditEvent::Set { after, .. } => {
+                actions.push(Action::Cell { label, name, value: Some(hex(after.color)) });
+            }
+            EditEvent::Cancel { .. } => actions.push(Action::Cancel),
+            _ => {}
+        }
+    }
+}
+
+/// A drop-down over `entries` showing `now`; the entry picked this pass.
+fn pick<T: craft::behavior::Value>(
+    ui: &mut Ui,
+    label: &'static str,
+    now: T,
+    entries: &[Entry<T>],
+    on: bool,
+) -> Option<T> {
+    Select::new(label, Bind::given(now), entries).enabled(on).show(ui).events.committed().cloned()
+}
+
+/// `entries` with `now` added in order when it is not among them.
+fn with_current(values: &[i32], now: i32, label: impl Fn(i32) -> String) -> Vec<Entry<i32>> {
+    let mut all: Vec<i32> = values.to_vec();
+    if !all.contains(&now) {
+        all.push(now);
+        all.sort_unstable();
+    }
+    all.into_iter().map(|v| Entry::new(v, label(v))).collect()
+}
+
+/// Shows the bar and applies what it asked to the editor's selection.
+pub fn show(ui: &mut Ui, editor: &mut Editor, fonts: &Fonts) {
+    let first: Option<Shape> =
+        editor.selection().first().and_then(|id| editor.page().and_then(|p| p.shape(*id))).cloned();
+    let on = first.is_some();
+    let shape = first.unwrap_or_else(|| Shape::new(diagcraft_model::ShapeKind::Rectangle));
+    let mut actions = Vec::new();
+    let _ = Bar::new("Format", BarKind::Tool).show(ui, |ui, _| controls(ui, &shape, on, fonts, &mut actions));
+    for action in actions {
+        match action {
+            Action::Cell { label, name, value } => editor.set_cell(label, name, value),
+            Action::Preview { name, value } => editor.preview_cell(name, Some(value)),
+            Action::Commit(label) => {
+                editor.commit_preview(label);
+            }
+            Action::Cancel => editor.cancel_preview(),
+        }
+    }
+}
+
+fn controls(ui: &mut Ui, shape: &Shape, on: bool, fonts: &Fonts, actions: &mut Vec<Action>) {
+    let format = text::format(shape);
+    if let Some(family) = pick(ui, "Font", format.family.clone(), &fonts.entries, on) {
+        let value = (!family.is_empty()).then(|| CellValue::from(family));
+        actions.push(Action::Cell { label: "Font", name: text::CHAR_FONT, value });
+    }
+    let size = format.size_pt.round() as i32;
+    let sizes = with_current(&SIZES, size, |v| v.to_string());
+    if let Some(pt) = pick(ui, "Font size (pt)", size, &sizes, on) {
+        actions.push(Action::Cell { label: "Font Size", name: names::CHAR_SIZE, value: Some(f64::from(pt).into()) });
+    }
+    let style = [DiagCommand::Bold, DiagCommand::Italic, DiagCommand::Underline];
+    let _ = BarItems::new(style.into_iter().map(BarItem::new).collect()).show(ui);
+    color(ui, "Text Color", names::CHAR_COLOR, shape.text_color(), on, actions);
+    Divider::vertical().show(ui);
+    let align = [
+        DiagCommand::TextLeft,
+        DiagCommand::TextCenter,
+        DiagCommand::TextRight,
+        DiagCommand::TextJustify,
+        DiagCommand::TextTop,
+        DiagCommand::TextMiddle,
+        DiagCommand::TextBottom,
+        DiagCommand::Bullets,
+    ];
+    let items =
+        align.into_iter().enumerate().map(|(n, c)| BarItem::new(c).section(u16::from(n >= 4) + u16::from(n >= 7)));
+    let _ = BarItems::new(items.collect()).show(ui);
+    Divider::vertical().show(ui);
+    color(ui, "Fill Color", names::FILL_FOREGND, shape.fill_color(), on && !shape.takes_arrows(), actions);
+    color(ui, "Line Color", names::LINE_COLOR, shape.line_color(), on, actions);
+    let weight = (shape.line_weight() * 100.0).round() as i32;
+    let weights = with_current(&WEIGHTS, weight, |v| format!("{:.2} mm", f64::from(v) / 100.0));
+    if let Some(w) = pick(ui, "Line weight", weight, &weights, on) {
+        let value = Some(CellValue::from(f64::from(w) / 100.0));
+        actions.push(Action::Cell { label: "Line Weight", name: names::LINE_WEIGHT, value });
+    }
+    let patterns: Vec<_> = LINE_PATTERNS.iter().map(|p| Entry::new(p.index, p.name)).collect();
+    if let Some(index) = pick(ui, "Line pattern", shape.line_pattern(), &patterns, on) {
+        actions.push(Action::Cell { label: "Line Pattern", name: names::LINE_PATTERN, value: Some(index.into()) });
+    }
+    let arrows: Vec<_> = ARROW_STYLES.iter().map(|a| Entry::new(a.index, a.name)).collect();
+    let arrowed = on && shape.takes_arrows();
+    for (label, tip, name) in [
+        ("Begin Arrow", "Begin arrow (connectors)", names::BEGIN_ARROW),
+        ("End Arrow", "End arrow (connectors)", names::END_ARROW),
+    ] {
+        let now = shape.number_or(name, 0.0) as i32;
+        if let Some(index) = pick(ui, tip, now, &arrows, arrowed) {
+            actions.push(Action::Cell { label, name, value: Some(index.into()) });
+        }
+    }
+}
+
+/// The text format commands, in menu order.
+pub const COMMANDS: [DiagCommand; 11] = [
+    DiagCommand::Bold,
+    DiagCommand::Italic,
+    DiagCommand::Underline,
+    DiagCommand::TextLeft,
+    DiagCommand::TextCenter,
+    DiagCommand::TextRight,
+    DiagCommand::TextJustify,
+    DiagCommand::TextTop,
+    DiagCommand::TextMiddle,
+    DiagCommand::TextBottom,
+    DiagCommand::Bullets,
+];
+
+/// The checked states of the bar's commands for the first selected shape (none without one).
+pub fn checks(shape: Option<&Shape>) -> Vec<(DiagCommand, bool)> {
+    let Some(shape) = shape else {
+        return Vec::new();
+    };
+    let f = text::format(shape);
+    vec![
+        (DiagCommand::Bold, f.bold),
+        (DiagCommand::Italic, f.italic),
+        (DiagCommand::Underline, f.underline),
+        (DiagCommand::TextLeft, f.h_align == HAlign::Left),
+        (DiagCommand::TextCenter, f.h_align == HAlign::Center),
+        (DiagCommand::TextRight, f.h_align == HAlign::Right),
+        (DiagCommand::TextJustify, f.h_align == HAlign::Justify),
+        (DiagCommand::TextTop, f.v_align == VAlign::Top),
+        (DiagCommand::TextMiddle, f.v_align == VAlign::Middle),
+        (DiagCommand::TextBottom, f.v_align == VAlign::Bottom),
+        (DiagCommand::Bullets, f.bullet),
+    ]
+}
+
+/// Runs a text format command on the editor's selection; false for other commands.
+pub fn run(editor: &mut Editor, command: DiagCommand) -> bool {
+    let first = editor.selection().first().and_then(|id| editor.page().and_then(|p| p.shape(*id))).map(text::format);
+    let Some(f) = first else {
+        return matches!(command, DiagCommand::Bold | DiagCommand::Italic | DiagCommand::Underline)
+            || align_of(command).is_some()
+            || command == DiagCommand::Bullets;
+    };
+    match command {
+        DiagCommand::Bold => editor.set_char_style("Bold", 1, !f.bold),
+        DiagCommand::Italic => editor.set_char_style("Italic", 2, !f.italic),
+        DiagCommand::Underline => editor.set_char_style("Underline", 4, !f.underline),
+        DiagCommand::Bullets => {
+            editor.set_cell("Bullets", text::BULLET, Some(CellValue::from(if f.bullet { 0.0 } else { 1.0 })));
+        }
+        other => match align_of(other) {
+            Some((name, value)) => editor.set_cell("Align Text", name, Some(CellValue::from(value))),
+            None => return false,
+        },
+    }
+    true
+}
+
+/// The alignment cell and value a text alignment command sets.
+fn align_of(command: DiagCommand) -> Option<(&'static str, f64)> {
+    Some(match command {
+        DiagCommand::TextLeft => (text::HORZ_ALIGN, 0.0),
+        DiagCommand::TextCenter => (text::HORZ_ALIGN, 1.0),
+        DiagCommand::TextRight => (text::HORZ_ALIGN, 2.0),
+        DiagCommand::TextJustify => (text::HORZ_ALIGN, 3.0),
+        DiagCommand::TextTop => (text::VERTICAL_ALIGN, 0.0),
+        DiagCommand::TextMiddle => (text::VERTICAL_ALIGN, 1.0),
+        DiagCommand::TextBottom => (text::VERTICAL_ALIGN, 2.0),
+        _ => return None,
+    })
+}

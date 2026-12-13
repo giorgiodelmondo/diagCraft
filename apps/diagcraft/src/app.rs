@@ -63,6 +63,8 @@ pub struct DiagCraft {
     show_shapes: bool,
     export: crate::export::Export,
     printing: crate::print::Printing,
+    /// The font families of the format bar, read when it first shows.
+    fonts: Option<crate::formatbar::Fonts>,
     /// The PDF Save as PDF waits to write.
     print_pdf: Option<Vec<u8>>,
     /// The symbol libraries and the Shapes panel.
@@ -105,6 +107,7 @@ impl DiagCraft {
             show_shapes: true,
             export: crate::export::Export::default(),
             printing: crate::print::Printing::default(),
+            fonts: None,
             print_pdf: None,
             shapes: Shapes::new(load_catalog().0),
             auto_connect: true,
@@ -358,6 +361,19 @@ impl DiagCraft {
         let page = self.editor.page_index();
         let editor = &mut self.editor;
         match command {
+            DiagCommand::Bold
+            | DiagCommand::Italic
+            | DiagCommand::Underline
+            | DiagCommand::TextLeft
+            | DiagCommand::TextCenter
+            | DiagCommand::TextRight
+            | DiagCommand::TextJustify
+            | DiagCommand::TextTop
+            | DiagCommand::TextMiddle
+            | DiagCommand::TextBottom
+            | DiagCommand::Bullets => {
+                crate::formatbar::run(editor, command);
+            }
             DiagCommand::New => self.guard(After::New),
             DiagCommand::Open => self.guard(After::Open),
             DiagCommand::Save => self.save(After::Nothing),
@@ -493,6 +509,16 @@ impl DiagCraft {
             s.set(command, CommandState::new().enabled(selected > 0));
         }
         s.set(DiagCommand::Group, CommandState::new().enabled(selected > 1));
+        let first = editor.selection().first().and_then(|id| editor.page().and_then(|p| p.shape(*id)));
+        let checks = crate::formatbar::checks(first);
+        if checks.is_empty() {
+            for command in crate::formatbar::COMMANDS {
+                s.set(command, CommandState::new().enabled(false));
+            }
+        }
+        for (command, on) in checks {
+            s.set(command, CommandState::new().checked(on));
+        }
         for command in [
             DiagCommand::Ungroup,
             DiagCommand::BringToFront,
@@ -579,6 +605,14 @@ impl ShellApp for DiagCraft {
             .title_bar(|_| None, |ui, _, app: &mut DiagCraft| title_bar(ui, app))
             .status(true, |_| None, |ui, _, app: &mut DiagCraft| status_bar(ui, app))
             .top(Slot::new("toolbar"), |_| None, |ui, _, _: &mut DiagCraft| crate::toolbar::main_toolbar(ui))
+            .top(
+                Slot::new("format"),
+                |_| None,
+                |ui, _, app: &mut DiagCraft| {
+                    let fonts = app.fonts.get_or_insert_with(crate::formatbar::Fonts::default);
+                    crate::formatbar::show(ui, &mut app.editor, fonts);
+                },
+            )
             .bottom(Slot::new("pages"), |_| None, |ui, _, app: &mut DiagCraft| page_tabs(ui, app))
             .start(
                 Slot::new("shapes").visible(self.show_shapes).size(SlotSize::Content),
@@ -722,6 +756,14 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) {
                     Divider::horizontal().show(ui);
                     MenuItem::command(DiagCommand::PreviousPage).enabled(page > 0).show(ui);
                     MenuItem::command(DiagCommand::NextPage).enabled(page + 1 < pages).show(ui);
+                }),
+                MenuTitle::new("F&ormat", |ui| {
+                    for (n, command) in crate::formatbar::COMMANDS.into_iter().enumerate() {
+                        if n == 3 || n == 7 || n == 10 {
+                            Divider::horizontal().show(ui);
+                        }
+                        MenuItem::command(command).enabled(selected > 0).show(ui);
+                    }
                 }),
                 MenuTitle::new("&View", |ui| {
                     for command in [ViewCommands::FitOnScreen, ViewCommands::ZoomIn, ViewCommands::ZoomOut] {

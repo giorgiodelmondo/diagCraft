@@ -151,3 +151,20 @@ fn set_text_is_one_step_only_when_it_changes() {
     assert_eq!(e.page().unwrap().shape(id).unwrap().text, "Hello\nworld");
     assert_eq!(e.session.undo_count(), steps + 1);
 }
+
+#[test]
+fn char_style_bits_keep_the_others() {
+    let mut e = Editor::default();
+    let (a, b) = e
+        .edit_page("Add", |p| (add_rect(p, (10.0, 10.0), (10.0, 10.0)), add_rect(p, (40.0, 30.0), (20.0, 10.0))))
+        .unwrap();
+    e.edit_page("Italic", |p| p.shape_mut(b).unwrap().set_value(names::CHAR_STYLE, 2.0));
+    e.set_selection(&[a, b]);
+    let steps = e.session.undo_count();
+    e.set_char_style("Bold", 1, true);
+    assert_eq!(e.session.undo_count(), steps + 1);
+    let style = |e: &Editor, id| e.page().unwrap().shape(id).unwrap().number(names::CHAR_STYLE) as i64;
+    assert_eq!((style(&e, a), style(&e, b)), (1, 3));
+    e.set_char_style("Bold", 1, false);
+    assert_eq!((style(&e, a), style(&e, b)), (0, 2));
+}

@@ -571,6 +571,17 @@ pub fn set_cell(page: &mut Page, ids: &[ShapeId], name: &str, value: Option<Cell
     }
 }
 
+/// Sets (`on`) or clears the `CharStyle` bit `bit` (1 bold, 2 italic, 4 underline) on the shapes and
+/// the members of groups, keeping each shape's other bits.
+pub fn set_char_style(page: &mut Page, ids: &[ShapeId], bit: i64, on: bool) {
+    for id in with_descendants(page, ids) {
+        let Some(s) = page.shape_mut(id).filter(|s| !s.is_group()) else { continue };
+        let style = s.number(names::CHAR_STYLE) as i64;
+        let style = if on { style | bit } else { style & !bit };
+        s.set_value(names::CHAR_STYLE, style as f64);
+    }
+}
+
 /// The cells the Format Painter copies.
 pub fn format_cells() -> impl Iterator<Item = &'static str> {
     [

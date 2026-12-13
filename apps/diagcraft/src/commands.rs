@@ -71,6 +71,28 @@ pub enum DiagCommand {
     AutoAnchors,
     #[command(icon = "sparkles", label = "AutoConnect", kind = "toggle")]
     AutoConnect,
+    #[command(icon = "text_bold", label = "Bold", kind = "toggle", default = "Cmd+B")]
+    Bold,
+    #[command(icon = "text_italic", label = "Italic", kind = "toggle", default = "Cmd+I")]
+    Italic,
+    #[command(icon = "text_underline", label = "Underline", kind = "toggle", default = "Cmd+U")]
+    Underline,
+    #[command(icon = "align_left", label = "Align Text Left", kind = "toggle")]
+    TextLeft,
+    #[command(icon = "align_center", label = "Center Text", kind = "toggle")]
+    TextCenter,
+    #[command(icon = "align_right", label = "Align Text Right", kind = "toggle")]
+    TextRight,
+    #[command(icon = "align_justify", label = "Justify Text", kind = "toggle")]
+    TextJustify,
+    #[command(icon = "text_align_top", label = "Align Text Top", kind = "toggle")]
+    TextTop,
+    #[command(icon = "text_align_middle", label = "Align Text Middle", kind = "toggle")]
+    TextMiddle,
+    #[command(icon = "text_align_bottom", label = "Align Text Bottom", kind = "toggle")]
+    TextBottom,
+    #[command(icon = "list", label = "Bullets", kind = "toggle")]
+    Bullets,
     #[command(icon = "brush", label = "Format Painter", default = "Cmd+Shift+P")]
     FormatPainter,
     #[command(icon = "square_plus", label = "Insert Page")]

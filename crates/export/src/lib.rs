@@ -25,7 +25,7 @@ mod svg;
 mod text;
 
 pub use content::Content;
-pub use fonts::font_database;
+pub use fonts::{font_database, font_families};
 
 use diagcraft_model::{Color, Document, Page};
 use std::path::{Path, PathBuf};

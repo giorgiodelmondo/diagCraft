@@ -216,6 +216,11 @@ impl Editor {
         self.arrange(label, 1, |p, ids| edit::set_cell(p, ids, name, value));
     }
 
+    /// Sets or clears a `CharStyle` bit (1 bold, 2 italic, 4 underline) on the selection, one undo step.
+    pub fn set_char_style(&mut self, label: &str, bit: i64, on: bool) {
+        self.arrange(label, 1, |p, ids| edit::set_char_style(p, ids, bit, on));
+    }
+
     /// Copies the format of `source` onto the selection (Format Painter).
     pub fn apply_format_from(&mut self, source: ShapeId) {
         let Some(src) = self.page().and_then(|p| p.shape(source)).cloned() else { return };
