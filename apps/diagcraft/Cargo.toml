@@ -1,0 +1,22 @@
+[package]
+name = "diagcraft"
+description = "DiagCraft: diagrams for electrical and electronic engineering, a Craft app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "diagcraft"
+path = "src/main.rs"
+test = false
+
+[lints]
+workspace = true
+
+[dependencies]
+craft = { workspace = true, features = ["ui-app"] }
+diagcraft-model = { workspace = true }
+egui = { workspace = true }
+log = { workspace = true }
