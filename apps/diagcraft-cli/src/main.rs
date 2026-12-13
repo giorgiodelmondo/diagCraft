@@ -10,6 +10,12 @@
 //! `diagcraft-cli convert <in> <out>` reads a `.diagcraft`, `.ldgt` or Visio drawing and writes it
 //! as `.diagcraft` or `.vsdx`; `diagcraft-cli export <in> <out.svg|png|pdf> [all]` exports the first
 //! page (or all pages).
+//!
+//! `diagcraft-cli mcp [--open <drawing>] --automation-read-root <dir>... --automation-write-root
+//! <dir>...` serves the AI tools over MCP on stdin / stdout (see `mcp`).
+
+mod mcp;
+mod script;
 
 use diagcraft_library::{Catalog, LibraryKind, validate_symbol};
 use diagcraft_model::Document;
@@ -22,7 +28,9 @@ const USAGE: &str = "usage:
   diagcraft-cli ldlib validate <libs dir> [grid mm]
   diagcraft-cli ldlib import-kicad <file.kicad_sym> <out dir>
   diagcraft-cli convert <in> <out.diagcraft|out.vsdx>
-  diagcraft-cli export <in> <out.svg|png|pdf> [all]";
+  diagcraft-cli export <in> <out.svg|png|pdf> [all]
+  diagcraft-cli mcp [--open <drawing>] --automation-read-root <dir>... --automation-write-root <dir>...
+  diagcraft-cli script <file.rhai> [--open <drawing>] [--save <path>] [--trusted] [--timeout <ms>] [args...]";
 
 /// The pin grid `validate` checks by default, mm (50 mil).
 const DEFAULT_GRID: f64 = 1.27;
@@ -51,6 +59,8 @@ fn main() -> ExitCode {
         ["convert", input, output] => convert(Path::new(input), Path::new(output)),
         ["export", input, output] => export(Path::new(input), Path::new(output), false),
         ["export", input, output, "all"] => export(Path::new(input), Path::new(output), true),
+        ["mcp", rest @ ..] => mcp::run(rest),
+        ["script", rest @ ..] => script::run(rest),
         _ => usage(),
     }
 }

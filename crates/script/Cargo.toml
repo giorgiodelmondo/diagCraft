@@ -1,0 +1,30 @@
+[package]
+name = "diagcraft-script"
+description = "DiagCraft scripting: the sandboxed Rhai host with lDiagrams' ld/app/doc object model over the headless editor, events, palette actions and autoload"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autotests = false
+
+[lib]
+test = false
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+craft = { workspace = true, features = ["settings"] }
+diagcraft-engine = { workspace = true }
+diagcraft-io = { workspace = true }
+diagcraft-library = { workspace = true }
+diagcraft-model = { workspace = true }
+diagcraft-ops = { workspace = true }
+diagcraft-routing = { workspace = true }
+rhai = { version = "1.27", features = ["serde", "sync"] }
+serde_json = { workspace = true }

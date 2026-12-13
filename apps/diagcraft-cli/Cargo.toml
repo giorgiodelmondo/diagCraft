@@ -23,3 +23,11 @@ diagcraft-vsdx = { workspace = true }
 diagcraft-kicad = { workspace = true }
 diagcraft-library = { workspace = true }
 diagcraft-symgen = { workspace = true }
+diagcraft-mcp = { workspace = true }
+diagcraft-engine = { workspace = true }
+diagcraft-ops = { workspace = true }
+diagcraft-script = { workspace = true }
+
+[dev-dependencies]
+# The mcp test reads the JSON-RPC replies.
+serde_json = { workspace = true }
