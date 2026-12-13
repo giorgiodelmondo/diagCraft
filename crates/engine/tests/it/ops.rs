@@ -127,3 +127,27 @@ fn page_commands_follow_the_shown_page() {
     assert!(e.delete_page());
     assert!(!e.delete_page()); // the last page stays
 }
+
+#[test]
+fn moving_another_page_keeps_the_shown_one() {
+    let mut e = Editor::default();
+    e.add_page();
+    e.add_page();
+    let names: Vec<String> = e.session.document().pages.iter().map(|p| p.name.clone()).collect();
+    e.set_page(2);
+    e.move_page(0, 2);
+    assert_eq!(e.page().unwrap().name, names[2]);
+    e.move_page(2, 0);
+    assert_eq!(e.page().unwrap().name, names[2]);
+}
+
+#[test]
+fn set_text_is_one_step_only_when_it_changes() {
+    let mut e = Editor::default();
+    let id = e.place_shape(ShapeKind::Rectangle, Point::new(10.0, 10.0)).unwrap();
+    let steps = e.session.undo_count();
+    assert!(!e.set_text(id, ""));
+    assert!(e.set_text(id, "Hello\nworld"));
+    assert_eq!(e.page().unwrap().shape(id).unwrap().text, "Hello\nworld");
+    assert_eq!(e.session.undo_count(), steps + 1);
+}

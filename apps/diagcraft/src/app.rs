@@ -4,8 +4,10 @@
 use crate::canvas::{self, CanvasState, Look};
 use crate::commands::{DiagCommand, Tool};
 use crate::files::{After, Files, Step};
+use craft::behavior::IconId;
 use craft::behavior::edit_history::Step as HistoryStep;
 use craft::ui::bars::{Bar, BarKind};
+use craft::ui::buttons::IconButton;
 use craft::ui::canvas::ViewCommands;
 use craft::ui::contract::{BodyCx, Props as _, Show as _, ShowContainer as _};
 use craft::ui::display::{Divider, Text};
@@ -16,7 +18,8 @@ use craft::ui::runtime::frame::{FrameInput, FrameOutput};
 use craft::ui::runtime::windows::{WindowAction, WindowHost};
 use craft::ui::shell::app::ShellApp;
 use craft::ui::shell::embed::CloseDecision;
-use craft::ui::shell::{AppShell, Title, TitleBar};
+use craft::ui::shell::{AppShell, Slot, Title, TitleBar};
+use craft::ui::tabs::{DocumentTab, DocumentTabs, DocumentTabsEvent};
 use diagcraft_engine::edit::{Align, Axis, ZOrder};
 use diagcraft_engine::{Editor, Session};
 use diagcraft_io::clipboard;
@@ -302,6 +305,7 @@ impl ShellApp for DiagCraft {
             .window_title(title)
             .title_bar(|_| None, |ui, _, app: &mut DiagCraft| title_bar(ui, app))
             .status(true, |_| None, |ui, _, app: &mut DiagCraft| status_bar(ui, app))
+            .bottom(Slot::new("pages"), |_| None, |ui, _, app: &mut DiagCraft| page_tabs(ui, app))
             .body_label("Diagram")
             .body(body)
             .show(ui, self);
@@ -418,6 +422,46 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) {
         },
         |_, _| {},
     );
+}
+
+/// The page tabs: a click shows the page, a drag reorders the pages, the + adds one.
+fn page_tabs(ui: &mut Ui, app: &mut DiagCraft) {
+    let editor = &app.editor;
+    let tabs: Vec<DocumentTab<usize>> = editor
+        .session
+        .document()
+        .pages
+        .iter()
+        .enumerate()
+        .map(|(i, page)| DocumentTab::new(i, page.name.clone()).closable(false).movable(true))
+        .collect();
+    let out = DocumentTabs::new("Pages", &tabs)
+        .selected(editor.page_index())
+        .reorderable(true)
+        .tear_off(false)
+        .trailing(|ui| {
+            let _ = IconButton::command(IconId::new("plus"), DiagCommand::InsertPage).show(ui);
+        })
+        .show(ui);
+    for event in out.events {
+        match event {
+            DocumentTabsEvent::Selected(i) | DocumentTabsEvent::Picked(i) => app.editor.set_page(i),
+            DocumentTabsEvent::Reordered { documents, before, .. } => {
+                let count = app.page_count();
+                if let [from] = documents.as_slice() {
+                    let to = match before {
+                        Some(b) if b > *from => b - 1,
+                        Some(b) => b,
+                        None => count - 1,
+                    };
+                    if to != *from {
+                        app.editor.move_page(*from, to);
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
 }
 
 fn status_bar(ui: &mut Ui, app: &DiagCraft) {

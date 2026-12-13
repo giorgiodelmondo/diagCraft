@@ -27,10 +27,12 @@ use craft::ui::canvas::{
 use craft::ui::canvas_controls::{SelectionOutline, line_run, path_runs};
 use craft::ui::contract::{Bind, Props as _, Show as _, ShowContainer as _};
 use craft::ui::primitives::{Draw, fill_polygon};
+use craft::ui::runtime::focus::FocusRequest;
 use craft::ui::style::DataColor;
+use craft::ui::text::TextField;
 use diagcraft_engine::{Editor, Mods, PointerAt};
 use diagcraft_model::text::{HAlign, PT_TO_MM, VAlign};
-use diagcraft_model::{Color, Page, Shape, drawing};
+use diagcraft_model::{Color, Page, Shape, ShapeId, drawing};
 use diagcraft_scene::{Options, Prim, Scene, Stroke, TextBlock};
 use egui::epaint::TextShape;
 use egui::text::{LayoutJob, TextFormat};
@@ -71,6 +73,23 @@ impl Draft {
     }
 }
 
+/// A shape's text being edited in place.
+#[derive(Debug)]
+pub struct TextEdit {
+    pub id: ShapeId,
+    text: String,
+    /// The field has not been shown yet: it takes the focus in its first pass.
+    fresh: bool,
+}
+
+impl TextEdit {
+    /// An edit of `id`'s text, or `None` for a shape that has no text box (a group, a connector).
+    pub fn open(editor: &Editor, id: ShapeId) -> Option<TextEdit> {
+        let s = editor.page()?.shape(id)?;
+        (!s.is_group() && !s.is_connector()).then(|| TextEdit { id, text: s.text.clone(), fresh: true })
+    }
+}
+
 /// What the canvas keeps between passes.
 pub struct CanvasState {
     pub view: CanvasView,
@@ -81,6 +100,10 @@ pub struct CanvasState {
     pub draft: Draft,
     /// The transform box while one of its drags runs: the box at the press and the box now.
     held_box: Option<(BoxState, BoxState)>,
+    /// The text edit in place.
+    pub text_edit: Option<TextEdit>,
+    /// The scene's shape whose text is hidden (the one being edited).
+    scene_hides: Option<ShapeId>,
 }
 
 /// How the canvas is shown this pass.
@@ -100,6 +123,8 @@ impl Default for CanvasState {
             scene: None,
             draft: Draft::default(),
             held_box: None,
+            text_edit: None,
+            scene_hides: None,
         }
     }
 }
@@ -124,7 +149,7 @@ pub fn show(ui: &mut Ui, editor: &mut Editor, state: &mut CanvasState, look: Loo
     let target = ViewTarget::over(extent).fit_ceiling(FIT_CEILING);
     Canvas::new("Diagram").id(canvas_id).view(view).document(target).show(ui, |ui, body| {
         let _ = Pasteboard::new("Pasteboard", &pages).show_at(ui, body.rect);
-        if look.tool == Tool::Pointer && !editor.is_dragging() {
+        if look.tool == Tool::Pointer && !editor.is_dragging() && state.text_edit.is_none() {
             transform_box(ui, body.rect, editor, &mut state.held_box);
         } else if state.held_box.take().is_some() {
             editor.cancel_transform();
@@ -132,13 +157,14 @@ pub fn show(ui: &mut Ui, editor: &mut Editor, state: &mut CanvasState, look: Loo
         if let Some(pass) = tool_pass(&body.env) {
             let host = ToolHost::new().momentary(&mut state.momentary);
             reported = Some(if look.tool == Tool::Pointer {
-                host.run(ui, &pass, &mut PointerTool { editor: &mut *editor })
+                host.run(ui, &pass, &mut PointerTool { editor: &mut *editor, text_edit: &mut state.text_edit })
             } else {
                 let mut tool = DrawTool {
                     editor: &mut *editor,
                     tool: look.tool,
                     draft: &mut state.draft,
                     to_pointer: &mut to_pointer,
+                    text_edit: &mut state.text_edit,
                 };
                 host.run(ui, &pass, &mut tool)
             });
@@ -146,9 +172,13 @@ pub fn show(ui: &mut Ui, editor: &mut Editor, state: &mut CanvasState, look: Loo
         let Some(space) = canvas_space(&body.env) else { return };
         let generation = editor.session.generation();
         let index = editor.page_index();
-        let stale = !matches!(&state.scene, Some((g, i, _)) if *g == generation && *i == index);
+        let hides = state.text_edit.as_ref().map(|t| t.id);
+        let stale =
+            state.scene_hides != hides || !matches!(&state.scene, Some((g, i, _)) if *g == generation && *i == index);
         if stale && let Some(page) = editor.page() {
-            state.scene = Some((generation, index, diagcraft_scene::build(page, &Options::default())));
+            let options = Options { hide_text_of: hides, ..Options::default() };
+            state.scene = Some((generation, index, diagcraft_scene::build(page, &options)));
+            state.scene_hides = hides;
         }
         let mut shapes = Vec::new();
         if let Some(step) = look.grid {
@@ -158,6 +188,9 @@ pub fn show(ui: &mut Ui, editor: &mut Editor, state: &mut CanvasState, look: Loo
             shapes.extend(paint_scene(ui, &space.view, scene));
         }
         space.paint_picture(ui.ctx(), shapes);
+        if state.text_edit.is_some() {
+            text_field(ui, &space.view, editor, &mut state.text_edit);
+        }
         if let Some(page) = editor.page() {
             let outlines = selection_outlines(editor, page);
             if !outlines.is_empty() {
@@ -201,6 +234,33 @@ fn grid(view: &CanvasView, page: Rect, step: f64, out: &mut Vec<egui::Shape>) {
     for i in first..=last {
         let y = page.y0 + i as f64 * step;
         line(Point::new(area.x0, y), Point::new(area.x1, y), i);
+    }
+}
+
+/// The field of the text edit, over the shape's box: Ctrl+Enter or a click elsewhere keeps the
+/// text, Escape drops it.
+fn text_field(ui: &mut Ui, view: &CanvasView, editor: &mut Editor, edit: &mut Option<TextEdit>) {
+    let Some(t) = edit.as_mut() else { return };
+    let Some(shape) = editor.page().and_then(|p| p.shape(t.id)) else {
+        *edit = None;
+        return;
+    };
+    let b = shape.box_bounds();
+    let (a, c) = (view.to_screen(Point::new(b.x0, b.y0)), view.to_screen(Point::new(b.x1, b.y1)));
+    let rect = egui::Rect::from_two_pos(a, c);
+    let rect = egui::Rect::from_center_size(rect.center(), rect.size().max(egui::vec2(120.0, 28.0)));
+    let lines = t.text.lines().count().clamp(2, 12);
+    let mut field = TextField::new("Shape text", Bind::bound(&mut t.text)).lines(lines).wraps().submits();
+    if std::mem::take(&mut t.fresh) {
+        field = field.request_focus(FocusRequest::Take).select_all(true);
+    }
+    let out = field.show_at(ui, rect);
+    if out.escaped {
+        *edit = None;
+    } else if out.submitted || out.text_lost_focus {
+        let (id, text) = (t.id, std::mem::take(&mut t.text));
+        *edit = None;
+        editor.set_text(id, &text);
     }
 }
 
@@ -402,6 +462,7 @@ fn rotate(v: Vec2, degrees: f64) -> Vec2 {
 /// The Pointer tool over the editor.
 struct PointerTool<'a> {
     editor: &'a mut Editor,
+    text_edit: &'a mut Option<TextEdit>,
 }
 
 impl PointerTool<'_> {
@@ -421,8 +482,18 @@ impl PointerTool<'_> {
 impl CanvasTool for PointerTool<'_> {
     fn press(&mut self, pointer: &ToolPointer, cx: &mut ToolContext<'_>) -> ToolAction {
         let Some(at) = Self::at(pointer, cx) else { return ToolAction::Ignored };
-        if pointer.clicks == 2 && self.editor.double_click(at) {
-            return ToolAction::Done;
+        if pointer.clicks == 2 {
+            if self.editor.double_click(at) {
+                return ToolAction::Done;
+            }
+            // a double click on a shape edits its text
+            if let Some(id) = self.editor.pick_at(at.point, at.tolerance)
+                && let Some(edit) = TextEdit::open(self.editor, id)
+            {
+                self.editor.set_selection(&[id]);
+                *self.text_edit = Some(edit);
+                return ToolAction::Done;
+            }
         }
         self.editor.press(at);
         ToolAction::Claimed
@@ -501,6 +572,7 @@ struct DrawTool<'a> {
     tool: Tool,
     draft: &'a mut Draft,
     to_pointer: &'a mut bool,
+    text_edit: &'a mut Option<TextEdit>,
 }
 
 /// The bow of a new arc from `a` to `b`: a quarter circle bulging toward the corner `(b.x, a.y)`, or
@@ -667,11 +739,15 @@ impl CanvasTool for DrawTool<'_> {
         let b = self.draft.cursor;
         let dragged = (b - a).hypot() >= CLICK_PX * px;
         if let Some(kind) = self.tool.shape_kind() {
-            let _ = if dragged {
+            let id = if dragged {
                 self.editor.draw_shape(kind, Rect::from_points(a, b))
             } else {
                 self.editor.place_shape(kind, a)
             };
+            // a new text shape opens for typing
+            if self.tool == Tool::Text {
+                *self.text_edit = id.and_then(|id| TextEdit::open(self.editor, id));
+            }
             return;
         }
         match self.tool {

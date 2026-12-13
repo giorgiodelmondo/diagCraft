@@ -76,6 +76,20 @@ impl Editor {
         self.add_shapes(&format!("Add {}", kind.name()), vec![s]).first().copied()
     }
 
+    /// Sets a shape's text as one step "Edit Text"; no step when it is unchanged.
+    pub fn set_text(&mut self, id: ShapeId, text: &str) -> bool {
+        let unchanged = self.page().and_then(|p| p.shape(id)).is_none_or(|s| s.text == text);
+        if unchanged {
+            return false;
+        }
+        self.edit_page("Edit Text", |p| {
+            if let Some(s) = p.shape_mut(id) {
+                s.text = text.to_owned();
+            }
+        });
+        true
+    }
+
     // --- clipboard ---------------------------------------------------------------------------
 
     /// Detached copies of the selection for the clipboard (connectors between selected shapes come
@@ -254,12 +268,17 @@ impl Editor {
         }
     }
 
-    /// Moves page `from` to `to`, keeping it shown when it was.
+    /// Moves page `from` to `to`; the shown page stays shown.
     pub fn move_page(&mut self, from: usize, to: usize) {
         let shown = self.page_index();
         self.cancel();
-        if self.session.edit("Move Page", |d| d.move_page(from, to)) && shown == from {
-            self.page = to;
+        if self.session.edit("Move Page", |d| d.move_page(from, to)) {
+            self.page = match shown {
+                s if s == from => to,
+                s if from < s && to >= s => s - 1,
+                s if from > s && to <= s => s + 1,
+                s => s,
+            };
         }
     }
 
