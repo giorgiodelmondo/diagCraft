@@ -25,6 +25,7 @@ diagcraft-vsdx = { path = "crates/vsdx" }
 diagcraft-export = { path = "crates/export" }
 diagcraft-schematic = { path = "crates/schematic" }
 diagcraft-wave = { path = "crates/wave" }
+diagcraft-ops = { path = "crates/ops" }
 
 # The Craft framework: one dependency, one pin (docs/versioning.md in craft-libs).
 # Move the rev only in a dedicated change, together with the egui/winit patches below

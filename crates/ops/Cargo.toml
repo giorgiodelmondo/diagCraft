@@ -1,0 +1,30 @@
+[package]
+name = "diagcraft-ops"
+description = "DiagCraft model operations shared by scripting and the AI tools: pins, symbol placement and search, shape and connector creation, page descriptions as JSON, export by extension"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autotests = false
+
+[lib]
+test = false
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+diagcraft-model = { workspace = true }
+diagcraft-library = { workspace = true }
+diagcraft-io = { workspace = true }
+diagcraft-vsdx = { workspace = true }
+diagcraft-export = { workspace = true }
+diagcraft-wave = { workspace = true }
+serde_json = { workspace = true }
+# CSS / SVG colour names for the friendly colour options (already in the tree through usvg).
+svgtypes = "0.16"

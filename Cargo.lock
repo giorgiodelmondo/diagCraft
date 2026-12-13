@@ -2255,6 +2255,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "diagcraft-ops"
+version = "0.1.0"
+dependencies = [
+ "diagcraft-export",
+ "diagcraft-io",
+ "diagcraft-library",
+ "diagcraft-model",
+ "diagcraft-vsdx",
+ "diagcraft-wave",
+ "serde_json",
+ "svgtypes",
+]
+
+[[package]]
 name = "diagcraft-routing"
 version = "0.1.0"
 dependencies = [
