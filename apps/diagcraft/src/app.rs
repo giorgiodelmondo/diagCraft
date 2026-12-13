@@ -5,6 +5,7 @@ use crate::canvas::{self, CanvasState, Look};
 use crate::commands::{DiagCommand, Tool};
 use crate::files::{After, Files, Step};
 use crate::inspector;
+use crate::palette::Palette;
 use crate::recovery::{Autosaved, Recovered, Recovery};
 use craft::behavior::IconId;
 use craft::behavior::edit_history::Step as HistoryStep;
@@ -42,6 +43,7 @@ pub struct DiagCraft {
     canvas: CanvasState,
     files: Files,
     recovery: Recovery,
+    palette: Palette,
     tool: Tool,
     show_grid: bool,
     show_rulers: bool,
@@ -75,6 +77,7 @@ impl DiagCraft {
             canvas: CanvasState::default(),
             files: Files::new(path),
             recovery: Recovery::open(),
+            palette: Palette::new(),
             tool: Tool::Pointer,
             show_grid: true,
             show_rulers: true,
@@ -249,6 +252,7 @@ impl DiagCraft {
             DiagCommand::Grid => self.show_grid = !self.show_grid,
             DiagCommand::Rulers => self.show_rulers = !self.show_rulers,
             DiagCommand::Inspector => self.show_inspector = !self.show_inspector,
+            DiagCommand::Palette => self.palette.open = true,
             DiagCommand::SnapToGrid => {
                 self.snap = !self.snap;
                 editor.grid = self.snap.then_some(GRID_STEP);
@@ -464,6 +468,8 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) {
                     MenuItem::command(DiagCommand::Grid).check(app.show_grid).show(ui);
                     MenuItem::command(DiagCommand::SnapToGrid).check(app.snap).show(ui);
                     MenuItem::command(DiagCommand::Inspector).check(app.show_inspector).show(ui);
+                    Divider::horizontal().show(ui);
+                    MenuItem::command(DiagCommand::Palette).show(ui);
                 }),
                 MenuTitle::new("&Tools", |ui| {
                     for tool in Tool::ALL {
@@ -550,6 +556,7 @@ fn body(ui: &mut Ui, cx: &mut BodyCx<'_>, app: &mut DiagCraft) {
     if app.recovery.offering() {
         app.recover(ui);
     }
+    app.palette.show(ui);
     let (can_undo, can_redo) = (app.editor.session.can_undo(), app.editor.session.can_redo());
     while let Some(step) = cx.take_step(can_undo, can_redo) {
         match step {

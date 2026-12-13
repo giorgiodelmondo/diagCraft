@@ -7,6 +7,7 @@ mod canvas;
 mod commands;
 mod files;
 mod inspector;
+mod palette;
 mod recovery;
 
 use craft::behavior::placement::Defaults;

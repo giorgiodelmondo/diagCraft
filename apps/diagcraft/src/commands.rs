@@ -77,6 +77,8 @@ pub enum DiagCommand {
     SnapToGrid,
     #[command(label = "Inspector", kind = "toggle", default = "F3")]
     Inspector,
+    #[command(label = "Command Palette…", default = "Cmd+K")]
+    Palette,
 }
 
 /// The canvas tools.
