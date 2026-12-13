@@ -1990,7 +1990,10 @@ name = "diagcraft"
 version = "0.1.0"
 dependencies = [
  "craft",
+ "diagcraft-engine",
+ "diagcraft-io",
  "diagcraft-model",
+ "diagcraft-scene",
  "egui",
  "log",
 ]

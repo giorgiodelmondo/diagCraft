@@ -17,6 +17,9 @@ workspace = true
 
 [dependencies]
 craft = { workspace = true, features = ["ui-app"] }
+diagcraft-engine = { workspace = true }
+diagcraft-io = { workspace = true }
 diagcraft-model = { workspace = true }
+diagcraft-scene = { workspace = true }
 egui = { workspace = true }
 log = { workspace = true }

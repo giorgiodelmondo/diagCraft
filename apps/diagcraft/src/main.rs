@@ -1,8 +1,9 @@
-//! DiagCraft: the desktop app. F0: the suite shell with an empty document area.
+//! DiagCraft: the desktop app. `diagcraft [FILE]` opens a `.diagcraft` or `.ldgt` drawing.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod app;
+mod canvas;
 
 use craft::behavior::placement::Defaults;
 use craft::ui::shell::app::{AppSpec, run};
@@ -17,7 +18,17 @@ const WINDOW_MIN: [f32; 2] = [800.0, 560.0];
 
 fn main() -> std::process::ExitCode {
     let spec = AppSpec::new(APP_ID, APP_NAME, Defaults::new(WINDOW, WINDOW_MIN));
-    match run(spec, |_| app::DiagCraft::new()) {
+    let document = match std::env::args_os().nth(1).map(std::path::PathBuf::from) {
+        Some(path) => match diagcraft_io::file::open(&path) {
+            Ok(document) => Some(document),
+            Err(error) => {
+                log::error!("{}: {error}", path.display());
+                None
+            }
+        },
+        None => None,
+    };
+    match run(spec, move |_| app::DiagCraft::new(document)) {
         Ok(()) => std::process::ExitCode::SUCCESS,
         Err(error) => {
             log::error!("{APP_NAME} could not start: {error}");
