@@ -18,15 +18,16 @@
 use crate::commands::Tool;
 use craft::behavior::geometry::quad::{BoxAllow, BoxRules, BoxState, ScaleRule};
 use craft::behavior::kurbo::{BezPath, Ellipse, Line, Point, Rect, Shape as _, Vec2};
-use craft::behavior::{CancelReason, CanvasView, Cursor, CursorIcon, EditEvent, Mixed};
+use craft::behavior::{CancelReason, CanvasView, Cursor, CursorIcon, EditEvent, Mixed, RulerUnits, Ticks};
 use craft::draw::ui::transform::{RotateZone, TransformBox};
 use craft::ui::canvas::{
-    Canvas, CanvasTool, Momentary, NavigationOptions, PageFrame, Pasteboard, ToolAction, ToolClaims, ToolContext,
-    ToolHost, ToolHostResponse, ToolKey, ToolPath, ToolPointer, ViewTarget, canvas_space, tool_pass,
+    Canvas, CanvasTool, Momentary, NavigationOptions, PageFrame, Pasteboard, RulerText, Rulers, ToolAction, ToolClaims,
+    ToolContext, ToolHost, ToolHostResponse, ToolKey, ToolPath, ToolPointer, ViewTarget, canvas_space, tool_pass,
 };
 use craft::ui::canvas_controls::{SelectionOutline, line_run, path_runs};
 use craft::ui::contract::{Bind, Props as _, Show as _, ShowContainer as _};
 use craft::ui::primitives::{Draw, fill_polygon};
+use craft::ui::runtime::env::UnitKind;
 use craft::ui::runtime::focus::FocusRequest;
 use craft::ui::style::DataColor;
 use craft::ui::text::TextField;
@@ -104,6 +105,8 @@ pub struct CanvasState {
     pub text_edit: Option<TextEdit>,
     /// The scene's shape whose text is hidden (the one being edited).
     scene_hides: Option<ShapeId>,
+    /// The rulers' zero point, page millimetres.
+    ruler_zero: Point,
 }
 
 /// How the canvas is shown this pass.
@@ -112,6 +115,8 @@ pub struct Look {
     pub tool: Tool,
     /// The grid's step (mm), when it is shown.
     pub grid: Option<f64>,
+    /// Whether the rulers show.
+    pub rulers: bool,
 }
 
 impl Default for CanvasState {
@@ -125,6 +130,7 @@ impl Default for CanvasState {
             held_box: None,
             text_edit: None,
             scene_hides: None,
+            ruler_zero: Point::ZERO,
         }
     }
 }
@@ -147,7 +153,11 @@ pub fn show(ui: &mut Ui, editor: &mut Editor, state: &mut CanvasState, look: Loo
     let mut reported: Option<ToolHostResponse> = None;
     let pages = [PageFrame::new(page_rect).fill(DataColor(color32(Color::WHITE)))];
     let target = ViewTarget::over(extent).fit_ceiling(FIT_CEILING);
-    Canvas::new("Diagram").id(canvas_id).view(view).document(target).show(ui, |ui, body| {
+    let mm = || RulerText::new(RulerUnits::new(1.0, Ticks::decimal(false)), UnitKind::Millimetres);
+    let rulers = look.rulers.then(|| Rulers::new("Rulers", Bind::bound(&mut state.ruler_zero)));
+    let canvas =
+        Canvas::new("Diagram").id(canvas_id).view(view).document(target).rulers(mm(), mm()).with_rulers(rulers);
+    canvas.show(ui, |ui, body| {
         let _ = Pasteboard::new("Pasteboard", &pages).show_at(ui, body.rect);
         if look.tool == Tool::Pointer && !editor.is_dragging() && state.text_edit.is_none() {
             transform_box(ui, body.rect, editor, &mut state.held_box);

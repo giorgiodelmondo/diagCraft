@@ -41,8 +41,11 @@ pub struct DiagCraft {
     files: Files,
     tool: Tool,
     show_grid: bool,
+    show_rulers: bool,
     snap: bool,
     show_inspector: bool,
+    /// The Inspector's page name field takes the focus in its next pass (a double click on a page tab).
+    rename_page: bool,
     /// The Format Painter's source: its format goes to the next shapes selected.
     painter: Option<ShapeId>,
     /// The status bar's message.
@@ -70,8 +73,10 @@ impl DiagCraft {
             files: Files::new(path),
             tool: Tool::Pointer,
             show_grid: true,
+            show_rulers: true,
             snap: true,
             show_inspector: true,
+            rename_page: false,
             painter: None,
             status: None,
             clip: None,
@@ -222,6 +227,7 @@ impl DiagCraft {
             DiagCommand::PreviousPage if page > 0 => editor.set_page(page - 1),
             DiagCommand::NextPage if page + 1 < pages => editor.set_page(page + 1),
             DiagCommand::Grid => self.show_grid = !self.show_grid,
+            DiagCommand::Rulers => self.show_rulers = !self.show_rulers,
             DiagCommand::Inspector => self.show_inspector = !self.show_inspector,
             DiagCommand::SnapToGrid => {
                 self.snap = !self.snap;
@@ -313,7 +319,7 @@ impl ShellApp for DiagCraft {
             .end(
                 Slot::new("inspector").visible(self.show_inspector).size(SlotSize::Content),
                 |_| None,
-                |ui, _, app: &mut DiagCraft| inspector::show(ui, &mut app.editor),
+                |ui, _, app: &mut DiagCraft| inspector::show(ui, &mut app.editor, &mut app.rename_page),
             )
             .body_label("Diagram")
             .body(body)
@@ -418,6 +424,7 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) {
                         MenuItem::command(command).show(ui);
                     }
                     Divider::horizontal().show(ui);
+                    MenuItem::command(DiagCommand::Rulers).check(app.show_rulers).show(ui);
                     MenuItem::command(DiagCommand::Grid).check(app.show_grid).show(ui);
                     MenuItem::command(DiagCommand::SnapToGrid).check(app.snap).show(ui);
                     MenuItem::command(DiagCommand::Inspector).check(app.show_inspector).show(ui);
@@ -456,6 +463,13 @@ fn page_tabs(ui: &mut Ui, app: &mut DiagCraft) {
     for event in out.events {
         match event {
             DocumentTabsEvent::Selected(i) | DocumentTabsEvent::Picked(i) => app.editor.set_page(i),
+            // a double click renames the page, in the Inspector's Name field
+            DocumentTabsEvent::Activated(i) => {
+                app.editor.set_page(i);
+                app.editor.clear_selection();
+                app.show_inspector = true;
+                app.rename_page = true;
+            }
             DocumentTabsEvent::Reordered { documents, before, .. } => {
                 let count = app.page_count();
                 if let [from] = documents.as_slice() {
@@ -518,7 +532,7 @@ fn body(ui: &mut Ui, cx: &mut BodyCx<'_>, app: &mut DiagCraft) {
     while let Some((tool, _)) = cx.take_command::<Tool>() {
         app.set_tool(tool);
     }
-    let look = Look { tool: app.tool, grid: app.show_grid.then_some(GRID_STEP) };
+    let look = Look { tool: app.tool, grid: app.show_grid.then_some(GRID_STEP), rulers: app.show_rulers };
     if canvas::show(ui, &mut app.editor, &mut app.canvas, look) {
         app.set_tool(Tool::Pointer);
     }

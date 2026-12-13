@@ -5,12 +5,15 @@
 use craft::behavior::{EditEvent, IconId};
 use craft::color_ui::ui::{ColorPopover, PickedColor};
 use craft::theme::Srgba;
-use craft::ui::contract::{Bind, GlyphLabel, LabelKind, LabelScheme, Show as _, ShowContainer as _, SideLabel};
+use craft::ui::contract::{
+    Bind, GlyphLabel, LabelKind, LabelScheme, Props as _, Show as _, ShowContainer as _, SideLabel,
+};
 use craft::ui::form::{Field, FieldGroup};
 use craft::ui::layout_components::Row;
 use craft::ui::patterns::panels::Inspector;
 use craft::ui::primitives::IconSpec;
 use craft::ui::runtime::env::{Label, LengthUnits, UnitKind};
+use craft::ui::runtime::focus::FocusRequest;
 use craft::ui::sections::Section;
 use craft::ui::text::{NumberField, TextField};
 use diagcraft_engine::Editor;
@@ -149,15 +152,16 @@ fn format_rows(ui: &mut Ui, first: &diagcraft_model::Shape, actions: &mut Vec<Ac
 }
 
 /// Shows the Inspector of the editor's selection or page.
-pub fn show(ui: &mut Ui, editor: &mut Editor) {
+/// `rename` puts the focus in the page's Name field (with nothing selected), once.
+pub fn show(ui: &mut Ui, editor: &mut Editor, rename: &mut bool) {
     let room = egui::Rect::from_min_size(ui.max_rect().min, egui::vec2(WIDTH, ui.max_rect().height()));
     ui.allocate_rect(room, egui::Sense::hover());
     let _ = ui.scope_builder(egui::UiBuilder::new().max_rect(room.shrink2(egui::vec2(PADDING, 0.0))), |ui| {
-        panel(ui, editor);
+        panel(ui, editor, rename);
     });
 }
 
-fn panel(ui: &mut Ui, editor: &mut Editor) {
+fn panel(ui: &mut Ui, editor: &mut Editor, rename: &mut bool) {
     let mut actions = Vec::new();
     let selection = editor.selection();
     let Some(page) = editor.page() else { return };
@@ -170,7 +174,15 @@ fn panel(ui: &mut Ui, editor: &mut Editor) {
                 let _ = Section::fixed("Page").show(ui, |ui, _| {
                     group(ui, "Page", |ui| {
                         labelled(ui, "Name", |ui| {
-                            let out = TextField::new("Name", Bind::given(name.clone())).submits().show(ui);
+                            let mut field = TextField::new("Name", Bind::given(name.clone())).submits();
+                            // after the click that asked for it, which focuses what it clicked
+                            let clicking = ui.input(|i| i.pointer.any_pressed() || i.pointer.any_released());
+                            if *rename && clicking {
+                                ui.ctx().request_repaint();
+                            } else if std::mem::take(rename) {
+                                field = field.request_focus(FocusRequest::Take).select_all(true);
+                            }
+                            let out = field.show(ui);
                             if let Some(new) = out.events.committed().filter(|n| !n.trim().is_empty()) {
                                 actions.push(Action::RenamePage(new.trim().to_owned()));
                             }

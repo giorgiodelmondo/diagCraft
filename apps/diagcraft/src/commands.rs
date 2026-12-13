@@ -71,6 +71,8 @@ pub enum DiagCommand {
     NextPage,
     #[command(label = "Grid", kind = "toggle")]
     Grid,
+    #[command(label = "Rulers", kind = "toggle", default = "Cmd+Shift+R")]
+    Rulers,
     #[command(label = "Snap to Grid", kind = "toggle")]
     SnapToGrid,
     #[command(label = "Inspector", kind = "toggle", default = "F3")]
