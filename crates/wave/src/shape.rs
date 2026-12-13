@@ -10,7 +10,7 @@ use crate::render::{
 };
 use diagcraft_model::kurbo::{Affine, BezPath, PathEl, Point, Rect, Size, Vec2};
 use diagcraft_model::text::PT_TO_MM;
-use diagcraft_model::{Color, GeomRowType, GeometryRow, GeometrySection, Shape, ShapeKind, names};
+use diagcraft_model::{Color, Document, GeomRowType, GeometryRow, GeometrySection, Shape, ShapeKind, names};
 
 /// The cell holding the WaveJSON source.
 pub const WAVE_JSON_CELL: &str = "User.ldWaveJSON";
@@ -130,6 +130,13 @@ pub fn sync_waveform_shape(s: &mut Shape) -> bool {
         s.ref_size = s.size();
     }
     changed
+}
+
+/// Syncs every waveform shape of every page of `doc` (the readers keep the stored connection
+/// points as they are: call it after opening a drawing). Pages hold their shapes flat, group
+/// members included. Returns how many shapes changed.
+pub fn sync_document_waveforms(doc: &mut Document) -> usize {
+    doc.pages.iter_mut().flat_map(|p| p.shapes.iter_mut()).map(sync_waveform_shape).filter(|&c| c).count()
 }
 
 /// Sets the payload (canonical text of `d`) and syncs; returns whether the text changed.

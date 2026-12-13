@@ -31,8 +31,15 @@ fn is_vsdx(path: &Path) -> bool {
     path.extension().and_then(|e| e.to_str()).is_some_and(|e| e.eq_ignore_ascii_case(VSDX))
 }
 
-/// Reads the drawing at `path`.
+/// Reads the drawing at `path`. The waveforms' connection points are synced with their payloads
+/// (the readers keep them as stored).
 pub fn open(path: &Path) -> Result<Opened, String> {
+    let mut opened = read(path)?;
+    diagcraft_wave::sync_document_waveforms(&mut opened.document);
+    Ok(opened)
+}
+
+fn read(path: &Path) -> Result<Opened, String> {
     if is_visio(path) {
         let bytes = std::fs::read(path).map_err(|e| e.to_string())?;
         let imported = diagcraft_vsdx::read::read(&bytes).map_err(|e| e.to_string())?;

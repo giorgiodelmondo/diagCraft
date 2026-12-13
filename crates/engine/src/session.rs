@@ -170,7 +170,8 @@ impl Session {
     }
 
     /// Like [`Session::edit`], but consecutive edits with the same `key` become one step (a drag,
-    /// typing into a field). [`Session::end_merge`] closes the step.
+    /// typing into a field). [`Session::end_merge`] closes the step. A merged edit that brings the
+    /// document back to where its step started drops the step.
     pub fn edit_merged<R>(&mut self, label: &str, key: &str, f: impl FnOnce(&mut Document) -> R) -> R {
         self.edit_inner(label, Some(key), f)
     }
@@ -210,6 +211,12 @@ impl Session {
             && self.undo.last().is_some_and(|s| s.merge.as_deref() == merge && s.label == label);
         let revision = self.bump();
         match self.undo.last_mut().filter(|_| mergeable) {
+            // a merged edit back where its step started (a drag returned to its start, a label
+            // typed back to what it was) leaves no step, as lDiagrams' obsolete commands
+            Some(step) if step.before == self.doc => {
+                self.undo.pop();
+                self.revision = self.undo.last().map_or(self.base_revision, |s| s.revision);
+            }
             Some(step) => {
                 step.after = self.doc.clone();
                 step.revision = revision;

@@ -29,6 +29,8 @@ pub enum Ask {
     Export(crate::export::Settings),
     SavePdf,
     Netlist(crate::schematic::NetFormat),
+    ImportWave,
+    ExportWaveSvg,
     /// An error box: its answer means nothing.
     Notice,
 }
@@ -54,6 +56,10 @@ pub enum Step {
     OpenStencil(PathBuf),
     /// Write the netlist or the BOM here.
     Netlist(PathBuf, crate::schematic::NetFormat),
+    /// Read this WaveJSON file into the waveform shown in the source panel (or a new one).
+    ImportWave(PathBuf),
+    /// Write the waveform shown in the source panel here as SVG.
+    ExportWaveSvg(PathBuf),
     /// A dialog could not be shown.
     Failed(String),
 }
@@ -179,6 +185,18 @@ impl Files {
         self.dialogs.ask(self.in_folder(dialog), Ask::OpenStencil);
     }
 
+    pub fn ask_import_wave(&mut self) {
+        let dialog =
+            FileDialog::open().title("Import WaveJSON").filter("WaveJSON / WaveDrom", &["json", "json5", "js", "txt"]);
+        self.dialogs.ask(self.in_folder(dialog), Ask::ImportWave);
+    }
+
+    pub fn ask_export_wave_svg(&mut self) {
+        let dialog =
+            FileDialog::save().title("Export Waveform as SVG").filter("SVG image", &["svg"]).file_name("waveform.svg");
+        self.dialogs.ask(self.in_folder(dialog), Ask::ExportWaveSvg);
+    }
+
     pub fn ask_unsaved(&mut self, then: After) {
         let message = Message {
             level: MessageLevel::Warning,
@@ -227,6 +245,9 @@ impl Files {
                     paths.into_iter().next().map(|p| Step::Netlist(p, format))
                 }
                 (Ask::OpenStencil, Answer::Paths(paths)) => paths.into_iter().next().map(Step::OpenStencil),
+                (Ask::ImportWave, Answer::Paths(paths)) => paths.into_iter().next().map(Step::ImportWave),
+                (Ask::ExportWaveSvg, Answer::Saved { path, .. }) => Some(Step::ExportWaveSvg(path)),
+                (Ask::ExportWaveSvg, Answer::Paths(paths)) => paths.into_iter().next().map(Step::ExportWaveSvg),
                 (Ask::SaveAs(then), Answer::Saved { path, .. }) => Some(Step::SaveTo(with_extension(path), then)),
                 (Ask::SaveAs(then), Answer::Paths(paths)) => {
                     paths.into_iter().next().map(|p| Step::SaveTo(with_extension(p), then))

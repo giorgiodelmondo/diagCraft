@@ -90,6 +90,20 @@ fn merged_edits_are_one_step() {
 }
 
 #[test]
+fn merged_edits_back_at_the_start_leave_no_step() {
+    let mut s = Session::default();
+    let id = s.edit_page("Add", 0, |p| add_rect(p, (10.0, 10.0), (20.0, 10.0))).unwrap();
+    s.mark_saved();
+    s.edit_merged("Move", "drag", |d| edit::move_shapes(&mut d.pages[0], &[id], Vec2::new(1.0, 0.0)));
+    assert_eq!(s.undo_count(), 2);
+    assert!(s.is_modified());
+    s.edit_merged("Move", "drag", |d| edit::move_shapes(&mut d.pages[0], &[id], Vec2::new(-1.0, 0.0)));
+    assert_eq!(s.undo_count(), 1);
+    assert!(!s.is_modified());
+    assert_eq!(s.undo_text(), Some("Add"));
+}
+
+#[test]
 fn undo_limit_keeps_the_newest_steps() {
     let mut s = Session::default();
     s.set_limit(3);

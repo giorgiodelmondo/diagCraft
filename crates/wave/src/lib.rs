@@ -34,7 +34,7 @@ pub use render::{
 };
 pub use shape::{
     WAVE_JSON_CELL, WaveExportShape, export_horz_align, is_waveform, make_default_waveform_shape, make_waveform_shape,
-    opaque_on_white, set_wave_diagram, set_wave_json, sync_waveform_shape, wave_diagram_of, wave_json_of,
-    wave_layout_of, wave_local_box, wave_local_to_page, wave_page_to_local, wave_shape_scene, wave_style_of,
-    waveform_export_shapes,
+    opaque_on_white, set_wave_diagram, set_wave_json, sync_document_waveforms, sync_waveform_shape, wave_diagram_of,
+    wave_json_of, wave_layout_of, wave_local_box, wave_local_to_page, wave_page_to_local, wave_shape_scene,
+    wave_style_of, waveform_export_shapes,
 };

@@ -3,8 +3,9 @@
 use crate::parsed;
 use diagcraft_model::kurbo::{Point, Rect};
 use diagcraft_wave::{
-    WaveEditController, WaveHitKind, WaveRole, WaveSignal, WaveStyle, build_wave_scene, cell_rect, layout_wave,
-    nearest_boundary, normalize_wave_cells, wave_hit_test,
+    WaveEditController, WaveHitKind, WaveRole, WaveSignal, WaveStyle, build_wave_scene, cell_rect, edge_label_rect,
+    layout_wave, natural_wave_size, nearest_boundary, normalize_wave_cells, parse_edge, wave_edge_geometry,
+    wave_hit_test,
 };
 
 fn sig(c: &WaveEditController, lane: usize) -> &WaveSignal {
@@ -217,7 +218,29 @@ fn hit_testing() {
     let label = scene.iter().find(|p| p.role == WaveRole::EdgeLabel && !p.text.is_empty()).unwrap();
     let e = hit(label.anchor);
     assert_eq!((e.kind, e.edge), (WaveHitKind::EdgeLabel, Some(0)));
+    assert!(edge_label_rect(&d, &l, 0, &st).is_some_and(|r| r.contains(label.anchor)));
     let r = cell_rect(&l, 1, 2, 1).unwrap();
     assert!((r.x0 - l.cell_x0(1, 1)).abs() < 1e-9 && (r.x1 - l.cell_x1(1, 2)).abs() < 1e-9);
     assert_eq!((r.y0, r.y1), (g.top, g.bottom));
+}
+
+/// An edge label the renderer moved off the bus values is hit where it is drawn; the bus cells
+/// under the edge's midpoint stay cells.
+#[test]
+fn moved_edge_labels_are_hit_where_drawn() {
+    let d = parsed(
+        "{signal:[{name:'addr', wave:'x=.=.=.x', data:['A0','A1','A2'], node:'.a.b.c'}],\
+         edge:['a<->c address phase']}",
+    );
+    let st = WaveStyle::default();
+    let size = natural_wave_size(&d, &st);
+    let l = layout_wave(&d, Rect::from_origin_size(Point::ZERO, size), &st);
+    let scene = build_wave_scene(&d, &l, &st);
+    let label = scene.iter().find(|p| p.role == WaveRole::EdgeLabel && !p.text.is_empty()).unwrap();
+    let mid = wave_edge_geometry(&l, &parse_edge(&d.edge[0])).unwrap().mid;
+    assert!((label.anchor.y - mid.y).abs() > 0.1, "the label stays on the bus");
+    let hit = |p: Point| wave_hit_test(&d, &l, &st, p, (0.5, 0.8));
+    assert_eq!(hit(label.anchor).kind, WaveHitKind::EdgeLabel);
+    assert!(!edge_label_rect(&d, &l, 0, &st).unwrap().contains(mid));
+    assert_eq!(hit(Point::new(mid.x + l.cycle_w * 0.5, mid.y)).kind, WaveHitKind::Cell);
 }

@@ -5,6 +5,7 @@
 //! - [`Session`]: the document being edited, with snapshot undo/redo and live previews;
 //! - [`Editor`]: the page shown, the selection and the Pointer tool's gestures;
 //!   vertex editing of drawn shapes is in [`VertexHandle`] and the `vertex_*` methods;
+//! - [`wave::WaveEdit`]: the in-place waveform editor's selection, gestures and operations;
 //! - [`CommandRegistry`]: every command once, searchable by the command palette.
 //!
 //! No UI: the canvas, scripts, the MCP server and the assistant all drive the same functions.
@@ -23,6 +24,7 @@ mod segments;
 mod session;
 pub mod transform;
 mod vertex;
+pub mod wave;
 
 pub use commands::{CommandRegistry, CommandSpec, Match};
 pub use editor::{Editor, Mods, PointerAt};

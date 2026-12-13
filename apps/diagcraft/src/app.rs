@@ -72,6 +72,9 @@ pub struct DiagCraft {
     /// Schematic mode: the nets, the highlight, the Schematic panel.
     schematic: crate::schematic::Schematic,
     show_schematic: bool,
+    /// The WaveJSON Source panel.
+    wave_source: crate::wavesource::WaveSource,
+    show_wave_source: bool,
     /// The Inspector's page name field takes the focus in its next pass (a double click on a page tab).
     rename_page: bool,
     /// The Format Painter's source: its format goes to the next shapes selected.
@@ -115,6 +118,8 @@ impl DiagCraft {
             shapes: Shapes::new(load_catalog().0),
             schematic: crate::schematic::Schematic::default(),
             show_schematic: false,
+            wave_source: crate::wavesource::WaveSource::default(),
+            show_wave_source: false,
             auto_connect: true,
             rename_page: false,
             painter: None,
@@ -169,6 +174,7 @@ impl DiagCraft {
         self.editor.glue = glue;
         self.editor.auto_anchors = anchors;
         self.canvas = CanvasState::default();
+        self.wave_source = crate::wavesource::WaveSource::default();
         self.schematic.reset();
         self.files.path = path;
         self.painter = None;
@@ -217,6 +223,8 @@ impl DiagCraft {
             Step::ExportTo(path, settings) => self.export_to(&path, settings),
             Step::SavePdf(path) => self.save_print_pdf(&path),
             Step::Netlist(path, format) => self.export_netlist(&path, format),
+            Step::ImportWave(path) => self.import_wave(&path),
+            Step::ExportWaveSvg(path) => self.export_wave_svg(&path),
             Step::Failed(why) => self.status = Some(why),
         }
     }
@@ -270,6 +278,68 @@ impl DiagCraft {
         match crate::schematic::export(doc, &self.schematic.nets, format, path) {
             Ok(()) => self.status = Some(format!("Exported {}", path.display())),
             Err(error) => self.files.tell_error(format.file().0, format!("{}: {error}", path.display())),
+        }
+    }
+
+    /// Places a default waveform (clock, data bus, enable) in the middle of the view, selected.
+    fn insert_waveform(&mut self) {
+        self.canvas.finish_wave(&mut self.editor);
+        let center = self.canvas.view.visible().center();
+        let center = match self.editor.grid {
+            Some(step) => Point::new((center.x / step).round() * step, (center.y / step).round() * step),
+            None => center,
+        };
+        self.editor.add_shapes("Insert Waveform", vec![diagcraft_wave::make_default_waveform_shape(center)]);
+        self.set_tool(Tool::Pointer);
+        self.status = Some("Waveform inserted: double-click it to edit".into());
+    }
+
+    /// Reads a WaveJSON file into the waveform the source panel shows (or a new one).
+    fn import_wave(&mut self, path: &std::path::Path) {
+        let read = std::fs::read(path).map_err(|e| e.to_string()).and_then(|bytes| {
+            diagcraft_wave::parse_wave_json(&String::from_utf8_lossy(&bytes)).map_err(|e| e.to_string())
+        });
+        match read {
+            Ok(d) => {
+                let center = self.canvas.view.visible().center();
+                self.wave_source.replace_or_place(&mut self.editor, &d, "Import WaveJSON", center);
+                self.show_wave_source = true;
+                self.status = Some(format!("Imported {}", path.display()));
+            }
+            Err(error) => self.files.tell_error("Import WaveJSON", format!("{}: {error}", path.display())),
+        }
+    }
+
+    /// Writes the waveform the source panel shows as SVG.
+    fn export_wave_svg(&mut self, path: &std::path::Path) {
+        let Some(svg) = self.wave_source.svg(&self.editor) else {
+            self.status = Some("Export SVG: no waveform selected".into());
+            return;
+        };
+        match craft::atomic::atomic_write(path, svg.as_bytes()) {
+            Ok(()) => self.status = Some(format!("Exported {}", path.display())),
+            Err(error) => self.files.tell_error("Export Waveform as SVG", format!("{}: {error}", path.display())),
+        }
+    }
+
+    /// The WaveJSON Source panel.
+    fn wave_source_panel(&mut self, ui: &mut Ui) {
+        let editing = self.canvas.wave.as_ref().map(crate::waveedit::WaveEditing::id);
+        let center = self.canvas.view.visible().center();
+        match self.wave_source.panel(ui, &mut self.editor, editing, center) {
+            Some(crate::wavesource::SourceAction::Status(text)) => self.status = Some(text),
+            Some(crate::wavesource::SourceAction::Import) => self.files.ask_import_wave(),
+            Some(crate::wavesource::SourceAction::ExportSvg) => self.files.ask_export_wave_svg(),
+            None => {}
+        }
+    }
+
+    /// The waveform bar or the menu asked for the source panel.
+    fn take_source_request(&mut self) {
+        if let Some(w) = self.canvas.wave.as_mut()
+            && std::mem::take(&mut w.source_requested)
+        {
+            self.show_wave_source = true;
         }
     }
 
@@ -380,6 +450,7 @@ impl DiagCraft {
 
     fn set_tool(&mut self, tool: Tool) {
         if tool != self.tool {
+            self.canvas.finish_wave(&mut self.editor);
             self.canvas.draft.clear();
             self.canvas.wire.clear();
             self.tool = tool;
@@ -489,6 +560,8 @@ impl DiagCraft {
             DiagCommand::NetlistSpice => self.files.ask_netlist(crate::schematic::NetFormat::Spice),
             DiagCommand::NetlistCsv => self.files.ask_netlist(crate::schematic::NetFormat::Csv),
             DiagCommand::ExportBom => self.files.ask_netlist(crate::schematic::NetFormat::Bom),
+            DiagCommand::InsertWaveform => self.insert_waveform(),
+            DiagCommand::WaveSource => self.show_wave_source = !self.show_wave_source,
             DiagCommand::SnapToGrid => {
                 self.snap = !self.snap;
                 editor.grid = self.snap.then_some(GRID_STEP);
@@ -552,6 +625,7 @@ impl DiagCraft {
             (DiagCommand::ShapesPanel, self.show_shapes),
             (DiagCommand::Inspector, self.show_inspector),
             (DiagCommand::SchematicPanel, self.show_schematic),
+            (DiagCommand::WaveSource, self.show_wave_source),
             (DiagCommand::LineJumps, editor.router_options().jumps),
         ];
         for (command, on) in toggles {
@@ -663,6 +737,12 @@ impl ShellApp for DiagCraft {
                 Slot::new("format"),
                 |_| None,
                 |ui, _, app: &mut DiagCraft| {
+                    // the waveform bar takes the format bar's place while a waveform is edited
+                    if app.canvas.wave.is_some() {
+                        crate::waveedit::toolbar(ui, &mut app.editor, &mut app.canvas.wave);
+                        app.take_source_request();
+                        return;
+                    }
                     let fonts = app.fonts.get_or_insert_with(crate::formatbar::Fonts::default);
                     crate::formatbar::show(ui, &mut app.editor, fonts);
                 },
@@ -682,6 +762,11 @@ impl ShellApp for DiagCraft {
                 Slot::new("schematic").visible(self.show_schematic).size(SlotSize::Content),
                 |_| None,
                 |ui, _, app: &mut DiagCraft| app.schematic.panel(ui, &mut app.editor),
+            )
+            .end(
+                Slot::new("wavesource").visible(self.show_wave_source).size(SlotSize::Content),
+                |_| None,
+                |ui, _, app: &mut DiagCraft| app.wave_source_panel(ui),
             )
             .end(
                 Slot::new("inspector").visible(self.show_inspector).size(SlotSize::Content),
@@ -874,6 +959,9 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) {
                     MenuItem::command(DiagCommand::LineJumps).check(editor.router_options().jumps).show(ui);
                     MenuItem::command(DiagCommand::SchematicPanel).check(app.show_schematic).show(ui);
                     Divider::horizontal().show(ui);
+                    MenuItem::command(DiagCommand::InsertWaveform).show(ui);
+                    MenuItem::command(DiagCommand::WaveSource).check(app.show_wave_source).show(ui);
+                    Divider::horizontal().show(ui);
                     for command in [
                         DiagCommand::NetlistKicad,
                         DiagCommand::NetlistSpice,
@@ -948,7 +1036,7 @@ fn status_bar(ui: &mut Ui, app: &DiagCraft) {
     let _ = Bar::new("Status", BarKind::Status).show(ui, |ui, _| {
         Text::new(page.clone()).show(ui);
         Divider::vertical().show(ui);
-        Text::new(app.tool.name()).show(ui);
+        Text::new(if app.canvas.wave.is_some() { "Waveform" } else { app.tool.name() }).show(ui);
         Divider::vertical().show(ui);
         Text::new(selection.clone()).show(ui);
         if let Some(net) = &net {
@@ -959,7 +1047,10 @@ fn status_bar(ui: &mut Ui, app: &DiagCraft) {
         Text::new(zoom.clone()).show(ui);
         Divider::vertical().show(ui);
         crate::toolbar::drawing_aids(ui);
-        if let Some(message) = &app.status {
+        if app.canvas.wave.is_some() {
+            Divider::vertical().show(ui);
+            Text::new(crate::waveedit::HINT).show(ui);
+        } else if let Some(message) = &app.status {
             Divider::vertical().show(ui);
             Text::new(message.clone()).show(ui);
         }
@@ -1011,6 +1102,7 @@ fn body(ui: &mut Ui, cx: &mut BodyCx<'_>, app: &mut DiagCraft) {
     if canvas::show(ui, &mut app.editor, &mut app.canvas, &mut app.schematic, look) {
         app.set_tool(Tool::Pointer);
     }
+    app.take_source_request();
     if let Some((id, at)) = app.canvas.dropped.take() {
         app.place_symbol(&id, &serde_json::Map::new(), Some(at));
     }

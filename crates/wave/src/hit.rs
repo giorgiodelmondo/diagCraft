@@ -4,7 +4,7 @@
 
 use crate::layout::WaveLayout;
 use crate::model::{WaveDiagram, expand_wave, parse_edge};
-use crate::render::wave_edge_geometry;
+use crate::render::{WavePrimKind, WaveRole, build_wave_scene, wave_edge_geometry};
 use diagcraft_model::kurbo::{Point, Rect};
 
 /// What is under a point.
@@ -42,13 +42,38 @@ pub fn nearest_boundary(l: &WaveLayout, lane: usize, x: f64) -> Option<i64> {
     Some(((l.t_at(x) + s.phase_or_0()) / s.period_or_1()).round() as i64)
 }
 
-/// The hit box of an edge label (`None` when the edge is not drawn).
+/// The hit box of an edge label (`None` when the edge is not drawn): where the renderer put the
+/// label (moved off bus values and other labels), or a small box at the edge's midpoint for an
+/// edge without a label.
 pub fn edge_label_rect(d: &WaveDiagram, l: &WaveLayout, edge: usize, style: &crate::WaveStyle) -> Option<Rect> {
-    let e = parse_edge(d.edge.get(edge)?);
-    let g = wave_edge_geometry(l, &e)?;
+    edge_label_rects(d, l, style).get(edge).copied().flatten()
+}
+
+/// [`edge_label_rect`] of every edge, the scene built once.
+fn edge_label_rects(d: &WaveDiagram, l: &WaveLayout, style: &crate::WaveStyle) -> Vec<Option<Rect>> {
     let ts = l.font_mm * 0.85;
-    let w = style.text_width(&e.label, ts, false).max(ts);
-    Some(Rect::new(g.mid.x - w / 2.0 - ts * 0.3, g.mid.y - ts * 0.7, g.mid.x + w / 2.0 + ts * 0.3, g.mid.y + ts * 0.7))
+    let scene = if d.edge.is_empty() { Vec::new() } else { build_wave_scene(d, l, style) };
+    // the renderer draws one label text per drawn labelled edge, in edge order
+    let mut texts = scene.iter().filter(|p| p.kind == WavePrimKind::Text && p.role == WaveRole::EdgeLabel);
+    d.edge
+        .iter()
+        .map(|text| {
+            let e = parse_edge(text);
+            let g = wave_edge_geometry(l, &e)?;
+            if !e.label.is_empty()
+                && let Some(p) = texts.next()
+            {
+                return Some(p.text_rect().inflate(ts * 0.25, ts * 0.1));
+            }
+            let w = style.text_width(&e.label, ts, false).max(ts);
+            Some(Rect::new(
+                g.mid.x - w / 2.0 - ts * 0.3,
+                g.mid.y - ts * 0.7,
+                g.mid.x + w / 2.0 + ts * 0.3,
+                g.mid.y + ts * 0.7,
+            ))
+        })
+        .collect()
 }
 
 /// Is there a visible transition at the start of `cell` of `lane`?
@@ -72,7 +97,7 @@ pub fn wave_hit_test(
         h.kind = WaveHitKind::Outside;
         return h;
     }
-    if let Some(i) = (0..d.edge.len()).find(|&i| edge_label_rect(d, l, i, style).is_some_and(|r| r.contains(p))) {
+    if let Some(i) = edge_label_rects(d, l, style).iter().position(|r| r.is_some_and(|r| r.contains(p))) {
         h.kind = WaveHitKind::EdgeLabel;
         h.edge = Some(i);
         return h;

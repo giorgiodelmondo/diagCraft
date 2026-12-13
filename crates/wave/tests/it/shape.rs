@@ -5,8 +5,9 @@ use diagcraft_model::kurbo::{Point, Size};
 use diagcraft_model::{Color, Document, GeomRowType, Shape, ShapeKind, names};
 use diagcraft_wave::{
     WAVE_JSON_CELL, WaveEditController, make_default_waveform_shape, make_waveform_shape, set_wave_diagram,
-    set_wave_json, sync_waveform_shape, to_wave_json, wave_connection_points, wave_diagram_of, wave_json_of,
-    wave_layout_of, wave_local_to_page, wave_page_to_local, wave_shape_scene, wave_style_of, waveform_export_shapes,
+    set_wave_json, sync_document_waveforms, sync_waveform_shape, to_wave_json, wave_connection_points, wave_diagram_of,
+    wave_json_of, wave_layout_of, wave_local_to_page, wave_page_to_local, wave_shape_scene, wave_style_of,
+    waveform_export_shapes,
 };
 
 #[test]
@@ -33,6 +34,21 @@ fn shape_points_follow_payload_and_size() {
     assert!((wave_page_to_local(&s) * (wave_local_to_page(&s) * local)).distance(local) < 1e-9);
     // a non-waveform is left alone
     assert!(!sync_waveform_shape(&mut Shape::create(ShapeKind::Rectangle, Point::ZERO, Size::new(1.0, 1.0))));
+}
+
+#[test]
+fn document_sync_reaches_every_page() {
+    let mut doc = Document::default();
+    doc.pages.push(diagcraft_model::Page::new("Two"));
+    for page in &mut doc.pages {
+        let mut s = make_default_waveform_shape(Point::new(50.0, 50.0));
+        s.connections.clear(); // as a reader that kept nothing
+        page.shapes.push(s);
+        page.shapes.push(Shape::create(ShapeKind::Rectangle, Point::ZERO, Size::new(1.0, 1.0)));
+    }
+    assert_eq!(sync_document_waveforms(&mut doc), 2);
+    assert!(doc.pages.iter().all(|p| !p.shapes[0].connections.is_empty()));
+    assert_eq!(sync_document_waveforms(&mut doc), 0);
 }
 
 #[test]

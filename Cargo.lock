@@ -2173,6 +2173,7 @@ dependencies = [
  "diagcraft-model",
  "diagcraft-routing",
  "diagcraft-scene",
+ "diagcraft-wave",
 ]
 
 [[package]]

@@ -17,6 +17,8 @@ mod recovery;
 mod schematic;
 mod shapes;
 mod toolbar;
+mod waveedit;
+mod wavesource;
 mod wire;
 
 use craft::behavior::placement::Defaults;

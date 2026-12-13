@@ -18,10 +18,14 @@
 //! With the Pointer, a selected drawn shape shows its vertices: drag one to move it, Ctrl+click a
 //! segment to add one, Delete over one to remove it; arcs have a bow handle (`diagcraft_engine`'s
 //! vertex editing). An open line shows no transform box.
+//!
+//! A double click on a waveform with the Pointer edits it in place (`crate::waveedit`): the
+//! waveform editor's tool takes the Pointer's place until Escape, Done or a click outside.
 
 use crate::commands::Tool;
 use crate::connectors::{Arrows, ConnectTool, paint_feedback, paint_segment_handles, pointer_at};
 use crate::shapes::SymbolDrag;
+use crate::waveedit::{WaveEditing, WaveTool};
 use craft::behavior::DropOperation;
 use craft::behavior::geometry::quad::{BoxAllow, BoxRules, BoxState, ScaleRule};
 use craft::behavior::geometry::snap::{SnapOptions, SnapSuspend, SnapTargets};
@@ -128,6 +132,8 @@ pub struct CanvasState {
     pub dropped: Option<(String, Point)>,
     /// The Wire or Bus tool's wire.
     pub wire: crate::wire::WireDraft,
+    /// The waveform edited in place (the Pointer's double click on a waveform).
+    pub wave: Option<WaveEditing>,
 }
 
 /// How the canvas is shown this pass.
@@ -157,11 +163,19 @@ impl Default for CanvasState {
             arrows: Arrows::default(),
             dropped: None,
             wire: crate::wire::WireDraft::default(),
+            wave: None,
         }
     }
 }
 
 impl CanvasState {
+    /// Leaves the waveform edited in place, if any.
+    pub fn finish_wave(&mut self, editor: &mut Editor) {
+        if let Some(mut w) = self.wave.take() {
+            w.finish(editor);
+        }
+    }
+
     /// Builds the scene again on the next pass (the router's options changed).
     pub fn invalidate_scene(&mut self) {
         self.scene = None;
@@ -190,6 +204,13 @@ pub fn show(
     let view = state.view;
     let canvas_id = ui.scope_id().with("diagram canvas");
     let mut reported: Option<ToolHostResponse> = None;
+    if state.wave.as_ref().is_some_and(|w| look.tool != Tool::Pointer || !w.edit.is_alive(editor)) {
+        state.finish_wave(editor);
+    }
+    if let Some(w) = state.wave.as_mut() {
+        w.edit.validate(editor);
+    }
+    let editing_wave = state.wave.is_some();
     let pages = [PageFrame::new(page_rect).fill(DataColor(color32(Color::WHITE)))];
     let target = ViewTarget::over(extent).fit_ceiling(FIT_CEILING);
     let mm = || RulerText::new(RulerUnits::new(1.0, Ticks::decimal(false)), UnitKind::Millimetres);
@@ -207,7 +228,8 @@ pub fn show(
             && ui
                 .input(|i| i.pointer.hover_pos())
                 .is_some_and(|pos| editor.vertex_handle_at(view.to_doc(pos), view.doc_len(VERTEX_PX)).is_some());
-        let boxed = !editor.is_dragging() && state.text_edit.is_none() && !editor.hides_box() && !over_vertex;
+        let boxed =
+            !editor.is_dragging() && state.text_edit.is_none() && !editor.hides_box() && !over_vertex && !editing_wave;
         if look.tool == Tool::Pointer && boxed {
             transform_box(ui, body.rect, editor, &mut state.held_box);
         } else if state.held_box.take().is_some() {
@@ -218,10 +240,13 @@ pub fn show(
             if look.tool != Tool::Pointer || !look.auto_connect {
                 state.arrows.clear();
             }
-            reported = Some(if look.tool == Tool::Pointer {
+            reported = Some(if look.tool == Tool::Pointer && editing_wave {
+                host.run(ui, &pass, &mut WaveTool { editor: &mut *editor, wave: &mut state.wave })
+            } else if look.tool == Tool::Pointer {
                 let mut tool = PointerTool {
                     editor: &mut *editor,
                     text_edit: &mut state.text_edit,
+                    wave: &mut state.wave,
                     arrows: &mut state.arrows,
                     auto_connect: look.auto_connect,
                 };
@@ -250,6 +275,9 @@ pub fn show(
             });
         }
         let Some(space) = canvas_space(&body.env) else { return };
+        if let Some(request) = reported.as_ref().and_then(|r| r.context.as_ref()).filter(|_| editing_wave) {
+            crate::waveedit::open_menu(editor, &mut state.wave, request.at, &space.view);
+        }
         let zone = DropZone::new(ui.layer_id(), body.rect);
         if let Some((id, at)) = drag::zone_target(ui, canvas_id.with("symbol drop"), zone, &TakesSymbols(body.rect)) {
             state.dropped = Some((id, space.view.to_doc(at)));
@@ -290,6 +318,11 @@ pub fn show(
         space.paint_picture(ui.ctx(), shapes);
         if state.text_edit.is_some() {
             text_field(ui, &space.view, editor, &mut state.text_edit);
+        }
+        if state.wave.is_some() {
+            crate::waveedit::inline_field(ui, &space.view, editor, &mut state.wave);
+            let opener = ui.interact(body.rect, canvas_id.with("waveform menu"), egui::Sense::hover());
+            crate::waveedit::context_menu(ui, &opener, editor, &mut state.wave);
         }
         if let Some(page) = editor.page() {
             let outlines = selection_outlines(editor, page);
@@ -602,6 +635,7 @@ fn rotate(v: Vec2, degrees: f64) -> Vec2 {
 struct PointerTool<'a> {
     editor: &'a mut Editor,
     text_edit: &'a mut Option<TextEdit>,
+    wave: &'a mut Option<WaveEditing>,
     arrows: &'a mut Arrows,
     auto_connect: bool,
 }
@@ -627,8 +661,14 @@ impl CanvasTool for PointerTool<'_> {
             if self.editor.double_click(at) {
                 return ToolAction::Done;
             }
+            let picked = self.editor.pick_at(at.point, at.tolerance);
+            // a double click on a waveform edits it in place
+            if let Some(editing) = picked.and_then(|id| WaveEditing::open(self.editor, id)) {
+                *self.wave = Some(editing);
+                return ToolAction::Done;
+            }
             // a double click on a shape edits its text
-            if let Some(id) = self.editor.pick_at(at.point, at.tolerance)
+            if let Some(id) = picked
                 && let Some(edit) = TextEdit::open(self.editor, id)
             {
                 self.editor.set_selection(&[id]);
