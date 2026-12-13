@@ -1,0 +1,328 @@
+//! Writer round trips through the reader (port of writerNativeRoundTrip, writerFixtureRoundTrip,
+//! writerTextMarkupAndSections, writerFormulasSurvive, writerGeometryRows and autoSizeRoundTrip of
+//! lDiagrams `tests/test_vsdx.cpp`), plus pictures, groups and stencils read back.
+
+#![allow(clippy::unwrap_used, clippy::panic, reason = "test helpers fail loudly")]
+
+use crate::write::{
+    auto_size_doc, formulas_doc, geometry_rows_doc, group_doc, native_doc, open, part, picture_doc, stencil_masters,
+};
+use diagcraft_formula::Engine;
+use diagcraft_model::kurbo::{BezPath, Point, Rect, Size};
+use diagcraft_model::{Cell, Document, GlueMode, Page, Shape, ShapeKind, names, resolve_endpoint};
+use diagcraft_vsdx::read::{read, read_stencil};
+use diagcraft_vsdx::tags;
+use diagcraft_vsdx::write::{write, write_stencil};
+
+fn data(name: &str) -> Vec<u8> {
+    std::fs::read(std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/data").join(name)).unwrap()
+}
+
+fn near(a: f64, b: f64, eps: f64) -> bool {
+    (a - b).abs() <= eps
+}
+
+fn near_pt(a: Point, b: Point, eps: f64) -> bool {
+    near(a.x, b.x, eps) && near(a.y, b.y, eps)
+}
+
+fn polylines(p: &BezPath) -> Vec<Vec<Point>> {
+    let mut out: Vec<Vec<Point>> = Vec::new();
+    diagcraft_model::kurbo::flatten(p.iter(), 0.001, |el| match el {
+        diagcraft_model::kurbo::PathEl::MoveTo(q) => out.push(vec![q]),
+        diagcraft_model::kurbo::PathEl::LineTo(q) => {
+            if let Some(last) = out.last_mut() {
+                last.push(q);
+            }
+        }
+        diagcraft_model::kurbo::PathEl::ClosePath => {
+            if let Some(last) = out.last_mut()
+                && let Some(&first) = last.first()
+            {
+                last.push(first);
+            }
+        }
+        _ => {}
+    });
+    out
+}
+
+fn dist_to_polys(polys: &[Vec<Point>], p: Point) -> f64 {
+    let mut best = f64::MAX;
+    for poly in polys {
+        if poly.len() == 1 {
+            best = best.min((poly[0] - p).hypot());
+        }
+        for w in poly.windows(2) {
+            let (a, b) = (w[0], w[1]);
+            let ab = b - a;
+            let len2 = ab.hypot2();
+            let t = if len2 > 0.0 { ((p - a).dot(ab) / len2).clamp(0.0, 1.0) } else { 0.0 };
+            best = best.min((a + ab * t - p).hypot());
+        }
+    }
+    best
+}
+
+/// Max distance between the flattened paths, both ways.
+fn path_distance(a: &BezPath, b: &BezPath) -> f64 {
+    let (pa, pb) = (polylines(a), polylines(b));
+    if pa.is_empty() && pb.is_empty() {
+        return 0.0;
+    }
+    if pa.is_empty() || pb.is_empty() {
+        return 1e9;
+    }
+    let one_way =
+        |x: &[Vec<Point>], y: &[Vec<Point>]| x.iter().flatten().map(|&p| dist_to_polys(y, p)).fold(0.0_f64, f64::max);
+    one_way(&pa, &pb).max(one_way(&pb, &pa))
+}
+
+fn describe(s: &Shape) -> String {
+    format!("{:?} '{}' {}", s.kind, s.text, s.text_value("Visio.NameU"))
+}
+
+fn index_of(p: &Page, id: Option<diagcraft_model::ShapeId>) -> Option<usize> {
+    id.and_then(|id| p.index_of(id))
+}
+
+fn compare_common(sa: &Shape, sb: &Shape, what: &str) {
+    assert_eq!(sb.kind, sa.kind, "{what} -> {}", describe(sb));
+    assert_eq!(sb.text, sa.text, "{what}");
+    assert_eq!(sb.line_color(), sa.line_color(), "{what}");
+    assert!(near(sb.line_weight(), sa.line_weight(), 1e-6), "{what}");
+    for n in [names::LINE_PATTERN, names::BEGIN_ARROW, names::END_ARROW] {
+        let fb = if n == names::LINE_PATTERN { 1.0 } else { 0.0 };
+        assert_eq!(sb.number_or(n, fb), sa.number_or(n, fb), "{what} {n}");
+    }
+    assert!(near(sb.char_size(), sa.char_size(), 1e-6), "{what}");
+    assert_eq!(sb.text_color(), sa.text_color(), "{what}");
+    for (key, c) in &sa.cells {
+        if !key.starts_with("User.") && !key.starts_with("Prop.") {
+            continue;
+        }
+        let b = sb.value(key).unwrap_or_else(|| panic!("{what} missing {key}"));
+        assert_eq!(b.to_text(), c.value.to_text(), "{what} {key}");
+    }
+}
+
+fn compare_connector(pa: &Page, pb: &Page, sa: &Shape, sb: &Shape, what: &str, exact_glue: bool) {
+    assert_eq!(sb.text_value(names::ROUTE_STYLE), sa.text_value(names::ROUTE_STYLE), "{what}");
+    for w in 0..2 {
+        let (ea, eb) = (&sa.ends[w], &sb.ends[w]);
+        assert_eq!(eb.mode, ea.mode, "{what} end {w} mode");
+        if ea.mode == GlueMode::Free {
+            assert!(near_pt(eb.point, ea.point, 1e-6), "{what} end {w}");
+            continue;
+        }
+        assert_eq!(index_of(pb, eb.target), index_of(pa, ea.target), "{what} end {w} target");
+        if ea.mode == GlueMode::Perimeter {
+            let eps = if exact_glue { 1e-6 } else { 1e-3 };
+            assert!(near(eb.t, ea.t, eps), "{what} t {} != {}", eb.t, ea.t);
+        }
+        let (qa, qb) = (resolve_endpoint(pa, sa, w), resolve_endpoint(pb, sb, w));
+        assert!(near_pt(qa, qb, 0.01), "{what} end {w}: {qa:?} != {qb:?}");
+    }
+}
+
+fn compare_2d(sa: &Shape, sb: &Shape, what: &str) {
+    let to = format!("{what} -> {}", describe(sb));
+    assert!(near_pt(sb.pin(), sa.pin(), 1e-6), "{to} pin {:?} != {:?}", sb.pin(), sa.pin());
+    let (za, zb) = (sa.size(), sb.size());
+    assert!(near(zb.width, za.width, 1e-6) && near(zb.height, za.height, 1e-6), "{to} size");
+    let d = (sb.angle() - sa.angle()) / 360.0;
+    assert!(near(d, d.round(), 1e-6 / 360.0), "{to} angle {} != {}", sb.angle(), sa.angle());
+    assert!(sb.flip_x() == sa.flip_x() && sb.flip_y() == sa.flip_y(), "{to} flips");
+    assert_eq!(sb.fill_color(), sa.fill_color(), "{what}");
+    assert_eq!(sb.number_or(names::FILL_PATTERN, 1.0), sa.number_or(names::FILL_PATTERN, 1.0), "{what}");
+    let (da, db) = (sa.draw_paths(), sb.draw_paths());
+    let (ds, df) = (path_distance(&da.stroke, &db.stroke), path_distance(&da.fill, &db.fill));
+    assert!(ds < 0.01 && df < 0.01, "{to} geometry off by {ds} / {df}");
+    assert!(path_distance(&sa.outline(), &sb.outline()) < 0.01, "{to} outline");
+    assert_eq!(sb.connections.len(), sa.connections.len(), "{what}");
+    for c in 0..sa.connections.len() {
+        let (a, b) = (sa.connection_point_on_page(c), sb.connection_point_on_page(c));
+        assert!(near_pt(b, a, 1e-6), "{what} connection point {c}");
+    }
+}
+
+/// Compares two documents shape by shape (Z order); glue targets are mapped by index.
+fn compare_docs(a: &Document, b: &Document, exact_glue: bool) {
+    assert_eq!(b.pages.len(), a.pages.len());
+    for (p, (pa, pb)) in a.pages.iter().zip(&b.pages).enumerate() {
+        assert_eq!(pb.name, pa.name);
+        assert!(near(pb.size.width, pa.size.width, 1e-6) && near(pb.size.height, pa.size.height, 1e-6), "page {p}");
+        assert_eq!(pb.shapes.len(), pa.shapes.len(), "page {p}");
+        for (i, (sa, sb)) in pa.shapes.iter().zip(&pb.shapes).enumerate() {
+            let what = format!("page {p} shape {i} ({})", describe(sa));
+            compare_common(sa, sb, &what);
+            if sa.is_connector() {
+                compare_connector(pa, pb, sa, sb, &what, exact_glue);
+            } else {
+                compare_2d(sa, sb, &what);
+            }
+        }
+    }
+}
+
+fn round_trip(doc: &Document) -> Document {
+    let (bytes, _) = write(doc).unwrap();
+    read(&bytes).unwrap().document
+}
+
+#[test]
+fn writer_native_round_trip() {
+    let doc = native_doc();
+    let (bytes, warnings) = write(&doc).unwrap();
+    assert!(warnings.is_empty(), "{warnings:?}");
+    let back = read(&bytes).unwrap().document;
+    compare_docs(&doc, &back, true);
+    // the helper rows are consumed by the reader
+    for s in &back.pages[0].shapes {
+        for tag in [tags::PERIMETER_BEGIN, tags::GENERATED_ROWS, tags::KIND] {
+            assert!(!s.has_cell(&format!("User.{tag}")), "{} keeps {tag}", describe(s));
+        }
+    }
+    // the second generation is stable
+    let back2 = round_trip(&back);
+    compare_docs(&back, &back2, true);
+}
+
+#[test]
+fn writer_fixture_round_trip() {
+    for f in ["shapes.vsdx", "connectors.vsdx", "themed.vsdx"] {
+        let original = data(f);
+        let doc = read(&original).unwrap().document;
+        let (bytes, _) = write(&doc).unwrap();
+        let back = read(&bytes).unwrap().document;
+        compare_docs(&doc, &back, true);
+        // names and pass-through cells survive
+        for (pa, pb) in doc.pages.iter().zip(&back.pages) {
+            for (a, b) in pa.shapes.iter().zip(&pb.shapes) {
+                assert_eq!(b.text_value("Visio.NameU"), a.text_value("Visio.NameU"), "{f}");
+                assert_eq!(b.number("Visio.ID"), a.number("Visio.ID"), "{f}");
+                for key in a.cells.keys() {
+                    if key.starts_with("Visio.") || key == names::GROUP_ID {
+                        continue;
+                    }
+                    assert!(b.has_cell(key), "{f}: {}: {key} lost", describe(a));
+                }
+            }
+        }
+        // the original package parts are kept
+        if f == "themed.vsdx" {
+            let (src, out) = (open(&original), open(&bytes));
+            assert_eq!(out.get("visio/theme/theme1.xml"), src.get("visio/theme/theme1.xml"));
+            assert!(out.get("visio/masters/masters.xml").is_some_and(|m| !m.is_empty()));
+        }
+    }
+}
+
+#[test]
+fn writer_text_markup_and_sections() {
+    let mut doc = read(&data("shapes.vsdx")).unwrap().document;
+    let (bytes, _) = write(&doc).unwrap();
+    let page1 = part(&open(&bytes), "visio/pages/page1.xml");
+    assert!(page1.contains("<cp IX=\"0\"/>Hello"), "unchanged text keeps its runs");
+    assert!(page1.contains("N=\"Paragraph\"") || page1.contains("N=\"Character\""));
+    // edited text is written plain
+    let red = doc.pages[0].shapes.iter_mut().find(|s| s.text_value("Visio.NameU") == "RedRect").unwrap();
+    red.text = "Changed".into();
+    let back = round_trip(&doc);
+    let red = back.pages[0].shapes.iter().find(|s| s.text_value("Visio.NameU") == "RedRect").unwrap();
+    assert_eq!(red.text, "Changed");
+}
+
+#[test]
+fn writer_formulas_survive() {
+    let mut doc = formulas_doc();
+    let mut engine = Engine::attach(&mut doc);
+    assert!(near(doc.pages[0].shapes[1].size().height, 50.8, 1e-9));
+    assert!(engine.diagnostics().is_empty());
+    let mut back = round_trip(&doc);
+    compare_docs(&doc, &back, true);
+    {
+        let (ba, bb) = (&back.pages[0].shapes[0], &back.pages[0].shapes[1]);
+        assert_eq!(ba.geometry[0].rows[1].formulas.get("X").map(String::as_str), Some("Width-0.25 in"));
+        assert_eq!(ba.connections[0].formulas.get("X").map(String::as_str), Some("Width-0.1 in"));
+        assert_eq!(bb.cell("User.Ref").map(|c| c.formula.as_str()), Some("Sheet.1!Width*2"));
+    }
+    engine = Engine::attach(&mut back);
+    assert!(engine.diagnostics().is_empty(), "{:?}", engine.diagnostics());
+    // resizing the reloaded shape recalculates geometry, connection points and dependents
+    let page = &mut back.pages[0];
+    let (ida, idb) = (page.shapes[0].id, page.shapes[1].id);
+    page.shapes[0].set_cell(names::WIDTH, Cell::new(101.6));
+    engine.cells_changed(page, &[(ida, names::WIDTH)]);
+    let (ba, bb) = (page.shape(ida).unwrap(), page.shape(idb).unwrap());
+    let inset = ba.local_to_page() * Point::new(ba.geometry[0].rows[1].x, 0.0);
+    assert!(near(inset.x, 60.0 + 50.8 - 6.35, 1e-6), "{}", inset.x);
+    assert!(near(ba.connection_point_on_page(0).x, 60.0 + 50.8 - 2.54, 1e-6));
+    assert!(near(bb.number("User.Ref"), 8.0, 1e-9));
+    assert_eq!(ba.text_value("Prop.Label"), "W=4.00");
+    page.shapes[0].set_cell(names::HEIGHT, Cell::new(12.7));
+    engine.cells_changed(page, &[(ida, names::HEIGHT)]);
+    assert!(near(page.shape(idb).unwrap().size().height, 25.4, 1e-9));
+}
+
+#[test]
+fn writer_geometry_rows() {
+    let doc = geometry_rows_doc();
+    compare_docs(&doc, &round_trip(&doc), true);
+}
+
+#[test]
+fn auto_size_round_trip() {
+    let back = round_trip(&auto_size_doc());
+    assert_eq!(back.pages.len(), 2);
+    let b1 = &back.pages[0];
+    assert!(b1.auto_size);
+    assert_eq!(b1.tile_size(), Size::new(297.0, 210.0));
+    // Visio pages start at (0, 0): the grown page is rebased, shapes keep their place on the page
+    assert_eq!(b1.rect(), Rect::new(0.0, 0.0, 594.0, 420.0));
+    let up = b1.shapes.iter().find(|s| s.kind == ShapeKind::Ellipse).unwrap();
+    assert!(near(up.pin().x, 100.0, 1e-3));
+    assert!(near(up.pin().y, 160.0, 1e-3)); // -50 + 210
+    let b2 = &back.pages[1];
+    assert!(!b2.auto_size);
+    assert_eq!(b2.rect(), Rect::new(0.0, 0.0, 210.0, 297.0));
+}
+
+#[test]
+fn pictures_round_trip() {
+    let doc = picture_doc();
+    let back = round_trip(&doc);
+    let (a, b) = (&doc.pages[0].shapes[0], &back.pages[0].shapes[0]);
+    compare_2d(a, b, "picture");
+    let bytes = |s: &Shape| s.pass_through.get("ld.picture").map(|v| serde_json::to_string(v).unwrap());
+    assert_eq!(bytes(b), bytes(a));
+    assert_eq!(b.number(names::LOCK_ASPECT), 1.0);
+}
+
+#[test]
+fn groups_round_trip() {
+    let doc = group_doc();
+    let back = round_trip(&doc);
+    let pa = &doc.pages[0];
+    let pb = &back.pages[0];
+    assert_eq!(pb.shapes.len(), 3);
+    for (sa, sb) in pa.shapes.iter().zip(&pb.shapes).skip(1) {
+        compare_2d(sa, sb, "member");
+        assert_eq!(sb.parent_group_id(), Some(pb.shapes[0].id));
+    }
+}
+
+#[test]
+fn stencil_round_trip() {
+    let masters = stencil_masters();
+    let refs: Vec<(&str, &Page)> = masters.iter().map(|(n, p)| (n.as_str(), p)).collect();
+    let (back, _) = read_stencil(&write_stencil(&refs).unwrap()).unwrap();
+    let names: Vec<_> = back.iter().map(|m| m.name_u.as_str()).collect();
+    assert_eq!(names, ["Box", "Curve", "Box.2"]);
+    for (m, (_, page)) in back.iter().zip(&masters) {
+        assert_eq!(m.page.shapes.len(), page.shapes.len());
+        for (a, b) in page.shapes.iter().zip(&m.page.shapes) {
+            compare_2d(a, b, &m.name_u);
+        }
+    }
+}

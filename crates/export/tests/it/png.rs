@@ -1,0 +1,111 @@
+//! PNG export.
+
+use crate::{BLACK, connector, doc_with, page, rect, set, text};
+use diagcraft_export::{PngOptions, page_png};
+use diagcraft_model::kurbo::Size;
+use diagcraft_model::{Color, names};
+
+struct Image {
+    width: u32,
+    height: u32,
+    channels: usize,
+    data: Vec<u8>,
+}
+
+impl Image {
+    fn pixel(&self, x: u32, y: u32) -> &[u8] {
+        let i = (y as usize * self.width as usize + x as usize) * self.channels;
+        &self.data[i..i + self.channels]
+    }
+
+    /// The pixel at page millimetres (x, y) for `dpi`.
+    fn at_mm(&self, x: f64, y: f64, dpi: f64) -> &[u8] {
+        let k = dpi / 25.4;
+        self.pixel((x * k) as u32, (y * k) as u32)
+    }
+}
+
+fn decode(bytes: &[u8]) -> Image {
+    let decoder = png::Decoder::new(std::io::Cursor::new(bytes));
+    let mut reader = decoder.read_info().unwrap();
+    let mut data = vec![0; reader.output_buffer_size().unwrap()];
+    let info = reader.next_frame(&mut data).unwrap();
+    data.truncate(info.buffer_size());
+    let channels = match info.color_type {
+        png::ColorType::Rgb => 3,
+        png::ColorType::Rgba => 4,
+        other => panic!("unexpected colour type {other:?}"),
+    };
+    assert_eq!(info.bit_depth, png::BitDepth::Eight);
+    Image { width: info.width, height: info.height, channels, data }
+}
+
+fn dark(p: &[u8]) -> bool {
+    p[..3].iter().all(|&c| c < 100) && p.get(3).is_none_or(|&a| a > 200)
+}
+
+#[test]
+fn size_follows_the_resolution() {
+    let mut p = page();
+    p.size = Size::new(297.0, 210.0);
+    let doc = doc_with(p);
+    let img = decode(&page_png(&doc, 0, &PngOptions { dpi: 96.0, ..PngOptions::default() }).unwrap());
+    assert_eq!((img.width, img.height), (1123, 794)); // ceil(297 / 25.4 × 96), ceil(210 / 25.4 × 96)
+    assert_eq!(img.channels, 3, "an opaque page is RGB");
+    let img = decode(&page_png(&doc, 0, &PngOptions::default()).unwrap());
+    assert_eq!((img.width, img.height), (2339, 1654)); // 200 dpi, lDiagrams' default
+    // huge pages are scaled to 12000 px
+    let mut p = page();
+    p.size = Size::new(5000.0, 1000.0);
+    let img = decode(&page_png(&doc_with(p), 0, &PngOptions { dpi: 300.0, ..PngOptions::default() }).unwrap());
+    assert_eq!((img.width, img.height), (12000, 2400));
+    assert!(page_png(&doc, 7, &PngOptions::default()).is_err());
+}
+
+#[test]
+fn strokes_text_and_background() {
+    let mut p = page();
+    p.size = Size::new(200.0, 100.0);
+    let a = rect(&mut p, (50.0, 50.0), (40.0, 20.0));
+    set(&mut p, a, names::LINE_COLOR, BLACK);
+    set(&mut p, a, names::LINE_WEIGHT, 0.5);
+    set(&mut p, a, names::FILL_FOREGND, "#ff0000");
+    text(&mut p, a, "Hello");
+    set(&mut p, a, names::CHAR_COLOR, BLACK);
+    set(&mut p, a, names::CHAR_SIZE, 20.0);
+    let b = rect(&mut p, (150.0, 50.0), (40.0, 20.0));
+    let c = connector(&mut p, a, b);
+    set(&mut p, c, names::LINE_COLOR, BLACK);
+    set(&mut p, c, names::LINE_WEIGHT, 0.5);
+    let doc = doc_with(p);
+    let dpi = 200.0;
+    let img = decode(&page_png(&doc, 0, &PngOptions { dpi, ..PngOptions::default() }).unwrap());
+    // the left edge of the rectangle (x = 30 mm) is black
+    assert!(dark(img.at_mm(30.0, 45.0, dpi)), "{:?}", img.at_mm(30.0, 45.0, dpi));
+    // inside: the red fill; outside: the white page
+    assert_eq!(img.at_mm(35.0, 45.0, dpi), &[255, 0, 0]);
+    assert_eq!(img.at_mm(10.0, 10.0, dpi), &[255, 255, 255]);
+    // the connector between the boxes (y = 50 mm)
+    assert!(dark(img.at_mm(100.0, 50.0, dpi)), "{:?}", img.at_mm(100.0, 50.0, dpi));
+    // text: some dark pixels in the middle of the box (if the system has fonts)
+    let k = dpi / 25.4;
+    let mut ink = 0;
+    for y in (44.0 * k) as u32..(56.0 * k) as u32 {
+        for x in (40.0 * k) as u32..(60.0 * k) as u32 {
+            ink += usize::from(dark(img.pixel(x, y)));
+        }
+    }
+    assert!(ink > 100, "text drawn: {ink} dark pixels");
+
+    // another background, transparent
+    let img = decode(
+        &page_png(&doc, 0, &PngOptions { dpi: 50.0, background: Color::rgb(0, 0, 255), ..PngOptions::default() })
+            .unwrap(),
+    );
+    assert_eq!(img.at_mm(10.0, 10.0, 50.0), &[0, 0, 255]);
+    let img =
+        decode(&page_png(&doc, 0, &PngOptions { dpi: 50.0, transparent: true, ..PngOptions::default() }).unwrap());
+    assert_eq!(img.channels, 4);
+    assert_eq!(img.at_mm(10.0, 10.0, 50.0)[3], 0);
+    assert_eq!(img.at_mm(35.0, 45.0, 50.0), &[255, 0, 0, 255]);
+}

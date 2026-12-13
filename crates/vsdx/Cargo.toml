@@ -1,0 +1,36 @@
+[package]
+name = "diagcraft-vsdx"
+description = "DiagCraft Visio interchange: .vsdx/.vsdm drawings, .vssx/.vssm stencils and .vstx/.vstm templates read into the DiagCraft model, and .vsdx/.vssx written from it"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autotests = false
+
+[lib]
+test = false
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+craft = { workspace = true, features = ["opc", "zip", "xml", "metafile", "atomic"] }
+diagcraft-model = { workspace = true }
+# writer: connector routes and label layout, pass-through values, base64 binaries
+diagcraft-labels = { workspace = true }
+diagcraft-routing = { workspace = true }
+serde_json = { workspace = true }
+base64 = "0.22"
+thiserror = { workspace = true }
+# reader: formulas evaluated at import, themes; ShapeSheet formula filters
+diagcraft-formula = { workspace = true }
+regex = "1"
+
+[dev-dependencies]
+diagcraft-formula = { workspace = true }
+diagcraft-io = { workspace = true }
