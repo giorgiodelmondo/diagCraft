@@ -267,6 +267,11 @@ impl Session {
         self.saved != Some(self.revision)
     }
 
+    /// Marks the document as never saved: modified whatever its state (a recovered copy).
+    pub fn mark_unsaved(&mut self) {
+        self.saved = None;
+    }
+
     /// Marks the current state as saved.
     pub fn mark_saved(&mut self) {
         self.saved = Some(self.revision);

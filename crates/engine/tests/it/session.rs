@@ -176,3 +176,15 @@ fn duplicate_page_remaps() {
         }
     }
 }
+
+#[test]
+fn an_unsaved_document_stays_modified_through_undo() {
+    let mut s = Session::default();
+    s.mark_unsaved();
+    assert!(s.is_modified());
+    s.edit_page("Add", 0, |p| add_rect(p, (10.0, 10.0), (20.0, 10.0)));
+    s.undo();
+    assert!(s.is_modified());
+    s.mark_saved();
+    assert!(!s.is_modified());
+}

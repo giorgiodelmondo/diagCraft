@@ -5,6 +5,7 @@ use crate::canvas::{self, CanvasState, Look};
 use crate::commands::{DiagCommand, Tool};
 use crate::files::{After, Files, Step};
 use crate::inspector;
+use crate::recovery::{Autosaved, Recovered, Recovery};
 use craft::behavior::IconId;
 use craft::behavior::edit_history::Step as HistoryStep;
 use craft::ui::bars::{Bar, BarKind};
@@ -27,6 +28,7 @@ use diagcraft_io::clipboard;
 use diagcraft_model::{Document, Shape, ShapeId};
 use egui::{Context, Ui, ViewportId};
 use std::path::PathBuf;
+use std::time::Instant;
 
 /// The grid step, mm.
 const GRID_STEP: f64 = 5.0;
@@ -39,6 +41,7 @@ pub struct DiagCraft {
     editor: Editor,
     canvas: CanvasState,
     files: Files,
+    recovery: Recovery,
     tool: Tool,
     show_grid: bool,
     show_rulers: bool,
@@ -71,6 +74,7 @@ impl DiagCraft {
             editor: editor_over(document, true),
             canvas: CanvasState::default(),
             files: Files::new(path),
+            recovery: Recovery::open(),
             tool: Tool::Pointer,
             show_grid: true,
             show_rulers: true,
@@ -123,6 +127,7 @@ impl DiagCraft {
     }
 
     fn replace(&mut self, document: Document, path: Option<PathBuf>) {
+        self.recovery.forget();
         self.editor = editor_over(document, self.snap);
         self.canvas = CanvasState::default();
         self.files.path = path;
@@ -151,6 +156,7 @@ impl DiagCraft {
         match diagcraft_io::file::save(self.editor.session.document(), &path) {
             Ok(()) => {
                 self.editor.session.mark_saved();
+                self.recovery.forget();
                 self.status = Some(format!("Saved {}", path.display()));
                 self.files.path = Some(path);
                 self.after(then);
@@ -166,6 +172,20 @@ impl DiagCraft {
             Step::Save(then) => self.save(then),
             Step::Continue(then) => self.after(then),
             Step::Failed(why) => self.status = Some(why),
+        }
+    }
+
+    /// Offers the next copy an earlier run left; a recovered copy opens as an unsaved drawing.
+    fn recover(&mut self, ui: &mut Ui) {
+        match self.recovery.offer(ui) {
+            Recovered::Nothing => {}
+            Recovered::Open { document, entry } => {
+                self.replace(document, entry.meta.original.clone());
+                self.editor.session.mark_unsaved();
+                self.recovery.adopt(&entry, self.editor.session.generation());
+                self.status = Some(format!("Recovered {}", entry.meta.name));
+            }
+            Recovered::Failed(why) => self.files.tell_error("Recover", why),
         }
     }
 
@@ -304,6 +324,21 @@ impl ShellApp for DiagCraft {
         for step in self.files.take_answers() {
             self.answer(step);
         }
+        if !self.editor.session.is_previewing() {
+            let drawing = Autosaved {
+                document: self.editor.session.document(),
+                revision: self.editor.session.generation(),
+                dirty: self.modified(),
+                name: self.files.display_name(),
+                original: self.files.path.as_deref(),
+            };
+            if let Some(failed) = self.recovery.tick(Instant::now(), drawing) {
+                self.status = Some(failed);
+            }
+        }
+        if let Some(deadline) = self.recovery.deadline() {
+            ctx.request_repaint_after(deadline.saturating_duration_since(Instant::now()));
+        }
         if std::mem::take(&mut self.close_now) {
             WindowHost::of(ctx).act(ViewportId::ROOT, WindowAction::Close);
         }
@@ -330,6 +365,7 @@ impl ShellApp for DiagCraft {
 
     fn close_requested(&mut self) -> CloseDecision {
         if self.may_close || !self.modified() {
+            self.recovery.forget();
             return CloseDecision::Close;
         }
         if !self.files.is_open() {
@@ -511,6 +547,9 @@ fn status_bar(ui: &mut Ui, app: &DiagCraft) {
 }
 
 fn body(ui: &mut Ui, cx: &mut BodyCx<'_>, app: &mut DiagCraft) {
+    if app.recovery.offering() {
+        app.recover(ui);
+    }
     let (can_undo, can_redo) = (app.editor.session.can_undo(), app.editor.session.can_redo());
     while let Some(step) = cx.take_step(can_undo, can_redo) {
         match step {
