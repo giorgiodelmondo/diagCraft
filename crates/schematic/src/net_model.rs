@@ -52,6 +52,12 @@ pub struct Net {
 }
 
 impl Net {
+    /// Whether the net reaches anything electrical: a component pin, a label, power port, flag or
+    /// marker, or a bus. Connectors among plain drawing shapes make nets that do not.
+    pub fn is_electrical(&self) -> bool {
+        !self.pins.is_empty() || !self.ports.is_empty() || self.named || !self.bus.is_empty()
+    }
+
     /// `REF.number` of every component pin (`?` for undesignated shapes), sorted: the net list's
     /// pin column.
     pub fn pin_labels(&self, doc: &Document) -> Vec<String> {

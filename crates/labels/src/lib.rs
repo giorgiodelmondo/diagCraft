@@ -25,7 +25,10 @@ mod geom;
 mod symbol;
 mod text_block;
 
-pub use connector::{ConnectorLabel, connector_label_anchor, layout_connector_label, longest_segment};
+pub use connector::{
+    ConnectorLabel, connector_label_anchor, layout_connector_label, layout_connector_label_among,
+    layout_connector_labels, longest_segment,
+};
 pub use symbol::{
     LabelContext, LabelMove, has_symbol_label, label_overlap_cost, place_symbol_label, symbol_label_rect,
     tidy_symbol_labels,

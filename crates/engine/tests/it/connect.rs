@@ -256,3 +256,26 @@ fn dragging_a_segment_keeps_it_as_a_manual_route() {
     e.release(at(h.at.x, h.at.y));
     assert!(!e.page().unwrap().shape(conn).unwrap().has_cell(names::WAYPOINTS));
 }
+
+#[test]
+fn an_unselected_connectors_end_can_be_dragged() {
+    let (mut e, ids) = editor_with(|p| {
+        let a = add_rect(p, (20.0, 20.0), (20.0, 10.0));
+        let b = add_rect(p, (80.0, 20.0), (20.0, 10.0));
+        let c = add_rect(p, (80.0, 80.0), (20.0, 10.0));
+        vec![a, b, c, add_connector(p, a, b)]
+    });
+    let (a, c, conn) = (ids[0], ids[2], ids[3]);
+    // a shape is selected, not the connector: the press still takes the connector's end
+    e.set_selection(&[a]);
+    let end = *e.route_map()[&conn].last().unwrap();
+    e.press(at(end.x, end.y));
+    assert_eq!(e.selection(), vec![conn]);
+    e.drag(at(80.0, 60.0));
+    e.drag(at(80.0, 76.0));
+    e.release(at(80.0, 76.0));
+    let moved = e.page().unwrap().shape(conn).unwrap().clone();
+    assert_eq!(moved.ends[0].target, Some(a));
+    assert_eq!(moved.ends[1].target, Some(c));
+    assert_eq!(e.session.undo_text(), Some("Move Connector End"));
+}

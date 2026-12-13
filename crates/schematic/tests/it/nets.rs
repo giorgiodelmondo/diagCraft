@@ -284,3 +284,14 @@ fn highlight_and_panel_helpers() {
     assert_eq!(mid.pin_labels(&f.doc), vec!["R1.2".to_owned(), "R2.1".to_owned()]);
     assert_eq!(mid.select_target(), (0, vec![w]));
 }
+
+#[test]
+fn a_line_between_plain_shapes_is_no_net() {
+    use diagcraft_schematic::Highlight;
+    let mut f = Fx::new();
+    let w = f.wire(free_end(pt(20.0, 20.0)), free_end(pt(60.0, 20.0)));
+    f.sync();
+    let net = f.nets.net_of_wire(0, w).unwrap();
+    assert!(!net.is_electrical());
+    assert_eq!(f.nets.highlight_of_selection(0, f.s(w)), Highlight::None);
+}

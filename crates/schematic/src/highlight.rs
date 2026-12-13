@@ -35,7 +35,10 @@ impl NetModel {
         if let Some(b) = self.bus_of_wire(page_index, id) {
             return Highlight::Bus(b.index);
         }
-        self.net_of_wire(page_index, id).map_or(Highlight::None, |n| Highlight::Net(n.index))
+        // a connector that touches nothing electrical (a flowchart or UML line) is no net
+        self.net_of_wire(page_index, id)
+            .filter(|n| n.is_electrical())
+            .map_or(Highlight::None, |n| Highlight::Net(n.index))
     }
 
     /// The highlight for shape `s` under the pointer at `point`: a wire's net or bus; a pin within

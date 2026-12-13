@@ -581,7 +581,13 @@ fn text(ui: &Ui, view: &CanvasView, block: &TextBlock, out: &mut Vec<egui::Shape
         (0.0, 0.0)
     };
     let color = color32(block.color);
-    let mut format = TextFormat::simple(FontId::proportional(size), color);
+    // egui has one weight per family: bold takes the semibold face when the app installed one,
+    // else it is drawn twice, a hair apart
+    let semibold = egui::FontFamily::Name(craft::ui::fonts::SEMIBOLD.into());
+    let has_semibold = block.format.bold && ui.ctx().fonts(|f| f.families().contains(&semibold));
+    let family = if has_semibold { semibold } else { egui::FontFamily::Proportional };
+    let mut format = TextFormat::simple(FontId::new(size, family), color);
+    format.italics = block.format.italic;
     if block.format.underline {
         format.underline = egui::Stroke::new((size / 14.0).max(1.0), color);
     }
@@ -620,6 +626,10 @@ fn text(ui: &Ui, view: &CanvasView, block: &TextBlock, out: &mut Vec<egui::Shape
     if let Some(knockout) = block.knockout {
         let rect = egui::Rect::from_min_size(Pos2::new(center.x + left, center.y + top), r.size()).expand(1.0);
         out.push(egui::Shape::rect_filled(rect, 0.0, color32(knockout)));
+    }
+    if block.format.bold && !has_semibold {
+        let nudge = egui::emath::Rot2::from_angle(angle) * egui::vec2((size / 24.0).max(0.4), 0.0);
+        out.push(egui::Shape::Text(TextShape::new(pos + nudge, galley.clone(), color).with_angle(angle)));
     }
     out.push(egui::Shape::Text(TextShape::new(pos, galley, color).with_angle(angle)));
 }

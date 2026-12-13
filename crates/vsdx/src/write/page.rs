@@ -53,6 +53,8 @@ pub(super) struct PageCtx<'p> {
     pub gen_rows: HashMap<ShapeId, Vec<GenRow>>,
     pub glue: HashMap<ShapeId, [EndGlue; 2]>,
     pub routes: HashMap<ShapeId, Vec<Point>>,
+    /// Where the connectors' text is drawn, laid out together as the canvas lays it out.
+    pub labels: HashMap<ShapeId, diagcraft_labels::ConnectorLabel>,
     /// The first free shape id (the sub-shapes generated for waveforms take ids from here).
     pub next_id: u32,
     /// Inside a group: page-level Visio inches -> the group's local inches.
@@ -79,6 +81,7 @@ impl<'p> PageCtx<'p> {
             gen_rows: HashMap::new(),
             glue: HashMap::new(),
             routes: HashMap::new(),
+            labels: HashMap::new(),
             next_id: 1,
             nested: false,
             to_parent: Affine::IDENTITY,
@@ -154,6 +157,9 @@ impl Writer<'_> {
             let ends = [self.end_glue(ctx, s, 0), self.end_glue(ctx, s, 1)];
             ctx.glue.insert(s.id, ends);
         }
+        let routes = &ctx.routes;
+        ctx.labels =
+            diagcraft_labels::layout_connector_labels(page, &|c| routes.get(&c.id).cloned().unwrap_or_default());
     }
 
     fn end_glue(&mut self, ctx: &mut PageCtx<'_>, s: &Shape, which: usize) -> EndGlue {

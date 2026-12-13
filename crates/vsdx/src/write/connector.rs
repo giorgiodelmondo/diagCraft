@@ -61,7 +61,9 @@ fn route_section(ctx: &PageCtx<'_>, pts: &[Point], b: Point) -> RawSection {
 /// The text block where DiagCraft draws the connector text (on the path), local to the begin point
 /// (inches, y up), with an opaque background.
 fn label_block(ctx: &PageCtx<'_>, s: &Shape, pts: &[Point], b: Point, cells: &mut Cells) {
-    let Some(lab) = layout_connector_label(s, pts, Some(ctx.page)) else { return };
+    let Some(lab) = ctx.labels.get(&s.id).copied().or_else(|| layout_connector_label(s, pts, Some(ctx.page))) else {
+        return;
+    };
     let (tw, th) = (lab.rect.width() / MM_PER_INCH, lab.rect.height() / MM_PER_INCH);
     let c = ctx.visio(lab.center);
     put(cells, "TxtPinX", c.x - b.x, "");

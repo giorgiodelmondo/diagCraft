@@ -41,10 +41,20 @@ pub enum ShapesAction {
     Place { id: String, params: Map<String, Value> },
 }
 
-/// A symbol's drawing for its tile: the stroked paths of an instance, local mm.
+/// A symbol's drawing for its tile, local mm: the stroked paths of an instance, the regions filled
+/// in ink (solid heads, dots, bars) and, for a symbol that is only text, its text.
 struct Thumb {
     strokes: BezPath,
+    fills: BezPath,
+    texts: Vec<ThumbText>,
     bounds: Rect,
+}
+
+/// A text of a thumbnail: centred in its box, at its size in mm.
+struct ThumbText {
+    center: diagcraft_model::kurbo::Point,
+    size_mm: f64,
+    text: String,
 }
 
 /// One tile.
@@ -286,38 +296,68 @@ fn build_thumb(catalog: &Catalog, s: &Symbol, style: Style) -> Option<Thumb> {
     shape.text.clear();
     let paths = shape.draw_paths();
     let bounds = paths.stroke.bounding_box().union(shape.box_bounds());
-    (bounds.width() > 0.0 && bounds.height() > 0.0).then_some(Thumb { strokes: paths.stroke, bounds })
+    let fills = if shape.fills() && is_ink(shape.fill_color()) { paths.fill } else { BezPath::new() };
+    (bounds.width() > 0.0 && bounds.height() > 0.0).then_some(Thumb {
+        strokes: paths.stroke,
+        fills,
+        texts: Vec::new(),
+        bounds,
+    })
 }
 
-/// A master's thumbnail: its shapes' strokes (shapes without a line only count for the bounds);
-/// connectors through their waypoints, with their arrow heads and dashes.
+/// Whether `c` reads as ink in a thumbnail (a dark fill), not as paper.
+fn is_ink(c: diagcraft_model::Color) -> bool {
+    c.a > 127 && u32::from(c.r) * 3 + u32::from(c.g) * 6 + u32::from(c.b) < 128 * 10
+}
+
+/// A master's thumbnail: its shapes' strokes and ink fills (shapes without a line only count for
+/// the bounds); connectors through their waypoints, with their arrow heads and dashes. A master
+/// that draws nothing but text shows its text.
 fn master_thumb(shapes: &[diagcraft_model::Shape]) -> Option<Thumb> {
-    let mut strokes = BezPath::new();
-    let mut bounds: Option<diagcraft_model::kurbo::Rect> = None;
+    let mut thumb = Thumb { strokes: BezPath::new(), fills: BezPath::new(), texts: Vec::new(), bounds: Rect::ZERO };
+    let mut bounds: Option<Rect> = None;
+    let mut grow = |b: Rect| bounds = Some(bounds.map_or(b, |u| u.union(b)));
+    let mut texts = Vec::new();
     for shape in shapes {
-        let path = if shape.is_connector() {
-            connector_thumb(shape)
-        } else {
-            let mut shape = shape.clone();
-            shape.text.clear();
-            let b = shape.box_bounds();
-            bounds = Some(bounds.map_or(b, |u| u.union(b)));
-            if shape.line_pattern() == 0 { BezPath::new() } else { shape.draw_paths().stroke }
-        };
-        if path.elements().is_empty() {
+        if shape.is_connector() {
+            let (stroke, fill) = connector_thumb(shape);
+            for path in [&stroke, &fill] {
+                if !path.elements().is_empty() {
+                    grow(path.bounding_box());
+                }
+            }
+            thumb.strokes.extend(stroke);
+            thumb.fills.extend(fill);
             continue;
         }
-        let b = path.bounding_box();
-        bounds = Some(bounds.map_or(b, |u| u.union(b)));
-        strokes.extend(path);
+        let b = shape.box_bounds();
+        grow(b);
+        if !shape.text.trim().is_empty() {
+            let size_mm = diagcraft_model::text::format(shape).size_pt * diagcraft_model::text::PT_TO_MM;
+            texts.push(ThumbText { center: b.center(), size_mm, text: shape.text.trim().to_owned() });
+        }
+        let mut shape = shape.clone();
+        shape.text.clear();
+        let paths = shape.draw_paths();
+        if shape.fills() && is_ink(shape.fill_color()) && !paths.fill.elements().is_empty() {
+            grow(paths.fill.bounding_box());
+            thumb.fills.extend(paths.fill);
+        }
+        if shape.line_pattern() != 0 && !paths.stroke.elements().is_empty() {
+            grow(paths.stroke.bounding_box());
+            thumb.strokes.extend(paths.stroke);
+        }
     }
-    let bounds = bounds?;
-    (bounds.width() > 0.0 || bounds.height() > 0.0).then_some(Thumb { strokes, bounds })
+    if thumb.strokes.elements().is_empty() && thumb.fills.elements().is_empty() {
+        thumb.texts = texts;
+    }
+    thumb.bounds = bounds?;
+    (thumb.bounds.width() > 0.0 || thumb.bounds.height() > 0.0).then_some(thumb)
 }
 
 /// A master connector's thumbnail: its stored ends joined through its waypoints, dashed when its
-/// line is, and the outlines of its arrow heads.
-fn connector_thumb(c: &diagcraft_model::Shape) -> BezPath {
+/// line is, and its arrow heads: (strokes, solid fills). Open heads are outlines only.
+fn connector_thumb(c: &diagcraft_model::Shape) -> (BezPath, BezPath) {
     use diagcraft_model::names;
     let mut route = vec![c.ends[0].point];
     route.extend(diagcraft_model::connector_waypoints(c));
@@ -343,20 +383,20 @@ fn connector_thumb(c: &diagcraft_model::Shape) -> BezPath {
     }
     let n = route.len();
     let weight = (length / 40.0).max(0.2);
+    let mut fills = BezPath::new();
     let heads = [(names::END_ARROW, route[n - 2], route[n - 1]), (names::BEGIN_ARROW, route[1], route[0])];
     for (cell, from, to) in heads {
         let style = c.number(cell).round() as i32;
-        let white = diagcraft_model::Color::WHITE;
-        for prim in diagcraft_scene::style::arrow_head(style, from, to, white, weight, white) {
+        let (ink, paper) = (diagcraft_model::Color::BLACK, diagcraft_model::Color::WHITE);
+        for prim in diagcraft_scene::style::arrow_head(style, from, to, ink, weight, paper) {
             match prim {
-                diagcraft_scene::Prim::Stroke { path, .. } | diagcraft_scene::Prim::Fill { path, .. } => {
-                    out.extend(path)
-                }
-                diagcraft_scene::Prim::Text(_) => {}
+                diagcraft_scene::Prim::Stroke { path, .. } => out.extend(path),
+                diagcraft_scene::Prim::Fill { path, color } if color == ink => fills.extend(path),
+                diagcraft_scene::Prim::Fill { .. } | diagcraft_scene::Prim::Text(_) => {}
             }
         }
     }
-    out
+    (out, fills)
 }
 
 /// Paints `thumb` fitted into `rect`.
@@ -369,11 +409,23 @@ fn paint_thumb(painter: &egui::Painter, rect: egui::Rect, thumb: &Thumb, ink: Co
     let map = Affine::translate((f64::from(center.x), f64::from(center.y)))
         * Affine::scale(scale)
         * Affine::translate(-b.center().to_vec2());
+    for ring in polylines(&(map * thumb.fills.clone()), 0.25) {
+        if ring.len() >= 3 {
+            painter.add(egui::Shape::mesh(craft::ui::primitives::fill_polygon(&ring, ink, 1.0)));
+        }
+    }
     let stroke = egui::Stroke::new(1.0, ink);
     for line in polylines(&(map * thumb.strokes.clone()), 0.25) {
         if line.len() >= 2 {
             painter.add(egui::Shape::line(line, stroke));
         }
+    }
+    for t in &thumb.texts {
+        let at = map * t.center;
+        let size = ((t.size_mm * scale) as f32).max(7.0);
+        let font = egui::FontId::proportional(size);
+        let pos = Pos2::new(at.x as f32, at.y as f32);
+        let _ = painter.text(pos, egui::Align2::CENTER_CENTER, &t.text, font, ink);
     }
 }
 

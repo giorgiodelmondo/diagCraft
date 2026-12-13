@@ -4,7 +4,8 @@
 //!  * Connector tool: press on a shape (or anywhere), drag, release: a connector glued where it
 //!    starts and ends ([`Editor::connect_press`]). Shift glues dynamically (the end faces the other
 //!    one) instead of at the point.
-//!  * The ends of a selected connector can be dragged to glue them elsewhere.
+//!  * The ends of a connector can be dragged to glue them elsewhere (the selected connector's
+//!    first, then the topmost one under the pointer).
 //!  * AutoConnect arrows ([`Editor::arrow_press`]): a click connects the shape to its neighbour in that
 //!    direction or to a copy placed there ([`Editor::auto_connect_from`]); a drag draws a dynamic
 //!    connector from the shape.
@@ -74,19 +75,38 @@ impl Editor {
     }
 
     /// A connector end of the selected connector within reach of `at`.
+    /// The end of the selected connector under `at`; else, without modifiers, the end of the
+    /// topmost connector under it, so an end can be dragged without selecting its connector first.
     fn end_under(&self, at: &PointerAt) -> Option<(ShapeId, usize)> {
-        let [id] = self.selection()[..] else { return None };
         let page = self.page()?;
-        let c = page.shape(id).filter(|s| s.is_connector())?;
-        let route = self.route(page, c);
-        let ends = [route.first().copied()?, route.last().copied()?];
         let reach = END_PX * at.pixel;
-        ends.iter().position(|e| (*e - at.point).hypot() <= reach).map(|which| (id, which))
+        let end_of = |c: &Shape| {
+            let route = self.route(page, c);
+            let ends = [route.first().copied()?, route.last().copied()?];
+            ends.iter().position(|e| (*e - at.point).hypot() <= reach)
+        };
+        if let [id] = self.selection()[..]
+            && let Some(c) = page.shape(id).filter(|s| s.is_connector())
+        {
+            return end_of(c).map(|which| (id, which));
+        }
+        if at.mods.shift || at.mods.ctrl || at.mods.alt {
+            return None;
+        }
+        page.shapes
+            .iter()
+            .rev()
+            .filter(|s| s.is_connector() && diagcraft_model::group::selectable_ancestor(page, s.id, None) == s.id)
+            .find_map(|c| end_of(c).map(|which| (c.id, which)))
     }
 
-    /// Starts dragging an end of the selected connector when `at` is on one.
+    /// Starts dragging an end of a connector when `at` is on one (the selected connector's first),
+    /// selecting that connector.
     pub(crate) fn press_end(&mut self, at: PointerAt) -> bool {
         let Some((id, which)) = self.end_under(&at) else { return false };
+        if self.selection() != [id] {
+            self.set_selection(&[id]);
+        }
         self.gesture = Gesture::EndDrag { id, which };
         true
     }

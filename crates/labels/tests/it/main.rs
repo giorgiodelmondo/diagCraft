@@ -5,9 +5,9 @@
 use diagcraft_formula::Engine;
 use diagcraft_labels::{
     LabelContext, Routes, TextBlockKind, cells, connector_label_anchor, estimate_text_size, has_manual_text_position,
-    has_symbol_label, label_overlap_cost, layout_connector_label, longest_segment, place_symbol_label,
-    shape_text_block, symbol_label_rect, text_block_kind, text_block_move_cells, text_block_reset_cells,
-    tidy_symbol_labels,
+    has_symbol_label, label_overlap_cost, layout_connector_label, layout_connector_labels, longest_segment,
+    place_symbol_label, shape_text_block, symbol_label_rect, text_block_kind, text_block_move_cells,
+    text_block_reset_cells, tidy_symbol_labels,
 };
 use diagcraft_model::kurbo::{Point, Rect, Size};
 use diagcraft_model::{Cell, Document, Page, Shape, ShapeKind, names};
@@ -317,4 +317,22 @@ fn symbol_label_move_pins() {
     assert!(has_manual_text_position(s));
     // forced placement (Reset Text Position) finds a free side again
     assert!(place_symbol_label(&page, s, &LabelContext::new(&routes), true).is_some());
+}
+
+#[test]
+fn connector_labels_keep_off_each_other() {
+    let mut page = Page::default();
+    // two transitions on one line between two states, as opposite transitions often are
+    page.insert(rect_shape((0.0, 0.0), (20.0, 20.0)), None);
+    page.insert(rect_shape((60.0, 0.0), (20.0, 20.0)), None);
+    let a = page.insert(connector((10.0, 0.0), (50.0, 0.0), "start [ready] / go"), None);
+    let b = page.insert(connector((50.0, 0.0), (10.0, 0.0), "stop / halt"), None);
+    let route_of = |c: &Shape| vec![c.ends[0].point, c.ends[1].point];
+    let labels = layout_connector_labels(&page, &route_of);
+    let (la, lb) = (labels[&a], labels[&b]);
+    assert!(near_pt(la.center, 30.0, 0.0)); // the first keeps the middle
+    assert!(!intersects(la.rect, lb.rect), "{:?} {:?}", la.rect, lb.rect);
+    // a lone connector lays out as before
+    let one = layout_connector_label(page.shape(b).unwrap(), &route_of(page.shape(b).unwrap()), Some(&page)).unwrap();
+    assert!(near_pt(one.center, 30.0, 0.0));
 }

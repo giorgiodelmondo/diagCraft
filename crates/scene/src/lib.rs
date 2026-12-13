@@ -14,6 +14,7 @@ use diagcraft_model::geom::{distance_to_polyline, union};
 use diagcraft_model::kurbo::{Affine, BezPath, PathEl, Point, Rect, Shape as _, Size};
 use diagcraft_model::text::{self, Format};
 use diagcraft_model::{Color, Outline, Page, Shape, ShapeId, ShapeKind, connector_waypoints, names, resolve_endpoint};
+use std::collections::HashMap;
 
 /// Line join.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -190,12 +191,24 @@ fn prim_bounds(prim: &Prim) -> Rect {
 
 /// Builds the scene of `page`.
 pub fn build(page: &Page, options: &Options<'_>) -> Scene {
-    let items = page.shapes.iter().filter_map(|s| build_item(page, s, options)).collect();
+    // connector labels are laid out together, so they keep off one another
+    let labels = diagcraft_labels::layout_connector_labels(page, &|c| (options.routes)(page, c));
+    let items = page.shapes.iter().filter_map(|s| item(page, s, options, Some(&labels))).collect();
     Scene { page: page.rect(), items }
 }
 
-/// The primitives of one shape; `None` when it draws nothing.
+/// The primitives of one shape; `None` when it draws nothing. A connector's label is laid out on
+/// its own (in [`build`] it also keeps off the other connectors' labels).
 pub fn build_item(page: &Page, s: &Shape, options: &Options<'_>) -> Option<Item> {
+    item(page, s, options, None)
+}
+
+fn item(
+    page: &Page,
+    s: &Shape,
+    options: &Options<'_>,
+    labels: Option<&HashMap<ShapeId, diagcraft_labels::ConnectorLabel>>,
+) -> Option<Item> {
     let mut prims = Vec::new();
     // Schematic junction nodes are drawn as dots by the schematic overlay; the routing-point
     // nodes not at all.
@@ -229,7 +242,10 @@ pub fn build_item(page: &Page, s: &Shape, options: &Options<'_>) -> Option<Item>
             }
             if options.hide_text_of != Some(s.id)
                 && !s.text.is_empty()
-                && let Some(label) = diagcraft_labels::layout_connector_label(s, &route, Some(page))
+                && let Some(label) = match labels {
+                    Some(all) => all.get(&s.id).copied(),
+                    None => diagcraft_labels::layout_connector_label(s, &route, Some(page)),
+                }
             {
                 prims.push(Prim::Text(TextBlock {
                     center: label.center,
