@@ -171,3 +171,59 @@ fn golden_fixtures() {
     }
     assert!(diffs.is_empty(), "{} differences:\n{}", diffs.len(), diffs.join("\n"));
 }
+
+/// Known divergence of waveforms: their drawing is laid out with DiagCraft's text metrics
+/// (Helvetica widths) where headless lDiagrams estimates them, so the name column and every x
+/// after it move a little. Inside a waveform (its connection points and drawn children) the
+/// numbers are blanked, and the hatch child (whose line count follows the widths) loses its
+/// geometry; the structure, styles, texts and the shape's own cells are still compared.
+fn blank_waveform_numbers(el: &mut El, inside: bool) {
+    let is_wave = el.local() == "Shape"
+        && el.children("Section").any(|s| {
+            s.attr("N") == Some("User")
+                && s.children("Row").any(|r| r.attr("N").is_some_and(|n| n.starts_with("ldWaveJSON")))
+        });
+    if inside && el.local() == "Shape" {
+        let hatch = el.children("Cell").any(|c| c.attr("N") == Some("LineColor") && c.attr("V") == Some("#9a9fa5"));
+        if hatch {
+            el.children
+                .retain(|n| !matches!(n, Node::El(e) if e.local() == "Section" && e.attr("N") == Some("Geometry")));
+        }
+    }
+    if inside && el.local() == "Cell" {
+        if el.attr("V").is_some_and(|v| v.parse::<f64>().is_ok()) {
+            el.set_attr("V", "n");
+        }
+        if el.attr("F").is_some_and(|f| f.contains("Width*") || f.contains("Height*")) {
+            el.set_attr("F", "f");
+        }
+    }
+    for child in el.elements_mut() {
+        let into = inside || (is_wave && (child.local() == "Shapes" || child.attr("N") == Some("Connection")));
+        blank_waveform_numbers(child, into);
+    }
+}
+
+/// `waves.ldgt` and `waves.vsdx` are what lDiagrams made of four waveforms added by a script
+/// (`page:add_waveform`: SPI at 120 x 48 mm, a three-lane one at 60 x 30 mm, `i2c_start_stop.json`
+/// and `spi_mode0.json` at their natural size) and saved as `.ldgt` and `.vsdx`.
+#[test]
+fn golden_waveforms() {
+    let ldgt = std::fs::read(data("golden/write/waves.ldgt")).unwrap();
+    let mut doc = diagcraft_io::ldgt::read(&ldgt).unwrap();
+    for s in &mut doc.pages[0].shapes {
+        diagcraft_wave::sync_waveform_shape(s);
+    }
+    let golden = std::fs::read(data("golden/write/waves.vsdx")).unwrap();
+    let (ours, warnings) = write(&doc).unwrap();
+    assert!(warnings.is_empty(), "{warnings:?}");
+    let (g, o) = (open(&golden), open(&ours));
+    let mut diffs = Vec::new();
+    for part in g.names().filter(|p| compared(p) && (p.ends_with(".xml") || p.ends_with(".rels"))) {
+        let (mut a, mut b) = (xml(&g, part), xml(&o, part));
+        blank_waveform_numbers(&mut a, false);
+        blank_waveform_numbers(&mut b, false);
+        compare(&a, &b, &format!("waves:{part}"), &mut diffs);
+    }
+    assert!(diffs.is_empty(), "{} differences:\n{}", diffs.len(), diffs.join("\n"));
+}

@@ -24,6 +24,8 @@ diagcraft-model = { workspace = true }
 # writer: connector routes and label layout, pass-through values, base64 binaries
 diagcraft-labels = { workspace = true }
 diagcraft-routing = { workspace = true }
+# waveforms: transition points synced on read, the drawing written as group children
+diagcraft-wave = { workspace = true }
 serde_json = { workspace = true }
 base64 = "0.22"
 thiserror = { workspace = true }

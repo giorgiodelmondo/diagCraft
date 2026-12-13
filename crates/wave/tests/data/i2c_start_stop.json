@@ -1,0 +1,9 @@
+{
+  "signal": [
+    { "name": "SCL", "wave": "1..0.1.0.1..", "node": "...b.d.f.h.." },
+    { "name": "SDA", "wave": "1.0.1...0.1.", "node": "..a.c...e.g." }
+  ],
+  "edge": ["a<->b tHD;STA", "c<->d tSU;DAT", "f<->e tHD;DAT", "h<->g tSU;STO"],
+  "head": { "text": "I2C START / data / STOP" },
+  "markers": [{ "at": 2, "label": "S" }, { "at": 10, "label": "P" }]
+}

@@ -22,3 +22,5 @@ workspace = true
 diagcraft-labels = { workspace = true }
 diagcraft-model = { workspace = true }
 diagcraft-routing = { workspace = true }
+# waveform shapes: their display list
+diagcraft-wave = { workspace = true }

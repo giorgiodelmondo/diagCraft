@@ -19,7 +19,7 @@ use diagcraft_model::{Shape, ShapeKind, names};
 use std::collections::HashSet;
 
 /// The WaveJSON source of a waveform.
-const WAVE_JSON_CELL: &str = "User.ldWaveJSON";
+const WAVE_JSON_CELL: &str = diagcraft_wave::WAVE_JSON_CELL;
 
 /// Cells the writer always sets itself (pass-through copies are replaced).
 const OWN_CELLS: [&str; 20] = [
@@ -120,7 +120,8 @@ impl Writer<'_> {
         });
 
         let name_u = self.unique_name(s, id);
-        let kind = if s.is_group() {
+        // A waveform is a group: its sub-shapes draw it with native geometry and text.
+        let kind = if s.is_group() || waveform {
             "Group"
         } else if foreign.is_some() {
             "Foreign"
@@ -156,8 +157,44 @@ impl Writer<'_> {
             w.tag("Rel").attr("r:id", rid).empty();
             w.close();
         }
+        if waveform {
+            self.write_waveform_children(w, ctx, s);
+        }
         if s.is_group() {
             self.write_group_members(w, ctx, s);
+        }
+        w.close();
+    }
+
+    /// The drawn waveform (lDiagrams `writeWaveformChildren`): Path shapes for runs of equally
+    /// styled paths and Text shapes for the labels, in the waveform's local frame, ids after the
+    /// page's. The reader skips them (the WaveJSON is the source of truth).
+    fn write_waveform_children(&mut self, w: &mut Xml, ctx: &mut PageCtx<'_>, s: &Shape) {
+        let kids = diagcraft_wave::waveform_export_shapes(s);
+        if kids.is_empty() {
+            return;
+        }
+        let mut child = PageCtx::waveform_children(ctx.page, s.size().height);
+        for k in &kids {
+            child.ids.insert(k.shape.id, ctx.next_id);
+            ctx.next_id += 1;
+        }
+        w.open("Shapes", &[]);
+        for k in kids {
+            let mut c = k.shape;
+            if c.kind == ShapeKind::Text {
+                for m in [LEFT_MARGIN, RIGHT_MARGIN, TOP_MARGIN, BOTTOM_MARGIN] {
+                    c.set_value(m, 0);
+                }
+                let sections = format!(
+                    "<Sections><Section N=\"Paragraph\"><Row IX=\"0\"><Cell N=\"HorzAlign\" V=\"{}\"/></Row></Section>\
+                     <Section N=\"Character\"><Row IX=\"0\"><Cell N=\"Style\" V=\"{}\"/></Row></Section></Sections>",
+                    diagcraft_wave::export_horz_align(k.h_align),
+                    i32::from(k.bold)
+                );
+                c.pass_through.insert("vsdx.sections".into(), sections.into());
+            }
+            self.write_shape(w, &mut child, &c);
         }
         w.close();
     }
@@ -166,7 +203,6 @@ impl Writer<'_> {
     fn write_payload_rows(&mut self, s: &Shape, secs: &mut SectionSet) {
         if s.kind == ShapeKind::Waveform {
             write_chunked_user_rows(&WAVE_JSON_CELL[5..], &s.text_value(WAVE_JSON_CELL), secs);
-            self.warn("Waveforms are written as their WaveJSON source only; the drawing is not exported.");
         }
         for (key, c) in &s.cells {
             let Some(row) = key.strip_prefix("User.") else { continue };

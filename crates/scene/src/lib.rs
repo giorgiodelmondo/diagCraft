@@ -242,7 +242,9 @@ pub fn build_item(page: &Page, s: &Shape, options: &Options<'_>) -> Option<Item>
                 }));
             }
         }
-    } else if s.kind != ShapeKind::Waveform {
+    } else if s.kind == ShapeKind::Waveform {
+        prims.extend(waveform_prims(s));
+    } else {
         let paths = s.draw_paths();
         if fill_visible(s) && !paths.fill.elements().is_empty() {
             prims.push(Prim::Fill { path: paths.fill, color: s.fill_color() });
@@ -267,6 +269,77 @@ pub fn build_item(page: &Page, s: &Shape, options: &Options<'_>) -> Option<Item>
     }
     let bounds = prims.iter().map(prim_bounds).reduce(union)?;
     Some(Item { shape: s.id, prims, bounds })
+}
+
+/// A waveform's display list on the page: its paths as fills and round-joined strokes (dashed rails,
+/// grid and markers), its labels as text blocks in the waveform's alignment, at the shape's pin,
+/// rotation and flips.
+fn waveform_prims(s: &Shape) -> Vec<Prim> {
+    let t = diagcraft_wave::wave_local_to_page(s);
+    let family = text::format(s).family;
+    let mut out = Vec::new();
+    for pr in diagcraft_wave::wave_shape_scene(s) {
+        match pr.kind {
+            diagcraft_wave::WavePrimKind::Path => {
+                if pr.path.elements().is_empty() {
+                    continue;
+                }
+                let path = t * pr.path;
+                if let Some(color) = pr.brush {
+                    out.push(Prim::Fill { path: path.clone(), color });
+                }
+                if let Some(color) = pr.pen {
+                    let dash: &'static [f64] = if pr.dashed { &[3.0, 3.0] } else { &[] };
+                    let stroke = Stroke { color, width: pr.width, dash, join: Join::Round, cap: Cap::Round };
+                    out.push(Prim::Stroke { path, stroke });
+                }
+            }
+            diagcraft_wave::WavePrimKind::Text if !pr.text.is_empty() => {
+                out.push(Prim::Text(waveform_text(s, t, &pr, &family)))
+            }
+            diagcraft_wave::WavePrimKind::Text => {}
+        }
+    }
+    out
+}
+
+/// A waveform label as a text block: a box around the measured text (widened, so renderers whose
+/// font runs wider do not wrap), aligned on the label's anchor.
+fn waveform_text(s: &Shape, t: Affine, pr: &diagcraft_wave::WavePrim, family: &str) -> TextBlock {
+    let w = pr.text_box.width() * 1.25 + pr.size * 0.4;
+    let h = pr.size * 1.6;
+    let x0 = match pr.h_align {
+        a if a < 0 => 0.0,
+        a if a > 0 => -w,
+        _ => -w / 2.0,
+    };
+    let local = pr.anchor + (Affine::rotate(pr.angle.to_radians()) * Point::new(x0 + w / 2.0, 0.0)).to_vec2();
+    let mirrored = s.flip_x() != s.flip_y();
+    let h_align = match pr.h_align {
+        a if (a < 0) != s.flip_x() && a != 0 => text::HAlign::Left,
+        0 => text::HAlign::Center,
+        _ => text::HAlign::Right,
+    };
+    TextBlock {
+        center: t * local,
+        angle_deg: s.angle() + if mirrored { -pr.angle } else { pr.angle },
+        size: Size::new(w, h),
+        text: pr.text.clone(),
+        format: Format {
+            family: family.to_owned(),
+            size_pt: pr.size / text::PT_TO_MM,
+            bold: pr.bold,
+            italic: false,
+            underline: false,
+            h_align,
+            v_align: text::VAlign::Middle,
+            line_spacing: 1.0,
+            bullet: false,
+            margins_mm: text::Margins { left: 0.0, top: 0.0, right: 0.0, bottom: 0.0 },
+        },
+        color: pr.color,
+        knockout: None,
+    }
 }
 
 /// Arrow heads of a drawn open line (one open geometry section).

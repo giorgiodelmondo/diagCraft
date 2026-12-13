@@ -109,3 +109,56 @@ fn arrow_styles_shapes() {
     }
     assert!(near(style::arrow_size(0.1), 2.5) && near(style::arrow_size(1.0), 8.0));
 }
+
+#[test]
+fn waveforms_draw_their_display_list() {
+    use diagcraft_model::text::HAlign;
+    let d = diagcraft_wave::parse_wave_json(
+        "{signal:[{name:'clk', wave:'p...'}, {name:'bus', wave:'x3.x', data:['A']}], head:{text:'T'}}",
+    )
+    .unwrap();
+    let mut page = Page::default();
+    let s = diagcraft_wave::make_waveform_shape(Point::new(100.0, 80.0), &d);
+    let bounds = s.box_bounds();
+    let id = page.insert(s, None);
+    let scene = build(&page, &Options::default());
+    let item = scene.item(id).unwrap();
+    let texts: Vec<&diagcraft_scene::TextBlock> =
+        item.prims.iter().filter_map(|p| if let Prim::Text(t) = p { Some(t) } else { None }).collect();
+    let text = |s: &str| texts.iter().find(|t| t.text == s).copied().unwrap();
+    assert_eq!(text("clk").format.h_align, HAlign::Left);
+    assert!(text("T").format.bold && text("A").format.h_align == HAlign::Center);
+    assert!(near(text("clk").format.size_pt, 8.0)); // the shape's text size, lanes roomy enough
+    // rails (round joins), the dashed translucent grid, the bus fill
+    let strokes: Vec<&diagcraft_scene::Stroke> = item
+        .prims
+        .iter()
+        .filter_map(|p| if let Prim::Stroke { stroke, .. } = p { Some(stroke) } else { None })
+        .collect();
+    assert!(
+        strokes.iter().any(|s| s.dash.is_empty() && s.color == Color::rgb(0x1f, 0x29, 0x37) && near(s.width, 0.25))
+    );
+    assert!(strokes.iter().any(|s| s.dash == [3.0, 3.0] && s.color.a < 255));
+    assert!(item.prims.iter().any(|p| matches!(p, Prim::Fill { color, .. } if *color == Color::rgb(0xff, 0xf3, 0xb0))));
+    // everything inside the shape box
+    assert!(bounds.inflate(0.5, 0.5).contains_rect(item.bounds), "{:?} in {bounds:?}", item.bounds);
+
+    // rotated: the labels turn with the shape
+    let mut page = Page::default();
+    let mut s = diagcraft_wave::make_waveform_shape(Point::new(100.0, 80.0), &d);
+    s.set_value(names::ANGLE, 90.0);
+    let id = page.insert(s, None);
+    let scene = build(&page, &Options::default());
+    let clk = scene.item(id).unwrap().prims.iter().find_map(|p| match p {
+        Prim::Text(t) if t.text == "clk" => Some(t),
+        _ => None,
+    });
+    assert!(near(clk.unwrap().angle_deg, 90.0));
+
+    // an empty payload still draws a frame
+    let mut page = Page::default();
+    let mut s = Shape::create(ShapeKind::Waveform, Point::new(50.0, 50.0), Size::new(40.0, 20.0));
+    s.set_value(diagcraft_wave::WAVE_JSON_CELL, "");
+    let id = page.insert(s, None);
+    assert!(build(&page, &Options::default()).item(id).is_some());
+}

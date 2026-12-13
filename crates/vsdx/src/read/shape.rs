@@ -507,11 +507,13 @@ fn section_cells(shape: &mut Shape, sec: &RawSection) {
     }
 }
 
-/// A waveform written by the writer: its WaveJSON (in `User.ldWaveJSON`) is what it draws.
+/// A waveform written by the writer: its WaveJSON (in `User.ldWaveJSON`) is what it draws; the
+/// transition connection points are recomputed from it (lDiagrams `restoreWaveform`).
 fn restore_waveform(s: &mut Shape) {
-    if !s.has_cell("User.ldWaveJSON") {
-        s.set_value("User.ldWaveJSON", "");
+    if !s.has_cell(diagcraft_wave::WAVE_JSON_CELL) {
+        s.set_value(diagcraft_wave::WAVE_JSON_CELL, "");
     }
     s.remove_cell("Visio.Type");
     s.ref_size = s.size();
+    diagcraft_wave::sync_waveform_shape(s);
 }

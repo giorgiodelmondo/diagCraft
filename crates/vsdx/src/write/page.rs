@@ -53,6 +53,8 @@ pub(super) struct PageCtx<'p> {
     pub gen_rows: HashMap<ShapeId, Vec<GenRow>>,
     pub glue: HashMap<ShapeId, [EndGlue; 2]>,
     pub routes: HashMap<ShapeId, Vec<Point>>,
+    /// The first free shape id (the sub-shapes generated for waveforms take ids from here).
+    pub next_id: u32,
     /// Inside a group: page-level Visio inches -> the group's local inches.
     pub nested: bool,
     pub to_parent: Affine,
@@ -61,6 +63,12 @@ pub(super) struct PageCtx<'p> {
 }
 
 impl<'p> PageCtx<'p> {
+    /// The frame of a waveform's sub-shapes: the waveform's local box (`height_mm` high, origin at
+    /// its top left), not nested.
+    pub fn waveform_children(page: &'p Page, height_mm: f64) -> Self {
+        PageCtx { page_h_in: height_mm / MM_PER_INCH, origin_x_in: 0.0, ..PageCtx::new(page) }
+    }
+
     pub fn new(page: &'p Page) -> Self {
         PageCtx {
             page,
@@ -71,6 +79,7 @@ impl<'p> PageCtx<'p> {
             gen_rows: HashMap::new(),
             glue: HashMap::new(),
             routes: HashMap::new(),
+            next_id: 1,
             nested: false,
             to_parent: Affine::IDENTITY,
             parent_linear: Affine::IDENTITY,
@@ -119,6 +128,7 @@ fn assign_ids(ctx: &mut PageCtx<'_>) {
         used.insert(next);
         ctx.ids.insert(s.id, next);
     }
+    ctx.next_id = used.iter().max().map_or(1, |m| m + 1);
 }
 
 fn route_of(cache: &RouteCache, page: &Page, s: &Shape) -> Vec<Point> {

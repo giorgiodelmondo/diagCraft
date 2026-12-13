@@ -326,3 +326,49 @@ fn stencil_round_trip() {
         }
     }
 }
+
+fn wave_data(name: &str) -> String {
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../wave/tests/data");
+    std::fs::read_to_string(dir.join(name)).unwrap()
+}
+
+/// Port of lDiagrams `TestWaveform::vsdxRoundTrip`: waveforms are written as groups (their
+/// WaveJSON in chunked User rows, their drawing as children) and read back as waveforms.
+#[test]
+fn waveform_round_trip() {
+    use diagcraft_wave::{WaveItem, WaveSignal, make_waveform_shape, parse_wave_json, wave_json_of};
+    let mut doc = Document::default();
+    // a long payload exercises the chunked User rows
+    let mut big = parse_wave_json(&wave_data("spi_mode0.json")).unwrap();
+    for i in 0..40 {
+        let mut s = WaveSignal::new(format!("extra_signal_{i}"), "x.=.=.=.=.x.");
+        s.data = ["\"q\"", "b", "c", "d"].map(String::from).to_vec();
+        big.signal.push(WaveItem::Signal(s));
+    }
+    let w1 = make_waveform_shape(Point::new(80.0, 60.0), &parse_wave_json(&wave_data("i2c_start_stop.json")).unwrap());
+    let w2 = make_waveform_shape(Point::new(150.0, 120.0), &big);
+    let (j1, j2) = (wave_json_of(&w1), wave_json_of(&w2));
+    assert!(j2.chars().count() > 4000, "more than two chunks");
+    let size1 = w1.size();
+    let page = &mut doc.pages[0];
+    page.insert(w1, None);
+    page.insert(w2, None);
+    page.insert(Shape::create(ShapeKind::Rectangle, Point::new(20.0, 20.0), Size::new(10.0, 10.0)), None);
+
+    let (bytes, warnings) = write(&doc).unwrap();
+    assert!(warnings.is_empty(), "{warnings:?}");
+    let back = read(&bytes).unwrap().document;
+    let (waves, others): (Vec<&Shape>, Vec<&Shape>) =
+        back.pages[0].shapes.iter().partition(|s| s.kind == ShapeKind::Waveform);
+    assert_eq!(waves.len(), 2);
+    // the group children (the drawing) are not imported as separate shapes
+    assert_eq!(others.len(), 1);
+    assert_eq!(wave_json_of(waves[0]), j1);
+    assert_eq!(wave_json_of(waves[1]), j2);
+    assert!(near(waves[0].size().width, size1.width, 0.01));
+    assert!(near(waves[0].pin().x, 80.0, 0.01));
+    for key in waves[0].cells.keys() {
+        assert!(!key.starts_with("User.ldWaveJSON_"), "{key}");
+    }
+    assert!(!waves[0].connections.is_empty());
+}
