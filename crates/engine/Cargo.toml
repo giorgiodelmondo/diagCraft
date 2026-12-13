@@ -19,5 +19,6 @@ path = "tests/it/main.rs"
 workspace = true
 
 [dependencies]
+diagcraft-formula = { workspace = true }
 diagcraft-model = { workspace = true }
 diagcraft-scene = { workspace = true }

@@ -4,7 +4,12 @@
 //! and after is kept as one undo step, the same approach as lDiagrams' `PageEdit`, but over the
 //! whole document so page commands need no special cases. An edit that changes nothing leaves no
 //! step.
+//!
+//! The session also keeps formula cells current: after every edit and preview the formula engine
+//! recalculates what depends on the cells that changed (undo and redo restore computed states).
 
+use crate::formulas;
+use diagcraft_formula::Engine;
 use diagcraft_model::kurbo::Rect;
 use diagcraft_model::{Document, Page, Shape};
 
@@ -44,6 +49,8 @@ pub struct Session {
     preview_base: Option<Document>,
     /// Bumped on every change of the document, previews included (render caches).
     generation: u64,
+    /// The formula engine over the document.
+    formulas: Engine,
 }
 
 impl Default for Session {
@@ -56,8 +63,10 @@ impl Session {
     /// The default undo depth.
     pub const DEFAULT_LIMIT: usize = 500;
 
-    /// A session over `doc`, unmodified.
-    pub fn new(doc: Document) -> Self {
+    /// A session over `doc`, unmodified. Its formulas are evaluated first (with the document's
+    /// theme), as lDiagrams did on opening.
+    pub fn new(mut doc: Document) -> Self {
+        let formulas = Engine::attach(&mut doc);
         Session {
             doc,
             undo: Vec::new(),
@@ -70,6 +79,7 @@ impl Session {
             extra_bounds: no_extra,
             preview_base: None,
             generation: 0,
+            formulas,
         }
     }
 
@@ -109,8 +119,10 @@ impl Session {
     /// gesture when none is running.
     pub fn preview<R>(&mut self, f: impl FnOnce(&mut Document) -> R) -> R {
         self.begin_preview();
-        let mut doc = self.preview_base.clone().unwrap_or_default();
+        let base = self.preview_base.clone().unwrap_or_default();
+        let mut doc = base.clone();
         let result = f(&mut doc);
+        formulas::update(&mut self.formulas, &base, &mut doc);
         doc.update_auto_size(&self.extra_bounds);
         if doc != self.doc {
             self.doc = doc;
@@ -137,6 +149,7 @@ impl Session {
         {
             self.doc = base;
             self.generation += 1;
+            self.formulas.invalidate();
         }
     }
 
@@ -170,6 +183,7 @@ impl Session {
         self.cancel_preview();
         let before = self.doc.clone();
         let result = f(&mut self.doc);
+        formulas::update(&mut self.formulas, &before, &mut self.doc);
         self.doc.update_auto_size(&self.extra_bounds);
         if self.doc != before {
             self.push_step(label, before, merge);
@@ -223,6 +237,7 @@ impl Session {
         self.generation += 1;
         step.merge = None;
         self.doc = step.before.clone();
+        self.formulas.invalidate(); // the formula texts may differ: graphs are rebuilt on next use
         self.revision = self.undo.last().map_or(self.base_revision, |s| s.revision);
         self.redo.push(step);
         true
@@ -234,6 +249,7 @@ impl Session {
         let Some(step) = self.redo.pop() else { return false };
         self.generation += 1;
         self.doc = step.after.clone();
+        self.formulas.invalidate();
         self.revision = step.revision;
         self.undo.push(step);
         true

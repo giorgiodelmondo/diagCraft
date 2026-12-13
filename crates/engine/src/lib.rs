@@ -12,6 +12,7 @@
 pub mod commands;
 pub mod edit;
 mod editor;
+mod formulas;
 pub mod ops;
 pub mod pages;
 mod session;

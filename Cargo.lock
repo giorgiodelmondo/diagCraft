@@ -2006,6 +2006,7 @@ dependencies = [
 name = "diagcraft-engine"
 version = "0.1.0"
 dependencies = [
+ "diagcraft-formula",
  "diagcraft-model",
  "diagcraft-scene",
 ]

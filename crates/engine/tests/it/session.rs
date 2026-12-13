@@ -188,3 +188,44 @@ fn an_unsaved_document_stays_modified_through_undo() {
     s.mark_saved();
     assert!(!s.is_modified());
 }
+
+#[test]
+fn formulas_follow_edits_previews_and_undo() {
+    use diagcraft_model::{Cell, names};
+    let mut doc = Document::default();
+    let mut a = Shape::create(ShapeKind::Rectangle, Point::new(25.4, 50.0), Size::new(20.0, 10.0));
+    a.set_cell("User.X", Cell::with_formula(0.0, "PinX")); // inches
+    let a_id = a.id;
+    doc.pages[0].insert(a, None);
+    let mut s = Session::new(doc);
+    let user_x = |s: &Session| s.document().pages[0].shape(a_id).unwrap().number("User.X");
+    assert!((user_x(&s) - 1.0).abs() < 1e-9, "evaluated on opening");
+    assert!(!s.is_modified());
+
+    s.edit_page("Move", 0, |p| edit::move_shapes(p, &[a_id], Vec2::new(25.4, 0.0)));
+    assert!((user_x(&s) - 2.0).abs() < 1e-9, "an edit recalculates");
+    s.undo();
+    assert!((user_x(&s) - 1.0).abs() < 1e-9);
+    s.redo();
+    assert!((user_x(&s) - 2.0).abs() < 1e-9);
+
+    s.preview(|d| edit::move_shapes(&mut d.pages[0], &[a_id], Vec2::new(25.4, 0.0)));
+    assert!((user_x(&s) - 3.0).abs() < 1e-9, "a preview recalculates");
+    s.cancel_preview();
+    assert!((user_x(&s) - 2.0).abs() < 1e-9);
+
+    // a second shape following the first one's width (Sheet.1 is the first one's Visio.ID)
+    s.edit_page("Id", 0, |p| p.shape_mut(a_id).unwrap().set_value("Visio.ID", 1));
+    let mut b = Shape::create(ShapeKind::Rectangle, Point::new(100.0, 50.0), Size::new(5.0, 5.0));
+    b.set_cell("User.W", Cell::with_formula(0.0, "Sheet.1!Width"));
+    let b_id = s.edit_page("Add", 0, |p| p.insert(b, None)).unwrap();
+    let user_w = |s: &Session| s.document().pages[0].shape(b_id).unwrap().number("User.W");
+    assert!((user_w(&s) - 20.0 / 25.4).abs() < 1e-9, "a new shape is evaluated");
+    s.edit_page("Resize", 0, |p| p.shape_mut(a_id).unwrap().set_value(names::WIDTH, 40.0));
+    assert!((user_w(&s) - 40.0 / 25.4).abs() < 1e-9, "dependents on other shapes follow");
+
+    // typing a value replaces the formula: it is not recalculated away
+    s.edit_page("Set", 0, |p| p.shape_mut(a_id).unwrap().set_value("User.X", 7.0));
+    s.edit_page("Move", 0, |p| edit::move_shapes(p, &[a_id], Vec2::new(25.4, 0.0)));
+    assert!((user_x(&s) - 7.0).abs() < 1e-9);
+}
