@@ -16,7 +16,7 @@ test = false
 workspace = true
 
 [dependencies]
-craft = { workspace = true, features = ["ui-app", "dialogs", "draw", "atomic"] }
+craft = { workspace = true, features = ["ui-app", "dialogs", "draw", "atomic", "print"] }
 diagcraft-engine = { workspace = true }
 diagcraft-export = { workspace = true }
 diagcraft-io = { workspace = true }

@@ -27,6 +27,7 @@ pub enum Ask {
     ImportKicad,
     OpenStencil,
     Export(crate::export::Settings),
+    SavePdf,
     /// An error box: its answer means nothing.
     Notice,
 }
@@ -46,6 +47,8 @@ pub enum Step {
     ImportKicad(PathBuf),
     /// Export to this file with these settings.
     ExportTo(PathBuf, crate::export::Settings),
+    /// Write the held print PDF here.
+    SavePdf(PathBuf),
     /// Open this Visio stencil as a library.
     OpenStencil(PathBuf),
     /// A dialog could not be shown.
@@ -150,6 +153,14 @@ impl Files {
         self.dialogs.ask(self.in_folder(dialog), Ask::Export(settings));
     }
 
+    pub fn ask_save_pdf(&mut self) {
+        let stem =
+            self.path.as_deref().and_then(Path::file_stem).map_or_else(|| "Untitled".into(), |s| s.to_string_lossy());
+        let dialog =
+            FileDialog::save().title("Save as PDF").filter("PDF document", &["pdf"]).file_name(format!("{stem}.pdf"));
+        self.dialogs.ask(self.in_folder(dialog), Ask::SavePdf);
+    }
+
     pub fn ask_open_stencil(&mut self) {
         let dialog = FileDialog::open().title("Open Stencil").filter("Visio stencil", &["vssx", "vssm"]);
         self.dialogs.ask(self.in_folder(dialog), Ask::OpenStencil);
@@ -196,6 +207,8 @@ impl Files {
                 (Ask::Export(settings), Answer::Paths(paths)) => {
                     paths.into_iter().next().map(|p| Step::ExportTo(p, settings))
                 }
+                (Ask::SavePdf, Answer::Saved { path, .. }) => Some(Step::SavePdf(path)),
+                (Ask::SavePdf, Answer::Paths(paths)) => paths.into_iter().next().map(Step::SavePdf),
                 (Ask::OpenStencil, Answer::Paths(paths)) => paths.into_iter().next().map(Step::OpenStencil),
                 (Ask::SaveAs(then), Answer::Saved { path, .. }) => Some(Step::SaveTo(with_extension(path), then)),
                 (Ask::SaveAs(then), Answer::Paths(paths)) => {

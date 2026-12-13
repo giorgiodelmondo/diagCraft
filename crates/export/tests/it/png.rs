@@ -1,7 +1,7 @@
 //! PNG export.
 
 use crate::{BLACK, connector, doc_with, page, rect, set, text};
-use diagcraft_export::{PngOptions, page_png};
+use diagcraft_export::{PngOptions, page_png, page_rgba};
 use diagcraft_model::kurbo::Size;
 use diagcraft_model::{Color, names};
 
@@ -108,4 +108,25 @@ fn strokes_text_and_background() {
     assert_eq!(img.channels, 4);
     assert_eq!(img.at_mm(10.0, 10.0, 50.0)[3], 0);
     assert_eq!(img.at_mm(35.0, 45.0, 50.0), &[255, 0, 0, 255]);
+}
+
+#[test]
+fn rgba_pixels_match_the_png() {
+    let mut p = page();
+    p.size = Size::new(100.0, 50.0);
+    let a = rect(&mut p, (50.0, 25.0), (40.0, 20.0));
+    set(&mut p, a, names::FILL_FOREGND, "#ff0000");
+    let doc = doc_with(p);
+    let options = PngOptions { dpi: 96.0, ..PngOptions::default() };
+    let (w, h, rgba) = page_rgba(&doc, 0, &options).unwrap();
+    let img = decode(&page_png(&doc, 0, &options).unwrap());
+    assert_eq!((w, h), (img.width, img.height));
+    assert_eq!(rgba.len(), (w * h * 4) as usize);
+    let at = |x: u32, y: u32| &rgba[((y * w + x) * 4) as usize..((y * w + x) * 4 + 4) as usize];
+    let k = 96.0 / 25.4;
+    let (cx, cy) = ((50.0 * k) as u32, (25.0 * k) as u32);
+    assert_eq!(at(cx, cy), &[255, 0, 0, 255]);
+    assert_eq!(&at(cx, cy)[..3], img.pixel(cx, cy));
+    assert_eq!(at(1, 1), &[255, 255, 255, 255]);
+    assert!(page_rgba(&doc, 3, &options).is_err());
 }

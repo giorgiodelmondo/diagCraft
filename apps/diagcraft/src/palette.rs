@@ -68,7 +68,7 @@ fn add<C: CommandSet>(out: &mut Vec<HelpEntry>, menu: impl Fn(C) -> Option<&'sta
 fn menu_of(command: DiagCommand) -> &'static str {
     use DiagCommand::*;
     match command {
-        New | Open | Save | SaveAs | Export => "File",
+        New | Open | Save | SaveAs | Export | Print | PrintPreview => "File",
         Duplicate | FormatPainter => "Edit",
         Group
         | Ungroup

@@ -18,14 +18,26 @@ pub(crate) fn pixel_size(width_mm: f64, height_mm: f64, px_per_mm: f64) -> (u32,
     (side(width_mm), side(height_mm))
 }
 
-/// Draws `svg` (a page SVG of `width_mm × height_mm`) into a `px.0 × px.1` image and encodes it.
-pub(crate) fn render(svg: &str, px: (u32, u32), opaque: bool) -> Result<Vec<u8>, Error> {
+/// Draws `svg` into a `px.0 × px.1` image: premultiplied RGBA, row by row.
+pub(crate) fn draw_premultiplied(svg: &str, px: (u32, u32)) -> Result<Vec<u8>, Error> {
     let limits = tree::Limits { xml_nodes: 5_000_000, bytes: 512 << 20, ..tree::Limits::default() };
     let parsed = tree::parse(svg.as_bytes(), &limits, &svg_options()).map_err(|e| Error::Render(e.to_string()))?;
     let size = parsed.size();
     let ts = Transform::from_scale(px.0 as f32 / size.width(), px.1 as f32 / size.height());
     let pixmap = draw::render(&parsed, ts, px.0, px.1, 0, BUDGET).map_err(|e| Error::Render(e.message))?;
-    let data = pixmap.data();
+    Ok(pixmap.data().to_vec())
+}
+
+/// Draws `svg` into a `px.0 × px.1` image: straight (not premultiplied) RGBA, row by row.
+pub(crate) fn draw_rgba(svg: &str, px: (u32, u32)) -> Result<Vec<u8>, Error> {
+    let data = draw_premultiplied(svg, px)?;
+    Ok(data.as_chunks::<4>().0.iter().flat_map(demultiply).collect())
+}
+
+/// Draws `svg` (a page SVG of `width_mm × height_mm`) into a `px.0 × px.1` image and encodes it.
+pub(crate) fn render(svg: &str, px: (u32, u32), opaque: bool) -> Result<Vec<u8>, Error> {
+    let data = draw_premultiplied(svg, px)?;
+    let data = data.as_slice();
     let (layout, samples) = if opaque {
         (Layout::Rgb, data.as_chunks::<4>().0.iter().flat_map(|p| [p[0], p[1], p[2]]).collect::<Vec<u8>>())
     } else {

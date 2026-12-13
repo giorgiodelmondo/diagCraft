@@ -11,6 +11,7 @@ mod export;
 mod files;
 mod inspector;
 mod palette;
+mod print;
 mod recovery;
 mod shapes;
 

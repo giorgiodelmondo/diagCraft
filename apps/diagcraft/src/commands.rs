@@ -17,6 +17,10 @@ pub enum DiagCommand {
     SaveAs,
     #[command(label = "Export…", default = "Cmd+E")]
     Export,
+    #[command(label = "Print…", default = "Cmd+P")]
+    Print,
+    #[command(label = "Print Preview…")]
+    PrintPreview,
     #[command(label = "Duplicate", default = "Cmd+D")]
     Duplicate,
     #[command(label = "Group", default = "Cmd+G")]

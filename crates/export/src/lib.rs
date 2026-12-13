@@ -168,6 +168,19 @@ pub fn pages_pdf(doc: &Document, pages: &[usize], options: &PdfOptions<'_>) -> R
 /// A PNG of page `page_index` at `options.dpi` (each side at most 12000 pixels: larger pages are
 /// scaled down to fit).
 pub fn page_png(doc: &Document, page_index: usize, options: &PngOptions<'_>) -> Result<Vec<u8>> {
+    let (svg, px) = raster_svg(doc, page_index, options)?;
+    png::render(&svg, px, !options.transparent && options.background.a == 255)
+}
+
+/// Page `page_index` drawn as [`page_png`] draws it, as straight RGBA pixels: `(width, height,
+/// pixels)`, row by row (previews and thumbnails).
+pub fn page_rgba(doc: &Document, page_index: usize, options: &PngOptions<'_>) -> Result<(u32, u32, Vec<u8>)> {
+    let (svg, px) = raster_svg(doc, page_index, options)?;
+    Ok((px.0, px.1, png::draw_rgba(&svg, px)?))
+}
+
+/// The SVG a raster of the page draws, and the raster's pixel size.
+fn raster_svg(doc: &Document, page_index: usize, options: &PngOptions<'_>) -> Result<(String, (u32, u32))> {
     let p = page(doc, page_index)?;
     let dpi = if options.dpi.is_finite() && options.dpi > 0.0 { options.dpi } else { 200.0 };
     let prepared = content::prepare(p, page_index, &options.content, options.background);
@@ -181,8 +194,7 @@ pub fn page_png(doc: &Document, page_index: usize, options: &PngOptions<'_>) -> 
     let min_stroke = MIN_STROKE_MM.max(1.0 / px_per_mm);
     let style =
         svg::Style { background: (!options.transparent).then_some(options.background), min_stroke, title: None };
-    let svg = svg::write(&prepared, &style);
-    png::render(&svg, px, !options.transparent && options.background.a == 255)
+    Ok((svg::write(&prepared, &style), px))
 }
 
 fn write_file(path: &Path, bytes: &[u8]) -> Result<()> {

@@ -67,6 +67,13 @@ egui_glow = { git = "https://github.com/storytold/egui.git", rev = "dab3e05b3ee4
 eframe = { git = "https://github.com/storytold/egui.git", rev = "dab3e05b3ee4636814834c5d846e12ebcf133dc6" }
 winit = { git = "https://github.com/storytold/winit.git", rev = "60d49bec0ab21a0f085dd0f89587771d42fdeda4" }
 
+# Craft's vendored PDF stack (craft-libs' own [patch.crates-io]): craft-pdf, which printing
+# needs, checks at compile time that it builds against these copies. Same rev as `craft`.
+hayro-syntax = { git = "https://github.com/storytold/craft-libs", rev = "8817e4234047604ed3db2234e12f2150462241e0" }
+linesweeper = { git = "https://github.com/storytold/craft-libs", rev = "8817e4234047604ed3db2234e12f2150462241e0" }
+skrifa = { git = "https://github.com/storytold/craft-libs", rev = "8817e4234047604ed3db2234e12f2150462241e0" }
+kurbo = { git = "https://github.com/storytold/craft-libs", rev = "8817e4234047604ed3db2234e12f2150462241e0" }
+
 [profile.release]
 lto = "thin"
 codegen-units = 4

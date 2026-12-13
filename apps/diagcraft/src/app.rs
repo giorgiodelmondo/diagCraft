@@ -56,6 +56,9 @@ pub struct DiagCraft {
     show_inspector: bool,
     show_shapes: bool,
     export: crate::export::Export,
+    printing: crate::print::Printing,
+    /// The PDF Save as PDF waits to write.
+    print_pdf: Option<Vec<u8>>,
     /// The symbol libraries and the Shapes panel.
     shapes: Shapes,
     /// The Inspector's page name field takes the focus in its next pass (a double click on a page tab).
@@ -94,6 +97,8 @@ impl DiagCraft {
             show_inspector: true,
             show_shapes: true,
             export: crate::export::Export::default(),
+            printing: crate::print::Printing::default(),
+            print_pdf: None,
             shapes: Shapes::new(load_catalog().0),
             auto_connect: true,
             rename_page: false,
@@ -194,6 +199,7 @@ impl DiagCraft {
             Step::ImportKicad(path) => self.import_kicad(&path),
             Step::OpenStencil(path) => self.open_stencil(&path),
             Step::ExportTo(path, settings) => self.export_to(&path, settings),
+            Step::SavePdf(path) => self.save_print_pdf(&path),
             Step::Failed(why) => self.status = Some(why),
         }
     }
@@ -220,6 +226,24 @@ impl DiagCraft {
                 self.status = Some(format!("Imported {} symbols from {name}{warned}", report.count));
             }
             Err(error) => self.files.tell_error("Import KiCad Symbol Library", error.to_string()),
+        }
+    }
+
+    fn save_print_pdf(&mut self, path: &std::path::Path) {
+        let Some(pdf) = self.print_pdf.take() else { return };
+        match craft::atomic::atomic_write(path, &pdf) {
+            Ok(()) => self.status = Some(format!("Saved {}", path.display())),
+            Err(error) => self.files.tell_error("Save as PDF", format!("{}: {error}", path.display())),
+        }
+    }
+
+    fn print_action(&mut self, action: crate::print::PrintAction) {
+        match action {
+            crate::print::PrintAction::SavePdf(pdf) => {
+                self.print_pdf = Some(pdf);
+                self.files.ask_save_pdf();
+            }
+            crate::print::PrintAction::Status(text) => self.status = Some(text),
         }
     }
 
@@ -332,6 +356,8 @@ impl DiagCraft {
             DiagCommand::Save => self.save(After::Nothing),
             DiagCommand::SaveAs => self.files.ask_save_as(After::Nothing),
             DiagCommand::Export => self.export.asking = true,
+            DiagCommand::Print => self.printing.open(&self.editor, false),
+            DiagCommand::PrintPreview => self.printing.open(&self.editor, true),
             DiagCommand::Duplicate => {
                 editor.duplicate_selection();
             }
@@ -559,6 +585,8 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) {
                         DiagCommand::Save,
                         DiagCommand::SaveAs,
                         DiagCommand::Export,
+                        DiagCommand::Print,
+                        DiagCommand::PrintPreview,
                     ] {
                         MenuItem::command(command).show(ui);
                     }
@@ -744,6 +772,12 @@ fn body(ui: &mut Ui, cx: &mut BodyCx<'_>, app: &mut DiagCraft) {
     let has_selection = !app.editor.selection().is_empty();
     if let Some(settings) = app.export.show(ui, has_selection) {
         app.files.ask_export(settings);
+    }
+    if let Some(action) = app.printing.poll(ui.ctx()) {
+        app.print_action(action);
+    }
+    if let Some(action) = app.printing.show(ui, &app.editor) {
+        app.print_action(action);
     }
     let (can_undo, can_redo) = (app.editor.session.can_undo(), app.editor.session.can_redo());
     while let Some(step) = cx.take_step(can_undo, can_redo) {
