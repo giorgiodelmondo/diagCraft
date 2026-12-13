@@ -25,6 +25,7 @@ pub enum Ask {
     Open,
     SaveAs(After),
     Unsaved(After),
+    ImportKicad,
     /// An error box: its answer means nothing.
     Notice,
 }
@@ -40,6 +41,8 @@ pub enum Step {
     Save(After),
     /// Go on without saving.
     Continue(After),
+    /// Import this KiCad symbol library.
+    ImportKicad(PathBuf),
     /// A dialog could not be shown.
     Failed(String),
 }
@@ -122,6 +125,12 @@ impl Files {
         self.dialogs.ask(self.in_folder(dialog), Ask::SaveAs(then));
     }
 
+    pub fn ask_import_kicad(&mut self) {
+        let dialog =
+            FileDialog::open().title("Import KiCad Symbol Library").filter("KiCad symbol library", &["kicad_sym"]);
+        self.dialogs.ask(dialog, Ask::ImportKicad);
+    }
+
     pub fn ask_unsaved(&mut self, then: After) {
         let message = Message {
             level: MessageLevel::Warning,
@@ -158,6 +167,7 @@ impl Files {
             .filter_map(|(ask, answer)| match (ask, answer) {
                 (_, Answer::Unavailable(why)) => Some(Step::Failed(why)),
                 (Ask::Open, Answer::Paths(paths)) => paths.into_iter().next().map(Step::Open),
+                (Ask::ImportKicad, Answer::Paths(paths)) => paths.into_iter().next().map(Step::ImportKicad),
                 (Ask::SaveAs(then), Answer::Saved { path, .. }) => Some(Step::SaveTo(with_extension(path), then)),
                 (Ask::SaveAs(then), Answer::Paths(paths)) => {
                     paths.into_iter().next().map(|p| Step::SaveTo(with_extension(p), then))

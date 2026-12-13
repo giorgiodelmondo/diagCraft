@@ -7,6 +7,7 @@ use crate::files::{After, Files, Step};
 use crate::inspector;
 use crate::palette::Palette;
 use crate::recovery::{Autosaved, Recovered, Recovery};
+use crate::shapes::{Shapes, ShapesAction};
 use craft::behavior::IconId;
 use craft::behavior::edit_history::Step as HistoryStep;
 use craft::ui::bars::{Bar, BarKind};
@@ -26,6 +27,8 @@ use craft::ui::tabs::{DocumentTab, DocumentTabs, DocumentTabsEvent};
 use diagcraft_engine::edit::{Align, Axis, ZOrder};
 use diagcraft_engine::{Editor, Session};
 use diagcraft_io::clipboard;
+use diagcraft_library::{Catalog, LibraryKind, Style, create_instances, document_style, switch_style};
+use diagcraft_model::kurbo::Point;
 use diagcraft_model::{Document, Shape, ShapeId};
 use egui::{Context, Ui, ViewportId};
 use std::path::PathBuf;
@@ -51,6 +54,9 @@ pub struct DiagCraft {
     show_rulers: bool,
     snap: bool,
     show_inspector: bool,
+    show_shapes: bool,
+    /// The symbol libraries and the Shapes panel.
+    shapes: Shapes,
     /// The Inspector's page name field takes the focus in its next pass (a double click on a page tab).
     rename_page: bool,
     /// The Format Painter's source: its format goes to the next shapes selected.
@@ -85,6 +91,8 @@ impl DiagCraft {
             show_rulers: true,
             snap: true,
             show_inspector: true,
+            show_shapes: true,
+            shapes: Shapes::new(load_catalog().0),
             auto_connect: true,
             rename_page: false,
             painter: None,
@@ -180,7 +188,74 @@ impl DiagCraft {
             Step::SaveTo(path, then) => self.save_to(path, then),
             Step::Save(then) => self.save(then),
             Step::Continue(then) => self.after(then),
+            Step::ImportKicad(path) => self.import_kicad(&path),
             Step::Failed(why) => self.status = Some(why),
+        }
+    }
+
+    /// Imports a KiCad symbol library into the user library folder and loads it.
+    fn import_kicad(&mut self, path: &std::path::Path) {
+        let Some(root) = Catalog::user_library_root() else {
+            self.files.tell_error("Import KiCad Symbol Library", "No folder for user libraries".into());
+            return;
+        };
+        match diagcraft_kicad::import_kicad_library_file(path, &root) {
+            Ok(report) => {
+                if let Err(error) = self.shapes.catalog.load_library(&report.dir, LibraryKind::User) {
+                    self.files.tell_error("Import KiCad Symbol Library", error.to_string());
+                    return;
+                }
+                self.shapes.reloaded();
+                let name = path.file_name().map_or_else(String::new, |n| n.to_string_lossy().into_owned());
+                let warned = if report.warnings.is_empty() {
+                    String::new()
+                } else {
+                    format!(" ({} warnings)", report.warnings.len())
+                };
+                self.status = Some(format!("Imported {} symbols from {name}{warned}", report.count));
+            }
+            Err(error) => self.files.tell_error("Import KiCad Symbol Library", error.to_string()),
+        }
+    }
+
+    /// Places library symbol `id` centred at `at` (the middle of the view when `None`).
+    fn place_symbol(&mut self, id: &str, params: &serde_json::Map<String, serde_json::Value>, at: Option<Point>) {
+        let catalog = &self.shapes.catalog;
+        let Some(symbol) = catalog.find(id) else { return };
+        let center = at.unwrap_or_else(|| self.canvas.view.visible().center());
+        let center = match self.editor.grid {
+            Some(step) => Point::new((center.x / step).round() * step, (center.y / step).round() * step),
+            None => center,
+        };
+        let document = self.editor.session.document();
+        match create_instances(catalog, symbol, document, self.editor.page_index(), center, params) {
+            Ok(shapes) => {
+                let name = symbol.name.clone();
+                self.editor.add_shapes("Place Symbol", shapes);
+                self.set_tool(Tool::Pointer);
+                self.status = Some(format!("Placed {name}"));
+            }
+            Err(error) => self.status = Some(format!("{id}: {error}")),
+        }
+    }
+
+    /// Redraws the library symbols of the document in `style`, as one step.
+    fn switch_symbol_style(&mut self, style: Style) {
+        let catalog = &self.shapes.catalog;
+        let label = match style {
+            Style::Iec => "Symbol Style: IEC 60617",
+            Style::Ansi => "Symbol Style: ANSI / IEEE 315",
+        };
+        let changed = self.editor.session.edit(label, |doc| switch_style(doc, catalog, style));
+        self.status = Some(format!("{label}: {changed} symbols redrawn"));
+    }
+
+    fn reload_libraries(&mut self) {
+        let (catalog, errors) = load_catalog();
+        self.shapes.catalog = catalog;
+        self.shapes.reloaded();
+        if !errors.is_empty() {
+            self.files.tell_error("Reload Symbol Libraries", errors.join("\n"));
         }
     }
 
@@ -266,6 +341,11 @@ impl DiagCraft {
             DiagCommand::StraightConnector => editor.set_route_style(false),
             DiagCommand::Rulers => self.show_rulers = !self.show_rulers,
             DiagCommand::Inspector => self.show_inspector = !self.show_inspector,
+            DiagCommand::ShapesPanel => self.show_shapes = !self.show_shapes,
+            DiagCommand::SymbolStyleIec => self.switch_symbol_style(Style::Iec),
+            DiagCommand::SymbolStyleAnsi => self.switch_symbol_style(Style::Ansi),
+            DiagCommand::ImportKicad => self.files.ask_import_kicad(),
+            DiagCommand::ReloadLibraries => self.reload_libraries(),
             DiagCommand::Palette => self.palette.open = true,
             DiagCommand::SnapToGrid => {
                 self.snap = !self.snap;
@@ -326,6 +406,15 @@ fn signature(shapes: &[Shape]) -> String {
     String::from_utf8_lossy(&clipboard::write(shapes)).into_owned()
 }
 
+/// The built-in libraries and the user's, with the problems met loading them.
+fn load_catalog() -> (Catalog, Vec<String>) {
+    let (catalog, errors) = Catalog::load_default();
+    for error in &errors {
+        log::warn!("symbol libraries: {error}");
+    }
+    (catalog, errors)
+}
+
 fn editor_over(document: Document, snap: bool) -> Editor {
     let mut editor = Editor::new(Session::new(document));
     editor.grid = snap.then_some(GRID_STEP);
@@ -370,6 +459,16 @@ impl ShellApp for DiagCraft {
             .title_bar(|_| None, |ui, _, app: &mut DiagCraft| title_bar(ui, app))
             .status(true, |_| None, |ui, _, app: &mut DiagCraft| status_bar(ui, app))
             .bottom(Slot::new("pages"), |_| None, |ui, _, app: &mut DiagCraft| page_tabs(ui, app))
+            .start(
+                Slot::new("shapes").visible(self.show_shapes).size(SlotSize::Content),
+                |_| None,
+                |ui, _, app: &mut DiagCraft| {
+                    app.shapes.style = document_style(app.editor.session.document());
+                    if let Some(ShapesAction::Place { id, params }) = app.shapes.show(ui) {
+                        app.place_symbol(&id, &params, None);
+                    }
+                },
+            )
             .end(
                 Slot::new("inspector").visible(self.show_inspector).size(SlotSize::Content),
                 |_| None,
@@ -494,6 +593,7 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) {
                     MenuItem::command(DiagCommand::Glue).check(app.editor.glue).show(ui);
                     MenuItem::command(DiagCommand::AutoAnchors).check(app.editor.auto_anchors).show(ui);
                     MenuItem::command(DiagCommand::AutoConnect).check(app.auto_connect).show(ui);
+                    MenuItem::command(DiagCommand::ShapesPanel).check(app.show_shapes).show(ui);
                     MenuItem::command(DiagCommand::Inspector).check(app.show_inspector).show(ui);
                     Divider::horizontal().show(ui);
                     MenuItem::command(DiagCommand::Palette).show(ui);
@@ -502,6 +602,12 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) {
                     for tool in Tool::ALL {
                         MenuItem::command(tool).check(app.tool == tool).show(ui);
                     }
+                    Divider::horizontal().show(ui);
+                    let style = document_style(editor.session.document());
+                    MenuItem::command(DiagCommand::SymbolStyleIec).check(style == Style::Iec).show(ui);
+                    MenuItem::command(DiagCommand::SymbolStyleAnsi).check(style == Style::Ansi).show(ui);
+                    MenuItem::command(DiagCommand::ImportKicad).show(ui);
+                    MenuItem::command(DiagCommand::ReloadLibraries).show(ui);
                 }),
             ];
             MenuBar::new("Main menu", titles).show(ui);
@@ -613,6 +719,9 @@ fn body(ui: &mut Ui, cx: &mut BodyCx<'_>, app: &mut DiagCraft) {
     };
     if canvas::show(ui, &mut app.editor, &mut app.canvas, look) {
         app.set_tool(Tool::Pointer);
+    }
+    if let Some((id, at)) = app.canvas.dropped.take() {
+        app.place_symbol(&id, &serde_json::Map::new(), Some(at));
     }
     app.paint_format();
 }

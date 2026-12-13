@@ -92,6 +92,7 @@ fn menu_of(command: DiagCommand) -> &'static str {
         | RightAngleConnector
         | StraightConnector => "Arrange",
         InsertPage | DuplicatePage | DeletePage | MovePageLeft | MovePageRight | PreviousPage | NextPage => "Page",
-        Grid | Rulers | SnapToGrid | Glue | AutoAnchors | AutoConnect | Inspector | Palette => "View",
+        Grid | Rulers | SnapToGrid | Glue | AutoAnchors | AutoConnect | Inspector | ShapesPanel | Palette => "View",
+        SymbolStyleIec | SymbolStyleAnsi | ImportKicad | ReloadLibraries => "Tools",
     }
 }

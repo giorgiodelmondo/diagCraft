@@ -89,6 +89,16 @@ pub enum DiagCommand {
     SnapToGrid,
     #[command(label = "Inspector", kind = "toggle", default = "F3")]
     Inspector,
+    #[command(label = "Shapes", kind = "toggle", default = "F2")]
+    ShapesPanel,
+    #[command(label = "Symbol Style: IEC 60617", kind = "toggle")]
+    SymbolStyleIec,
+    #[command(label = "Symbol Style: ANSI / IEEE 315", kind = "toggle")]
+    SymbolStyleAnsi,
+    #[command(label = "Import KiCad Symbol Library…")]
+    ImportKicad,
+    #[command(label = "Reload Symbol Libraries")]
+    ReloadLibraries,
     #[command(label = "Command Palette…", default = "Cmd+K")]
     Palette,
 }

@@ -10,6 +10,7 @@ mod files;
 mod inspector;
 mod palette;
 mod recovery;
+mod shapes;
 
 use craft::behavior::placement::Defaults;
 use craft::ui::shell::app::{AppSpec, run};

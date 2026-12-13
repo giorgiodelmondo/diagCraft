@@ -21,6 +21,8 @@
 
 use crate::commands::Tool;
 use crate::connectors::{Arrows, ConnectTool, paint_feedback, paint_segment_handles, pointer_at};
+use crate::shapes::SymbolDrag;
+use craft::behavior::DropOperation;
 use craft::behavior::geometry::quad::{BoxAllow, BoxRules, BoxState, ScaleRule};
 use craft::behavior::geometry::snap::{SnapOptions, SnapSuspend, SnapTargets};
 use craft::behavior::kurbo::{BezPath, Ellipse, Line, Point, Rect, Shape as _, Vec2};
@@ -34,6 +36,7 @@ use craft::ui::canvas::{
 use craft::ui::canvas_controls::{SelectionOutline, line_run, path_runs};
 use craft::ui::contract::{Bind, Props as _, Show as _, ShowContainer as _};
 use craft::ui::primitives::{Draw, HandleShape, fill_polygon};
+use craft::ui::runtime::drag::{self, DropMark, DropTarget, DropZone};
 use craft::ui::runtime::env::UnitKind;
 use craft::ui::runtime::focus::FocusRequest;
 use craft::ui::style::{DataColor, Flags, State, StateMix, StateSet};
@@ -121,6 +124,8 @@ pub struct CanvasState {
     ruler_zero: Point,
     /// AutoConnect's arrows.
     arrows: Arrows,
+    /// A symbol dropped from the Shapes panel this pass, and where (page mm).
+    pub dropped: Option<(String, Point)>,
 }
 
 /// How the canvas is shown this pass.
@@ -148,6 +153,7 @@ impl Default for CanvasState {
             scene_hides: None,
             ruler_zero: Point::ZERO,
             arrows: Arrows::default(),
+            dropped: None,
         }
     }
 }
@@ -218,6 +224,10 @@ pub fn show(ui: &mut Ui, editor: &mut Editor, state: &mut CanvasState, look: Loo
             });
         }
         let Some(space) = canvas_space(&body.env) else { return };
+        let zone = DropZone::new(ui.layer_id(), body.rect);
+        if let Some((id, at)) = drag::zone_target(ui, canvas_id.with("symbol drop"), zone, &TakesSymbols(body.rect)) {
+            state.dropped = Some((id, space.view.to_doc(at)));
+        }
         let generation = editor.session.generation();
         let index = editor.page_index();
         let hides = state.text_edit.as_ref().map(|t| t.id);
@@ -262,6 +272,22 @@ pub fn show(ui: &mut Ui, editor: &mut Editor, state: &mut CanvasState, look: Loo
 
 /// The canvas's snapping, which its controls (the transform box's handles) read: to the grid lines
 /// over the page, suspended by Alt as the drawing tools' is.
+/// The canvas as the target of a symbol dragged out of the Shapes panel: the drop carries the
+/// symbol and where it landed.
+struct TakesSymbols(egui::Rect);
+
+impl DropTarget<SymbolDrag> for TakesSymbols {
+    type Drop = (String, egui::Pos2);
+
+    fn accept(&self, payload: &SymbolDrag, at: egui::Pos2, _: DropOperation) -> Option<Self::Drop> {
+        Some((payload.0.clone(), at))
+    }
+
+    fn mark(&self, _: &Self::Drop) -> DropMark {
+        DropMark::Into(self.0)
+    }
+}
+
 fn grid_snap(page: Rect, step: f64) -> Snap {
     let mut options = SnapOptions::default();
     options.guides = false;
