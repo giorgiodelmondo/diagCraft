@@ -18,6 +18,25 @@ pub fn dash_pattern(pattern: i32) -> &'static [f64] {
     }
 }
 
+/// A line pattern offered in the UI: `LinePattern`'s value and its name.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct LinePattern {
+    pub index: i32,
+    pub name: &'static str,
+}
+
+/// The line patterns offered in the UI, in menu order: none, solid, then the dashes of
+/// [`dash_pattern`].
+pub const LINE_PATTERNS: [LinePattern; 7] = [
+    LinePattern { index: 0, name: "None" },
+    LinePattern { index: 1, name: "Solid" },
+    LinePattern { index: 2, name: "Dashed" },
+    LinePattern { index: 3, name: "Dotted" },
+    LinePattern { index: 4, name: "Dash dot" },
+    LinePattern { index: 5, name: "Dash dot dot" },
+    LinePattern { index: 6, name: "Long dash" },
+];
+
 /// An arrow head offered in the UI.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct ArrowStyle {

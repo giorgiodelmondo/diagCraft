@@ -5,12 +5,14 @@
 use craft::behavior::{EditEvent, IconId};
 use craft::color_ui::ui::{ColorPopover, PickedColor};
 use craft::theme::Srgba;
+use craft::ui::choice::Switch;
 use craft::ui::contract::{
-    Bind, GlyphLabel, LabelKind, LabelScheme, Props as _, Show as _, ShowContainer as _, SideLabel,
+    Bind, Entry, GlyphLabel, LabelKind, LabelScheme, Props as _, Show as _, ShowContainer as _, SideLabel,
 };
 use craft::ui::form::{Field, FieldGroup};
 use craft::ui::layout_components::Row;
 use craft::ui::patterns::panels::Inspector;
+use craft::ui::pickers::Select;
 use craft::ui::primitives::IconSpec;
 use craft::ui::runtime::env::{Label, LengthUnits, UnitKind};
 use craft::ui::runtime::focus::FocusRequest;
@@ -19,6 +21,7 @@ use craft::ui::text::{NumberField, TextField};
 use diagcraft_engine::Editor;
 use diagcraft_model::kurbo::{Point, Size};
 use diagcraft_model::{CellValue, Color, names};
+use diagcraft_scene::style::{ARROW_STYLES, LINE_PATTERNS};
 use egui::Ui;
 
 /// The Inspector's width, points.
@@ -120,20 +123,55 @@ fn labelled(ui: &mut Ui, name: &str, mut body: impl FnMut(&mut Ui)) {
     let _ = Field::new(Label::from(name.to_owned())).show(ui, |ui, _| body(ui));
 }
 
+/// A labelled drop-down over `entries` showing `now`; the entry picked this pass.
+fn pick(ui: &mut Ui, name: &str, now: i32, entries: &[Entry<i32>]) -> Option<i32> {
+    let mut picked = None;
+    labelled(ui, name, |ui| {
+        let out = Select::new(Label::from(name.to_owned()), Bind::given(now), entries).show(ui);
+        picked = picked.or(out.events.committed().copied());
+    });
+    picked
+}
+
 /// The format rows of one or several shapes, read from `first`.
 fn format_rows(ui: &mut Ui, first: &diagcraft_model::Shape, actions: &mut Vec<Action>) {
     let (fill, line, text) = (first.fill_color(), first.line_color(), first.text_color());
     let (weight, size) = (first.line_weight(), first.char_size());
-    let _ = Section::fixed("Fill").show(ui, |ui, _| {
-        group(ui, "Fill", |ui| {
-            labelled(ui, "Colour", |ui| color(ui, "Fill Color", names::FILL_FOREGND, fill, actions))
+    // Open lines and connectors have nothing to fill.
+    if !first.takes_arrows() {
+        let _ = Section::fixed("Fill").show(ui, |ui, _| {
+            group(ui, "Fill", |ui| {
+                labelled(ui, "Show", |ui| {
+                    let out = Switch::new(Bind::given(first.fills())).show(ui);
+                    if let Some(on) = out.events.committed() {
+                        let value = CellValue::from(if *on { 1.0 } else { 0.0 });
+                        actions.push(Action::Cell { label: "Fill", name: names::FILL_PATTERN, value });
+                    }
+                });
+                labelled(ui, "Colour", |ui| color(ui, "Fill Color", names::FILL_FOREGND, fill, actions));
+            });
         });
-    });
+    }
     let _ = Section::fixed("Line").show(ui, |ui, _| {
         group(ui, "Line", |ui| {
+            let patterns: Vec<_> = LINE_PATTERNS.iter().map(|p| Entry::new(p.index, p.name)).collect();
+            if let Some(index) = pick(ui, "Pattern", first.line_pattern(), &patterns) {
+                actions.push(Action::Cell { label: "Line Pattern", name: names::LINE_PATTERN, value: index.into() });
+            }
             labelled(ui, "Colour", |ui| color(ui, "Line Color", names::LINE_COLOR, line, actions));
             if let Some(w) = length(ui, "Weight", weight) {
                 actions.push(Action::Cell { label: "Line Weight", name: names::LINE_WEIGHT, value: w.max(0.0).into() });
+            }
+            if first.takes_arrows() {
+                let arrows: Vec<_> = ARROW_STYLES.iter().map(|a| Entry::new(a.index, a.name)).collect();
+                let at = |name| first.number_or(name, 0.0) as i32;
+                for (label, field, name) in
+                    [("Begin Arrow", "Begin", names::BEGIN_ARROW), ("End Arrow", "End", names::END_ARROW)]
+                {
+                    if let Some(index) = pick(ui, field, at(name), &arrows) {
+                        actions.push(Action::Cell { label, name, value: index.into() });
+                    }
+                }
             }
         });
     });

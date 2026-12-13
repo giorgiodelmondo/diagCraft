@@ -360,3 +360,13 @@ fn move_rubber_bands_waypoints() {
     let now = diagcraft_model::connector_waypoints(pg.shape(c).unwrap());
     assert!(near_pt(now[0], Point::new(110.0, 30.0)));
 }
+
+#[test]
+fn arrows_go_on_drawn_lines_but_not_boxes() {
+    let mut pg = Page::default();
+    let a = add_rect(&mut pg, (10.0, 10.0), (20.0, 10.0));
+    let line = pg.insert(diagcraft_model::drawing::make_line(Point::new(0.0, 40.0), Point::new(40.0, 40.0)), None);
+    edit::set_cell(&mut pg, &[a, line], names::END_ARROW, Some(1.into()));
+    assert!(near(pg.shape(line).unwrap().number(names::END_ARROW), 1.0));
+    assert!(!pg.shape(a).unwrap().has_cell(names::END_ARROW));
+}

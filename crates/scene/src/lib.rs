@@ -250,7 +250,7 @@ pub fn build_item(page: &Page, s: &Shape, options: &Options<'_>) -> Option<Item>
 /// Arrow heads of a drawn open line (one open geometry section).
 fn path_arrows(s: &Shape, background: Color) -> Vec<Prim> {
     let (begin, end) = (cell_i32(s, names::BEGIN_ARROW), cell_i32(s, names::END_ARROW));
-    if (begin == 0 && end == 0) || s.kind != ShapeKind::Path || s.geometry.len() != 1 {
+    if (begin == 0 && end == 0) || s.is_connector() || !s.takes_arrows() {
         return Vec::new();
     }
     let sec = &s.geometry[0];

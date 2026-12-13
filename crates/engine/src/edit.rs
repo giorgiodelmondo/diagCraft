@@ -540,7 +540,8 @@ pub fn flip(page: &mut Page, ids: &[ShapeId], axis: Axis) {
 
 // --- format ------------------------------------------------------------------------------------
 
-fn connector_only(name: &str) -> bool {
+/// Arrow cells, which only shapes that take arrowheads (connectors, open paths) carry.
+fn arrow_cell(name: &str) -> bool {
     name == names::BEGIN_ARROW || name == names::END_ARROW
 }
 
@@ -553,7 +554,7 @@ fn shape_only(name: &str) -> bool {
 pub fn set_cell(page: &mut Page, ids: &[ShapeId], name: &str, value: Option<CellValue>) {
     for id in with_descendants(page, ids) {
         let Some(s) = page.shape_mut(id).filter(|s| !s.is_group()) else { continue };
-        if (connector_only(name) && !s.is_connector()) || (shape_only(name) && s.is_connector()) {
+        if (arrow_cell(name) && !s.takes_arrows()) || (shape_only(name) && s.is_connector()) {
             continue;
         }
         let Some(value) = value.clone() else {
@@ -588,14 +589,14 @@ pub fn format_cells() -> impl Iterator<Item = &'static str> {
     .chain(text::FORMAT_CELLS)
 }
 
-/// Copies the format cells of `source` onto the shapes (connector-only cells only between
-/// connectors, fill cells only between 2-D shapes).
+/// Copies the format cells of `source` onto the shapes (arrows only between shapes that take
+/// them, fill cells only between 2-D shapes).
 pub fn apply_format(page: &mut Page, source: &Shape, ids: &[ShapeId]) {
     let src = source.clone(); // the source may be among the targets
     for id in with_descendants(page, ids) {
         let Some(s) = page.shape_mut(id).filter(|s| !s.is_group() && s.id != src.id) else { continue };
         for name in format_cells() {
-            if connector_only(name) && (!s.is_connector() || !src.is_connector()) {
+            if arrow_cell(name) && (!s.takes_arrows() || !src.takes_arrows()) {
                 continue;
             }
             if shape_only(name) && (s.is_connector() || src.is_connector()) {

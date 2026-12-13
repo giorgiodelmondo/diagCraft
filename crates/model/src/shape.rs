@@ -502,6 +502,23 @@ impl Shape {
         crate::geom::map_rect(self.rotation(), self.local_rect())
     }
 
+    /// Whether the fill shows: `FillPattern` is not 0.
+    pub fn fills(&self) -> bool {
+        self.number_or(names::FILL_PATTERN, 1.0) != 0.0
+    }
+
+    /// The line's pattern: 0 none, 1 solid, 2 and up the dashes.
+    pub fn line_pattern(&self) -> i32 {
+        self.number_or(names::LINE_PATTERN, 1.0) as i32
+    }
+
+    /// Whether the shape shows arrow heads: a connector, or a drawn open line (one open geometry
+    /// section).
+    pub fn takes_arrows(&self) -> bool {
+        self.is_connector()
+            || (self.kind == ShapeKind::Path && matches!(self.geometry.as_slice(), [sec] if !sec.is_closed()))
+    }
+
     pub fn fill_color(&self) -> Color {
         self.color_or(names::FILL_FOREGND, Color::WHITE)
     }
