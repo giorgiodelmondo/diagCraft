@@ -75,6 +75,9 @@ pub struct DiagCraft {
     /// The WaveJSON Source panel.
     wave_source: crate::wavesource::WaveSource,
     show_wave_source: bool,
+    /// The Rhai runtime and the Script Console.
+    scripting: crate::scripting::Scripting,
+    show_console: bool,
     /// The Inspector's page name field takes the focus in its next pass (a double click on a page tab).
     rename_page: bool,
     /// The Format Painter's source: its format goes to the next shapes selected.
@@ -97,14 +100,24 @@ impl DiagCraft {
             Some((document, path)) => (document, Some(path)),
             None => (Document::default(), None),
         };
+        let mut editor = editor_over(document, true);
+        let catalog = load_catalog().0;
+        let mut scripting = crate::scripting::Scripting::new(load_catalog().0);
+        scripting.set_document_path(path.clone());
+        let failed = scripting.autoload(&mut editor);
+        editor.session.mark_saved(); // the startup scripts' edits are not the user's changes
+        let mut palette = Palette::new();
+        if let Some(actions) = scripting.changed_actions() {
+            palette.set_script_actions(actions);
+        }
         DiagCraft {
             env: RootEnv::default(),
             states: Tracked::default(),
-            editor: editor_over(document, true),
+            editor,
             canvas: CanvasState::default(),
             files: Files::new(path),
             recovery: Recovery::open(),
-            palette: Palette::new(),
+            palette,
             tool: Tool::Pointer,
             show_grid: true,
             show_rulers: true,
@@ -115,15 +128,17 @@ impl DiagCraft {
             printing: crate::print::Printing::default(),
             fonts: None,
             print_pdf: None,
-            shapes: Shapes::new(load_catalog().0),
+            shapes: Shapes::new(catalog),
             schematic: crate::schematic::Schematic::default(),
             show_schematic: false,
             wave_source: crate::wavesource::WaveSource::default(),
             show_wave_source: false,
+            scripting,
+            show_console: false,
             auto_connect: true,
             rename_page: false,
             painter: None,
-            status: None,
+            status: (failed > 0).then(|| format!("{failed} startup script(s) failed: see the Script Console")),
             clip: None,
             may_close: false,
             close_now: false,
@@ -176,6 +191,7 @@ impl DiagCraft {
         self.canvas = CanvasState::default();
         self.wave_source = crate::wavesource::WaveSource::default();
         self.schematic.reset();
+        self.scripting.set_document_path(path.clone());
         self.files.path = path;
         self.painter = None;
     }
@@ -200,11 +216,13 @@ impl DiagCraft {
     }
 
     fn save_to(&mut self, path: PathBuf, then: After) {
+        self.scripting.before_save(&mut self.editor, &path);
         match crate::docfile::save(self.editor.session.document(), &path) {
             Ok(warnings) => {
                 self.editor.session.mark_saved();
                 self.recovery.forget();
                 self.status = Some(format!("Saved {}{}", path.display(), crate::docfile::warnings_note(&warnings)));
+                self.scripting.set_document_path(Some(path.clone()));
                 self.files.path = Some(path);
                 self.after(then);
             }
@@ -225,6 +243,10 @@ impl DiagCraft {
             Step::Netlist(path, format) => self.export_netlist(&path, format),
             Step::ImportWave(path) => self.import_wave(&path),
             Step::ExportWaveSvg(path) => self.export_wave_svg(&path),
+            Step::RunScript(path) => {
+                self.status = Some(self.scripting.run_file(&mut self.editor, &path));
+                self.show_console = true;
+            }
             Step::Failed(why) => self.status = Some(why),
         }
     }
@@ -448,6 +470,21 @@ impl DiagCraft {
         }
     }
 
+    /// After the frame's edits: the scripts' event handlers, the app commands they left, their
+    /// failures and their palette actions.
+    fn pump_scripts(&mut self) {
+        self.scripting.flush(&mut self.editor);
+        for command in self.scripting.take_queued() {
+            self.command(command);
+        }
+        if let Some(error) = self.scripting.take_errors().pop() {
+            self.status = Some(format!("{} failed: {}", error.title, error.message));
+        }
+        if let Some(actions) = self.scripting.changed_actions() {
+            self.palette.set_script_actions(actions);
+        }
+    }
+
     fn set_tool(&mut self, tool: Tool) {
         if tool != self.tool {
             self.canvas.finish_wave(&mut self.editor);
@@ -458,23 +495,11 @@ impl DiagCraft {
     }
 
     fn command(&mut self, command: DiagCommand) {
-        let pages = self.page_count();
-        let page = self.editor.page_index();
+        if editor_command(&mut self.editor, command) {
+            return;
+        }
         let editor = &mut self.editor;
         match command {
-            DiagCommand::Bold
-            | DiagCommand::Italic
-            | DiagCommand::Underline
-            | DiagCommand::TextLeft
-            | DiagCommand::TextCenter
-            | DiagCommand::TextRight
-            | DiagCommand::TextJustify
-            | DiagCommand::TextTop
-            | DiagCommand::TextMiddle
-            | DiagCommand::TextBottom
-            | DiagCommand::Bullets => {
-                crate::formatbar::run(editor, command);
-            }
             DiagCommand::New => self.guard(After::New),
             DiagCommand::Open => self.guard(After::Open),
             DiagCommand::Save => self.save(After::Nothing),
@@ -482,31 +507,6 @@ impl DiagCraft {
             DiagCommand::Export => self.export.asking = true,
             DiagCommand::Print => self.printing.open(&self.editor, false),
             DiagCommand::PrintPreview => self.printing.open(&self.editor, true),
-            DiagCommand::Duplicate => {
-                editor.duplicate_selection();
-            }
-            DiagCommand::Group => {
-                editor.group_selection();
-            }
-            DiagCommand::Ungroup => {
-                editor.ungroup_selection();
-            }
-            DiagCommand::BringToFront => editor.order_selection(ZOrder::BringToFront),
-            DiagCommand::SendToBack => editor.order_selection(ZOrder::SendToBack),
-            DiagCommand::BringForward => editor.order_selection(ZOrder::BringForward),
-            DiagCommand::SendBackward => editor.order_selection(ZOrder::SendBackward),
-            DiagCommand::AlignLeft => editor.align_selection(Align::Left, false),
-            DiagCommand::AlignCenter => editor.align_selection(Align::Center, false),
-            DiagCommand::AlignRight => editor.align_selection(Align::Right, false),
-            DiagCommand::AlignTop => editor.align_selection(Align::Top, false),
-            DiagCommand::AlignMiddle => editor.align_selection(Align::Middle, false),
-            DiagCommand::AlignBottom => editor.align_selection(Align::Bottom, false),
-            DiagCommand::DistributeHorizontally => editor.distribute_selection(Axis::Horizontal),
-            DiagCommand::DistributeVertically => editor.distribute_selection(Axis::Vertical),
-            DiagCommand::RotateRight => editor.rotate_selection(90.0),
-            DiagCommand::RotateLeft => editor.rotate_selection(-90.0),
-            DiagCommand::FlipHorizontal => editor.flip_selection(Axis::Horizontal),
-            DiagCommand::FlipVertical => editor.flip_selection(Axis::Vertical),
             DiagCommand::FormatPainter => match editor.selection().as_slice() {
                 [source] => {
                     self.painter = Some(*source);
@@ -514,24 +514,8 @@ impl DiagCraft {
                 }
                 _ => self.status = Some("Format Painter: select one shape to copy its format".into()),
             },
-            DiagCommand::InsertPage => editor.add_page(),
-            DiagCommand::DuplicatePage => editor.duplicate_page(),
-            DiagCommand::DeletePage => {
-                editor.delete_page();
-            }
-            DiagCommand::MovePageLeft if page > 0 => editor.move_page(page, page - 1),
-            DiagCommand::MovePageRight if page + 1 < pages => editor.move_page(page, page + 1),
-            DiagCommand::PreviousPage if page > 0 => editor.set_page(page - 1),
-            DiagCommand::NextPage if page + 1 < pages => editor.set_page(page + 1),
             DiagCommand::Grid => self.show_grid = !self.show_grid,
-            DiagCommand::Glue => editor.glue = !editor.glue,
-            DiagCommand::AutoAnchors => editor.auto_anchors = !editor.auto_anchors,
             DiagCommand::AutoConnect => self.auto_connect = !self.auto_connect,
-            DiagCommand::ResetRoute => {
-                editor.reset_route();
-            }
-            DiagCommand::RightAngleConnector => editor.set_route_style(true),
-            DiagCommand::StraightConnector => editor.set_route_style(false),
             DiagCommand::Rulers => self.show_rulers = !self.show_rulers,
             DiagCommand::Inspector => self.show_inspector = !self.show_inspector,
             DiagCommand::ShapesPanel => self.show_shapes = !self.show_shapes,
@@ -540,6 +524,15 @@ impl DiagCraft {
             DiagCommand::ImportKicad => self.files.ask_import_kicad(),
             DiagCommand::OpenStencil => self.files.ask_open_stencil(),
             DiagCommand::ReloadLibraries => self.reload_libraries(),
+            DiagCommand::ScriptConsole => self.show_console = !self.show_console,
+            DiagCommand::RunScript => self.files.ask_run_script(),
+            DiagCommand::ReloadScripts => {
+                let failed = self.scripting.autoload(&mut self.editor);
+                self.status = Some(match failed {
+                    0 => "Startup scripts reloaded".to_owned(),
+                    n => format!("{n} startup script(s) failed: see the Script Console"),
+                });
+            }
             DiagCommand::Palette => self.palette.open = true,
             DiagCommand::Annotate => self.status = Some(crate::schematic::annotate_document(editor, true)),
             DiagCommand::AnnotateAll => self.status = Some(crate::schematic::annotate_document(editor, false)),
@@ -626,6 +619,7 @@ impl DiagCraft {
             (DiagCommand::Inspector, self.show_inspector),
             (DiagCommand::SchematicPanel, self.show_schematic),
             (DiagCommand::WaveSource, self.show_wave_source),
+            (DiagCommand::ScriptConsole, self.show_console),
             (DiagCommand::LineJumps, editor.router_options().jumps),
         ];
         for (command, on) in toggles {
@@ -672,6 +666,71 @@ impl DiagCraft {
 }
 
 /// The clipboard signature of `shapes`: their payload.
+/// Runs `command` when it only edits the document or the editor's settings (the commands a script
+/// can trigger in the middle of its run); false for the commands of the app (dialogs, panels).
+pub fn editor_command(editor: &mut Editor, command: DiagCommand) -> bool {
+    let pages = editor.session.document().pages.len();
+    let page = editor.page_index();
+    match command {
+        DiagCommand::Bold
+        | DiagCommand::Italic
+        | DiagCommand::Underline
+        | DiagCommand::TextLeft
+        | DiagCommand::TextCenter
+        | DiagCommand::TextRight
+        | DiagCommand::TextJustify
+        | DiagCommand::TextTop
+        | DiagCommand::TextMiddle
+        | DiagCommand::TextBottom
+        | DiagCommand::Bullets => {
+            crate::formatbar::run(editor, command);
+        }
+        DiagCommand::Duplicate => {
+            editor.duplicate_selection();
+        }
+        DiagCommand::Group => {
+            editor.group_selection();
+        }
+        DiagCommand::Ungroup => {
+            editor.ungroup_selection();
+        }
+        DiagCommand::BringToFront => editor.order_selection(ZOrder::BringToFront),
+        DiagCommand::SendToBack => editor.order_selection(ZOrder::SendToBack),
+        DiagCommand::BringForward => editor.order_selection(ZOrder::BringForward),
+        DiagCommand::SendBackward => editor.order_selection(ZOrder::SendBackward),
+        DiagCommand::AlignLeft => editor.align_selection(Align::Left, false),
+        DiagCommand::AlignCenter => editor.align_selection(Align::Center, false),
+        DiagCommand::AlignRight => editor.align_selection(Align::Right, false),
+        DiagCommand::AlignTop => editor.align_selection(Align::Top, false),
+        DiagCommand::AlignMiddle => editor.align_selection(Align::Middle, false),
+        DiagCommand::AlignBottom => editor.align_selection(Align::Bottom, false),
+        DiagCommand::DistributeHorizontally => editor.distribute_selection(Axis::Horizontal),
+        DiagCommand::DistributeVertically => editor.distribute_selection(Axis::Vertical),
+        DiagCommand::RotateRight => editor.rotate_selection(90.0),
+        DiagCommand::RotateLeft => editor.rotate_selection(-90.0),
+        DiagCommand::FlipHorizontal => editor.flip_selection(Axis::Horizontal),
+        DiagCommand::FlipVertical => editor.flip_selection(Axis::Vertical),
+        DiagCommand::InsertPage => editor.add_page(),
+        DiagCommand::DuplicatePage => editor.duplicate_page(),
+        DiagCommand::DeletePage => {
+            editor.delete_page();
+        }
+        DiagCommand::MovePageLeft if page > 0 => editor.move_page(page, page - 1),
+        DiagCommand::MovePageRight if page + 1 < pages => editor.move_page(page, page + 1),
+        DiagCommand::PreviousPage if page > 0 => editor.set_page(page - 1),
+        DiagCommand::NextPage if page + 1 < pages => editor.set_page(page + 1),
+        DiagCommand::Glue => editor.glue = !editor.glue,
+        DiagCommand::AutoAnchors => editor.auto_anchors = !editor.auto_anchors,
+        DiagCommand::ResetRoute => {
+            editor.reset_route();
+        }
+        DiagCommand::RightAngleConnector => editor.set_route_style(true),
+        DiagCommand::StraightConnector => editor.set_route_style(false),
+        _ => return false,
+    }
+    true
+}
+
 fn signature(shapes: &[Shape]) -> String {
     String::from_utf8_lossy(&clipboard::write(shapes)).into_owned()
 }
@@ -721,6 +780,7 @@ impl ShellApp for DiagCraft {
         if let Some(deadline) = self.recovery.deadline() {
             ctx.request_repaint_after(deadline.saturating_duration_since(Instant::now()));
         }
+        self.pump_scripts();
         if std::mem::take(&mut self.close_now) {
             WindowHost::of(ctx).act(ViewportId::ROOT, WindowAction::Close);
         }
@@ -767,6 +827,15 @@ impl ShellApp for DiagCraft {
                 Slot::new("wavesource").visible(self.show_wave_source).size(SlotSize::Content),
                 |_| None,
                 |ui, _, app: &mut DiagCraft| app.wave_source_panel(ui),
+            )
+            .end(
+                Slot::new("console").visible(self.show_console).size(SlotSize::Content),
+                |_| None,
+                |ui, _, app: &mut DiagCraft| {
+                    if app.scripting.panel(ui, &mut app.editor) == Some(crate::scripting::ConsoleAction::RunFile) {
+                        app.files.ask_run_script();
+                    }
+                },
             )
             .end(
                 Slot::new("inspector").visible(self.show_inspector).size(SlotSize::Content),
@@ -936,6 +1005,10 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) {
                     MenuItem::command(DiagCommand::ImportKicad).show(ui);
                     MenuItem::command(DiagCommand::OpenStencil).show(ui);
                     MenuItem::command(DiagCommand::ReloadLibraries).show(ui);
+                    Divider::horizontal().show(ui);
+                    MenuItem::command(DiagCommand::ScriptConsole).check(app.show_console).show(ui);
+                    MenuItem::command(DiagCommand::RunScript).show(ui);
+                    MenuItem::command(DiagCommand::ReloadScripts).show(ui);
                 }),
                 MenuTitle::new("&Schematic", |ui| {
                     MenuItem::command(Tool::Wire).check(app.tool == Tool::Wire).show(ui);
@@ -1061,7 +1134,9 @@ fn body(ui: &mut Ui, cx: &mut BodyCx<'_>, app: &mut DiagCraft) {
     if app.recovery.offering() {
         app.recover(ui);
     }
-    app.palette.show(ui);
+    if let Some(id) = app.palette.show(ui) {
+        app.scripting.run_action(&mut app.editor, &id);
+    }
     let has_selection = !app.editor.selection().is_empty();
     if let Some(settings) = app.export.show(ui, has_selection) {
         app.files.ask_export(settings);

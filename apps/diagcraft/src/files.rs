@@ -31,6 +31,7 @@ pub enum Ask {
     Netlist(crate::schematic::NetFormat),
     ImportWave,
     ExportWaveSvg,
+    RunScript,
     /// An error box: its answer means nothing.
     Notice,
 }
@@ -60,6 +61,8 @@ pub enum Step {
     ImportWave(PathBuf),
     /// Write the waveform shown in the source panel here as SVG.
     ExportWaveSvg(PathBuf),
+    /// Run this script.
+    RunScript(PathBuf),
     /// A dialog could not be shown.
     Failed(String),
 }
@@ -180,6 +183,14 @@ impl Files {
         self.dialogs.ask(self.in_folder(dialog), Ask::Netlist(format));
     }
 
+    pub fn ask_run_script(&mut self) {
+        let mut dialog = FileDialog::open().title("Run Script").filter("Rhai script", &["rhai"]);
+        if let Some(dir) = diagcraft_script::user_scripts_dir().filter(|d| d.is_dir()) {
+            dialog = dialog.directory(dir);
+        }
+        self.dialogs.ask(dialog, Ask::RunScript);
+    }
+
     pub fn ask_open_stencil(&mut self) {
         let dialog = FileDialog::open().title("Open Stencil").filter("Visio stencil", &["vssx", "vssm"]);
         self.dialogs.ask(self.in_folder(dialog), Ask::OpenStencil);
@@ -244,6 +255,7 @@ impl Files {
                 (Ask::Netlist(format), Answer::Paths(paths)) => {
                     paths.into_iter().next().map(|p| Step::Netlist(p, format))
                 }
+                (Ask::RunScript, Answer::Paths(paths)) => paths.into_iter().next().map(Step::RunScript),
                 (Ask::OpenStencil, Answer::Paths(paths)) => paths.into_iter().next().map(Step::OpenStencil),
                 (Ask::ImportWave, Answer::Paths(paths)) => paths.into_iter().next().map(Step::ImportWave),
                 (Ask::ExportWaveSvg, Answer::Saved { path, .. }) => Some(Step::ExportWaveSvg(path)),

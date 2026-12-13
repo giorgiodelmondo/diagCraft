@@ -2247,6 +2247,7 @@ dependencies = [
  "diagcraft-model",
  "diagcraft-scene",
  "diagcraft-schematic",
+ "diagcraft-script",
  "diagcraft-vsdx",
  "diagcraft-wave",
  "egui",

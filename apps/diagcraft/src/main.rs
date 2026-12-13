@@ -15,6 +15,7 @@ mod palette;
 mod print;
 mod recovery;
 mod schematic;
+mod scripting;
 mod shapes;
 mod toolbar;
 mod waveedit;

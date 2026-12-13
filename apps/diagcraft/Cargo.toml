@@ -25,6 +25,7 @@ diagcraft-library = { workspace = true }
 diagcraft-model = { workspace = true }
 diagcraft-scene = { workspace = true }
 diagcraft-schematic = { workspace = true }
+diagcraft-script = { workspace = true }
 diagcraft-vsdx = { workspace = true }
 diagcraft-wave = { workspace = true }
 raw-window-handle = "0.6"

@@ -129,6 +129,12 @@ pub enum DiagCommand {
     OpenStencil,
     #[command(label = "Reload Symbol Libraries")]
     ReloadLibraries,
+    #[command(label = "Script Console", kind = "toggle", default = "Cmd+Shift+J")]
+    ScriptConsole,
+    #[command(label = "Run Script…")]
+    RunScript,
+    #[command(label = "Reload Startup Scripts")]
+    ReloadScripts,
     #[command(icon = "search", label = "Command Palette…", default = "Cmd+K")]
     Palette,
     #[command(icon = "list_numbered", label = "Annotate (Keep Existing)")]

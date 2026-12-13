@@ -2,12 +2,15 @@
 //! its menu row's would.
 
 use crate::commands::{DiagCommand, Tool};
+use crate::scripting::SCRIPT_ACTION;
+use craft::keymap::CommandRef;
 use craft::ui::canvas::ViewCommands;
 use craft::ui::contract::Bind;
 use craft::ui::menu::search::{HelpEntry, SearchIndex, SearchWords, Synonyms};
 use craft::ui::patterns::panels::CommandPalette;
 use craft::ui::runtime::commands::{CommandSet, EditCommands};
 use craft::ui::runtime::env::Env;
+use diagcraft_engine::CommandSpec;
 use egui::Ui;
 
 /// The palette and the index of its entries.
@@ -15,19 +18,37 @@ pub struct Palette {
     /// The palette shows; it closes itself when a command is picked or it is dismissed.
     pub open: bool,
     entries: Vec<HelpEntry>,
+    /// The entries of the script actions, after the commands'.
+    scripts: usize,
     /// Built in the first pass that shows the palette, in the interface's language.
     index: Option<SearchIndex>,
 }
 
 impl Palette {
     pub fn new() -> Self {
-        Palette { open: false, entries: entries(), index: None }
+        Palette { open: false, entries: entries(), scripts: 0, index: None }
     }
 
-    /// Shows the palette while it is open.
-    pub fn show(&mut self, ui: &mut Ui) {
+    /// Lists the actions scripts registered, under "Scripts".
+    pub fn set_script_actions(&mut self, actions: &[CommandSpec]) {
+        self.entries.truncate(self.entries.len() - self.scripts);
+        self.scripts = actions.len();
+        self.entries.extend(actions.iter().map(|a| {
+            let command = CommandRef::with_params(SCRIPT_ACTION, serde_json::json!({ "id": a.id }));
+            let path = if a.category.is_empty() || a.category == "Script" {
+                "Scripts".to_owned()
+            } else {
+                format!("Scripts: {}", a.category)
+            };
+            HelpEntry::new(command, a.title.clone()).with_path([path])
+        }));
+        self.index = None;
+    }
+
+    /// Shows the palette while it is open; the script action picked in this pass.
+    pub fn show(&mut self, ui: &mut Ui) -> Option<String> {
         if !self.open {
-            return;
+            return None;
         }
         let env = Env::of(ui);
         let view = env.view();
@@ -35,7 +56,12 @@ impl Palette {
         let index = self
             .index
             .get_or_insert_with(|| SearchIndex::new(&view, entries, &Synonyms::of(&view.words::<SearchWords>())));
-        let _ = CommandPalette::new("Command Palette", entries, index, Bind::bound(&mut self.open)).show(ui);
+        let picked =
+            CommandPalette::new("Command Palette", entries, index, Bind::bound(&mut self.open)).show(ui).picked?;
+        if picked.id != SCRIPT_ACTION {
+            return None;
+        }
+        picked.params.get("id").and_then(|id| id.as_str()).map(str::to_owned)
     }
 }
 
@@ -65,7 +91,7 @@ fn add<C: CommandSet>(out: &mut Vec<HelpEntry>, menu: impl Fn(C) -> Option<&'sta
 }
 
 /// The menu that shows `command`.
-fn menu_of(command: DiagCommand) -> &'static str {
+pub fn menu_of(command: DiagCommand) -> &'static str {
     use DiagCommand::*;
     match command {
         New | Open | Save | SaveAs | Export | Print | PrintPreview => "File",
@@ -95,7 +121,8 @@ fn menu_of(command: DiagCommand) -> &'static str {
         | StraightConnector => "Arrange",
         InsertPage | DuplicatePage | DeletePage | MovePageLeft | MovePageRight | PreviousPage | NextPage => "Page",
         Grid | Rulers | SnapToGrid | Glue | AutoAnchors | AutoConnect | Inspector | ShapesPanel | Palette => "View",
-        SymbolStyleIec | SymbolStyleAnsi | ImportKicad | OpenStencil | ReloadLibraries => "Tools",
+        SymbolStyleIec | SymbolStyleAnsi | ImportKicad | OpenStencil | ReloadLibraries | ScriptConsole | RunScript
+        | ReloadScripts => "Tools",
         Annotate | AnnotateAll | Erc | SchematicPanel | CleanUpJunctions | LineJumps | PlaceNetLabel | PlaceGround
         | PlaceVcc | PlaceNoConnect | PlaceBusEntry | PlaceJunction | NetlistKicad | NetlistSpice | NetlistCsv
         | ExportBom | InsertWaveform | WaveSource => "Schematic",
