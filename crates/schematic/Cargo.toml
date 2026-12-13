@@ -1,0 +1,30 @@
+[package]
+name = "diagcraft-schematic"
+description = "DiagCraft schematic mode: nets from wires, junctions, labels, power ports and buses; ERC; wire / T-junction editing; reference designator annotation; KiCad / SPICE / CSV netlists and BOM"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autotests = false
+
+[lib]
+test = false
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+diagcraft-model = { workspace = true }
+diagcraft-routing = { workspace = true }
+
+[dev-dependencies]
+diagcraft-engine = { workspace = true }
+diagcraft-io = { workspace = true }
+diagcraft-library = { workspace = true }
+diagcraft-vsdx = { workspace = true }
+serde_json = { workspace = true }

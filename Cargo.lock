@@ -2142,7 +2142,9 @@ dependencies = [
  "diagcraft-library",
  "diagcraft-model",
  "diagcraft-scene",
+ "diagcraft-schematic",
  "diagcraft-vsdx",
+ "diagcraft-wave",
  "egui",
  "log",
  "raw-window-handle",
@@ -2267,6 +2269,20 @@ dependencies = [
  "diagcraft-labels",
  "diagcraft-model",
  "diagcraft-routing",
+ "diagcraft-wave",
+]
+
+[[package]]
+name = "diagcraft-schematic"
+version = "0.1.0"
+dependencies = [
+ "diagcraft-engine",
+ "diagcraft-io",
+ "diagcraft-library",
+ "diagcraft-model",
+ "diagcraft-routing",
+ "diagcraft-vsdx",
+ "serde_json",
 ]
 
 [[package]]
@@ -2289,9 +2305,19 @@ dependencies = [
  "diagcraft-labels",
  "diagcraft-model",
  "diagcraft-routing",
+ "diagcraft-wave",
  "regex",
  "serde_json",
  "thiserror 2.0.21",
+]
+
+[[package]]
+name = "diagcraft-wave"
+version = "0.1.0"
+dependencies = [
+ "diagcraft-io",
+ "diagcraft-model",
+ "serde_json",
 ]
 
 [[package]]

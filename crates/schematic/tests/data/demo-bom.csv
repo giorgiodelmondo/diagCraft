@@ -1,0 +1,7 @@
+Item,Qty,Reference,Value,Footprint,Symbol
+1,1,C1,2n2,,electronics:capacitor
+2,1,J1,Conn_01x03,,electronics:header_1x03
+3,2,"J2, J3",Conn_01x04,,electronics:header_1x04
+4,1,R1,10k,,electronics:resistor
+5,1,R2,47k,,electronics:resistor
+6,1,U1,LM358,,electronics:opamp_supply
