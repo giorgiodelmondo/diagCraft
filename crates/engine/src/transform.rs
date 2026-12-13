@@ -29,6 +29,39 @@ pub fn quad_frame(q: &Quad) -> Affine {
     Affine::new([u.x, u.y, v.x, v.y, q[0].x, q[0].y])
 }
 
+/// Whether `q` is an upright box: its sides run along the axes.
+fn upright(q: &Quad) -> bool {
+    const EPS: f64 = 1e-9;
+    let same = |a: f64, b: f64| (a - b).abs() < EPS;
+    (same(q[0].y, q[1].y) && same(q[1].x, q[2].x) && same(q[2].y, q[3].y) && same(q[3].x, q[0].x))
+        || (same(q[0].x, q[1].x) && same(q[1].y, q[2].y) && same(q[2].x, q[3].x) && same(q[3].y, q[0].y))
+}
+
+/// `to` with the sides that moved from `from` on the grid of `step` mm, when both are upright boxes
+/// (a resize). A side that would meet the one across stays where `to` has it. Any other box (a
+/// turn, a skew) comes back as it is.
+pub fn grid_box(from: &Quad, to: &Quad, step: f64) -> Quad {
+    if step <= 0.0 || !upright(from) || !upright(to) {
+        return *to;
+    }
+    let bounds = |q: &Quad| q.iter().skip(1).fold(Rect::from_points(q[0], q[0]), |r, p| r.union_pt(*p));
+    let (was, now) = (bounds(from), bounds(to));
+    let moved = |a: f64, b: f64| (a - b).abs() > 1e-9;
+    let on_grid = |v: f64| (v / step).round() * step;
+    // One axis: its low and high sides, each moved onto the grid if it moved.
+    let axis = |(was0, was1): (f64, f64), (lo, hi): (f64, f64)| {
+        let a = if moved(lo, was0) { on_grid(lo) } else { lo };
+        let b = if moved(hi, was1) { on_grid(hi) } else { hi };
+        if b - a > 1e-9 { (a, b) } else { (lo, hi) }
+    };
+    let (x0, x1) = axis((was.x0, was.x1), (now.x0, now.x1));
+    let (y0, y1) = axis((was.y0, was.y1), (now.y0, now.y1));
+    let side = |v: f64, lo: f64, hi: f64, (to_lo, to_hi): (f64, f64)| {
+        if (v - lo).abs() <= (v - hi).abs() { to_lo } else { to_hi }
+    };
+    to.map(|p| Point::new(side(p.x, now.x0, now.x1, (x0, x1)), side(p.y, now.y0, now.y1, (y0, y1))))
+}
+
 /// The page transform that takes box `from` to box `to`; `None` when either is degenerate.
 pub fn quad_transform(from: &Quad, to: &Quad) -> Option<Affine> {
     let (f, t) = (quad_frame(from), quad_frame(to));

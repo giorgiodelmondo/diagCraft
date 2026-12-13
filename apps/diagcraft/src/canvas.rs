@@ -17,12 +17,14 @@
 
 use crate::commands::Tool;
 use craft::behavior::geometry::quad::{BoxAllow, BoxRules, BoxState, ScaleRule};
+use craft::behavior::geometry::snap::{SnapOptions, SnapSuspend, SnapTargets};
 use craft::behavior::kurbo::{BezPath, Ellipse, Line, Point, Rect, Shape as _, Vec2};
 use craft::behavior::{CancelReason, CanvasView, Cursor, CursorIcon, EditEvent, Mixed, RulerUnits, Ticks};
 use craft::draw::ui::transform::{RotateZone, TransformBox};
 use craft::ui::canvas::{
-    Canvas, CanvasTool, Momentary, NavigationOptions, PageFrame, Pasteboard, RulerText, Rulers, ToolAction, ToolClaims,
-    ToolContext, ToolHost, ToolHostResponse, ToolKey, ToolPath, ToolPointer, ViewTarget, canvas_space, tool_pass,
+    Canvas, CanvasTool, Momentary, NavigationOptions, PageFrame, Pasteboard, RulerText, Rulers, Snap, ToolAction,
+    ToolClaims, ToolContext, ToolHost, ToolHostResponse, ToolKey, ToolPath, ToolPointer, ViewTarget, canvas_space,
+    tool_pass,
 };
 use craft::ui::canvas_controls::{SelectionOutline, line_run, path_runs};
 use craft::ui::contract::{Bind, Props as _, Show as _, ShowContainer as _};
@@ -31,6 +33,7 @@ use craft::ui::runtime::env::UnitKind;
 use craft::ui::runtime::focus::FocusRequest;
 use craft::ui::style::DataColor;
 use craft::ui::text::TextField;
+use diagcraft_engine::transform::grid_box;
 use diagcraft_engine::{Editor, Mods, PointerAt};
 use diagcraft_model::text::{HAlign, PT_TO_MM, VAlign};
 use diagcraft_model::{Color, Page, Shape, ShapeId, drawing};
@@ -38,6 +41,7 @@ use diagcraft_scene::{Options, Prim, Scene, Stroke, TextBlock};
 use egui::epaint::TextShape;
 use egui::text::{LayoutJob, TextFormat};
 use egui::{Color32, FontId, Pos2, Ui};
+use std::sync::Arc;
 
 /// The largest zoom Fit may reach, as device pixels per millimetre.
 const FIT_CEILING: f64 = 20.0;
@@ -157,6 +161,10 @@ pub fn show(ui: &mut Ui, editor: &mut Editor, state: &mut CanvasState, look: Loo
     let rulers = look.rulers.then(|| Rulers::new("Rulers", Bind::bound(&mut state.ruler_zero)));
     let canvas =
         Canvas::new("Diagram").id(canvas_id).view(view).document(target).rulers(mm(), mm()).with_rulers(rulers);
+    let canvas = match editor.grid {
+        Some(step) => canvas.snap(grid_snap(page_rect, step)),
+        None => canvas,
+    };
     canvas.show(ui, |ui, body| {
         let _ = Pasteboard::new("Pasteboard", &pages).show_at(ui, body.rect);
         if look.tool == Tool::Pointer && !editor.is_dragging() && state.text_edit.is_none() {
@@ -212,6 +220,25 @@ pub fn show(ui: &mut Ui, editor: &mut Editor, state: &mut CanvasState, look: Loo
         state.view = next;
     }
     to_pointer
+}
+
+/// The canvas's snapping, which its controls (the transform box's handles) read: to the grid lines
+/// over the page, suspended by Alt as the drawing tools' is.
+fn grid_snap(page: Rect, step: f64) -> Snap {
+    let mut options = SnapOptions::default();
+    options.guides = false;
+    options.layers = false;
+    options.document_bounds = false;
+    options.selection = false;
+    options.smart_guides = false;
+    options.suspend = SnapSuspend::Alt;
+    let targets = SnapTargets::new().with_document(
+        &options,
+        page,
+        std::iter::empty(),
+        Some((page.origin(), Vec2::new(step, step))),
+    );
+    Snap::new(Arc::new(targets), options)
 }
 
 /// The grid over the page: lines every `step` mm, every second line dropped until they are at least
@@ -303,12 +330,16 @@ fn transform_box(ui: &mut Ui, rect: egui::Rect, editor: &mut Editor, held: &mut 
         .session_commit(false)
         .show_at(ui, rect);
     let label = if out.turn.is_some() { "Rotate" } else { "Resize" };
+    // The box snaps the pointer, a fraction of a millimetre from the handle it holds: a resize puts
+    // the sides it moved on the grid itself. Alt suspends it, as it does the drawing tools' snap.
+    let grid = editor.grid.filter(|_| !ui.input(|i| i.modifiers.alt));
+    let snapped = |from: &BoxState, to: &BoxState| grid.map_or(to.quad, |step| grid_box(&from.quad, &to.quad, step));
     for event in out.edit.events.iter() {
         match event {
             EditEvent::Begin { before: Mixed::Same(from), .. } => *held = Some((*from, *from)),
             EditEvent::Update { value, .. } => {
                 if let Some((from, _)) = *held {
-                    editor.preview_transform(&from.quad, &value.quad);
+                    editor.preview_transform(&from.quad, &snapped(&from, value));
                     *held = Some((from, *value));
                 }
             }
@@ -317,7 +348,7 @@ fn transform_box(ui: &mut Ui, rect: egui::Rect, editor: &mut Editor, held: &mut 
                     Mixed::Same(from) => *from,
                     Mixed::Mixed => held.map_or(shown, |(from, _)| from),
                 };
-                editor.preview_transform(&from.quad, &after.quad);
+                editor.preview_transform(&from.quad, &snapped(&from, after));
                 editor.commit_preview(label);
                 *held = None;
             }
@@ -326,7 +357,7 @@ fn transform_box(ui: &mut Ui, rect: egui::Rect, editor: &mut Editor, held: &mut 
                 *held = None;
             }
             EditEvent::Set { after, .. } => {
-                editor.transform_selection(label, &shown.quad, &after.quad);
+                editor.transform_selection(label, &shown.quad, &snapped(&shown, after));
             }
             _ => {}
         }
