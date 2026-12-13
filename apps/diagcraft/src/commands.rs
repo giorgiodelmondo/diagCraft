@@ -131,6 +131,42 @@ pub enum DiagCommand {
     ReloadLibraries,
     #[command(icon = "search", label = "Command Palette…", default = "Cmd+K")]
     Palette,
+    #[command(icon = "list_numbered", label = "Annotate (Keep Existing)")]
+    Annotate,
+    #[command(label = "Annotate (Renumber All)")]
+    AnnotateAll,
+    #[command(icon = "bug", label = "Electrical Rules Check")]
+    Erc,
+    #[command(icon = "network", label = "Schematic Panel", kind = "toggle")]
+    SchematicPanel,
+    #[command(label = "Clean Up Junctions")]
+    CleanUpJunctions,
+    #[command(label = "Line Jumps", kind = "toggle")]
+    LineJumps,
+    #[command(label = "Place Net Label")]
+    PlaceNetLabel,
+    #[command(label = "Place Ground")]
+    PlaceGround,
+    #[command(label = "Place VCC")]
+    PlaceVcc,
+    #[command(label = "Place No-Connect")]
+    PlaceNoConnect,
+    #[command(label = "Place Bus Entry")]
+    PlaceBusEntry,
+    #[command(label = "Place Junction")]
+    PlaceJunction,
+    #[command(label = "Export Netlist (KiCad)…")]
+    NetlistKicad,
+    #[command(label = "Export Netlist (SPICE)…")]
+    NetlistSpice,
+    #[command(label = "Export Netlist (CSV)…")]
+    NetlistCsv,
+    #[command(label = "Export Bill of Materials…")]
+    ExportBom,
+    #[command(icon = "audio", label = "Insert Waveform")]
+    InsertWaveform,
+    #[command(icon = "code", label = "WaveJSON Source", kind = "toggle")]
+    WaveSource,
 }
 
 /// The canvas tools.
@@ -158,6 +194,10 @@ pub enum Tool {
     Arc,
     #[command(icon = "pencil", label = "Freeform", kind = "tool", group = "tools", default = "Cmd+5")]
     Freeform,
+    #[command(icon = "stroke_join_miter", label = "Wire", kind = "tool", group = "tools", default = "Shift+W")]
+    Wire,
+    #[command(icon = "split", label = "Bus", kind = "tool", group = "tools", default = "Shift+B")]
+    Bus,
 }
 
 impl Tool {
@@ -174,6 +214,8 @@ impl Tool {
             Tool::Polyline => "Polyline",
             Tool::Arc => "Arc",
             Tool::Freeform => "Freeform",
+            Tool::Wire => "Wire",
+            Tool::Bus => "Bus",
         }
     }
 
@@ -189,7 +231,7 @@ impl Tool {
         }
     }
 
-    pub const ALL: [Tool; 10] = [
+    pub const ALL: [Tool; 12] = [
         Tool::Pointer,
         Tool::Rectangle,
         Tool::Ellipse,
@@ -200,5 +242,7 @@ impl Tool {
         Tool::Polyline,
         Tool::Arc,
         Tool::Freeform,
+        Tool::Wire,
+        Tool::Bus,
     ];
 }

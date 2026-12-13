@@ -28,6 +28,7 @@ pub enum Ask {
     OpenStencil,
     Export(crate::export::Settings),
     SavePdf,
+    Netlist(crate::schematic::NetFormat),
     /// An error box: its answer means nothing.
     Notice,
 }
@@ -51,6 +52,8 @@ pub enum Step {
     SavePdf(PathBuf),
     /// Open this Visio stencil as a library.
     OpenStencil(PathBuf),
+    /// Write the netlist or the BOM here.
+    Netlist(PathBuf, crate::schematic::NetFormat),
     /// A dialog could not be shown.
     Failed(String),
 }
@@ -161,6 +164,16 @@ impl Files {
         self.dialogs.ask(self.in_folder(dialog), Ask::SavePdf);
     }
 
+    /// Asks where to write a netlist or the BOM (`<drawing><suffix>` in the drawing's folder).
+    pub fn ask_netlist(&mut self, format: crate::schematic::NetFormat) {
+        let stem =
+            self.path.as_deref().and_then(Path::file_stem).map_or_else(|| "Untitled".into(), |s| s.to_string_lossy());
+        let (title, kind, extension, suffix) = format.file();
+        let dialog =
+            FileDialog::save().title(title).filter(kind, &[extension]).file_name(format!("{stem}{suffix}.{extension}"));
+        self.dialogs.ask(self.in_folder(dialog), Ask::Netlist(format));
+    }
+
     pub fn ask_open_stencil(&mut self) {
         let dialog = FileDialog::open().title("Open Stencil").filter("Visio stencil", &["vssx", "vssm"]);
         self.dialogs.ask(self.in_folder(dialog), Ask::OpenStencil);
@@ -209,6 +222,10 @@ impl Files {
                 }
                 (Ask::SavePdf, Answer::Saved { path, .. }) => Some(Step::SavePdf(path)),
                 (Ask::SavePdf, Answer::Paths(paths)) => paths.into_iter().next().map(Step::SavePdf),
+                (Ask::Netlist(format), Answer::Saved { path, .. }) => Some(Step::Netlist(path, format)),
+                (Ask::Netlist(format), Answer::Paths(paths)) => {
+                    paths.into_iter().next().map(|p| Step::Netlist(p, format))
+                }
                 (Ask::OpenStencil, Answer::Paths(paths)) => paths.into_iter().next().map(Step::OpenStencil),
                 (Ask::SaveAs(then), Answer::Saved { path, .. }) => Some(Step::SaveTo(with_extension(path), then)),
                 (Ask::SaveAs(then), Answer::Paths(paths)) => {

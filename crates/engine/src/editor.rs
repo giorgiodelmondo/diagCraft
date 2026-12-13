@@ -526,6 +526,12 @@ impl Editor {
     /// Deletes the selection (groups with their members); connectors glued to deleted shapes
     /// become free.
     pub fn delete_selection(&mut self) {
+        self.delete_selection_then(|_| {});
+    }
+
+    /// Deletes the selection as [`delete_selection`](Self::delete_selection) does, then runs `then`
+    /// on the page in the same undo step (e.g. removing the junctions no wire uses any more).
+    pub fn delete_selection_then(&mut self, then: impl FnOnce(&mut Page)) {
         let ids = self.selection();
         if ids.is_empty() {
             return;
@@ -539,6 +545,7 @@ impl Editor {
             for g in parents {
                 diagcraft_model::group::fit_group_to_members(p, g);
             }
+            then(p);
         });
         self.selection.clear();
     }

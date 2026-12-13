@@ -14,8 +14,10 @@ mod inspector;
 mod palette;
 mod print;
 mod recovery;
+mod schematic;
 mod shapes;
 mod toolbar;
+mod wire;
 
 use craft::behavior::placement::Defaults;
 use craft::ui::shell::app::{AppSpec, run};

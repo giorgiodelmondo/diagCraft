@@ -69,6 +69,9 @@ pub struct DiagCraft {
     print_pdf: Option<Vec<u8>>,
     /// The symbol libraries and the Shapes panel.
     shapes: Shapes,
+    /// Schematic mode: the nets, the highlight, the Schematic panel.
+    schematic: crate::schematic::Schematic,
+    show_schematic: bool,
     /// The Inspector's page name field takes the focus in its next pass (a double click on a page tab).
     rename_page: bool,
     /// The Format Painter's source: its format goes to the next shapes selected.
@@ -110,6 +113,8 @@ impl DiagCraft {
             fonts: None,
             print_pdf: None,
             shapes: Shapes::new(load_catalog().0),
+            schematic: crate::schematic::Schematic::default(),
+            show_schematic: false,
             auto_connect: true,
             rename_page: false,
             painter: None,
@@ -164,6 +169,7 @@ impl DiagCraft {
         self.editor.glue = glue;
         self.editor.auto_anchors = anchors;
         self.canvas = CanvasState::default();
+        self.schematic.reset();
         self.files.path = path;
         self.painter = None;
     }
@@ -210,6 +216,7 @@ impl DiagCraft {
             Step::OpenStencil(path) => self.open_stencil(&path),
             Step::ExportTo(path, settings) => self.export_to(&path, settings),
             Step::SavePdf(path) => self.save_print_pdf(&path),
+            Step::Netlist(path, format) => self.export_netlist(&path, format),
             Step::Failed(why) => self.status = Some(why),
         }
     }
@@ -255,6 +262,28 @@ impl DiagCraft {
             }
             crate::print::PrintAction::Status(text) => self.status = Some(text),
         }
+    }
+
+    fn export_netlist(&mut self, path: &std::path::Path, format: crate::schematic::NetFormat) {
+        self.schematic.sync(&self.editor);
+        let doc = self.editor.session.document();
+        match crate::schematic::export(doc, &self.schematic.nets, format, path) {
+            Ok(()) => self.status = Some(format!("Exported {}", path.display())),
+            Err(error) => self.files.tell_error(format.file().0, format!("{}: {error}", path.display())),
+        }
+    }
+
+    /// Places net symbol `name` of the electronics library in the middle of the view.
+    fn place_net_symbol(&mut self, name: &str) {
+        self.place_symbol(&format!("electronics:{name}"), &serde_json::Map::new(), None);
+    }
+
+    fn toggle_line_jumps(&mut self) {
+        let mut options = self.editor.router_options();
+        options.jumps = !options.jumps;
+        self.editor.set_router_options(options);
+        // the scene draws the jumps: build it again
+        self.canvas.invalidate_scene();
     }
 
     fn export_to(&mut self, path: &std::path::Path, settings: crate::export::Settings) {
@@ -352,6 +381,7 @@ impl DiagCraft {
     fn set_tool(&mut self, tool: Tool) {
         if tool != self.tool {
             self.canvas.draft.clear();
+            self.canvas.wire.clear();
             self.tool = tool;
         }
     }
@@ -440,6 +470,25 @@ impl DiagCraft {
             DiagCommand::OpenStencil => self.files.ask_open_stencil(),
             DiagCommand::ReloadLibraries => self.reload_libraries(),
             DiagCommand::Palette => self.palette.open = true,
+            DiagCommand::Annotate => self.status = Some(crate::schematic::annotate_document(editor, true)),
+            DiagCommand::AnnotateAll => self.status = Some(crate::schematic::annotate_document(editor, false)),
+            DiagCommand::Erc => {
+                self.status = Some(self.schematic.run_erc(&self.editor));
+                self.show_schematic = true;
+            }
+            DiagCommand::SchematicPanel => self.show_schematic = !self.show_schematic,
+            DiagCommand::CleanUpJunctions => self.status = Some(crate::schematic::clean_up_junctions(editor)),
+            DiagCommand::LineJumps => self.toggle_line_jumps(),
+            DiagCommand::PlaceNetLabel => self.place_net_symbol("net_label"),
+            DiagCommand::PlaceGround => self.place_net_symbol("ground"),
+            DiagCommand::PlaceVcc => self.place_net_symbol("vcc"),
+            DiagCommand::PlaceNoConnect => self.place_net_symbol("no_connect"),
+            DiagCommand::PlaceBusEntry => self.place_net_symbol("bus_entry"),
+            DiagCommand::PlaceJunction => self.place_net_symbol("junction"),
+            DiagCommand::NetlistKicad => self.files.ask_netlist(crate::schematic::NetFormat::Kicad),
+            DiagCommand::NetlistSpice => self.files.ask_netlist(crate::schematic::NetFormat::Spice),
+            DiagCommand::NetlistCsv => self.files.ask_netlist(crate::schematic::NetFormat::Csv),
+            DiagCommand::ExportBom => self.files.ask_netlist(crate::schematic::NetFormat::Bom),
             DiagCommand::SnapToGrid => {
                 self.snap = !self.snap;
                 editor.grid = self.snap.then_some(GRID_STEP);
@@ -475,7 +524,10 @@ impl DiagCraft {
                 }
             }
             EditCommands::SelectAll => self.editor.select_all(),
-            EditCommands::Delete => self.editor.delete_selection(),
+            // junctions no wire needs any more go with the deleted wires
+            EditCommands::Delete => self.editor.delete_selection_then(|page| {
+                diagcraft_schematic::cleanup_junctions(page);
+            }),
             _ => {}
         }
     }
@@ -499,6 +551,8 @@ impl DiagCraft {
             (DiagCommand::AutoConnect, self.auto_connect),
             (DiagCommand::ShapesPanel, self.show_shapes),
             (DiagCommand::Inspector, self.show_inspector),
+            (DiagCommand::SchematicPanel, self.show_schematic),
+            (DiagCommand::LineJumps, editor.router_options().jumps),
         ];
         for (command, on) in toggles {
             s.set(command, CommandState::new().checked(on));
@@ -623,6 +677,11 @@ impl ShellApp for DiagCraft {
                         app.place_symbol(&id, &params, None);
                     }
                 },
+            )
+            .end(
+                Slot::new("schematic").visible(self.show_schematic).size(SlotSize::Content),
+                |_| None,
+                |ui, _, app: &mut DiagCraft| app.schematic.panel(ui, &mut app.editor),
             )
             .end(
                 Slot::new("inspector").visible(self.show_inspector).size(SlotSize::Content),
@@ -793,6 +852,37 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) {
                     MenuItem::command(DiagCommand::OpenStencil).show(ui);
                     MenuItem::command(DiagCommand::ReloadLibraries).show(ui);
                 }),
+                MenuTitle::new("&Schematic", |ui| {
+                    MenuItem::command(Tool::Wire).check(app.tool == Tool::Wire).show(ui);
+                    MenuItem::command(Tool::Bus).check(app.tool == Tool::Bus).show(ui);
+                    Divider::horizontal().show(ui);
+                    for command in [
+                        DiagCommand::PlaceNetLabel,
+                        DiagCommand::PlaceGround,
+                        DiagCommand::PlaceVcc,
+                        DiagCommand::PlaceNoConnect,
+                        DiagCommand::PlaceBusEntry,
+                        DiagCommand::PlaceJunction,
+                    ] {
+                        MenuItem::command(command).show(ui);
+                    }
+                    Divider::horizontal().show(ui);
+                    MenuItem::command(DiagCommand::Annotate).show(ui);
+                    MenuItem::command(DiagCommand::AnnotateAll).show(ui);
+                    MenuItem::command(DiagCommand::Erc).show(ui);
+                    MenuItem::command(DiagCommand::CleanUpJunctions).show(ui);
+                    MenuItem::command(DiagCommand::LineJumps).check(editor.router_options().jumps).show(ui);
+                    MenuItem::command(DiagCommand::SchematicPanel).check(app.show_schematic).show(ui);
+                    Divider::horizontal().show(ui);
+                    for command in [
+                        DiagCommand::NetlistKicad,
+                        DiagCommand::NetlistSpice,
+                        DiagCommand::NetlistCsv,
+                        DiagCommand::ExportBom,
+                    ] {
+                        MenuItem::command(command).show(ui);
+                    }
+                }),
             ];
             MenuBar::new("Main menu", titles).show(ui);
         },
@@ -853,6 +943,7 @@ fn status_bar(ui: &mut Ui, app: &DiagCraft) {
     let page = format!("Page {} of {}: {page_name}", editor.page_index() + 1, app.page_count());
     let selected = editor.selection().len();
     let selection = if selected == 0 { "No selection".to_owned() } else { format!("{selected} selected") };
+    let net = app.schematic.status(editor);
     let zoom = format!("{:.0}%", app.canvas.view.zoom / POINTS_PER_MM * 100.0);
     let _ = Bar::new("Status", BarKind::Status).show(ui, |ui, _| {
         Text::new(page.clone()).show(ui);
@@ -860,6 +951,10 @@ fn status_bar(ui: &mut Ui, app: &DiagCraft) {
         Text::new(app.tool.name()).show(ui);
         Divider::vertical().show(ui);
         Text::new(selection.clone()).show(ui);
+        if let Some(net) = &net {
+            Divider::vertical().show(ui);
+            Text::new(net.clone()).show(ui);
+        }
         Divider::vertical().show(ui);
         Text::new(zoom.clone()).show(ui);
         Divider::vertical().show(ui);
@@ -913,7 +1008,7 @@ fn body(ui: &mut Ui, cx: &mut BodyCx<'_>, app: &mut DiagCraft) {
         rulers: app.show_rulers,
         auto_connect: app.auto_connect,
     };
-    if canvas::show(ui, &mut app.editor, &mut app.canvas, look) {
+    if canvas::show(ui, &mut app.editor, &mut app.canvas, &mut app.schematic, look) {
         app.set_tool(Tool::Pointer);
     }
     if let Some((id, at)) = app.canvas.dropped.take() {

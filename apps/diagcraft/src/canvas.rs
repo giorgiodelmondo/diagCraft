@@ -126,6 +126,8 @@ pub struct CanvasState {
     arrows: Arrows,
     /// A symbol dropped from the Shapes panel this pass, and where (page mm).
     pub dropped: Option<(String, Point)>,
+    /// The Wire or Bus tool's wire.
+    pub wire: crate::wire::WireDraft,
 }
 
 /// How the canvas is shown this pass.
@@ -154,7 +156,15 @@ impl Default for CanvasState {
             ruler_zero: Point::ZERO,
             arrows: Arrows::default(),
             dropped: None,
+            wire: crate::wire::WireDraft::default(),
         }
+    }
+}
+
+impl CanvasState {
+    /// Builds the scene again on the next pass (the router's options changed).
+    pub fn invalidate_scene(&mut self) {
+        self.scene = None;
     }
 }
 
@@ -166,7 +176,13 @@ pub fn color32(c: Color) -> Color32 {
 
 /// Shows the canvas of the editor's current page. Returns true when a drawing tool asks to go back
 /// to the Pointer (Escape with no gesture in progress).
-pub fn show(ui: &mut Ui, editor: &mut Editor, state: &mut CanvasState, look: Look) -> bool {
+pub fn show(
+    ui: &mut Ui,
+    editor: &mut Editor,
+    state: &mut CanvasState,
+    schematic: &mut crate::schematic::Schematic,
+    look: Look,
+) -> bool {
     let mut to_pointer = false;
     let Some(page) = editor.page() else { return false };
     let page_rect = page.rect();
@@ -212,6 +228,16 @@ pub fn show(ui: &mut Ui, editor: &mut Editor, state: &mut CanvasState, look: Loo
                 host.run(ui, &pass, &mut tool)
             } else if look.tool == Tool::Connector {
                 host.run(ui, &pass, &mut ConnectTool { editor: &mut *editor, to_pointer: &mut to_pointer })
+            } else if matches!(look.tool, Tool::Wire | Tool::Bus) {
+                schematic.sync(editor);
+                let mut tool = crate::wire::WireTool {
+                    editor: &mut *editor,
+                    nets: &schematic.nets,
+                    draft: &mut state.wire,
+                    bus: look.tool == Tool::Bus,
+                    to_pointer: &mut to_pointer,
+                };
+                host.run(ui, &pass, &mut tool)
             } else {
                 let mut tool = DrawTool {
                     editor: &mut *editor,
@@ -253,6 +279,14 @@ pub fn show(ui: &mut Ui, editor: &mut Editor, state: &mut CanvasState, look: Loo
         if let Some((_, _, scene)) = &state.scene {
             shapes.extend(paint_scene(ui, &space.view, scene));
         }
+        schematic.sync(editor);
+        let hovered = (look.tool == Tool::Pointer && !editor.is_dragging())
+            .then(|| ui.input(|i| i.pointer.hover_pos()))
+            .flatten()
+            .filter(|pos| body.rect.contains(*pos))
+            .map(|pos| space.view.to_doc(pos));
+        schematic.hover_at(editor, hovered, space.view.doc_len(1.0));
+        schematic.overlay(&space.view, editor, &mut shapes);
         space.paint_picture(ui.ctx(), shapes);
         if state.text_edit.is_some() {
             text_field(ui, &space.view, editor, &mut state.text_edit);
@@ -802,7 +836,7 @@ impl DrawTool<'_> {
         let a = *self.draft.points.first()?;
         let b = self.draft.cursor;
         let path = match self.tool {
-            Tool::Pointer | Tool::Connector => return None,
+            Tool::Pointer | Tool::Connector | Tool::Wire | Tool::Bus => return None,
             Tool::Rectangle | Tool::Text => Rect::from_points(a, b).to_path(0.1),
             Tool::Ellipse => Ellipse::from_rect(Rect::from_points(a, b)).to_path(0.1),
             Tool::Diamond => {

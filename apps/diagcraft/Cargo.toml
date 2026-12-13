@@ -24,7 +24,9 @@ diagcraft-kicad = { workspace = true }
 diagcraft-library = { workspace = true }
 diagcraft-model = { workspace = true }
 diagcraft-scene = { workspace = true }
+diagcraft-schematic = { workspace = true }
 diagcraft-vsdx = { workspace = true }
+diagcraft-wave = { workspace = true }
 raw-window-handle = "0.6"
 egui = { workspace = true }
 log = { workspace = true }

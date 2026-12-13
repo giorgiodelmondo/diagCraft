@@ -58,6 +58,12 @@ impl Editor {
         *self.router.cache.borrow().options()
     }
 
+    /// Sets the router's options (line jumps, ...): every route is computed again.
+    pub fn set_router_options(&mut self, options: RouterOptions) {
+        self.router.cache.borrow_mut().set_options(options);
+        self.router.at.set(None);
+    }
+
     /// The routes the connectors of `page` (not the shown one: a state the document had) would take.
     pub(crate) fn routes_of(&self, page: &Page) -> HashMap<ShapeId, Vec<Point>> {
         let mut cache = RouteCache::new(self.router_options());
