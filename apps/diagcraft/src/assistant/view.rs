@@ -452,7 +452,11 @@ fn conversation(ui: &mut Ui, chat: &Chat, out: &mut Vec<Action>) {
                     Text::new(format!("{mark} {text}")).show(ui);
                 }
             }
-            Item::Permission { title, options, answer, .. } => {
+            Item::Permission { title, options, answer, plan, .. } => {
+                if let Some(plan) = plan {
+                    Text::new("Plan to Approve").role(TypeRole::BodyStrong).show(ui);
+                    reply(ui, plan);
+                }
                 permission(ui, index, title, options, answer.as_deref(), out);
             }
             Item::Approval { id, title, answer, .. } => approval(ui, *id, title, *answer, out),

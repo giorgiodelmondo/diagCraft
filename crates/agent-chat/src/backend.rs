@@ -36,7 +36,16 @@ pub enum Event {
     /// Its plan, replaced whole: each entry with its status.
     Plan(Vec<(String, String)>),
     /// It asks before running something of its own; answered with [`ChatBackend::answer_permission`].
-    Permission { key: u64, title: String, kind: Option<String>, options: Vec<PermissionOption> },
+    /// `write`: the file one of its own write tools would write; `plan`: the plan it asks the
+    /// person to approve.
+    Permission {
+        key: u64,
+        title: String,
+        kind: Option<String>,
+        options: Vec<PermissionOption>,
+        write: Option<WriteAsk>,
+        plan: Option<String>,
+    },
     /// It needs the person to sign in; `methods` are its own ways to do so (none: a key is needed).
     AuthRequired { methods: Vec<AuthMethod> },
     /// What it says about its login.
@@ -111,6 +120,15 @@ pub struct StartContext {
     pub tools: Sender<ToolRequest>,
     /// Wakes the window when something arrives.
     pub wake: Box<dyn Fn() + Send + Sync>,
+}
+
+/// A file one of the agent's own write tools asks to write.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct WriteAsk {
+    pub path: PathBuf,
+    /// It is Claude Code's plan, in the plan folder of DiagCraft's own working folder
+    /// ([`crate::acp::is_plan_file`]): the one write the chat allows.
+    pub plan_file: bool,
 }
 
 /// A chat backend. Methods never block the frame; answers arrive through [`ChatBackend::poll`].

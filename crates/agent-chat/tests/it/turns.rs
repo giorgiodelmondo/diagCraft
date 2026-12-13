@@ -5,7 +5,7 @@
 use crate::tools;
 use diagcraft_agent_chat::acp::{AuthKind, AuthMethod, PermissionOption, ToolStatus};
 use diagcraft_agent_chat::{
-    Chat, ChatBackend, ChatSettings, Event, Item, Policy, PromptPart, State, ToolReply, ToolRequest,
+    Chat, ChatBackend, ChatSettings, Event, Item, Policy, PromptPart, State, ToolReply, ToolRequest, WriteAsk,
 };
 use diagcraft_engine::Editor;
 use diagcraft_tools::{ErrorCode, ToolSet};
@@ -264,13 +264,22 @@ fn the_agents_own_questions_are_answered_by_the_policy_or_asked() {
         title: "mcp__diagcraft-app__add_shape".into(),
         kind: Some("other".into()),
         options: options(),
+        write: None,
+        plan: None,
     });
     assert_eq!(
         f.script.lock().unwrap().answers,
         [(1, Some("once".to_owned()))],
         "DiagCraft's own tools: the gate decides"
     );
-    f.event(Event::Permission { key: 2, title: "Run rm -rf".into(), kind: Some("execute".into()), options: options() });
+    f.event(Event::Permission {
+        key: 2,
+        title: "Run rm -rf".into(),
+        kind: Some("execute".into()),
+        options: options(),
+        write: None,
+        plan: None,
+    });
     assert_eq!(f.script.lock().unwrap().answers.len(), 1, "anything else asks");
     let at = f.chat.items().len() - 1;
     assert_eq!(f.chat.waiting(), 1);
@@ -278,8 +287,49 @@ fn the_agents_own_questions_are_answered_by_the_policy_or_asked() {
     assert_eq!(f.script.lock().unwrap().answers[1], (2, Some("no".to_owned())));
     assert!(matches!(&f.chat.items()[at], Item::Permission { answer: Some(a), .. } if a == "Reject"));
     f.settings.policy = Policy::All;
-    f.event(Event::Permission { key: 3, title: "Run tests".into(), kind: Some("execute".into()), options: options() });
+    f.event(Event::Permission {
+        key: 3,
+        title: "Run tests".into(),
+        kind: Some("execute".into()),
+        options: options(),
+        write: None,
+        plan: None,
+    });
     assert_eq!(f.script.lock().unwrap().answers[2], (3, Some("once".to_owned())));
+}
+
+#[test]
+fn the_agent_writes_only_its_plan_and_the_person_approves_it() {
+    let mut f = Fixture::new();
+    f.settings.policy = Policy::All;
+    f.send("plan it");
+    let write = |key: u64, path: &str, plan_file: bool| Event::Permission {
+        key,
+        title: format!("Write {path}"),
+        kind: Some("edit".into()),
+        options: options(),
+        write: Some(WriteAsk { path: path.into(), plan_file }),
+        plan: None,
+    };
+    f.event(write(1, "/w/plans/p.md", true));
+    assert_eq!(f.script.lock().unwrap().answers, [(1, Some("once".to_owned()))], "its plan");
+    // any other write is declined, even when everything is allowed
+    f.event(write(2, "/home/me/.bashrc", false));
+    assert_eq!(f.script.lock().unwrap().answers[1], (2, Some("no".to_owned())));
+    assert!(matches!(f.chat.items().last(), Some(Item::Notice { text, .. }) if text.contains(".bashrc")));
+    // the plan to approve goes to the person, with its text
+    f.event(Event::Permission {
+        key: 3,
+        title: "Ready to code?".into(),
+        kind: Some("switch_mode".into()),
+        options: options(),
+        write: None,
+        plan: Some("1. Draw the states".into()),
+    });
+    assert_eq!(f.script.lock().unwrap().answers.len(), 2);
+    assert!(
+        matches!(f.chat.items().last(), Some(Item::Permission { plan: Some(p), answer: None, .. }) if p.starts_with("1."))
+    );
 }
 
 #[test]

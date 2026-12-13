@@ -14,7 +14,7 @@ use crate::server::{DiagTools, GUIDE, INFO, open_drawing};
 use craft::automation::client::{ConnectError, ControlClient};
 use craft::control::agents::{
     AgentFolders, FOLDERS_TOOL, HeadlessFolders, LaunchFn, Live, LiveConfig, Route, WhenAppClosed, Window, find_window,
-    folders_answer, folders_tool,
+    folders_answer, folders_tool, probe, read_connection,
 };
 use craft::mcp::roots::{Access, Roots};
 use craft::mcp_server::{Options as ServerOptions, Server, Tools};
@@ -224,8 +224,19 @@ impl Headless {
 enum Router {
     /// `--headless`, or no settings folder: always this session.
     Fixed(Headless),
-    /// The open window when there is one.
-    Live(Box<Live<WindowClient, Headless>>),
+    /// The open window when there is one; `dir` is the settings folder its connection file is in.
+    Live { live: Box<Live<WindowClient, Headless>>, dir: PathBuf },
+}
+
+/// How long a listed window may take to accept a connection before a call goes elsewhere. craft
+/// looks for the window with a shorter wait, which a busy system (or one checking a program's
+/// first connections) can exceed: the call would then go to a session without a window, or fail.
+const WINDOW_WAIT: std::time::Duration = std::time::Duration::from_secs(3);
+
+/// Whether the connection file in `dir` lists a window and it accepts a connection within
+/// [`WINDOW_WAIT`]. The connection also warms the way for craft's own, shorter check.
+fn listed_window_answers(dir: &Path) -> bool {
+    matches!(read_connection(dir), Ok(Some(c)) if probe(c.port, WINDOW_WAIT))
 }
 
 /// DiagCraft's tools in attach mode, served by craft's [`Server`].
@@ -278,19 +289,28 @@ impl AttachTools {
             };
             Headless::new(catalog.clone(), open.as_deref(), &folders.read, &write)
         };
-        let mut cfg = LiveConfig::new(APP_NAME, dir, consent, WindowClient::connect, headless);
+        let mut cfg = LiveConfig::new(APP_NAME, dir.clone(), consent, WindowClient::connect, headless);
         cfg.when_closed = options.when_closed;
         cfg.read_roots = read;
         cfg.write_root = write.first().cloned();
         cfg.launch = launch;
-        Ok(AttachTools { listing, router: Router::Live(Box::new(Live::new(cfg))) })
+        Ok(AttachTools { listing, router: Router::Live { live: Box::new(Live::new(cfg)), dir } })
     }
 
     /// Where the next call goes.
     fn route(&self) -> Result<Route<WindowClient, Headless>, String> {
         match &self.router {
             Router::Fixed(session) => Ok(Route::Headless(session.clone())),
-            Router::Live(live) => live.resolve(),
+            Router::Live { live, dir } => {
+                let listed = listed_window_answers(dir);
+                let route = live.resolve();
+                match route {
+                    Ok(Route::Window(_)) => route,
+                    // the window answered a moment ago: craft's check was only slow, so once more
+                    _ if listed => live.resolve(),
+                    _ => route,
+                }
+            }
         }
     }
 }

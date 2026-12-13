@@ -29,7 +29,7 @@ pub mod settings;
 
 pub use acp_client::{AcpBackend, CANCEL_GRACE};
 pub use api_backend::ApiBackend;
-pub use backend::{ChatBackend, ContextKind, Event, PromptPart, StartContext, ToolReply, ToolRequest};
+pub use backend::{ChatBackend, ContextKind, Event, PromptPart, StartContext, ToolReply, ToolRequest, WriteAsk};
 pub use chat::{
     APPROVAL_TIMEOUT, Banner, Chat, Item, LABEL_PREFIX, MAX_ITEMS, MAX_PROMPT, MAX_REQUESTS, PICTURE_PIXELS, Pumped,
     State, Tone, brief_context, turn_label,

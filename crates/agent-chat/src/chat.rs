@@ -13,7 +13,7 @@
 //!   refused. One waiting for Allow or Deny is declined after [`APPROVAL_TIMEOUT`].
 
 use crate::acp::{self, AuthMethod, ConfigOption, ModelInfo, PermissionOption, ToolStatus};
-use crate::backend::{ChatBackend, ContextKind, Event, PromptPart, ToolRequest};
+use crate::backend::{ChatBackend, ContextKind, Event, PromptPart, ToolRequest, WriteAsk};
 use crate::gate::{self, Verdict};
 use crate::settings::ChatSettings;
 use diagcraft_engine::Editor;
@@ -83,6 +83,16 @@ pub enum Tone {
 }
 
 /// One entry of the conversation.
+/// A permission question as it arrives ([`Event::Permission`]).
+struct Question {
+    key: u64,
+    title: String,
+    kind: Option<String>,
+    options: Vec<PermissionOption>,
+    write: Option<WriteAsk>,
+    plan: Option<String>,
+}
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Item {
     /// What the person sent.
@@ -101,12 +111,14 @@ pub enum Item {
     },
     /// Its plan.
     Plan(Vec<(String, String)>),
-    /// It asks before running something of its own (`answer`: the option's name, once answered).
+    /// It asks before running something of its own (`answer`: the option's name, once answered;
+    /// `plan`: the plan it asks to approve).
     Permission {
         key: u64,
         title: String,
         options: Vec<PermissionOption>,
         answer: Option<String>,
+        plan: Option<String>,
     },
     /// One of its DiagCraft tool calls waits for Allow or Deny (`answer` once answered).
     Approval {
@@ -644,20 +656,37 @@ impl Chat {
 
     /// The agent asks before running something of its own: questions about DiagCraft's tools are
     /// allowed (the gate decides on the call itself), others follow the policy or wait.
-    fn on_permission(
-        &mut self,
-        settings: &ChatSettings,
-        key: u64,
-        title: String,
-        kind: Option<String>,
-        options: Vec<PermissionOption>,
-    ) {
+    /// The agent asks before running something of its own. The chat's own MCP tools are checked by
+    /// DiagCraft's gate, so they're allowed here; so is Claude Code writing its plan in its plan
+    /// folder. Any other write of one of the agent's own write tools is declined without asking,
+    /// whatever the policy. A plan to approve always goes to the person. Otherwise "always allow"
+    /// or the policy may answer, and the chat says so; otherwise the person is asked.
+    fn on_permission(&mut self, settings: &ChatSettings, question: Question) {
+        let Question { key, title, kind, options, write, plan } = question;
+        if let Some(write) = write.as_ref().filter(|w| !w.plan_file) {
+            let decline = options
+                .iter()
+                .find(|o| o.kind == "reject_once")
+                .or_else(|| options.iter().find(|o| o.kind.starts_with("reject")));
+            if let Some(backend) = self.backend.as_mut() {
+                backend.answer_permission(key, decline.map(|o| o.id.as_str()));
+            }
+            self.notice(
+                format!("Declined writing {} (agents may write only their plan)", write.path.display()),
+                Tone::Warn,
+            );
+            return;
+        }
         let once = options
             .iter()
             .find(|o| o.kind == "allow_once")
             .or_else(|| options.iter().find(|o| o.kind == "allow_always"));
-        let why = if acp::is_bridge_tool(&title, kind.as_deref()) {
+        let why = if plan.is_some() {
+            None
+        } else if acp::is_bridge_tool(&title, kind.as_deref()) {
             Some("DiagCraft checks its own tools")
+        } else if write.is_some() {
+            Some("it is the agent's plan")
         } else if settings.always_allowed(&self.agent_id, &title) {
             Some("always allowed")
         } else if settings.policy == gate::Policy::All {
@@ -672,7 +701,7 @@ impl Chat {
                 }
                 self.notice(format!("Allowed {title} ({why})"), Tone::Info);
             }
-            _ => self.push(Item::Permission { key, title, options, answer: None }),
+            _ => self.push(Item::Permission { key, title, options, answer: None, plan }),
         }
     }
 
@@ -685,7 +714,9 @@ impl Chat {
                 Some(Item::Plan(plan)) => *plan = entries,
                 _ => self.push(Item::Plan(entries)),
             },
-            Event::Permission { key, title, kind, options } => self.on_permission(settings, key, title, kind, options),
+            Event::Permission { key, title, kind, options, write, plan } => {
+                self.on_permission(settings, Question { key, title, kind, options, write, plan });
+            }
             Event::AuthRequired { methods } => return self.on_auth_required(editor, methods),
             Event::AuthStatus(s) => self.auth_status = Some(s),
             Event::Modes { current, available } => {

@@ -112,8 +112,9 @@ impl DiagCraft {
         let failed = scripting.autoload(&mut editor);
         editor.session.mark_saved(); // the startup scripts' edits are not the user's changes
         let mut palette = Palette::new();
+        let mut startup_notes = Vec::new();
         if let Some(actions) = scripting.changed_actions() {
-            palette.set_script_actions(actions);
+            startup_notes = palette.set_script_actions(actions);
         }
         DiagCraft {
             env: RootEnv::default(),
@@ -146,7 +147,11 @@ impl DiagCraft {
             auto_connect: true,
             rename_page: false,
             painter: None,
-            status: (failed > 0).then(|| format!("{failed} startup script(s) failed: see the Script Console")),
+            status: if failed > 0 {
+                Some(format!("{failed} startup script(s) failed: see the Script Console"))
+            } else {
+                startup_notes.pop()
+            },
             clip: None,
             may_close: false,
             close_now: false,
@@ -491,8 +496,10 @@ impl DiagCraft {
         if let Some(error) = self.scripting.take_errors().pop() {
             self.status = Some(format!("{} failed: {}", error.title, error.message));
         }
-        if let Some(actions) = self.scripting.changed_actions() {
-            self.palette.set_script_actions(actions);
+        if let Some(actions) = self.scripting.changed_actions()
+            && let Some(note) = self.palette.set_script_actions(actions).pop()
+        {
+            self.status = Some(note);
         }
     }
 
@@ -819,6 +826,11 @@ impl ShellApp for DiagCraft {
             self.status = Some(status);
         }
         if !self.assistant.busy() {
+            if !self.editor.session.is_previewing()
+                && let Some(id) = self.palette.pressed_script_key(ctx)
+            {
+                self.scripting.run_action(&mut self.editor, &id);
+            }
             self.pump_scripts();
         }
         let busy = if self.assistant.busy() {
@@ -1248,6 +1260,7 @@ fn body(ui: &mut Ui, cx: &mut BodyCx<'_>, app: &mut DiagCraft) {
             grid: app.show_grid.then_some(GRID_STEP),
             rulers: app.show_rulers,
             auto_connect: false,
+            marks: None,
         };
         ui.scope(|ui| {
             ui.disable();
@@ -1281,6 +1294,7 @@ fn body(ui: &mut Ui, cx: &mut BodyCx<'_>, app: &mut DiagCraft) {
         grid: app.show_grid.then_some(GRID_STEP),
         rulers: app.show_rulers,
         auto_connect: app.auto_connect,
+        marks: app.assistant.marks(),
     };
     if canvas::show(ui, &mut app.editor, &mut app.canvas, &mut app.schematic, look) {
         app.set_tool(Tool::Pointer);

@@ -52,7 +52,7 @@ fn a_permission_question_is_answered_with_the_option_picked() {
     ready(&mut b);
     b.prompt(&[PromptPart::Text("ask me".into())]);
     let events = until(&mut b, |e| matches!(e, Event::Permission { .. }));
-    let Some(Event::Permission { key, title, kind, options }) = events.last().cloned() else { unreachable!() };
+    let Some(Event::Permission { key, title, kind, options, .. }) = events.last().cloned() else { unreachable!() };
     assert_eq!((title.as_str(), kind.as_deref(), options.len()), ("Run the fake check", Some("execute"), 2));
     b.answer_permission(key, Some("no"));
     let events = until(&mut b, ended);

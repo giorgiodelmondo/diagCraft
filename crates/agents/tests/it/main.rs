@@ -3,8 +3,8 @@
 
 use craft::control::agents::{AgentSettings, FOLDERS_TOOL, WhenAppClosed};
 use diagcraft_agents::{
-    AgentPrefs, CONFIG_DIR_ENV, SETTINGS_FILE, WINDOW_METHOD, agent_toolset, allowed, folders_of, load, save,
-    serve_tool, settings_dir_with, tool_params,
+    AgentPrefs, CONFIG_DIR_ENV, SETTINGS_FILE, WINDOW_METHOD, agent_toolset, allowed, folders_of, load,
+    macos_app_support, save, serve_tool, settings_dir_with, tool_params,
 };
 use diagcraft_engine::{Editor, Session};
 use diagcraft_library::Catalog;
@@ -83,6 +83,12 @@ fn the_settings_folder_can_be_overridden() {
         assert_eq!(local, Some(PathBuf::from(r"C:\Users\x\AppData\Local\DiagCraft")), "beside the recovery folder");
         let empty = settings_dir_with(env(&[(CONFIG_DIR_ENV, ""), ("LOCALAPPDATA", r"C:\L")]));
         assert_eq!(empty, Some(PathBuf::from(r"C:\L\DiagCraft")), "an empty override is ignored");
+    }
+    let mac = macos_app_support(env(&[("HOME", "/Users/x")]));
+    assert_eq!(mac, Some(PathBuf::from("/Users/x/Library/Application Support/DiagCraft")));
+    assert_eq!(macos_app_support(env(&[])), None);
+    if cfg!(target_os = "macos") {
+        assert_eq!(settings_dir_with(env(&[("HOME", "/Users/x")])), mac, "beside the recovery folder");
     }
 }
 

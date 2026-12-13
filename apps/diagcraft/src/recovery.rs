@@ -2,9 +2,7 @@
 //! folder every minute; the copy goes when the drawing is saved, replaced or the window closes, and
 //! the copies a run that ended otherwise left are offered at the next launch.
 
-use craft::platform::autosave::{
-    Autosave, AutosaveDoc, RecoveryEntry, RecoveryMeta, RecoveryStore, SettingsMode, recovery_dir,
-};
+use craft::platform::autosave::{Autosave, AutosaveDoc, RecoveryEntry, RecoveryMeta, RecoveryStore};
 use craft::ui::dialog::{RecoveredDocument, RecoveryAnswer, RecoveryDialog};
 use diagcraft_model::Document;
 use egui::Ui;
@@ -51,8 +49,7 @@ pub struct Recovery {
 impl Recovery {
     /// The recovery folder of the platform, and the copies left in it.
     pub fn open() -> Self {
-        let dir =
-            recovery_dir(crate::APP_NAME, crate::APP_ID, None, SettingsMode::Platform, |key| std::env::var_os(key));
+        let dir = diagcraft_agents::recovery_dir_with(|key| std::env::var_os(key));
         let store = dir.and_then(|dir| match RecoveryStore::open(&dir) {
             Ok(store) => Some(store),
             Err(error) => {

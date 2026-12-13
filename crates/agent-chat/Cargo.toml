@@ -13,11 +13,17 @@ name = "it"
 path = "tests/it/main.rs"
 
 # A scripted ACP agent for the tests and for checking the panel by hand: it never makes a model
-# request. Not shipped.
+# request. Built only with the `fake-agent` feature (the gate turns it on), so a release build of
+# the workspace does not make it.
 [[bin]]
 name = "diagcraft-fake-acp-agent"
 path = "src/bin/fake_acp_agent.rs"
 test = false
+required-features = ["fake-agent"]
+
+[features]
+# Builds `diagcraft-fake-acp-agent` and the tests that drive it.
+fake-agent = []
 
 [lints]
 workspace = true

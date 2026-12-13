@@ -10,7 +10,6 @@ publish.workspace = true
 [[bin]]
 name = "diagcraft"
 path = "src/main.rs"
-test = false
 
 [lints]
 workspace = true

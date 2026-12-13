@@ -3,7 +3,7 @@
 //! modes, models and select options). The chat sees only [`Event`]s.
 
 use crate::acp::{self, ConfigParse, Incoming, McpBridge};
-use crate::backend::{ChatBackend, Event, PromptPart, StartContext};
+use crate::backend::{ChatBackend, Event, PromptPart, StartContext, WriteAsk};
 use crate::process::{AgentProcess, FromAgent};
 use serde_json::{Value, json};
 use std::collections::HashMap;
@@ -62,6 +62,8 @@ pub struct AcpBackend {
     /// session is open.
     retired_turn: bool,
     cwd: PathBuf,
+    /// The agent is Claude Code's adapter ([`acp::is_claude_adapter`]): it may write its plan.
+    claude: bool,
     bridge: Option<McpBridge>,
     /// The agent's `initialize` reply.
     init: Value,
@@ -95,6 +97,7 @@ impl AcpBackend {
             restart: None,
             restart_error: None,
             retired_turn: false,
+            claude: acp::is_claude_adapter(argv),
             cwd: ctx.cwd,
             bridge: ctx.bridge,
             init: Value::Null,
@@ -112,6 +115,9 @@ impl AcpBackend {
             config_pending: None,
             modern_config: false,
         };
+        if b.claude {
+            tidy_plans(&b.cwd.join(acp::PLANS_FOLDER), std::time::SystemTime::now());
+        }
         b.initialize();
         Ok(b)
     }
@@ -143,7 +149,7 @@ impl AcpBackend {
     fn open_session(&mut self) {
         self.config_pending = None;
         self.pending.retain(|_, request| *request != Pending::SetConfig);
-        let params = acp::session_new_params(&self.cwd, self.bridge.as_ref(), &self.init, &self.note);
+        let params = acp::session_new_params(&self.cwd, self.bridge.as_ref(), &self.init, &self.note, self.claude);
         self.request(Pending::SessionNew, "session/new", params);
     }
 
@@ -262,10 +268,13 @@ impl AcpBackend {
             {
                 out.push(Event::Plan(entries));
             }
-            Incoming::Permission { rpc, title, kind, options } => {
+            Incoming::Permission { rpc, title, kind, options, writes, plan } => {
                 self.next_key += 1;
                 self.permissions.insert(self.next_key, rpc);
-                out.push(Event::Permission { key: self.next_key, title, kind, options });
+                let plans = self.cwd.join(acp::PLANS_FOLDER);
+                let write =
+                    writes.map(|path| WriteAsk { plan_file: self.claude && acp::is_plan_file(&plans, &path), path });
+                out.push(Event::Permission { key: self.next_key, title, kind, options, write, plan });
             }
             Incoming::AuthStatus(s) => out.push(Event::AuthStatus(s)),
             Incoming::ModeChanged(m) if !self.modern_config => {
@@ -503,5 +512,27 @@ impl ChatBackend for AcpBackend {
 impl Drop for AcpBackend {
     fn drop(&mut self) {
         self.shutdown(false);
+    }
+}
+
+/// How long a plan file is kept after its last change: long enough for any conversation still going.
+const PLAN_KEPT: std::time::Duration = std::time::Duration::from_secs(7 * 24 * 60 * 60);
+
+/// Makes Claude Code's plan folder and deletes the plans in it not changed for [`PLAN_KEPT`]:
+/// nothing reads them once the conversation is over. Links stay, and what they lead to.
+fn tidy_plans(plans: &std::path::Path, now: std::time::SystemTime) {
+    let _ = std::fs::create_dir_all(plans);
+    let Ok(entries) = std::fs::read_dir(plans) else { return };
+    for entry in entries.flatten() {
+        let old = entry
+            .metadata()
+            .ok()
+            .filter(std::fs::Metadata::is_file)
+            .and_then(|m| m.modified().ok())
+            .and_then(|changed| now.duration_since(changed).ok())
+            .is_some_and(|age| age > PLAN_KEPT);
+        if old {
+            let _ = std::fs::remove_file(entry.path());
+        }
     }
 }

@@ -1,7 +1,8 @@
 //! Integration tests of the agent chat: the ACP backend against a scripted agent
 //! (`diagcraft-fake-acp-agent`, which never makes a model request), the conversation's turns, gate
 //! and approvals against a scripted in-process backend, and the API backend against a fake HTTP
-//! transport. No real agent is started and nothing reaches the network.
+//! transport. No real agent is started and nothing reaches the network. The scripted agent's tests
+//! need the `fake-agent` feature (`cargo xtask gate` turns it on).
 #![allow(
     clippy::unwrap_used,
     clippy::expect_used,
@@ -10,6 +11,7 @@
     reason = "test helpers fail loudly; scenario tests are long"
 )]
 
+#[cfg(feature = "fake-agent")]
 mod acp_agent;
 mod api;
 mod turns;
@@ -23,6 +25,7 @@ use std::sync::{Arc, OnceLock};
 use std::time::{Duration, Instant};
 
 /// The scripted agent.
+#[cfg(feature = "fake-agent")]
 pub fn fake_agent() -> String {
     env!("CARGO_BIN_EXE_diagcraft-fake-acp-agent").to_owned()
 }

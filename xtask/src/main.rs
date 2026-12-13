@@ -43,14 +43,29 @@ fn report(step: &str, result: Result<(), String>) -> ExitCode {
     }
 }
 
+/// Features the gate builds with: the test-only binaries.
+const TEST_FEATURES: &str = "diagcraft-agent-chat/fake-agent";
+
 type Step<'a> = (&'a str, &'a dyn Fn() -> Result<(), String>);
 
 fn gate() -> ExitCode {
     let steps: [Step<'_>; 4] = [
         ("fmt", &|| cargo(&["fmt", "--all", "--check"])),
         ("egui-fork", &egui_fork),
-        ("clippy", &|| cargo(&["clippy", "--workspace", "--all-targets", "--locked", "--", "-D", "warnings"])),
-        ("test", &|| cargo(&["test", "--workspace", "--locked", "--exclude", "xtask"])),
+        ("clippy", &|| {
+            cargo(&[
+                "clippy",
+                "--workspace",
+                "--all-targets",
+                "--locked",
+                "--features",
+                TEST_FEATURES,
+                "--",
+                "-D",
+                "warnings",
+            ])
+        }),
+        ("test", &|| cargo(&["test", "--workspace", "--locked", "--exclude", "xtask", "--features", TEST_FEATURES])),
     ];
     for (name, step) in steps {
         if report(name, step()) == ExitCode::FAILURE {

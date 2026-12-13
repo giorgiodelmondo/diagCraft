@@ -1,5 +1,6 @@
 //! `diagcraft-fake-acp-agent`: a scripted ACP agent for the agent chat's tests and for trying the
-//! Assistant panel by hand (`DIAGCRAFT_AGENT_CHAT_COMMAND=<this program>`). It never makes a model
+//! Assistant panel by hand (`DIAGCRAFT_AGENT_CHAT_COMMAND=<this program>`; build it with
+//! `cargo build -p diagcraft-agent-chat --features fake-agent`). It never makes a model
 //! request and needs no account.
 //!
 //! What it does with a message:

@@ -129,6 +129,14 @@ impl AssistantPanel {
         self.chat.busy()
     }
 
+    /// The shapes the last message added and changed, while its banner offers Keep or Undo: the
+    /// canvas marks them.
+    pub fn marks(&self) -> Option<crate::canvas::AgentMarks> {
+        let banner = self.chat.banner()?;
+        let c = &banner.changes;
+        Some(crate::canvas::AgentMarks { added: c.added.clone(), changed: c.changed.clone() })
+    }
+
     /// Stops the message being answered and closes it, keeping what it did (before the drawing
     /// closes or is replaced).
     pub fn abort(&mut self, editor: &mut Editor) {

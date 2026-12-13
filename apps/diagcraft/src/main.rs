@@ -17,6 +17,7 @@ mod palette;
 mod print;
 mod recovery;
 mod schematic;
+mod script_keys;
 mod scripting;
 mod shapes;
 mod toolbar;

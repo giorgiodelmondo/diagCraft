@@ -100,10 +100,12 @@ place_symbol, add_shape, connect, update_shape, screenshot_page, undo, ...) to r
 looking at, and check the result with describe_page or screenshot_page. Coordinates are millimetres, origin top-left, \
 y down. Find symbols with search_symbols before placing them. Everything you change while answering one message is \
 one undo step for the user. Exporting files waits for the user's approval in the chat. Don't use shell tools and \
-don't write files: work through the DiagCraft tools. Keep answers short.";
+don't write files (except your plan, in plan mode): work through the DiagCraft tools. Keep answers short.";
 
 /// The Claude Code adapter's own tools that reach the computer rather than the drawing: turned off
 /// for the session (`_meta.claudeCode.options.disallowedTools`), so it works through DiagCraft's.
+/// Its write tools ([`CLAUDE_PLAN_TOOLS`]) are not among them in a session for the adapter the
+/// chat recognises ([`is_claude_adapter`]): there they ask, so it can write its plan.
 pub const CLAUDE_DISALLOWED_TOOLS: &[&str] = &[
     "Bash",
     "BashOutput",
@@ -111,14 +113,96 @@ pub const CLAUDE_DISALLOWED_TOOLS: &[&str] = &[
     "Read",
     "Glob",
     "Grep",
-    "Write",
-    "Edit",
     "MultiEdit",
     "NotebookEdit",
     "WebFetch",
     "WebSearch",
     "Task",
 ];
+
+/// The Claude Code adapter's tools that write a file. In plan mode it writes its plan to a file in
+/// its plan folder ([`PLANS_FOLDER`]) and puts the text in the question that asks the person to
+/// approve the plan ([`plan_text`]); without them plan mode fails. They are on only in a session
+/// for the adapter the chat recognises, and every call asks (a `permissions.ask` rule in the
+/// session's settings): the chat allows a write of a plan file by itself and declines any other.
+pub const CLAUDE_PLAN_TOOLS: &[&str] = &["Write", "Edit"];
+
+/// Claude Code's plan folder (its `plansDirectory` setting), inside the agent's working folder,
+/// which is DiagCraft's own: not the person's `~/.claude/plans`.
+pub const PLANS_FOLDER: &str = "plans";
+
+/// The agent is Claude Code's ACP adapter, the one agent whose own tools DiagCraft turns off or
+/// limits: its program (or the package `npx` starts) is `claude-agent-acp` or the older
+/// `claude-code-acp`.
+pub fn is_claude_adapter(argv: &[String]) -> bool {
+    argv.iter().any(|arg| {
+        let name = arg.rsplit(['/', '\\']).next().unwrap_or(arg);
+        name.starts_with("claude-agent-acp") || name.starts_with("claude-code-acp")
+    })
+}
+
+/// The file a permission question would write, when it asks for one of Claude Code's write tools
+/// ([`CLAUDE_PLAN_TOOLS`]) as the Claude adapter forms such a question: `Write <path>` or
+/// `Edit <path>` of kind `edit` with a `rawInput.file_path`. An MCP tool's question never counts.
+/// The path is kept even when it isn't absolute, so the chat declines such a write.
+pub fn write_path(call: &Value) -> Option<PathBuf> {
+    if call.pointer("/_meta/claudeCode/mcpServer").is_some() || call.get("kind")?.as_str()? != "edit" {
+        return None;
+    }
+    let title = call.get("title")?.as_str()?;
+    if !CLAUDE_PLAN_TOOLS.iter().any(|tool| title.strip_prefix(tool).is_some_and(|rest| rest.starts_with(' '))) {
+        return None;
+    }
+    Some(PathBuf::from(call.pointer("/rawInput/file_path")?.as_str()?))
+}
+
+/// The most of a plan a question shows, in characters.
+pub const MAX_PLAN: usize = 20_000;
+
+/// The plan a question asks the person to approve: Claude Code puts the text of its plan file in
+/// `rawInput.plan` of its "approve the plan" question (kind `switch_mode`). Blank is `None`; a
+/// longer plan than [`MAX_PLAN`] is cut there.
+pub fn plan_text(call: &Value) -> Option<String> {
+    if call.get("kind").and_then(Value::as_str) != Some("switch_mode") {
+        return None;
+    }
+    let plan = call.pointer("/rawInput/plan")?.as_str()?.trim();
+    if plan.is_empty() {
+        return None;
+    }
+    let mut text: String = plan.chars().take(MAX_PLAN).collect();
+    if text.len() < plan.len() {
+        text.push('…');
+    }
+    Some(text)
+}
+
+/// `path` is a plan file in the plan folder `plans`: an absolute path to a Markdown file right in
+/// it, never a link. A plan being revised must really be in the folder; a new one must not exist
+/// yet. The folder must exist.
+pub fn is_plan_file(plans: &Path, path: &Path) -> bool {
+    if !path.is_absolute() {
+        return false;
+    }
+    let (Ok(plans), Some(folder), Some(name)) = (std::fs::canonicalize(plans), path.parent(), path.file_name()) else {
+        return false;
+    };
+    let markdown = Path::new(name).extension().is_some_and(|e| e.eq_ignore_ascii_case("md"));
+    let in_folder = std::fs::canonicalize(folder).is_ok_and(|folder| folder == plans);
+    let stays = match std::fs::symlink_metadata(path) {
+        Ok(meta) => {
+            meta.is_file() && std::fs::canonicalize(path).is_ok_and(|real| real.parent() == Some(plans.as_path()))
+        }
+        Err(e) => e.kind() == std::io::ErrorKind::NotFound,
+    };
+    markdown && in_folder && stays
+}
+
+/// The Claude Code adapter's settings for a session (`_meta.claudeCode.options.settings`): every
+/// call of its write tools asks the chat, and plans go in [`PLANS_FOLDER`].
+fn claude_settings() -> Value {
+    json!({"permissions": {"ask": CLAUDE_PLAN_TOOLS}, "plansDirectory": PLANS_FOLDER})
+}
 
 /// The Claude Code adapter's built-in tools the session has (`_meta.claudeCode.options.tools`):
 /// only these, so a tool a later Claude Code adds stays off. `ExitPlanMode` is how the agent leaves
@@ -133,15 +217,23 @@ fn takes_standard_note(init: &Value) -> bool {
 /// The `session/new` parameters. `init` is the agent's `initialize` reply: the standard
 /// `systemPrompt` field only goes to an agent that offers it; the Claude adapter reads its own
 /// `_meta.systemPrompt`. Claude Code's own shell, file and web tools are off, and only the MCP
-/// servers given here are used (`strictMcpConfig`), not the person's own.
-pub fn session_new_params(cwd: &Path, bridge: Option<&McpBridge>, init: &Value, note: &str) -> Value {
+/// servers given here are used (`strictMcpConfig`), not the person's own. `claude`: the agent was
+/// recognised as Claude Code's adapter ([`is_claude_adapter`]), so its write tools are on, behind
+/// the ask rule, for its plan.
+pub fn session_new_params(cwd: &Path, bridge: Option<&McpBridge>, init: &Value, note: &str, claude: bool) -> Value {
     let servers: Vec<Value> = bridge.map(McpBridge::to_json).into_iter().collect();
+    let (tools, off): (Vec<&str>, Vec<&str>) = if claude {
+        (CLAUDE_TOOLS.iter().chain(CLAUDE_PLAN_TOOLS).copied().collect(), CLAUDE_DISALLOWED_TOOLS.to_vec())
+    } else {
+        (CLAUDE_TOOLS.to_vec(), CLAUDE_DISALLOWED_TOOLS.iter().chain(CLAUDE_PLAN_TOOLS).copied().collect())
+    };
     let meta = json!({
         "systemPrompt": {"append": note},
         "claudeCode": {"options": {
             "allowDangerouslySkipPermissions": false,
-            "disallowedTools": CLAUDE_DISALLOWED_TOOLS,
-            "tools": CLAUDE_TOOLS,
+            "disallowedTools": off,
+            "tools": tools,
+            "settings": claude_settings(),
             "strictMcpConfig": true,
         }},
     });
@@ -476,8 +568,17 @@ pub enum Incoming {
     Tool { id: String, title: Option<String>, kind: Option<String>, status: Option<ToolStatus>, output: Option<String> },
     /// The agent's plan: each entry with its status.
     Plan { session: String, entries: Vec<(String, String)> },
-    /// The agent asks before running a tool call; answered with [`permission_reply`].
-    Permission { rpc: Value, title: String, kind: Option<String>, options: Vec<PermissionOption> },
+    /// The agent asks before running a tool call; answered with [`permission_reply`]. `writes`:
+    /// the file one of Claude Code's write tools would write ([`write_path`]); `plan`: the plan
+    /// it asks the person to approve ([`plan_text`]).
+    Permission {
+        rpc: Value,
+        title: String,
+        kind: Option<String>,
+        options: Vec<PermissionOption>,
+        writes: Option<PathBuf>,
+        plan: Option<String>,
+    },
     /// What the agent says about its login (an extension the current adapters send).
     AuthStatus(String),
     /// The agent switched to another of its modes.
@@ -545,7 +646,9 @@ fn permission(params: &Value, id: &Value) -> Incoming {
                 .collect()
         })
         .unwrap_or_default();
-    Incoming::Permission { rpc: id.clone(), title, kind, options }
+    let writes = call.and_then(write_path);
+    let plan = call.and_then(plan_text);
+    Incoming::Permission { rpc: id.clone(), title, kind, options, writes, plan }
 }
 
 /// Reads one line from the agent; `None` when it isn't JSON-RPC.
@@ -689,7 +792,7 @@ mod tests {
     #[test]
     fn the_session_gets_the_bridge_with_no_token_and_claudes_own_tools_off() {
         let bridge = McpBridge { cli: PathBuf::from("/opt/dc/diagcraft-cli"), link_dir: PathBuf::from("/s/link") };
-        let p = session_new_params(Path::new("/w"), Some(&bridge), &json!({}), SYSTEM_NOTE);
+        let p = session_new_params(Path::new("/w"), Some(&bridge), &json!({}), SYSTEM_NOTE, false);
         let server = &p["mcpServers"][0];
         assert_eq!(server["name"], BRIDGE_NAME);
         assert_eq!(server["command"], "/opt/dc/diagcraft-cli");
@@ -704,9 +807,55 @@ mod tests {
         }
         assert!(p.get("systemPrompt").is_none(), "only to an agent that offers the field");
         let offers = json!({"agentCapabilities": {"sessionCapabilities": {"systemPrompt": {}}}});
-        let p = session_new_params(Path::new("/w"), None, &offers, "note");
+        let p = session_new_params(Path::new("/w"), None, &offers, "note", false);
         assert_eq!(p["systemPrompt"]["content"][0]["text"], "note");
         assert_eq!(p["mcpServers"], json!([]));
+    }
+
+    #[test]
+    fn claudes_adapter_gets_its_write_tools_behind_the_ask_rule() {
+        let p = session_new_params(Path::new("/w"), None, &json!({}), "note", true);
+        let options = &p["_meta"]["claudeCode"]["options"];
+        assert_eq!(options["tools"], json!(["ExitPlanMode", "Write", "Edit"]));
+        let off = options["disallowedTools"].as_array().unwrap();
+        assert!(!off.iter().any(|t| t == "Write" || t == "Edit"));
+        assert!(off.iter().any(|t| t == "Bash") && off.iter().any(|t| t == "Read"));
+        assert_eq!(options["settings"]["permissions"]["ask"], json!(["Write", "Edit"]));
+        assert_eq!(options["settings"]["plansDirectory"], PLANS_FOLDER);
+        let argv = |a: &[&str]| a.iter().map(|s| (*s).to_owned()).collect::<Vec<_>>();
+        assert!(is_claude_adapter(&argv(&["npx", "-y", "@zed-industries/claude-code-acp@latest"])));
+        assert!(is_claude_adapter(&argv(&[r"C:\tools\claude-agent-acp.cmd"])));
+        assert!(!is_claude_adapter(&argv(&["codex-acp"])));
+    }
+
+    #[test]
+    fn write_questions_and_plans_are_read_from_the_call() {
+        let write = json!({"title": "Write /w/plans/a.md", "kind": "edit", "rawInput": {"file_path": "/w/plans/a.md"}});
+        assert_eq!(write_path(&write), Some(PathBuf::from("/w/plans/a.md")));
+        let mcp = json!({"title": "Write x", "kind": "edit", "rawInput": {"file_path": "/x"},
+            "_meta": {"claudeCode": {"mcpServer": "s"}}});
+        assert_eq!(write_path(&mcp), None);
+        assert_eq!(write_path(&json!({"title": "Writer x", "kind": "edit", "rawInput": {"file_path": "/x"}})), None);
+        let approve = json!({"title": "Ready to code?", "kind": "switch_mode", "rawInput": {"plan": "  1. Draw  "}});
+        assert_eq!(plan_text(&approve).as_deref(), Some("1. Draw"));
+        assert_eq!(plan_text(&json!({"kind": "switch_mode", "rawInput": {"plan": " "}})), None);
+        assert_eq!(plan_text(&write), None);
+    }
+
+    #[test]
+    fn only_markdown_files_right_in_the_plan_folder_are_plans() {
+        let root = std::env::temp_dir().join(format!("diagcraft-plans-{}", std::process::id()));
+        let plans = root.join(PLANS_FOLDER);
+        std::fs::create_dir_all(plans.join("sub")).unwrap();
+        assert!(is_plan_file(&plans, &plans.join("new.md")));
+        assert!(!is_plan_file(&plans, &plans.join("new.txt")));
+        assert!(!is_plan_file(&plans, &plans.join("sub").join("a.md")));
+        assert!(!is_plan_file(&plans, &root.join("a.md")));
+        assert!(!is_plan_file(&plans, &plans.join("..").join("a.md")));
+        assert!(!is_plan_file(&plans, Path::new("plans/a.md")));
+        std::fs::write(plans.join("old.md"), "x").unwrap();
+        assert!(is_plan_file(&plans, &plans.join("old.md")));
+        let _ = std::fs::remove_dir_all(&root);
     }
 
     #[test]
@@ -766,7 +915,9 @@ mod tests {
             })
         );
         let ask = r#"{"jsonrpc":"2.0","id":7,"method":"session/request_permission","params":{"toolCall":{"title":"Run","kind":"execute"},"options":[{"optionId":"a","name":"Allow","kind":"allow_once"}]}}"#;
-        let Some(Incoming::Permission { rpc, title, kind, options }) = parse(ask) else { panic!("not a question") };
+        let Some(Incoming::Permission { rpc, title, kind, options, writes: None, plan: None }) = parse(ask) else {
+            panic!("not a question")
+        };
         assert_eq!((rpc, title.as_str(), kind.as_deref(), options.len()), (json!(7), "Run", Some("execute"), 1));
         assert_eq!(
             parse(r#"{"jsonrpc":"2.0","id":3,"error":{"code":-32000,"message":"Authentication required"}}"#),

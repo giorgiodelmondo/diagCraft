@@ -32,6 +32,7 @@ use craft::behavior::geometry::snap::{SnapOptions, SnapSuspend, SnapTargets};
 use craft::behavior::kurbo::{BezPath, Ellipse, Line, Point, Rect, Shape as _, Vec2};
 use craft::behavior::{CancelReason, CanvasView, Cursor, CursorIcon, EditEvent, Mixed, RulerUnits, Ticks};
 use craft::draw::ui::transform::{RotateZone, TransformBox};
+use craft::theme::variant::Tone;
 use craft::ui::canvas::{
     Canvas, CanvasTool, Momentary, NavigationOptions, PageFrame, Pasteboard, RulerText, Rulers, Snap, ToolAction,
     ToolClaims, ToolContext, ToolHost, ToolHostResponse, ToolKey, ToolPath, ToolPointer, ViewTarget, canvas_space,
@@ -137,7 +138,7 @@ pub struct CanvasState {
 }
 
 /// How the canvas is shown this pass.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Debug)]
 pub struct Look {
     pub tool: Tool,
     /// The grid's step (mm), when it is shown.
@@ -146,6 +147,15 @@ pub struct Look {
     pub rulers: bool,
     /// AutoConnect's arrows show around the shape under the pointer.
     pub auto_connect: bool,
+    /// The shapes the agent's last message added and changed, marked until kept or undone.
+    pub marks: Option<AgentMarks>,
+}
+
+/// The shapes an agent's message added and changed.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct AgentMarks {
+    pub added: Vec<ShapeId>,
+    pub changed: Vec<ShapeId>,
 }
 
 impl Default for CanvasState {
@@ -325,6 +335,17 @@ pub fn show(
             crate::waveedit::context_menu(ui, &opener, editor, &mut state.wave);
         }
         if let Some(page) = editor.page() {
+            if let Some(marks) = &look.marks {
+                for (ids, tone, label) in [
+                    (&marks.added, Tone::Good, "Added by the agent"),
+                    (&marks.changed, Tone::Warn, "Changed by the agent"),
+                ] {
+                    let outlines = outlines_of(editor, page, ids);
+                    if !outlines.is_empty() {
+                        let _ = SelectionOutline::dashed(label, &outlines).color(tone).show_at(ui, body.rect);
+                    }
+                }
+            }
             let outlines = selection_outlines(editor, page);
             if !outlines.is_empty() {
                 let _ = SelectionOutline::solid("Selection", &outlines).show_at(ui, body.rect);
@@ -497,11 +518,14 @@ fn transform_box(ui: &mut Ui, rect: egui::Rect, editor: &mut Editor, held: &mut 
 
 /// The outlines of the selected shapes (connector routes for connectors).
 fn selection_outlines(editor: &Editor, page: &Page) -> Vec<BezPath> {
+    outlines_of(editor, page, &editor.selection())
+}
+
+/// The outlines of the shapes `ids` on `page`: connectors along their routes.
+fn outlines_of(editor: &Editor, page: &Page, ids: &[ShapeId]) -> Vec<BezPath> {
     let routes = editor.routes();
-    editor
-        .selection()
-        .into_iter()
-        .filter_map(|id| page.shape(id))
+    ids.iter()
+        .filter_map(|id| page.shape(*id))
         .map(|s| {
             if s.is_connector() {
                 let mut p = BezPath::new();

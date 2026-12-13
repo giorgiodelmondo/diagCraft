@@ -52,8 +52,9 @@ pub struct AgentPrefs {
 }
 
 /// The folder DiagCraft keeps its own files in: [`CONFIG_DIR_ENV`] when set, otherwise the parent
-/// of its recovery folder (`%LOCALAPPDATA%\DiagCraft` on Windows, `$XDG_STATE_HOME/diagcraft` on
-/// Linux). `None` when the system names neither.
+/// of its recovery folder (`%LOCALAPPDATA%\DiagCraft` on Windows, `~/Library/Application
+/// Support/DiagCraft` on macOS, `$XDG_STATE_HOME/diagcraft` on Linux). `None` when the system
+/// names none.
 pub fn settings_dir() -> Option<PathBuf> {
     settings_dir_with(|key| std::env::var_os(key))
 }
@@ -63,8 +64,23 @@ pub fn settings_dir_with(env: impl Fn(&str) -> Option<OsString>) -> Option<PathB
     if let Some(dir) = env(CONFIG_DIR_ENV).filter(|d| !d.is_empty()) {
         return Some(PathBuf::from(dir));
     }
-    let recovery = recovery_dir(APP_NAME, APP_ID, None, SettingsMode::Platform, &env)?;
+    let recovery = recovery_dir_with(&env)?;
     recovery.parent().map(Path::to_path_buf)
+}
+
+/// The recovery folder of the platform (`<settings>/Recovery`), with `env` reading the
+/// environment. On macOS, where craft names no folder of its own, it sits in
+/// [`macos_app_support`].
+pub fn recovery_dir_with(env: impl Fn(&str) -> Option<OsString>) -> Option<PathBuf> {
+    let mac = if cfg!(target_os = "macos") { macos_app_support(&env) } else { None };
+    recovery_dir(APP_NAME, APP_ID, mac.as_deref(), SettingsMode::Platform, &env)
+}
+
+/// `$HOME/Library/Application Support/DiagCraft`, macOS's folder for the app's own files; `None`
+/// without a home.
+pub fn macos_app_support(env: impl Fn(&str) -> Option<OsString>) -> Option<PathBuf> {
+    let home = env("HOME").filter(|h| !h.is_empty())?;
+    Some(PathBuf::from(home).join("Library").join("Application Support").join(APP_NAME))
 }
 
 /// The settings saved in `dir`; the defaults when there are none. A file that cannot be read or

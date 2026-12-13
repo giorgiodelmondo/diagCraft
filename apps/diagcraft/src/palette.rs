@@ -2,6 +2,7 @@
 //! its menu row's would.
 
 use crate::commands::{DiagCommand, Tool};
+use crate::script_keys::ScriptKeys;
 use crate::scripting::SCRIPT_ACTION;
 use craft::keymap::CommandRef;
 use craft::ui::canvas::ViewCommands;
@@ -22,15 +23,20 @@ pub struct Palette {
     scripts: usize,
     /// Built in the first pass that shows the palette, in the interface's language.
     index: Option<SearchIndex>,
+    /// The script actions' shortcuts.
+    keys: ScriptKeys,
 }
 
 impl Palette {
     pub fn new() -> Self {
-        Palette { open: false, entries: entries(), scripts: 0, index: None }
+        Palette { open: false, entries: entries(), scripts: 0, index: None, keys: ScriptKeys::default() }
     }
 
     /// Lists the actions scripts registered, under "Scripts".
-    pub fn set_script_actions(&mut self, actions: &[CommandSpec]) {
+    /// Their shortcuts work from now on; the notes say which were left out.
+    pub fn set_script_actions(&mut self, actions: &[CommandSpec]) -> Vec<String> {
+        let (keys, notes) = ScriptKeys::new(actions);
+        self.keys = keys;
         self.entries.truncate(self.entries.len() - self.scripts);
         self.scripts = actions.len();
         self.entries.extend(actions.iter().map(|a| {
@@ -43,6 +49,12 @@ impl Palette {
             HelpEntry::new(command, a.title.clone()).with_path([path])
         }));
         self.index = None;
+        notes
+    }
+
+    /// The script action whose shortcut was pressed this frame ([`ScriptKeys::pressed`]).
+    pub fn pressed_script_key(&self, ctx: &egui::Context) -> Option<String> {
+        self.keys.pressed(ctx)
     }
 
     /// Shows the palette while it is open; the script action picked in this pass.
