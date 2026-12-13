@@ -7,6 +7,7 @@ mod edit;
 mod editor;
 mod ops;
 mod session;
+mod transform;
 
 use diagcraft_model::kurbo::{Point, Size};
 use diagcraft_model::{GlueMode, Page, Shape, ShapeId, ShapeKind};

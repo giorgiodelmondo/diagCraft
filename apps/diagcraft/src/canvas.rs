@@ -16,14 +16,16 @@
 //! A drawing tool stays active after a shape is drawn; Escape returns to the Pointer.
 
 use crate::commands::Tool;
+use craft::behavior::geometry::quad::{BoxAllow, BoxRules, BoxState, ScaleRule};
 use craft::behavior::kurbo::{BezPath, Ellipse, Line, Point, Rect, Shape as _, Vec2};
-use craft::behavior::{CancelReason, CanvasView, Cursor, CursorIcon};
+use craft::behavior::{CancelReason, CanvasView, Cursor, CursorIcon, EditEvent, Mixed};
+use craft::draw::ui::transform::{RotateZone, TransformBox};
 use craft::ui::canvas::{
     Canvas, CanvasTool, Momentary, NavigationOptions, PageFrame, Pasteboard, ToolAction, ToolClaims, ToolContext,
     ToolHost, ToolHostResponse, ToolKey, ToolPath, ToolPointer, ViewTarget, canvas_space, tool_pass,
 };
 use craft::ui::canvas_controls::{SelectionOutline, line_run, path_runs};
-use craft::ui::contract::{Props as _, Show as _, ShowContainer as _};
+use craft::ui::contract::{Bind, Props as _, Show as _, ShowContainer as _};
 use craft::ui::primitives::{Draw, fill_polygon};
 use craft::ui::style::DataColor;
 use diagcraft_engine::{Editor, Mods, PointerAt};
@@ -77,6 +79,8 @@ pub struct CanvasState {
     scene: Option<(u64, usize, Scene)>,
     /// The drawing tool's gesture.
     pub draft: Draft,
+    /// The transform box while one of its drags runs: the box at the press and the box now.
+    held_box: Option<(BoxState, BoxState)>,
 }
 
 /// How the canvas is shown this pass.
@@ -95,6 +99,7 @@ impl Default for CanvasState {
             momentary: Momentary::new(NavigationOptions::default()),
             scene: None,
             draft: Draft::default(),
+            held_box: None,
         }
     }
 }
@@ -119,6 +124,11 @@ pub fn show(ui: &mut Ui, editor: &mut Editor, state: &mut CanvasState, look: Loo
     let target = ViewTarget::over(extent).fit_ceiling(FIT_CEILING);
     Canvas::new("Diagram").id(canvas_id).view(view).document(target).show(ui, |ui, body| {
         let _ = Pasteboard::new("Pasteboard", &pages).show_at(ui, body.rect);
+        if look.tool == Tool::Pointer && !editor.is_dragging() {
+            transform_box(ui, body.rect, editor, &mut state.held_box);
+        } else if state.held_box.take().is_some() {
+            editor.cancel_transform();
+        }
         if let Some(pass) = tool_pass(&body.env) {
             let host = ToolHost::new().momentary(&mut state.momentary);
             reported = Some(if look.tool == Tool::Pointer {
@@ -191,6 +201,65 @@ fn grid(view: &CanvasView, page: Rect, step: f64, out: &mut Vec<egui::Shape>) {
     for i in first..=last {
         let y = page.y0 + i as f64 * step;
         line(Point::new(area.x0, y), Point::new(area.x1, y), i);
+    }
+}
+
+/// The selection's resize and rotate handles. A press inside the box is the Pointer tool's (moves,
+/// copies, group clicks), a press on a handle the box's.
+fn transform_box(ui: &mut Ui, rect: egui::Rect, editor: &mut Editor, held: &mut Option<(BoxState, BoxState)>) {
+    let mut now = match *held {
+        Some((_, now)) => now,
+        None => {
+            let Some(quad) = editor.selection_box() else { return };
+            let mut b = BoxState::from_rect(Rect::from_points(quad[0], quad[2]));
+            b.quad = quad;
+            b.pivot = quad[0].midpoint(quad[2]);
+            b
+        }
+    };
+    let shown = now;
+    let start = Rect::from_points(now.quad[0], now.quad[2]).union_pt(now.quad[1]).union_pt(now.quad[3]);
+    let rules = BoxRules::default()
+        .with_scale(ScaleRule::Free)
+        .with_aspect_linked(false)
+        .with_allow(BoxAllow::new(true, false, false).with_warp(false))
+        .with_min_side(1.0);
+    let out = TransformBox::new("Selection", Bind::bound(&mut now), start, 0.0)
+        .rules(rules)
+        .reference_point(false)
+        .inside_moves(false)
+        .rotate_zone(RotateZone::Handle)
+        .session_arrows(false)
+        .session_commit(false)
+        .show_at(ui, rect);
+    let label = if out.turn.is_some() { "Rotate" } else { "Resize" };
+    for event in out.edit.events.iter() {
+        match event {
+            EditEvent::Begin { before: Mixed::Same(from), .. } => *held = Some((*from, *from)),
+            EditEvent::Update { value, .. } => {
+                if let Some((from, _)) = *held {
+                    editor.preview_transform(&from.quad, &value.quad);
+                    *held = Some((from, *value));
+                }
+            }
+            EditEvent::Commit { before, after, .. } => {
+                let from = match before {
+                    Mixed::Same(from) => *from,
+                    Mixed::Mixed => held.map_or(shown, |(from, _)| from),
+                };
+                editor.preview_transform(&from.quad, &after.quad);
+                editor.commit_transform(label);
+                *held = None;
+            }
+            EditEvent::Cancel { .. } => {
+                editor.cancel_transform();
+                *held = None;
+            }
+            EditEvent::Set { after, .. } => {
+                editor.transform_selection(label, &shown.quad, &after.quad);
+            }
+            _ => {}
+        }
     }
 }
 

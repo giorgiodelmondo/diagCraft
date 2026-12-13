@@ -1,0 +1,66 @@
+use crate::{near, near_pt};
+use diagcraft_engine::Editor;
+use diagcraft_engine::transform::{Quad, rect_quad};
+use diagcraft_model::ShapeKind;
+use diagcraft_model::kurbo::{Affine, Point, Rect, Vec2};
+
+fn rect(e: &mut Editor, r: Rect) -> diagcraft_model::ShapeId {
+    e.draw_shape(ShapeKind::Rectangle, r).unwrap()
+}
+
+#[test]
+fn resize_one_shape_through_its_box() {
+    let mut e = Editor::default();
+    let id = rect(&mut e, Rect::new(40.0, 45.0, 60.0, 55.0));
+    let from = e.selection_box().unwrap();
+    assert_eq!(from, rect_quad(Rect::new(40.0, 45.0, 60.0, 55.0)));
+    // the right edge 10 mm out
+    let out = Vec2::new(10.0, 0.0);
+    let to: Quad = [from[0], from[1] + out, from[2] + out, from[3]];
+    e.preview_transform(&from, &to);
+    e.preview_transform(&from, &to); // previews start from the press, they do not add up
+    assert!(e.commit_transform("Resize"));
+    let s = e.page().unwrap().shape(id).unwrap();
+    assert!(near_pt(s.pin(), Point::new(55.0, 50.0)));
+    assert!(near(s.size().width, 30.0) && near(s.size().height, 10.0));
+    e.undo();
+    assert!(near(e.page().unwrap().shape(id).unwrap().size().width, 20.0));
+}
+
+#[test]
+fn rotate_one_shape_and_its_box_follows() {
+    let mut e = Editor::default();
+    let id = rect(&mut e, Rect::new(40.0, 45.0, 60.0, 55.0));
+    let from = e.selection_box().unwrap();
+    let turn = Affine::rotate_about(30f64.to_radians(), Point::new(50.0, 50.0));
+    let to = from.map(|p| turn * p);
+    assert!(e.transform_selection("Rotate", &from, &to));
+    let s = e.page().unwrap().shape(id).unwrap();
+    assert!(near(s.angle(), 30.0) && near(s.size().width, 20.0));
+    let now = e.selection_box().unwrap();
+    assert!(now.iter().zip(to.iter()).all(|(a, b)| near_pt(*a, *b)));
+}
+
+#[test]
+fn several_shapes_scale_with_their_bounds_and_cancel_restores() {
+    let mut e = Editor::default();
+    let a = rect(&mut e, Rect::new(5.0, 5.0, 15.0, 15.0));
+    let b = rect(&mut e, Rect::new(25.0, 5.0, 35.0, 15.0));
+    e.set_selection(&[a, b]);
+    let from = e.selection_box().unwrap();
+    assert_eq!(from, rect_quad(Rect::new(5.0, 5.0, 35.0, 15.0)));
+    let steps = e.session.undo_count();
+    e.preview_transform(&from, &rect_quad(Rect::new(5.0, 5.0, 65.0, 15.0)));
+    assert!(near_pt(e.page().unwrap().shape(b).unwrap().pin(), Point::new(55.0, 10.0)));
+    e.cancel_transform();
+    assert!(near_pt(e.page().unwrap().shape(b).unwrap().pin(), Point::new(30.0, 10.0)));
+    assert_eq!(e.session.undo_count(), steps);
+}
+
+#[test]
+fn a_straight_line_has_no_box() {
+    let mut e = Editor::default();
+    let line = diagcraft_model::drawing::make_line(Point::new(0.0, 10.0), Point::new(40.0, 10.0));
+    e.add_shapes("Draw Line", vec![line]);
+    assert!(e.selection_box().is_none());
+}

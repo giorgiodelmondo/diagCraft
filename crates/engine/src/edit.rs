@@ -504,6 +504,13 @@ fn existing(page: &Page, ids: &[ShapeId]) -> Vec<ShapeId> {
     ids.iter().copied().filter(|id| page.shape(*id).is_some()).collect()
 }
 
+/// Applies the page transform `t` to the shapes (groups with their members) and refits their
+/// parent groups.
+pub fn transform(page: &mut Page, ids: &[ShapeId], t: Affine) {
+    let items = existing(page, ids);
+    transform_items(page, &items, t);
+}
+
 fn transform_items(page: &mut Page, items: &[ShapeId], t: Affine) {
     let all = with_descendants(page, items);
     transform_shapes(page, &all, t);

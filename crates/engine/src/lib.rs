@@ -14,6 +14,7 @@ mod editor;
 pub mod ops;
 pub mod pages;
 mod session;
+pub mod transform;
 
 pub use commands::{CommandRegistry, CommandSpec, Match};
 pub use editor::{Editor, Mods, PointerAt};
