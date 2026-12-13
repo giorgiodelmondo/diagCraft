@@ -87,8 +87,11 @@ fn menu_of(command: DiagCommand) -> &'static str {
         | RotateRight
         | RotateLeft
         | FlipHorizontal
-        | FlipVertical => "Arrange",
+        | FlipVertical
+        | ResetRoute
+        | RightAngleConnector
+        | StraightConnector => "Arrange",
         InsertPage | DuplicatePage | DeletePage | MovePageLeft | MovePageRight | PreviousPage | NextPage => "Page",
-        Grid | Rulers | SnapToGrid | Inspector | Palette => "View",
+        Grid | Rulers | SnapToGrid | Glue | AutoAnchors | AutoConnect | Inspector | Palette => "View",
     }
 }

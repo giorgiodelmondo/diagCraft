@@ -5,8 +5,8 @@
 //! draw the same scene, so screen and export agree. Text is kept logical (a block with its format);
 //! each renderer lays it out with its own fonts. [`hit_test`] finds the shape under a point.
 //!
-//! Connector routes come from a [`Routes`] provider. Until the router lands, [`straight_route`]
-//! joins the ends through the manual waypoints.
+//! Connector routes come from a [`Routes`] provider (the editor's route cache; [`straight_route`]
+//! joins the ends through the manual waypoints) and their line jumps from [`Options::jumps`].
 
 pub mod style;
 
@@ -117,14 +117,28 @@ pub struct Options<'a> {
     /// The page colour: fills open arrow heads and connector label knockouts.
     pub background: Color,
     pub routes: Routes<'a>,
+    /// The line jumps of a connector (arcs where it crosses another one).
+    pub jumps: &'a dyn Fn(ShapeId) -> Vec<diagcraft_routing::Jump>,
+    /// The radius of a line jump, mm.
+    pub jump_radius: f64,
     /// A shape whose text is not drawn (edited in place).
     pub hide_text_of: Option<ShapeId>,
 }
 
 impl Default for Options<'_> {
     fn default() -> Self {
-        Options { background: Color::WHITE, routes: &straight_route, hide_text_of: None }
+        Options {
+            background: Color::WHITE,
+            routes: &straight_route,
+            jumps: &no_jumps,
+            jump_radius: 1.2,
+            hide_text_of: None,
+        }
     }
+}
+
+fn no_jumps(_: ShapeId) -> Vec<diagcraft_routing::Jump> {
+    Vec::new()
 }
 
 fn line_visible(s: &Shape) -> bool {
@@ -192,7 +206,13 @@ pub fn build_item(page: &Page, s: &Shape, options: &Options<'_>) -> Option<Item>
         let route = (options.routes)(page, s);
         if route.len() >= 2 {
             if line_visible(s) {
-                prims.push(Prim::Stroke { path: polyline(&route), stroke: shape_stroke(s, Join::Round, Cap::Flat) });
+                let jumps = (options.jumps)(s.id);
+                let path = if jumps.is_empty() {
+                    polyline(&route)
+                } else {
+                    diagcraft_routing::jump_path(&route, &jumps, options.jump_radius)
+                };
+                prims.push(Prim::Stroke { path, stroke: shape_stroke(s, Join::Round, Cap::Flat) });
                 let n = route.len();
                 for (cell, from, to) in
                     [(names::END_ARROW, route[n - 2], route[n - 1]), (names::BEGIN_ARROW, route[1], route[0])]
@@ -209,10 +229,10 @@ pub fn build_item(page: &Page, s: &Shape, options: &Options<'_>) -> Option<Item>
             }
             if options.hide_text_of != Some(s.id)
                 && !s.text.is_empty()
-                && let Some(center) = label_anchor(&route)
+                && let Some(label) = diagcraft_labels::layout_connector_label(s, &route, Some(page))
             {
                 prims.push(Prim::Text(TextBlock {
-                    center,
+                    center: label.center,
                     angle_deg: 0.0,
                     size: Size::ZERO,
                     text: s.text.clone(),
@@ -273,14 +293,6 @@ fn path_arrows(s: &Shape, background: Color) -> Vec<Prim> {
         out.extend(style::arrow_head(begin, at(t), at(0.0), s.line_color(), s.line_weight(), background));
     }
     out
-}
-
-/// Where a connector label sits: the middle of the longest segment.
-fn label_anchor(route: &[Point]) -> Option<Point> {
-    route
-        .windows(2)
-        .max_by(|a, b| (a[1] - a[0]).hypot2().total_cmp(&(b[1] - b[0]).hypot2()))
-        .map(|w| w[0].midpoint(w[1]))
 }
 
 /// The topmost shape under `p` within `tolerance` mm: connectors by their route, other shapes by

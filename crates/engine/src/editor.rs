@@ -7,11 +7,14 @@
 //! tests drive the same behaviour.
 
 use crate::Session;
+use crate::autoconnect::Direction;
 use crate::edit;
+use crate::glue::GlueHit;
 use diagcraft_model::group::{is_descendant_of, selectable_ancestor, shapes_bounds};
 use diagcraft_model::kurbo::{Point, Rect, Vec2};
-use diagcraft_model::{Page, Shape, ShapeId};
-use diagcraft_scene::{Routes, hit_test, shapes_inside, straight_route};
+use diagcraft_model::{Endpoint, Page, Shape, ShapeId};
+use diagcraft_scene::{hit_test, shapes_inside};
+use std::collections::HashMap;
 
 /// Modifier keys of a pointer event.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -32,12 +35,14 @@ pub struct PointerAt {
     pub tolerance: f64,
     /// How far the pointer must travel, in mm, before a press becomes a drag.
     pub drag_threshold: f64,
+    /// The length of one device point in mm (the zoom): glue and handle reaches are in points.
+    pub pixel: f64,
 }
 
 impl PointerAt {
     /// An event at `point` with no modifiers, a 0.5 mm tolerance and a 1 mm drag threshold.
     pub fn at(point: Point) -> Self {
-        PointerAt { point, mods: Mods::default(), tolerance: 0.5, drag_threshold: 1.0 }
+        PointerAt { point, mods: Mods::default(), tolerance: 0.5, drag_threshold: 1.0, pixel: 0.1 }
     }
 
     pub fn with_mods(mut self, mods: Mods) -> Self {
@@ -68,6 +73,31 @@ pub(crate) enum Gesture {
         /// Ctrl+click on a segment of the vertex-edited shape: the segment and the point on it, where
         /// a vertex is added on release unless it became a (copy) drag.
         add_vertex: Option<(usize, Point)>,
+        /// The connector the moved shape would split when dropped (an unconnected 2-D shape).
+        split: Option<ShapeId>,
+        /// The connector routes before the move (during it they bend around the moved shape).
+        split_routes: Option<HashMap<ShapeId, Vec<Point>>>,
+    },
+    /// Drawing a connector (the Connector tool, or a drag from an AutoConnect arrow).
+    Connect {
+        start: Endpoint,
+        press: Point,
+        current: Point,
+        /// The AutoConnect arrow the drag started from: a click there connects or duplicates.
+        arrow: Option<Direction>,
+    },
+    /// Dragging an end of the selected connector.
+    EndDrag {
+        id: ShapeId,
+        which: usize,
+    },
+    /// Dragging a segment of the selected connector across itself.
+    Segment {
+        id: ShapeId,
+        segment: usize,
+        horizontal: bool,
+        /// The simplified route at the press.
+        base: Vec<Point>,
     },
     /// Dragging a vertex or an arc's bow handle of the vertex-edited shape.
     Vertex {
@@ -92,9 +122,15 @@ pub struct Editor {
     pub(crate) gesture: Gesture,
     /// The vertex of the vertex-edited shape under the pointer (Delete removes it).
     pub(crate) hover_vertex: Option<usize>,
+    /// Connector ends glue to shapes (off: they stay where they are dropped).
+    pub glue: bool,
+    /// Ends snap to the automatic anchors of shapes that have them.
+    pub auto_anchors: bool,
+    /// Where a connector end would glue now (Connector tool hover, connect and end drags).
+    pub(crate) glue_hover: Option<GlueHit>,
     /// The grid step moves snap to, mm; `None` = free.
     pub grid: Option<f64>,
-    routes: Routes<'static>,
+    pub(crate) router: crate::router::Router,
     /// Repeated pastes of the same clipboard step by 5 mm each.
     pub(crate) paste: (String, i32),
 }
@@ -114,19 +150,13 @@ impl Editor {
             entered_group: None,
             gesture: Gesture::None,
             hover_vertex: None,
+            glue: true,
+            auto_anchors: false,
+            glue_hover: None,
             grid: None,
-            routes: &straight_route,
+            router: crate::router::Router::default(),
             paste: (String::new(), 0),
         }
-    }
-
-    /// The connector routes used for hit testing.
-    pub fn set_routes(&mut self, routes: Routes<'static>) {
-        self.routes = routes;
-    }
-
-    pub fn routes(&self) -> Routes<'static> {
-        self.routes
     }
 
     /// The index of the page shown.
@@ -207,7 +237,7 @@ impl Editor {
     fn pick(&mut self, p: Point, tolerance: f64) -> (Option<ShapeId>, Option<ShapeId>) {
         let (raw, leave) = {
             let Some(page) = self.page() else { return (None, None) };
-            let Some(raw) = hit_test(page, p, tolerance, self.routes) else { return (None, None) };
+            let Some(raw) = hit_test(page, p, tolerance, &self.routes()) else { return (None, None) };
             (raw, self.entered_group.is_some_and(|g| !is_descendant_of(page, raw, g)))
         };
         if leave {
@@ -223,7 +253,7 @@ impl Editor {
     /// What a click at `p` would select, without side effects (hover feedback).
     pub fn pick_at(&self, p: Point, tolerance: f64) -> Option<ShapeId> {
         let page = self.page()?;
-        let raw = hit_test(page, p, tolerance, self.routes)?;
+        let raw = hit_test(page, p, tolerance, &self.routes())?;
         let entered = self.entered_group.filter(|g| is_descendant_of(page, raw, *g));
         (entered != Some(raw)).then(|| selectable_ancestor(page, raw, entered))
     }
@@ -251,7 +281,7 @@ impl Editor {
     /// Primary button pressed with the Pointer tool.
     pub fn press(&mut self, at: PointerAt) {
         self.cancel();
-        if self.press_vertex(at) {
+        if self.press_end(at) || self.press_segment(at) || self.press_vertex(at) {
             return;
         }
         let add_vertex = if at.mods.ctrl { self.segment_under(at) } else { None };
@@ -304,6 +334,8 @@ impl Editor {
             anchor,
             applied: Vec2::ZERO,
             add_vertex,
+            split: None,
+            split_routes: None,
         };
     }
 
@@ -314,6 +346,8 @@ impl Editor {
             Gesture::None => {}
             Gesture::Marquee { current, .. } => *current = at.point,
             Gesture::Vertex { .. } => self.drag_vertex(at),
+            Gesture::Connect { .. } | Gesture::EndDrag { .. } => self.drag_connect(at),
+            Gesture::Segment { .. } => self.drag_segment(at),
             Gesture::Move { press, started, pending_toggle, anchor, add_vertex, .. } => {
                 if !*started {
                     if (at.point - *press).hypot() < at.drag_threshold {
@@ -330,6 +364,7 @@ impl Editor {
                     delta = snapped - a;
                 }
                 self.apply_move(delta, at.mods.ctrl);
+                self.update_split(at);
             }
         }
     }
@@ -365,6 +400,10 @@ impl Editor {
                 self.finish_marquee(Rect::from_points(press, at.point), additive)
             }
             Gesture::Vertex { handle, started, .. } => self.release_vertex(handle, started),
+            gesture @ (Gesture::Connect { .. } | Gesture::EndDrag { .. }) => self.release_connect(gesture, at),
+            Gesture::Segment { .. } => {
+                self.session.commit_preview("Move Segment");
+            }
             Gesture::Move {
                 started,
                 pending_toggle,
@@ -373,6 +412,7 @@ impl Editor {
                 originals,
                 selection_before,
                 add_vertex,
+                split,
                 ..
             } => {
                 if started && applied == Vec2::ZERO {
@@ -391,11 +431,18 @@ impl Editor {
                         anchor: None,
                         applied,
                         add_vertex: None,
+                        split: None,
+                        split_routes: None,
                     };
                     self.apply_move(applied, at.mods.ctrl);
                     let copy = self.is_copying();
                     self.gesture = Gesture::None;
-                    self.session.commit_preview(if copy { "Copy" } else { "Move" });
+                    let split = split.filter(|_| !copy).and_then(|c| self.split_on_drop(c));
+                    self.session.commit_preview(match (copy, split) {
+                        (true, _) => "Copy",
+                        (false, Some(_)) => "Split Connector",
+                        (false, None) => "Move",
+                    });
                 } else if let Some((segment, point)) = add_vertex {
                     self.add_vertex(segment, point);
                 } else if let Some(id) = pending_toggle {
@@ -411,7 +458,7 @@ impl Editor {
     fn finish_marquee(&mut self, rect: Rect, additive: bool) {
         let Some(page) = self.page() else { return };
         let mut picked = if additive { self.selection() } else { Vec::new() };
-        for id in shapes_inside(page, rect, self.routes) {
+        for id in shapes_inside(page, rect, &self.routes()) {
             if self.is_selectable(page, id) && !picked.contains(&id) {
                 picked.push(id);
             }
@@ -421,6 +468,7 @@ impl Editor {
 
     /// Abandons the gesture: a move or copy in progress is undone.
     pub fn cancel(&mut self) {
+        self.glue_hover = None;
         if let Gesture::Move { selection_before, .. } = std::mem::replace(&mut self.gesture, Gesture::None) {
             self.selection = selection_before;
         }

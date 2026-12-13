@@ -46,6 +46,8 @@ pub struct DiagCraft {
     palette: Palette,
     tool: Tool,
     show_grid: bool,
+    /// AutoConnect's arrows show around shapes.
+    auto_connect: bool,
     show_rulers: bool,
     snap: bool,
     show_inspector: bool,
@@ -83,6 +85,7 @@ impl DiagCraft {
             show_rulers: true,
             snap: true,
             show_inspector: true,
+            auto_connect: true,
             rename_page: false,
             painter: None,
             status: None,
@@ -131,7 +134,10 @@ impl DiagCraft {
 
     fn replace(&mut self, document: Document, path: Option<PathBuf>) {
         self.recovery.forget();
+        let (glue, anchors) = (self.editor.glue, self.editor.auto_anchors);
         self.editor = editor_over(document, self.snap);
+        self.editor.glue = glue;
+        self.editor.auto_anchors = anchors;
         self.canvas = CanvasState::default();
         self.files.path = path;
         self.painter = None;
@@ -250,6 +256,14 @@ impl DiagCraft {
             DiagCommand::PreviousPage if page > 0 => editor.set_page(page - 1),
             DiagCommand::NextPage if page + 1 < pages => editor.set_page(page + 1),
             DiagCommand::Grid => self.show_grid = !self.show_grid,
+            DiagCommand::Glue => editor.glue = !editor.glue,
+            DiagCommand::AutoAnchors => editor.auto_anchors = !editor.auto_anchors,
+            DiagCommand::AutoConnect => self.auto_connect = !self.auto_connect,
+            DiagCommand::ResetRoute => {
+                editor.reset_route();
+            }
+            DiagCommand::RightAngleConnector => editor.set_route_style(true),
+            DiagCommand::StraightConnector => editor.set_route_style(false),
             DiagCommand::Rulers => self.show_rulers = !self.show_rulers,
             DiagCommand::Inspector => self.show_inspector = !self.show_inspector,
             DiagCommand::Palette => self.palette.open = true,
@@ -315,6 +329,7 @@ fn signature(shapes: &[Shape]) -> String {
 fn editor_over(document: Document, snap: bool) -> Editor {
     let mut editor = Editor::new(Session::new(document));
     editor.grid = snap.then_some(GRID_STEP);
+    editor.auto_anchors = true;
     editor
 }
 
@@ -384,6 +399,9 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) {
     let title = if app.modified() { Title::unsaved(name) } else { Title::new(name) };
     let editor = &app.editor;
     let selected = editor.selection().len();
+    let connectors = editor
+        .page()
+        .map_or(0, |p| editor.selection().iter().filter(|id| p.shape(**id).is_some_and(|s| s.is_connector())).count());
     let pages = app.page_count();
     let page = editor.page_index();
     TitleBar::new().show_titled(
@@ -447,6 +465,12 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) {
                     ] {
                         MenuItem::command(command).enabled(selected > 0).show(ui);
                     }
+                    Divider::horizontal().show(ui);
+                    for command in
+                        [DiagCommand::ResetRoute, DiagCommand::RightAngleConnector, DiagCommand::StraightConnector]
+                    {
+                        MenuItem::command(command).enabled(connectors > 0).show(ui);
+                    }
                 }),
                 MenuTitle::new("&Page", |ui| {
                     MenuItem::command(DiagCommand::InsertPage).show(ui);
@@ -467,6 +491,9 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) {
                     MenuItem::command(DiagCommand::Rulers).check(app.show_rulers).show(ui);
                     MenuItem::command(DiagCommand::Grid).check(app.show_grid).show(ui);
                     MenuItem::command(DiagCommand::SnapToGrid).check(app.snap).show(ui);
+                    MenuItem::command(DiagCommand::Glue).check(app.editor.glue).show(ui);
+                    MenuItem::command(DiagCommand::AutoAnchors).check(app.editor.auto_anchors).show(ui);
+                    MenuItem::command(DiagCommand::AutoConnect).check(app.auto_connect).show(ui);
                     MenuItem::command(DiagCommand::Inspector).check(app.show_inspector).show(ui);
                     Divider::horizontal().show(ui);
                     MenuItem::command(DiagCommand::Palette).show(ui);
@@ -578,7 +605,12 @@ fn body(ui: &mut Ui, cx: &mut BodyCx<'_>, app: &mut DiagCraft) {
     while let Some((tool, _)) = cx.take_command::<Tool>() {
         app.set_tool(tool);
     }
-    let look = Look { tool: app.tool, grid: app.show_grid.then_some(GRID_STEP), rulers: app.show_rulers };
+    let look = Look {
+        tool: app.tool,
+        grid: app.show_grid.then_some(GRID_STEP),
+        rulers: app.show_rulers,
+        auto_connect: app.auto_connect,
+    };
     if canvas::show(ui, &mut app.editor, &mut app.canvas, look) {
         app.set_tool(Tool::Pointer);
     }

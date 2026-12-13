@@ -20,6 +20,7 @@
 //! vertex editing). An open line shows no transform box.
 
 use crate::commands::Tool;
+use crate::connectors::{Arrows, ConnectTool, paint_feedback, paint_segment_handles, pointer_at};
 use craft::behavior::geometry::quad::{BoxAllow, BoxRules, BoxState, ScaleRule};
 use craft::behavior::geometry::snap::{SnapOptions, SnapSuspend, SnapTargets};
 use craft::behavior::kurbo::{BezPath, Ellipse, Line, Point, Rect, Shape as _, Vec2};
@@ -38,7 +39,7 @@ use craft::ui::runtime::focus::FocusRequest;
 use craft::ui::style::{DataColor, Flags, State, StateMix, StateSet};
 use craft::ui::text::TextField;
 use diagcraft_engine::transform::grid_box;
-use diagcraft_engine::{Editor, Mods, PointerAt, VertexHandle};
+use diagcraft_engine::{Editor, PointerAt, VertexHandle};
 use diagcraft_model::text::{HAlign, PT_TO_MM, VAlign};
 use diagcraft_model::{Color, Page, Shape, ShapeId, drawing};
 use diagcraft_scene::{Options, Prim, Scene, Stroke, TextBlock};
@@ -118,6 +119,8 @@ pub struct CanvasState {
     scene_hides: Option<ShapeId>,
     /// The rulers' zero point, page millimetres.
     ruler_zero: Point,
+    /// AutoConnect's arrows.
+    arrows: Arrows,
 }
 
 /// How the canvas is shown this pass.
@@ -128,6 +131,8 @@ pub struct Look {
     pub grid: Option<f64>,
     /// Whether the rulers show.
     pub rulers: bool,
+    /// AutoConnect's arrows show around the shape under the pointer.
+    pub auto_connect: bool,
 }
 
 impl Default for CanvasState {
@@ -142,6 +147,7 @@ impl Default for CanvasState {
             text_edit: None,
             scene_hides: None,
             ruler_zero: Point::ZERO,
+            arrows: Arrows::default(),
         }
     }
 }
@@ -187,8 +193,19 @@ pub fn show(ui: &mut Ui, editor: &mut Editor, state: &mut CanvasState, look: Loo
         }
         if let Some(pass) = tool_pass(&body.env) {
             let host = ToolHost::new().momentary(&mut state.momentary);
+            if look.tool != Tool::Pointer || !look.auto_connect {
+                state.arrows.clear();
+            }
             reported = Some(if look.tool == Tool::Pointer {
-                host.run(ui, &pass, &mut PointerTool { editor: &mut *editor, text_edit: &mut state.text_edit })
+                let mut tool = PointerTool {
+                    editor: &mut *editor,
+                    text_edit: &mut state.text_edit,
+                    arrows: &mut state.arrows,
+                    auto_connect: look.auto_connect,
+                };
+                host.run(ui, &pass, &mut tool)
+            } else if look.tool == Tool::Connector {
+                host.run(ui, &pass, &mut ConnectTool { editor: &mut *editor, to_pointer: &mut to_pointer })
             } else {
                 let mut tool = DrawTool {
                     editor: &mut *editor,
@@ -207,7 +224,15 @@ pub fn show(ui: &mut Ui, editor: &mut Editor, state: &mut CanvasState, look: Loo
         let stale =
             state.scene_hides != hides || !matches!(&state.scene, Some((g, i, _)) if *g == generation && *i == index);
         if stale && let Some(page) = editor.page() {
-            let options = Options { hide_text_of: hides, ..Options::default() };
+            let routes = editor.routes();
+            let jumps = |id| editor.route_jumps(id);
+            let options = Options {
+                hide_text_of: hides,
+                routes: &routes,
+                jumps: &jumps,
+                jump_radius: editor.router_options().jump_radius,
+                ..Options::default()
+            };
             state.scene = Some((generation, index, diagcraft_scene::build(page, &options)));
             state.scene_hides = hides;
         }
@@ -517,25 +542,27 @@ fn rotate(v: Vec2, degrees: f64) -> Vec2 {
 struct PointerTool<'a> {
     editor: &'a mut Editor,
     text_edit: &'a mut Option<TextEdit>,
+    arrows: &'a mut Arrows,
+    auto_connect: bool,
 }
 
 impl PointerTool<'_> {
     fn at(pointer: &ToolPointer, cx: &ToolContext<'_>) -> Option<PointerAt> {
-        let space = cx.space()?;
-        let m = pointer.mods;
-        Some(PointerAt {
-            point: space.view.to_doc(pointer.pos),
-            mods: Mods { shift: m.shift, ctrl: m.cmd || m.ctrl, alt: m.alt },
-            tolerance: space.view.doc_len(cx.reach()),
-            // the host already waited for its slop before calling drag
-            drag_threshold: 0.0,
-        })
+        pointer_at(pointer, cx)
     }
 }
 
 impl CanvasTool for PointerTool<'_> {
     fn press(&mut self, pointer: &ToolPointer, cx: &mut ToolContext<'_>) -> ToolAction {
         let Some(at) = Self::at(pointer, cx) else { return ToolAction::Ignored };
+        // an AutoConnect arrow: a click connects or duplicates, a drag draws a connector
+        if let (Some(space), Some(source)) = (cx.space(), self.arrows.shape)
+            && let Some(dir) = self.arrows.at(&space.view, self.editor, pointer.pos)
+            && self.editor.arrow_press(source, dir, at)
+        {
+            self.arrows.clear();
+            return ToolAction::Claimed;
+        }
         if pointer.clicks == 2 {
             if self.editor.double_click(at) {
                 return ToolAction::Done;
@@ -571,6 +598,13 @@ impl CanvasTool for PointerTool<'_> {
     fn hover(&mut self, pointer: &ToolPointer, cx: &mut ToolContext<'_>) {
         if let Some(at) = Self::at(pointer, cx) {
             self.editor.hover(at);
+            if let Some(space) = cx.space().filter(|_| self.auto_connect) {
+                let before = (self.arrows.shape, self.arrows.hot);
+                self.arrows.hover(&space.view, self.editor, &at, pointer.pos);
+                if before != (self.arrows.shape, self.arrows.hot) {
+                    cx.request_repaint();
+                }
+            }
         }
     }
 
@@ -613,10 +647,17 @@ impl CanvasTool for PointerTool<'_> {
             cx.marching_ants(&corners, true);
         }
         vertex_handles(draw, cx, &space.view, self.editor);
+        paint_feedback(draw, &space.view, self.editor);
+        paint_segment_handles(draw, cx, &space.view, self.editor);
+        self.arrows.paint(draw, &space.view, self.editor);
     }
 
     fn cursor(&self, _: &ToolContext<'_>) -> Cursor {
-        if self.editor.vertex_drag().is_some() || self.editor.hovered_vertex().is_some() {
+        if let Some((_, horizontal)) = self.editor.segment_drag() {
+            Cursor::System(if horizontal { CursorIcon::ResizeVertical } else { CursorIcon::ResizeHorizontal })
+        } else if self.arrows.hot.is_some() {
+            Cursor::System(CursorIcon::PointingHand)
+        } else if self.editor.vertex_drag().is_some() || self.editor.hovered_vertex().is_some() {
             Cursor::System(CursorIcon::Crosshair)
         } else if self.editor.is_copying() {
             Cursor::System(CursorIcon::Copy)
@@ -735,7 +776,7 @@ impl DrawTool<'_> {
         let a = *self.draft.points.first()?;
         let b = self.draft.cursor;
         let path = match self.tool {
-            Tool::Pointer => return None,
+            Tool::Pointer | Tool::Connector => return None,
             Tool::Rectangle | Tool::Text => Rect::from_points(a, b).to_path(0.1),
             Tool::Ellipse => Ellipse::from_rect(Rect::from_points(a, b)).to_path(0.1),
             Tool::Diamond => {

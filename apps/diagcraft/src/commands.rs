@@ -53,6 +53,18 @@ pub enum DiagCommand {
     FlipHorizontal,
     #[command(label = "Flip Vertical", default = "Cmd+J")]
     FlipVertical,
+    #[command(label = "Reset Route")]
+    ResetRoute,
+    #[command(label = "Right-Angle Connector")]
+    RightAngleConnector,
+    #[command(label = "Straight Connector")]
+    StraightConnector,
+    #[command(label = "Glue", kind = "toggle")]
+    Glue,
+    #[command(label = "Auto Anchor Points", kind = "toggle")]
+    AutoAnchors,
+    #[command(label = "AutoConnect", kind = "toggle")]
+    AutoConnect,
     #[command(label = "Format Painter", default = "Cmd+Shift+P")]
     FormatPainter,
     #[command(label = "Insert Page")]
@@ -96,6 +108,8 @@ pub enum Tool {
     Diamond,
     #[command(label = "Text", kind = "tool", group = "tools", default = "T")]
     Text,
+    #[command(label = "Connector", kind = "tool", group = "tools", default = "C")]
+    Connector,
     #[command(label = "Line", kind = "tool", group = "tools", default = "Cmd+6")]
     Line,
     #[command(label = "Polyline", kind = "tool", group = "tools", default = "Cmd+4")]
@@ -115,6 +129,7 @@ impl Tool {
             Tool::Ellipse => "Ellipse",
             Tool::Diamond => "Diamond",
             Tool::Text => "Text",
+            Tool::Connector => "Connector",
             Tool::Line => "Line",
             Tool::Polyline => "Polyline",
             Tool::Arc => "Arc",
@@ -134,12 +149,13 @@ impl Tool {
         }
     }
 
-    pub const ALL: [Tool; 9] = [
+    pub const ALL: [Tool; 10] = [
         Tool::Pointer,
         Tool::Rectangle,
         Tool::Ellipse,
         Tool::Diamond,
         Tool::Text,
+        Tool::Connector,
         Tool::Line,
         Tool::Polyline,
         Tool::Arc,

@@ -20,5 +20,7 @@ workspace = true
 
 [dependencies]
 diagcraft-formula = { workspace = true }
+diagcraft-labels = { workspace = true }
 diagcraft-model = { workspace = true }
+diagcraft-routing = { workspace = true }
 diagcraft-scene = { workspace = true }

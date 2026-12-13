@@ -5,6 +5,7 @@
 mod app;
 mod canvas;
 mod commands;
+mod connectors;
 mod files;
 mod inspector;
 mod palette;

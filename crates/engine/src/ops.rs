@@ -5,7 +5,7 @@
 use crate::edit::{self, Align, Axis, ZOrder};
 use crate::{Editor, pages};
 use diagcraft_model::kurbo::{Point, Rect, Size, Vec2};
-use diagcraft_model::{CellValue, Shape, ShapeId, ShapeKind};
+use diagcraft_model::{CellValue, Shape, ShapeId, ShapeKind, names};
 
 /// The offset of repeated pastes and duplicates, mm.
 pub const PASTE_STEP: f64 = 5.0;
@@ -287,5 +287,35 @@ impl Editor {
         let at = self.page_index();
         self.cancel();
         self.session.edit("Page Setup", |d| pages::page_setup(d, at, setup));
+    }
+}
+
+impl Editor {
+    /// The selected connectors.
+    fn selected_connectors(&self) -> Vec<ShapeId> {
+        let Some(page) = self.page() else { return Vec::new() };
+        self.selection().into_iter().filter(|id| page.shape(*id).is_some_and(Shape::is_connector)).collect()
+    }
+
+    /// Drops the manual routes (moved segments) of the selected connectors. `false` when none had one.
+    pub fn reset_route(&mut self) -> bool {
+        let ids: Vec<ShapeId> = self.selected_connectors();
+        let manual = self
+            .page()
+            .is_some_and(|p| ids.iter().any(|id| p.shape(*id).is_some_and(|s| s.has_cell(names::WAYPOINTS))));
+        if manual {
+            self.edit_page("Reset Route", |p| edit::set_cell(p, &ids, names::WAYPOINTS, None));
+        }
+        manual
+    }
+
+    /// Routes the selected connectors with right angles (`false`: straight lines).
+    pub fn set_route_style(&mut self, right_angle: bool) {
+        let ids = self.selected_connectors();
+        let (label, style) =
+            if right_angle { ("Right-Angle Connector", "orthogonal") } else { ("Straight Connector", "straight") };
+        if !ids.is_empty() {
+            self.edit_page(label, |p| edit::set_cell(p, &ids, names::ROUTE_STYLE, Some(style.into())));
+        }
     }
 }

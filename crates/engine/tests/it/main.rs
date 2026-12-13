@@ -2,7 +2,9 @@
 
 #![allow(clippy::unwrap_used, reason = "test helpers fail loudly")]
 
+mod autoconnect;
 mod commands;
+mod connect;
 mod edit;
 mod editor;
 mod ops;

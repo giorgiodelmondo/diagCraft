@@ -2007,7 +2007,9 @@ name = "diagcraft-engine"
 version = "0.1.0"
 dependencies = [
  "diagcraft-formula",
+ "diagcraft-labels",
  "diagcraft-model",
+ "diagcraft-routing",
  "diagcraft-scene",
 ]
 
@@ -2034,6 +2036,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "diagcraft-labels"
+version = "0.1.0"
+dependencies = [
+ "diagcraft-formula",
+ "diagcraft-model",
+]
+
+[[package]]
 name = "diagcraft-model"
 version = "0.1.0"
 dependencies = [
@@ -2044,10 +2054,21 @@ dependencies = [
 ]
 
 [[package]]
-name = "diagcraft-scene"
+name = "diagcraft-routing"
 version = "0.1.0"
 dependencies = [
  "diagcraft-model",
+ "kurbo",
+ "web-time",
+]
+
+[[package]]
+name = "diagcraft-scene"
+version = "0.1.0"
+dependencies = [
+ "diagcraft-labels",
+ "diagcraft-model",
+ "diagcraft-routing",
 ]
 
 [[package]]

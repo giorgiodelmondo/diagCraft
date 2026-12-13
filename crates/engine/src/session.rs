@@ -28,8 +28,9 @@ struct Step {
 /// Extra page-coordinate bounds a shape covers beyond its box (text, labels), for Auto Size.
 pub type ExtraBounds = fn(&Shape) -> Option<Rect>;
 
-fn no_extra(_: &Shape) -> Option<Rect> {
-    None
+/// Auto Size counts symbol labels (text blocks beside the symbol) by default.
+fn label_bounds(s: &Shape) -> Option<Rect> {
+    diagcraft_labels::symbol_label_rect(s)
 }
 
 /// A document being edited.
@@ -76,7 +77,7 @@ impl Session {
             saved: Some(0),
             base_revision: 0,
             next_revision: 1,
-            extra_bounds: no_extra,
+            extra_bounds: label_bounds,
             preview_base: None,
             generation: 0,
             formulas,
@@ -129,6 +130,16 @@ impl Session {
             self.generation += 1;
         }
         result
+    }
+
+    /// The document the running gesture started from.
+    pub fn preview_base(&self) -> Option<&Document> {
+        self.preview_base.as_ref()
+    }
+
+    /// Shows `doc` as the running gesture's current state (starting one when none runs).
+    pub fn preview_replace(&mut self, doc: Document) {
+        self.preview(|d| *d = doc);
     }
 
     /// Ends the gesture keeping what it shows, as one undo step labelled `label` (none when the

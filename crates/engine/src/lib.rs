@@ -9,17 +9,23 @@
 //!
 //! No UI: the canvas, scripts, the MCP server and the assistant all drive the same functions.
 
+pub mod autoconnect;
 pub mod commands;
+mod connect;
 pub mod edit;
 mod editor;
 mod formulas;
+pub mod glue;
 pub mod ops;
 pub mod pages;
+mod router;
+mod segments;
 mod session;
 pub mod transform;
 mod vertex;
 
 pub use commands::{CommandRegistry, CommandSpec, Match};
 pub use editor::{Editor, Mods, PointerAt};
+pub use segments::SegmentHandle;
 pub use session::{ExtraBounds, Session};
 pub use vertex::VertexHandle;
