@@ -245,6 +245,9 @@ pub struct Symbol {
     pub generator: String,
     /// Generator parameters (the defaults, or those the symbol was resolved with).
     pub params: Map<String, Value>,
+    /// Stencil masters (Open Stencil): the master's shapes, in master page coordinates (mm, y
+    /// down); placing the symbol copies them ([`crate::instantiate_master`]).
+    pub master: Option<std::sync::Arc<Vec<diagcraft_model::Shape>>>,
 }
 
 impl Symbol {
@@ -282,6 +285,8 @@ pub enum LibraryKind {
     User,
     /// Added in memory by the application.
     Memory,
+    /// A Visio stencil opened as a library.
+    Stencil,
 }
 
 /// A symbol library.

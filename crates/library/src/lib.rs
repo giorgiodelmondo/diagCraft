@@ -19,10 +19,11 @@ mod search;
 pub mod stroke_font;
 mod symbol;
 
-pub use catalog::{Catalog, GENERATORS_FILE, SearchHit, sanitize_id};
+pub use catalog::{Catalog, GENERATORS_FILE, SearchHit, StencilMaster, sanitize_id};
 pub use factory::{
     DOCUMENT_STYLE_KEY, apply_symbol_geometry, cells, create_instances, document_style, instance_symbol, instantiate,
-    net_role_for_symbol, next_ref_des, params_from_cell, params_to_cell, set_document_style, switch_style,
+    instantiate_master, master_bounds, net_role_for_symbol, next_ref_des, params_from_cell, params_to_cell,
+    set_document_style, switch_style,
 };
 pub use geometry::{hatch, item_sections, parse_svg_path, pin_point_name, symbol_connection_points, symbol_sections};
 pub use search::{expand_synonyms, search_score};

@@ -4,9 +4,11 @@ use crate::Error;
 use crate::catalog::Catalog;
 use crate::geometry::{symbol_connection_points, symbol_sections};
 use crate::symbol::{PinType, Style, Symbol};
-use diagcraft_model::kurbo::{Point, Size};
+use diagcraft_model::kurbo::{Point, Rect, Shape as _, Size};
 use diagcraft_model::{CellValue, Document, Page, Shape, ShapeKind, names};
+use diagcraft_model::{Endpoint, GlueMode, ShapeId};
 use serde_json::{Map, Value};
+use std::collections::HashMap;
 
 /// Cells written on symbol instances (the `User` rows survive the Visio round trip).
 pub mod cells {
@@ -218,6 +220,9 @@ pub fn create_instances(
     params: &Map<String, Value>,
 ) -> Result<Vec<Shape>, Error> {
     let page = doc.pages.get(page_index).ok_or_else(|| Error::Page("No page.".into()))?;
+    if base.master.is_some() {
+        return Ok(instantiate_master(base, center));
+    }
     let resolved;
     let s = if base.is_parametric() && !params.is_empty() {
         resolved = catalog.resolve(base, params)?;
@@ -226,6 +231,42 @@ pub fn create_instances(
         base
     };
     Ok(vec![instantiate(s, document_style(doc), center, &next_ref_des(page, &s.prefix))])
+}
+
+/// Copies of a stencil master's shapes (new ids, glue between them kept) centred at `center`;
+/// empty for symbols that are not masters.
+pub fn instantiate_master(s: &Symbol, center: Point) -> Vec<Shape> {
+    let Some(master) = &s.master else { return Vec::new() };
+    let delta = center - master_bounds(master).map_or(Point::ZERO, |b| b.center());
+    let ids: HashMap<ShapeId, ShapeId> = master.iter().map(|m| (m.id, ShapeId::new())).collect();
+    master
+        .iter()
+        .map(|m| {
+            let mut c = m.clone();
+            c.id = ids.get(&m.id).copied().unwrap_or_default();
+            if c.is_connector() {
+                for end in &mut c.ends {
+                    end.point += delta;
+                    if end.mode == GlueMode::Free {
+                        continue;
+                    }
+                    match end.target.and_then(|t| ids.get(&t).copied()) {
+                        Some(t) => end.target = Some(t),
+                        None => *end = Endpoint::free(end.point),
+                    }
+                }
+                c.remove_cell(names::GROUP_ID);
+            } else {
+                c.set_pin(m.pin() + delta);
+            }
+            c
+        })
+        .collect()
+}
+
+/// The bounds of a master's shapes, connectors left out (mm).
+pub fn master_bounds(shapes: &[Shape]) -> Option<Rect> {
+    shapes.iter().filter(|s| !s.is_connector()).map(|s| s.outline().bounding_box()).reduce(|a, b| a.union(b))
 }
 
 /// The symbol an instance shows, resolved with its stored parameters; `None` for shapes that are

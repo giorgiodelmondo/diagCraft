@@ -8,10 +8,12 @@
 use crate::Error;
 use crate::search::{expand_synonyms, normalize, score_variants};
 use crate::symbol::{Category, Library, LibraryKind, Symbol, symbol_from_json, validate_symbol};
+use diagcraft_model::kurbo::Size;
 use diagcraft_symgen::ScriptHost;
 use serde_json::{Map, Value};
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
 
 /// The generator file of a library directory.
 pub const GENERATORS_FILE: &str = "generators.rhai";
@@ -24,6 +26,18 @@ pub struct SearchHit<'a> {
 }
 
 /// Every loaded library and its symbols.
+/// A stencil master to add with [`Catalog::add_stencil`].
+#[derive(Clone, Debug, Default)]
+pub struct StencilMaster {
+    /// Universal name (the symbol id comes from it).
+    pub name_u: String,
+    pub name: String,
+    /// The master's prompt (the symbol description).
+    pub prompt: String,
+    /// The master's shapes, page coordinates (mm, y down).
+    pub shapes: Vec<diagcraft_model::Shape>,
+}
+
 #[derive(Default)]
 pub struct Catalog {
     libraries: Vec<Library>,
@@ -250,6 +264,53 @@ impl Catalog {
         self.libraries.sort_by_key(|l| l.order);
         self.revision += 1;
         failures
+    }
+
+    /// Adds a stencil (its masters) as library `stencil_<name>` with one category, replacing a
+    /// stencil opened before under the same name; returns the library id.
+    pub fn add_stencil(&mut self, name: &str, masters: Vec<StencilMaster>) -> String {
+        let id = format!("stencil_{}", sanitize_id(name));
+        let mut used = HashSet::new();
+        let mut symbols = Vec::with_capacity(masters.len());
+        for m in masters {
+            let base = sanitize_id(if m.name_u.is_empty() { &m.name } else { &m.name_u });
+            let mut local = base.clone();
+            let mut k = 1;
+            while !used.insert(local.clone()) {
+                k += 1;
+                local = format!("{base}_{k}");
+            }
+            let size = crate::factory::master_bounds(&m.shapes)
+                .map(|b| b.size())
+                .filter(|s| s.width > 0.0 && s.height > 0.0)
+                .unwrap_or(Size::new(20.0, 20.0));
+            let name = if m.name.is_empty() { m.name_u.clone() } else { m.name };
+            symbols.push(Symbol {
+                local_id: local,
+                category: "masters".into(),
+                keywords: vec![m.name_u],
+                name,
+                description: m.prompt,
+                size,
+                label: "none".into(),
+                master: Some(Arc::new(m.shapes)),
+                ..Symbol::default()
+            });
+        }
+        let lib = Library {
+            id: id.clone(),
+            name: name.into(),
+            kind: LibraryKind::Stencil,
+            order: 500,
+            categories: vec![Category {
+                id: "masters".into(),
+                name: "Masters".into(),
+                symbol_ids: symbols.iter().map(|s| format!("{id}:{}", s.local_id)).collect(),
+            }],
+            ..Library::default()
+        };
+        self.insert_library(lib, symbols);
+        id
     }
 
     /// Removes library `id` and its symbols; false when there is none.

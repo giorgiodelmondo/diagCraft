@@ -7,6 +7,7 @@ mod geometry;
 mod golden;
 mod parametric;
 mod search;
+mod stencil;
 
 use diagcraft_library::{Catalog, LibraryKind, create_instances};
 use diagcraft_model::kurbo::{Point, Size, Vec2};
