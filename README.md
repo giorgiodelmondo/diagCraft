@@ -17,6 +17,12 @@ can grow to fit their content.
 DiagCraft is a Rust rewrite of lDiagrams, an earlier C++/Qt editor. The project is under active
 development and many features are not there yet.
 
+![A network diagram in DiagCraft, with the symbol tree on the left and the Inspector on the right](docs/images/network.png)
+
+| Electronic schematic | Timing diagrams |
+|---|---|
+| ![An op-amp schematic with net labels, power symbols and a bus](docs/images/schematic.png) | ![SPI and I²C timing diagrams drawn from WaveJSON](docs/images/waveforms.png) |
+
 ## Independence
 
 DiagCraft is developed independently. It is **not affiliated with, endorsed by or part of
