@@ -2267,7 +2267,7 @@ checksum = "9e9de72ce2ad1f90dc62fa25f0f430ef85eb4b0d8fa0be4f30373bc40a21d28e"
 
 [[package]]
 name = "diagcraft"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft",
  "craft-i18n-build",
@@ -2296,7 +2296,7 @@ dependencies = [
 
 [[package]]
 name = "diagcraft-agent-chat"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "diagcraft-assistant",
  "diagcraft-engine",
@@ -2311,7 +2311,7 @@ dependencies = [
 
 [[package]]
 name = "diagcraft-agents"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft",
  "diagcraft-engine",
@@ -2325,7 +2325,7 @@ dependencies = [
 
 [[package]]
 name = "diagcraft-assistant"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "diagcraft-engine",
  "diagcraft-library",
@@ -2339,7 +2339,7 @@ dependencies = [
 
 [[package]]
 name = "diagcraft-cli"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft",
  "diagcraft-agents",
@@ -2362,7 +2362,7 @@ dependencies = [
 
 [[package]]
 name = "diagcraft-engine"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "diagcraft-formula",
  "diagcraft-labels",
@@ -2374,7 +2374,7 @@ dependencies = [
 
 [[package]]
 name = "diagcraft-export"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft",
  "diagcraft-engine",
@@ -2388,7 +2388,7 @@ dependencies = [
 
 [[package]]
 name = "diagcraft-formula"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "base64 0.22.1",
  "diagcraft-model",
@@ -2399,7 +2399,7 @@ dependencies = [
 
 [[package]]
 name = "diagcraft-io"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft",
  "diagcraft-model",
@@ -2410,7 +2410,7 @@ dependencies = [
 
 [[package]]
 name = "diagcraft-kicad"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "serde_json",
  "thiserror 2.0.21",
@@ -2418,7 +2418,7 @@ dependencies = [
 
 [[package]]
 name = "diagcraft-labels"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "diagcraft-formula",
  "diagcraft-model",
@@ -2426,7 +2426,7 @@ dependencies = [
 
 [[package]]
 name = "diagcraft-library"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft",
  "diagcraft-engine",
@@ -2443,7 +2443,7 @@ dependencies = [
 
 [[package]]
 name = "diagcraft-mcp"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft",
  "diagcraft-agents",
@@ -2459,7 +2459,7 @@ dependencies = [
 
 [[package]]
 name = "diagcraft-model"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "kurbo",
  "serde",
@@ -2469,7 +2469,7 @@ dependencies = [
 
 [[package]]
 name = "diagcraft-ops"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "diagcraft-export",
  "diagcraft-io",
@@ -2483,7 +2483,7 @@ dependencies = [
 
 [[package]]
 name = "diagcraft-routing"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "diagcraft-model",
  "kurbo",
@@ -2492,7 +2492,7 @@ dependencies = [
 
 [[package]]
 name = "diagcraft-scene"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "diagcraft-labels",
  "diagcraft-model",
@@ -2502,7 +2502,7 @@ dependencies = [
 
 [[package]]
 name = "diagcraft-schematic"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "diagcraft-engine",
  "diagcraft-io",
@@ -2515,7 +2515,7 @@ dependencies = [
 
 [[package]]
 name = "diagcraft-script"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft",
  "diagcraft-engine",
@@ -2530,7 +2530,7 @@ dependencies = [
 
 [[package]]
 name = "diagcraft-symgen"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "rhai",
  "serde_json",
@@ -2539,7 +2539,7 @@ dependencies = [
 
 [[package]]
 name = "diagcraft-tools"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft",
  "diagcraft-engine",
@@ -2554,7 +2554,7 @@ dependencies = [
 
 [[package]]
 name = "diagcraft-vsdx"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "base64 0.22.1",
  "craft",
@@ -2571,7 +2571,7 @@ dependencies = [
 
 [[package]]
 name = "diagcraft-wave"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "diagcraft-io",
  "diagcraft-model",
@@ -8421,7 +8421,7 @@ checksum = "ec7a2a501ed189703dba8b08142f057e887dfc4b2cc4db2d343ac6376ba3e0b9"
 
 [[package]]
 name = "xtask"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "craft",
 ]

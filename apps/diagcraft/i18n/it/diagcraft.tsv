@@ -469,3 +469,8 @@
 	Help	Aiuto
 	The user manual is not installed	Il manuale utente non è installato
 	Could not open the user manual: {error}	Impossibile aprire il manuale utente: {error}
+	A desktop editor for diagrams: flowcharts, networks, schematics and timing diagrams.	Un editor desktop di diagrammi: diagrammi di flusso, reti, schemi elettrici e diagrammi temporali.
+	About DiagCraft	Informazioni su DiagCraft
+	Built with Rust and the open-source Craft libraries	Realizzato in Rust con le librerie open source Craft
+	Reference	Riferimento
+	Shape Data	Dati forma

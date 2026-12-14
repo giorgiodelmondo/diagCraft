@@ -311,3 +311,44 @@ fn a_connectors_label_moves_by_its_text_handle() {
     let (_, back) = e.text_handle().unwrap();
     assert!(near(back.x, start.x) && near(back.y, start.y), "{back:?}");
 }
+
+/// A resistor-like symbol at (50, 50) whose label "R1\n10k" stands below it.
+fn symbol_with_label(p: &mut Page) -> ShapeId {
+    let mut s = Shape::create(ShapeKind::Rectangle, Point::new(50.0, 50.0), Size::new(10.0, 4.0));
+    s.set_value("User.ldTxtX", 5.0);
+    s.set_value("User.ldTxtY", 12.0);
+    s.set_value("User.ldTxtW", 10.0);
+    s.set_value("User.ldTxtH", 6.0);
+    s.set_value("Prop.RefDes", "R1");
+    s.set_value("Prop.Value", "10k");
+    s.text = "R1\n10k".to_owned();
+    p.insert(s, None)
+}
+
+#[test]
+fn a_symbols_label_selects_it_and_edits_keep_its_designator_and_value() {
+    let (mut e, ids) = editor_with(|p| vec![symbol_with_label(p)]);
+    let r = ids[0];
+    e.set_selection(&[r]);
+    let (_, label) = e.text_handle().unwrap();
+    assert!(label.y > 52.0, "the label stands below the body: {label:?}");
+    e.clear_selection();
+    // a click on the label selects the symbol
+    let off_handle = label + diagcraft_model::kurbo::Vec2::new(2.0, 0.5);
+    e.press(at(off_handle.x, off_handle.y));
+    e.release(at(off_handle.x, off_handle.y));
+    assert_eq!(e.selection(), vec![r]);
+    // the label edited in place sets the designator and the value
+    assert!(e.set_text(r, "R7\n22k"));
+    let s = e.page().unwrap().shape(r).unwrap().clone();
+    assert_eq!((s.text_value("Prop.RefDes"), s.text_value("Prop.Value")), ("R7".to_owned(), "22k".to_owned()));
+    // the value set as shape data shows in the label
+    assert!(e.set_shape_data(r, "Prop.Value", "47k".into()));
+    assert_eq!(e.page().unwrap().shape(r).unwrap().text, "R7\n47k");
+    // a drag from the selected label moves the label, not the symbol
+    e.press(at(off_handle.x, off_handle.y));
+    e.drag(at(off_handle.x + 10.0, off_handle.y));
+    e.release(at(off_handle.x + 10.0, off_handle.y));
+    assert_eq!(e.page().unwrap().shape(r).unwrap().pin(), Point::new(50.0, 50.0));
+    assert!(e.text_handle().unwrap().1.x > label.x + 5.0);
+}

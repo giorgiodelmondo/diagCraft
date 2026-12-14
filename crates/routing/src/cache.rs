@@ -130,7 +130,7 @@ fn ms(t: Instant) -> f64 {
 
 /// Removes duplicates, collinear vertices and reversals ("spikes": a leg arriving at a waypoint
 /// along the line the next leg leaves on, in the opposite direction).
-fn remove_spikes(input: &[Point]) -> Vec<Point> {
+pub(crate) fn remove_spikes(input: &[Point]) -> Vec<Point> {
     let mut out = simplify_polyline(input);
     let mut again = true;
     while again && out.len() > 2 {
@@ -442,16 +442,45 @@ impl Ctx<'_> {
         let prev_dir = |st: &EndState| if st.dynamic { st.dir } else { None };
         let source = self.make_terminal(page, c, 0, prev_dir(&e.end_state[0]));
         let target = self.make_terminal(page, c, 1, prev_dir(&e.end_state[1]));
-        let r = if e.manual {
+        // Waypoints a shape now covers, or a route through them that crosses a shape or doubles
+        // back, are dropped: the connector takes its automatic route until it is routed by hand again.
+        let covered =
+            waypoints.iter().any(|w| self.obstacles.iter().any(|o| segment_crosses_interior(*w, *w, o.bounds)));
+        let manual = if e.manual && !covered {
             self.route_through_waypoints(&source, &target, waypoints, &e.raw, others)
+                .filter(|r| self.is_clean(&r.points, [source.shape, target.shape]))
         } else {
-            route_orthogonal(&self.request(source.clone(), target.clone(), &e.raw, others), self.opt)
+            None
+        };
+        let r = match manual {
+            Some(r) => Some(r),
+            None => {
+                let previous: &[Point] = if e.manual { &[] } else { &e.raw };
+                route_orthogonal(&self.request(source.clone(), target.clone(), previous, others), self.opt)
+            }
         };
         let Some(r) = r else { return false };
         e.end_state[0].dir = source.ports[r.source_port].dir;
         e.end_state[1].dir = target.ports[r.target_port].dir;
         e.raw = r.points;
         true
+    }
+}
+
+impl Ctx<'_> {
+    /// Whether `route` neither doubles back nor runs through a shape (its end segments may start
+    /// inside the shape they are glued to: a symbol's pins lie within its box).
+    fn is_clean(&self, route: &[Point], ends: [Option<ShapeId>; 2]) -> bool {
+        let last = route.len().saturating_sub(2);
+        route.windows(3).all(|w| {
+            let (u, v) = (w[1] - w[0], w[2] - w[1]);
+            (u.x * v.y - u.y * v.x).abs() > 1e-9 || u.dot(v) >= 0.0
+        }) && route.windows(2).enumerate().all(|(i, w)| {
+            self.obstacles.iter().all(|o| {
+                let own = (i == 0 && ends[0] == Some(o.id)) || (i == last && ends[1] == Some(o.id));
+                own || !segment_crosses_interior(w[0], w[1], o.bounds)
+            })
+        })
     }
 }
 

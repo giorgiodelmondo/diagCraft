@@ -31,7 +31,7 @@ impl Default for SegmentDragOptions {
 /// Removes duplicate vertices and vertices lying on the line through their neighbours (also
 /// reversals).
 pub fn simplify_orthogonal(route: &[Point]) -> Vec<Point> {
-    simplify_polyline(route)
+    crate::cache::remove_spikes(route)
 }
 
 /// The interior vertices of a route: the manual waypoints that reproduce it.

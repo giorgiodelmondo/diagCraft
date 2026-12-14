@@ -84,6 +84,7 @@ impl Editor {
         }
         self.edit_page("Edit Text", |p| {
             if let Some(s) = p.shape_mut(id) {
+                edit_symbol_label(s, text);
                 s.text = text.to_owned();
             }
         });
@@ -216,6 +217,27 @@ impl Editor {
         self.arrange(label, 1, |p, ids| edit::set_cell(p, ids, name, value));
     }
 
+    /// Sets the shape data field `name` (a `Prop.*` cell) of shape `id` to `value`, one undo step.
+    /// A symbol's label that showed its designator and value follows them.
+    pub fn set_shape_data(&mut self, id: ShapeId, name: &str, value: CellValue) -> bool {
+        let unchanged = self.page().and_then(|p| p.shape(id)).is_none_or(|s| s.value(name) == Some(&value));
+        if unchanged {
+            return false;
+        }
+        self.edit_page("Edit Shape Data", |p| {
+            if let Some(s) = p.shape_mut(id) {
+                let shown = symbol_label_text(s);
+                s.set_value(name, value);
+                if shown.is_some_and(|t| t == s.text)
+                    && let Some(now) = symbol_label_text(s)
+                {
+                    s.text = now;
+                }
+            }
+        });
+        true
+    }
+
     /// Sets or clears a `CharStyle` bit (1 bold, 2 italic, 4 underline) on the selection, one undo step.
     pub fn set_char_style(&mut self, label: &str, bit: i64, on: bool) {
         self.arrange(label, 1, |p, ids| edit::set_char_style(p, ids, bit, on));
@@ -322,5 +344,46 @@ impl Editor {
         if !ids.is_empty() {
             self.edit_page(label, |p| edit::set_cell(p, &ids, names::ROUTE_STYLE, Some(style.into())));
         }
+    }
+}
+
+/// The label a library symbol shows for its designator and value ("RefDes\nValue"); `None` for
+/// shapes without a symbol label.
+fn symbol_label_text(s: &Shape) -> Option<String> {
+    if !s.has_cell(diagcraft_labels::cells::TEXT_W) {
+        return None;
+    }
+    let (reference, value) = (s.text_value(REF_DES), s.text_value(VALUE));
+    Some(match (reference.is_empty(), value.is_empty()) {
+        (true, _) => value,
+        (false, true) => reference,
+        (false, false) => format!("{reference}\n{value}"),
+    })
+}
+
+/// The designator and value cells of library symbols.
+const REF_DES: &str = "Prop.RefDes";
+const VALUE: &str = "Prop.Value";
+
+/// The cells a library symbol's label shows (`Prop.RefDes` / `Prop.Value`, the label being
+/// "RefDes\nValue"): editing the label edits them too, as long as the label still showed them.
+fn edit_symbol_label(s: &mut Shape, text: &str) {
+    if !diagcraft_labels::has_symbol_label(s) || !s.has_cell(REF_DES) {
+        return;
+    }
+    let (reference, value) = (s.text_value(REF_DES), s.text_value(VALUE));
+    if symbol_label_text(s).is_none_or(|shown| s.text != shown) {
+        return;
+    }
+    let (new_ref, new_value) = match text.split_once('\n') {
+        _ if reference.is_empty() => (reference.clone(), text.to_owned()),
+        Some((r, v)) => (r.trim().to_owned(), v.to_owned()),
+        None => (text.trim().to_owned(), String::new()),
+    };
+    if new_ref != reference {
+        s.set_value(REF_DES, new_ref);
+    }
+    if new_value != value {
+        s.set_value(VALUE, new_value);
     }
 }

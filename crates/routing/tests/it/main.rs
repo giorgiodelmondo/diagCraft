@@ -6,3 +6,4 @@
 mod common;
 mod manual_route;
 mod routing;
+mod spur;

@@ -401,6 +401,9 @@ fn hits(page: &Page, s: &Shape, p: Point, tol: f64, routes: Routes<'_>) -> bool 
         return bounds_of(&route).is_some_and(|r| r.inflate(tol, tol).contains(p))
             && distance_to_polyline(&route, p) <= tol;
     }
+    if text_block_hit(s, p) {
+        return true;
+    }
     let outline = s.outline();
     if !outline.bounding_box().inflate(tol, tol).contains(p) {
         return false;
@@ -409,6 +412,23 @@ fn hits(page: &Page, s: &Shape, p: Point, tol: f64, routes: Routes<'_>) -> bool 
         return true;
     }
     distance_to_path(&outline, p) <= tol
+}
+
+/// Whether `p` is on the text of `s` that stands apart from its body: a symbol's label, or shape
+/// text moved by its handle (centred text is hit through the body).
+pub fn text_block_hit(s: &Shape, p: Point) -> bool {
+    use diagcraft_labels::{TextBlockKind, estimate_text_size, has_manual_text_position, shape_text_block};
+    match diagcraft_labels::text_block_kind(s) {
+        TextBlockKind::SymbolLabel => diagcraft_labels::symbol_label_rect(s).is_some_and(|r| r.contains(p)),
+        TextBlockKind::ShapeText if has_manual_text_position(s) => {
+            let Some(b) = shape_text_block(s).filter(|b| b.is_valid()) else { return false };
+            let est = estimate_text_size(&s.text, s.char_size());
+            let size = Size::new(b.size.width.min(est.width.max(2.0)), est.height.max(2.0));
+            let local = Affine::rotate(-b.angle.to_radians()) * (p - b.center).to_point();
+            Rect::from_center_size(Point::ZERO, size).contains(local)
+        }
+        _ => false,
+    }
 }
 
 fn bounds_of(points: &[Point]) -> Option<Rect> {

@@ -65,6 +65,8 @@ pub struct DiagCraft {
     snap: bool,
     show_inspector: bool,
     show_shapes: bool,
+    /// The About dialog, while it is open.
+    about: Option<crate::about::About>,
     export: crate::export::Export,
     printing: crate::print::Printing,
     /// The font families of the format bar, read when it first shows.
@@ -138,6 +140,7 @@ impl DiagCraft {
             snap: true,
             show_inspector: true,
             show_shapes: true,
+            about: None,
             export: crate::export::Export::default(),
             printing: crate::print::Printing::default(),
             fonts: None,
@@ -570,6 +573,7 @@ impl DiagCraft {
                 self.status = Some(self.agents.set_own_consent(on));
             }
             DiagCommand::RunScript => self.files.ask_run_script(),
+            DiagCommand::About => self.about = Some(crate::about::About::new()),
             DiagCommand::UserManual => {
                 if let Err(error) = crate::manual::open() {
                     self.status = Some(error);
@@ -871,6 +875,7 @@ fn is_view_command(command: DiagCommand) -> bool {
             | AssistantPanel
             | Palette
             | UserManual
+            | About
     )
 }
 
@@ -1034,7 +1039,7 @@ impl ShellApp for DiagCraft {
                 |_| None,
                 |ui, _, app: &mut DiagCraft| {
                     app.side(ui, "inspector", Edge::End, false, |ui, app| {
-                        inspector::show(ui, &mut app.editor, &mut app.rename_page);
+                        inspector::show(ui, &mut app.editor, &app.shapes.catalog, &mut app.rename_page);
                     });
                 },
             )
@@ -1263,6 +1268,8 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) -> Option<String> {
                 MenuTitle::new(tr("&Help"), |ui| {
                     MenuItem::command(DiagCommand::UserManual).show(ui);
                     MenuItem::command(DiagCommand::Palette).show(ui);
+                    Divider::horizontal().show(ui);
+                    MenuItem::command(DiagCommand::About).show(ui);
                 }),
             ];
             MenuBar::new(tr("Main menu"), titles).show(ui);
@@ -1386,6 +1393,13 @@ fn status_bar(ui: &mut Ui, app: &DiagCraft) {
 fn body(ui: &mut Ui, cx: &mut BodyCx<'_>, app: &mut DiagCraft) {
     if app.recovery.offering() {
         app.recover(ui);
+    }
+    if let Some(about) = &app.about {
+        let mut open = true;
+        about.show(ui, &mut open);
+        if !open {
+            app.about = None;
+        }
     }
     if let Some(id) = app.palette.show(ui) {
         app.scripting.run_action(&mut app.editor, &id);

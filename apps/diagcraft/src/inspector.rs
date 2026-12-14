@@ -21,8 +21,9 @@ use craft::ui::runtime::focus::FocusRequest;
 use craft::ui::sections::Section;
 use craft::ui::text::{NumberField, TextField};
 use diagcraft_engine::Editor;
+use diagcraft_library::Catalog;
 use diagcraft_model::kurbo::{Point, Size};
-use diagcraft_model::{CellValue, Color, names};
+use diagcraft_model::{CellValue, Color, Shape, ShapeId, names};
 use diagcraft_scene::style::{ARROW_STYLES, LINE_PATTERNS};
 use egui::Ui;
 
@@ -37,6 +38,7 @@ enum Action {
     Commit(&'static str),
     Cancel,
     RenamePage(String),
+    Data { id: ShapeId, name: String, value: CellValue },
 }
 
 fn millimetres() -> LengthUnits {
@@ -202,6 +204,61 @@ fn format_rows(ui: &mut Ui, first: &diagcraft_model::Shape, actions: &mut Vec<Ac
     });
 }
 
+/// The prefix of shape data cells.
+const DATA: &str = "Prop.";
+
+/// The shown name of shape data field `key` (`Prop.<key>`).
+fn data_name(key: &str) -> String {
+    match key {
+        "RefDes" => tr("Reference").to_owned(),
+        "Value" => tr("Value").to_owned(),
+        _ => key.to_owned(),
+    }
+}
+
+/// The shape data of `s` (its `Prop.*` cells), designator and value first, each a text field.
+fn data_rows(ui: &mut Ui, s: &Shape, actions: &mut Vec<Action>) {
+    let mut keys: Vec<&str> = s.cells.keys().filter_map(|k| k.strip_prefix(DATA)).collect();
+    if keys.is_empty() {
+        return;
+    }
+    let rank = |k: &str| match k {
+        "RefDes" => 0,
+        "Value" => 1,
+        _ => 2,
+    };
+    keys.sort_by_key(|k| rank(k));
+    let _ = Section::fixed(tr("Shape Data")).show(ui, |ui, _| {
+        group(ui, tr("Shape Data"), |ui| {
+            for key in &keys {
+                let name = format!("{DATA}{key}");
+                let now = s.text_value(&name);
+                let label = data_name(key);
+                labelled(ui, &label, |ui| {
+                    let out = TextField::new(Label::from(label.clone()), Bind::given(now.clone())).submits().show(ui);
+                    if let Some(new) = out.events.committed().filter(|n| **n != now) {
+                        // a number stays a number when what is typed reads as one
+                        let value = match (s.value(&name), new.trim().parse::<f64>()) {
+                            (Some(CellValue::Number(_)), Ok(n)) => CellValue::from(n),
+                            _ => CellValue::from(new.clone()),
+                        };
+                        actions.push(Action::Data { id: s.id, name: name.clone(), value });
+                    }
+                });
+            }
+        });
+    });
+}
+
+/// The shown name of a selected shape: its library symbol's name, else its kind's.
+fn shape_name(s: &Shape, catalog: &Catalog) -> String {
+    let symbol = s.text_value(diagcraft_library::cells::SYMBOL);
+    match catalog.find(&symbol) {
+        Some(found) if !symbol.is_empty() => found.name.clone(),
+        _ => kind_name(s.kind).to_owned(),
+    }
+}
+
 /// The shown name of a shape kind.
 fn kind_name(kind: diagcraft_model::ShapeKind) -> &'static str {
     use diagcraft_model::ShapeKind;
@@ -219,14 +276,14 @@ fn kind_name(kind: diagcraft_model::ShapeKind) -> &'static str {
 
 /// Shows the Inspector of the editor's selection or page.
 /// `rename` puts the focus in the page's Name field (with nothing selected), once.
-pub fn show(ui: &mut Ui, editor: &mut Editor, rename: &mut bool) {
+pub fn show(ui: &mut Ui, editor: &mut Editor, catalog: &Catalog, rename: &mut bool) {
     let room = ui.max_rect();
     let _ = ui.scope_builder(egui::UiBuilder::new().max_rect(room.shrink2(egui::vec2(PADDING, 0.0))), |ui| {
-        panel(ui, editor, rename);
+        panel(ui, editor, catalog, rename);
     });
 }
 
-fn panel(ui: &mut Ui, editor: &mut Editor, rename: &mut bool) {
+fn panel(ui: &mut Ui, editor: &mut Editor, catalog: &Catalog, rename: &mut bool) {
     let mut actions = Vec::new();
     let selection = editor.selection();
     let Some(page) = editor.page() else { return };
@@ -261,7 +318,7 @@ fn panel(ui: &mut Ui, editor: &mut Editor, rename: &mut bool) {
             let connector = s.is_connector();
             inspector
                 .target(("shape", s.id))
-                .header(kind_name(s.kind).to_owned())
+                .header(shape_name(s, catalog))
                 .icon(IconSpec::svg(IconId::new("settings")))
                 .show(ui, |ui, _| {
                     if !connector {
@@ -286,6 +343,7 @@ fn panel(ui: &mut Ui, editor: &mut Editor, rename: &mut bool) {
                             }
                         });
                     }
+                    data_rows(ui, s, &mut actions);
                     format_rows(ui, s, &mut actions);
                 })
         }
@@ -310,6 +368,9 @@ fn panel(ui: &mut Ui, editor: &mut Editor, rename: &mut bool) {
                 editor.commit_preview(label);
             }
             Action::Cancel => editor.cancel_preview(),
+            Action::Data { id, name, value } => {
+                editor.set_shape_data(id, &name, value);
+            }
             Action::RenamePage(name) => {
                 let index = editor.page_index();
                 editor.rename_page(index, &name);

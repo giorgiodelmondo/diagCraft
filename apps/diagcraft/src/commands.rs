@@ -145,6 +145,9 @@ pub enum DiagCommand {
     /// Opens the user manual in the browser.
     #[command(label = "User Manual", default = "F1")]
     UserManual,
+    /// The version and the licences.
+    #[command(label = "About DiagCraft")]
+    About,
     #[command(icon = "list_numbered", label = "Annotate (Keep Existing)")]
     Annotate,
     #[command(label = "Annotate (Renumber All)")]

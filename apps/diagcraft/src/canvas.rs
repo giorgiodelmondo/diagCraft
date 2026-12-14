@@ -476,10 +476,13 @@ fn text_field(ui: &mut Ui, view: &CanvasView, editor: &mut Editor, edit: &mut Op
         return;
     };
     let (a, c) = (view.to_screen(Point::new(b.x0, b.y0)), view.to_screen(Point::new(b.x1, b.y1)));
-    let rect = egui::Rect::from_two_pos(a, c);
-    let rect = egui::Rect::from_center_size(rect.center(), rect.size().max(TEXT_EDITOR_MIN.into()));
-    let lines = t.text.lines().count().clamp(2, 12);
-    let mut field = TextField::new(tr("Shape text"), Bind::bound(&mut t.text)).lines(lines).wraps().submits();
+    let block = egui::Rect::from_two_pos(a, c);
+    // centred on the text, as wide as its block and as tall as its lines
+    let lines = t.text.lines().count().clamp(1, 12);
+    let row = ui.text_style_height(&egui::TextStyle::Body) + 2.0;
+    let size = egui::vec2(block.width().max(TEXT_EDITOR_MIN[0]), (lines as f32 * row + 10.0).max(TEXT_EDITOR_MIN[1]));
+    let rect = egui::Rect::from_center_size(block.center(), size);
+    let mut field = TextField::new(tr("Shape text"), Bind::bound(&mut t.text)).lines(lines).wraps().centred().submits();
     if std::mem::take(&mut t.fresh) {
         field = field.request_focus(FocusRequest::Take).select_all(true);
     }
@@ -779,7 +782,8 @@ impl CanvasTool for PointerTool<'_> {
     fn hover(&mut self, pointer: &ToolPointer, cx: &mut ToolContext<'_>) {
         if let Some(at) = Self::at(pointer, cx) {
             self.editor.hover(at);
-            let hot = self.text_edit.is_none() && self.editor.text_handle_at(&at);
+            let hot =
+                self.text_edit.is_none() && (self.editor.text_handle_at(&at) || self.editor.on_selected_text(&at));
             if hot != *self.text_hot {
                 *self.text_hot = hot;
                 cx.request_repaint();

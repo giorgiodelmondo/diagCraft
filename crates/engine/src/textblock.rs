@@ -72,12 +72,17 @@ impl Editor {
     }
 
     /// Where the text of shape `id` is edited in place, page mm: a connector's label, or where a
-    /// new one goes (the middle of its longest segment); a 2-D shape's box.
+    /// new one goes (the middle of its longest segment); a symbol's label; a 2-D shape's text block
+    /// (unrotated), else its box.
     pub fn text_edit_box(&self, id: ShapeId) -> Option<Rect> {
         let page = self.page()?;
         let s = page.shape(id)?;
         if !s.is_connector() {
-            return Some(s.box_bounds());
+            if let Some(r) = symbol_label_rect(s) {
+                return Some(r);
+            }
+            let block = shape_text_block(s).filter(|b| b.is_valid());
+            return Some(block.map_or_else(|| s.box_bounds(), |b| Rect::from_center_size(b.center, b.size)));
         }
         if let Some(label) = self.connector_label(id) {
             return Some(label.rect);
@@ -109,9 +114,21 @@ impl Editor {
             .map(|s| s.id)
     }
 
-    /// Starts a text move when `at` is on the text handle.
+    /// Whether `at` is on the text of the one selected shape where it stands apart from the shape
+    /// (a symbol's label, moved shape text, a connector's label): that text moves when dragged.
+    pub fn on_selected_text(&self, at: &PointerAt) -> bool {
+        let Some((id, _)) = self.text_handle() else { return false };
+        let Some(s) = self.page().and_then(|p| p.shape(id)) else { return false };
+        if s.is_connector() {
+            return self.connector_label(id).is_some_and(|l| l.rect.contains(at.point));
+        }
+        diagcraft_scene::text_block_hit(s, at.point)
+    }
+
+    /// Starts a text move when `at` is on the text handle, or on the selected shape's text where it
+    /// stands apart from the shape.
     pub(crate) fn press_text_block(&mut self, at: PointerAt) -> bool {
-        if !self.text_handle_at(&at) {
+        if !self.text_handle_at(&at) && !self.on_selected_text(&at) {
             return false;
         }
         let Some((id, start)) = self.text_handle() else { return false };
