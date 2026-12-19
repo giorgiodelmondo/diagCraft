@@ -9,16 +9,19 @@
 
 use crate::connectors::pointer_at;
 use crate::i18n::{tr, trf};
+use craft::behavior::IconId;
 use craft::behavior::kurbo::{Affine, BezPath, Point, Rect};
 use craft::behavior::{CancelReason, CanvasView, Cursor, CursorIcon};
 use craft::keymap::{Chord, Key, Mods as KeyMods};
+use craft::menu::{RibbonGroup, RibbonRow};
 use craft::ui::bars::{Bar, BarKind};
-use craft::ui::buttons::{Button, ToggleButton};
+use craft::ui::buttons::{Arrangement, Button, ToggleButton};
 use craft::ui::canvas::{CanvasTool, ToolAction, ToolClaims, ToolContext, ToolKey, ToolPath, ToolPointer};
 use craft::ui::canvas_controls::path_runs;
 use craft::ui::contract::overlay::Anchor;
-use craft::ui::contract::{Bind, Entry, Props as _, Show as _, ShowContainer as _};
+use craft::ui::contract::{Bind, Entry, Gap, Props as _, Show as _, ShowContainer as _};
 use craft::ui::display::{Divider, Text};
+use craft::ui::layout_components::Stack;
 use craft::ui::menu::{Menu, MenuItem};
 use craft::ui::pickers::Select;
 use craft::ui::primitives::{Dashes, DataWidth, Draw, PaintShape, StrokeWidth};
@@ -749,6 +752,80 @@ pub fn toolbar(ui: &mut Ui, editor: &mut Editor, wave: &mut Option<WaveEditing>)
     if let Some(action) = action {
         act_on(wave, editor, action);
     }
+}
+
+/// What the Waveform tab of the ribbon asked for.
+pub struct WaveAction(Action);
+
+/// The Waveform tab's groups: signals, values, cycles, edges, and the source panel and Done.
+pub fn ribbon_groups(row: &mut RibbonRow<'_>, wave: Option<&WaveEditing>, out: &mut Option<WaveAction>) {
+    let Some(w) = wave else { return };
+    let mut edge_tool = w.edit.edge_tool;
+    let arrow = w.edit.edge_arrow.clone();
+    let values: Vec<Entry<char>> =
+        VALUE_KEYS.chars().chain(['|', '.']).map(|c| Entry::new(c, value_label(c))).collect();
+    let arrows: Vec<Entry<String>> = EDGE_ARROWS.iter().map(|a| Entry::new((*a).to_owned(), *a)).collect();
+    let mut action = None;
+    let group = |key: &'static str, title: &'static str, icon: &'static str| {
+        RibbonGroup::new(("wave", key), tr(title), IconId::new(icon).into())
+    };
+    row.group(group("signals", "Signals", "list"), |ui| {
+        Stack::new().gap(Gap::Tight).show(ui, |ui, _| {
+            button(ui, tr("+ Signal"), Action::AddSignal, &mut action);
+            button(ui, tr("− Signal"), Action::RemoveSignal, &mut action);
+        });
+        Stack::new().gap(Gap::Tight).show(ui, |ui, _| {
+            button(ui, tr("Group"), Action::Group, &mut action);
+            button(ui, tr("Ungroup"), Action::Ungroup, &mut action);
+        });
+    });
+    row.group(group("values", "Values", "audio"), |ui| {
+        Stack::new().gap(Gap::Tight).show(ui, |ui, _| {
+            ui.horizontal(|ui| {
+                for c in ['0', '1', 'x', 'z'] {
+                    button(ui, &c.to_string(), Action::SetValue(c), &mut action);
+                }
+            });
+            button(ui, tr("Clock"), Action::SetValue('p'), &mut action);
+            if let Some(v) = Select::new(tr("Value"), Bind::given('='), &values).show(ui).events.committed().copied() {
+                action = Some(Action::SetValue(v));
+            }
+        });
+    });
+    row.group(group("cycles", "Cycles", "plus"), |ui| {
+        Stack::new().gap(Gap::Tight).show(ui, |ui, _| {
+            button(ui, tr("+ Cycle"), Action::Cycle(true), &mut action);
+            button(ui, tr("− Cycle"), Action::Cycle(false), &mut action);
+        });
+    });
+    row.group(group("edges", "Edges", "spline"), |ui| {
+        Stack::new().gap(Gap::Tight).show(ui, |ui, _| {
+            let before = edge_tool;
+            let _ = ToggleButton::new(tr("Edge"), Bind::bound(&mut edge_tool)).show(ui);
+            if edge_tool != before {
+                action = Some(Action::EdgeTool);
+            }
+            if let Some(a) = Select::new(tr("Arrow"), Bind::given(arrow.clone()), &arrows).show(ui).events.committed() {
+                action = EDGE_ARROWS.iter().find(|x| **x == a.as_str()).map(|a| Action::ChooseArrow(a));
+            }
+        });
+    });
+    row.group(group("close", "Waveform", "check"), |ui| {
+        Stack::new().gap(Gap::Tight).show(ui, |ui, _| {
+            button(ui, tr("Source"), Action::Source, &mut action);
+        });
+        if Button::new(tr("Done")).icon(IconId::new("check")).arrangement(Arrangement::Stacked).show(ui).clicked() {
+            action = Some(Action::Done);
+        }
+    });
+    if let Some(action) = action {
+        *out = Some(WaveAction(action));
+    }
+}
+
+/// Runs what the Waveform tab asked for.
+pub fn act_ribbon(wave: &mut Option<WaveEditing>, editor: &mut Editor, action: WaveAction) {
+    act_on(wave, editor, action.0);
 }
 
 fn button(ui: &mut Ui, label: &str, run: Action, action: &mut Option<Action>) {

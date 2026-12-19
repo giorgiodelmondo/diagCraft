@@ -26,7 +26,7 @@ const WEIGHTS: [i32; 9] = [10, 18, 25, 35, 50, 70, 100, 140, 200];
 const DEFAULT_FONT: &str = "";
 
 /// What the bar's controls asked for this pass, applied after it is shown.
-enum Action {
+pub enum Action {
     Cell { label: &'static str, name: &'static str, value: Option<CellValue> },
     Preview { name: &'static str, value: CellValue },
     Commit(&'static str),
@@ -121,6 +121,11 @@ pub fn show(ui: &mut Ui, editor: &mut Editor, fonts: &Fonts) {
     let shape = first.unwrap_or_else(|| Shape::new(diagcraft_model::ShapeKind::Rectangle));
     let mut actions = Vec::new();
     let _ = Bar::new(tr("Format"), BarKind::Tool).show(ui, |ui, _| controls(ui, &shape, on, fonts, &mut actions));
+    apply(editor, actions);
+}
+
+/// Applies what the controls asked for to the editor's selection.
+pub fn apply(editor: &mut Editor, actions: Vec<Action>) {
     for action in actions {
         match action {
             Action::Cell { label, name, value } => editor.set_cell(label, name, value),
@@ -134,19 +139,7 @@ pub fn show(ui: &mut Ui, editor: &mut Editor, fonts: &Fonts) {
 }
 
 fn controls(ui: &mut Ui, shape: &Shape, on: bool, fonts: &Fonts, actions: &mut Vec<Action>) {
-    let format = text::format(shape);
-    if let Some(family) = pick(ui, tr("Font"), format.family.clone(), &fonts.entries, on) {
-        let value = (!family.is_empty()).then(|| CellValue::from(family));
-        actions.push(Action::Cell { label: "Font", name: text::CHAR_FONT, value });
-    }
-    let size = format.size_pt.round() as i32;
-    let sizes = with_current(&SIZES, size, |v| v.to_string());
-    if let Some(pt) = pick(ui, tr("Font size (pt)"), size, &sizes, on) {
-        actions.push(Action::Cell { label: "Font Size", name: names::CHAR_SIZE, value: Some(f64::from(pt).into()) });
-    }
-    let style = [DiagCommand::Bold, DiagCommand::Italic, DiagCommand::Underline];
-    let _ = BarItems::new(style.into_iter().map(BarItem::new).collect()).show(ui);
-    color(ui, (tr("Text Color"), "Text Color"), names::CHAR_COLOR, shape.text_color(), on, actions);
+    font_controls(ui, shape, on, fonts, actions);
     Divider::vertical().show(ui);
     let align = [
         DiagCommand::TextLeft,
@@ -162,6 +155,40 @@ fn controls(ui: &mut Ui, shape: &Shape, on: bool, fonts: &Fonts, actions: &mut V
         align.into_iter().enumerate().map(|(n, c)| BarItem::new(c).section(u16::from(n >= 4) + u16::from(n >= 7)));
     let _ = BarItems::new(items.collect()).show(ui);
     Divider::vertical().show(ui);
+    fill_control(ui, shape, on, actions);
+    line_controls(ui, shape, on, actions);
+    arrow_controls(ui, shape, on, actions);
+}
+
+/// Font and size, bold, italic and underline, text colour.
+pub fn font_controls(ui: &mut Ui, shape: &Shape, on: bool, fonts: &Fonts, actions: &mut Vec<Action>) {
+    font_pickers(ui, shape, on, fonts, actions);
+    text_style_controls(ui, shape, on, actions);
+}
+
+/// The font and size drop-downs.
+pub fn font_pickers(ui: &mut Ui, shape: &Shape, on: bool, fonts: &Fonts, actions: &mut Vec<Action>) {
+    let format = text::format(shape);
+    if let Some(family) = pick(ui, tr("Font"), format.family.clone(), &fonts.entries, on) {
+        let value = (!family.is_empty()).then(|| CellValue::from(family));
+        actions.push(Action::Cell { label: "Font", name: text::CHAR_FONT, value });
+    }
+    let size = format.size_pt.round() as i32;
+    let sizes = with_current(&SIZES, size, |v| v.to_string());
+    if let Some(pt) = pick(ui, tr("Font size (pt)"), size, &sizes, on) {
+        actions.push(Action::Cell { label: "Font Size", name: names::CHAR_SIZE, value: Some(f64::from(pt).into()) });
+    }
+}
+
+/// Bold, italic, underline and the text colour.
+pub fn text_style_controls(ui: &mut Ui, shape: &Shape, on: bool, actions: &mut Vec<Action>) {
+    let style = [DiagCommand::Bold, DiagCommand::Italic, DiagCommand::Underline];
+    let _ = BarItems::new(style.into_iter().map(BarItem::new).collect()).show(ui);
+    color(ui, (tr("Text Color"), "Text Color"), names::CHAR_COLOR, shape.text_color(), on, actions);
+}
+
+/// The fill colour (not for connectors).
+pub fn fill_control(ui: &mut Ui, shape: &Shape, on: bool, actions: &mut Vec<Action>) {
     color(
         ui,
         (tr("Fill Color"), "Fill Color"),
@@ -170,7 +197,21 @@ fn controls(ui: &mut Ui, shape: &Shape, on: bool, fonts: &Fonts, actions: &mut V
         on && !shape.takes_arrows(),
         actions,
     );
+}
+
+/// Line colour, weight and pattern.
+pub fn line_controls(ui: &mut Ui, shape: &Shape, on: bool, actions: &mut Vec<Action>) {
+    line_color_control(ui, shape, on, actions);
+    line_shape_controls(ui, shape, on, actions);
+}
+
+/// The line colour.
+pub fn line_color_control(ui: &mut Ui, shape: &Shape, on: bool, actions: &mut Vec<Action>) {
     color(ui, (tr("Line Color"), "Line Color"), names::LINE_COLOR, shape.line_color(), on, actions);
+}
+
+/// The line weight and pattern.
+pub fn line_shape_controls(ui: &mut Ui, shape: &Shape, on: bool, actions: &mut Vec<Action>) {
     let weight = (shape.line_weight() * 100.0).round() as i32;
     let weights = with_current(&WEIGHTS, weight, |v| format!("{:.2} mm", f64::from(v) / 100.0));
     if let Some(w) = pick(ui, tr("Line weight"), weight, &weights, on) {
@@ -181,6 +222,10 @@ fn controls(ui: &mut Ui, shape: &Shape, on: bool, fonts: &Fonts, actions: &mut V
     if let Some(index) = pick(ui, tr("Line pattern"), shape.line_pattern(), &patterns, on) {
         actions.push(Action::Cell { label: "Line Pattern", name: names::LINE_PATTERN, value: Some(index.into()) });
     }
+}
+
+/// The begin and end arrows (connectors).
+pub fn arrow_controls(ui: &mut Ui, shape: &Shape, on: bool, actions: &mut Vec<Action>) {
     let arrows: Vec<_> = ARROW_STYLES.iter().map(|a| Entry::new(a.index, style_name(a.name))).collect();
     let arrowed = on && shape.takes_arrows();
     for (label, tip, name) in [

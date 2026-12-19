@@ -58,17 +58,17 @@ Groups and connectors have no text field of their own on the canvas. Connector t
 and AI agents can set, is drawn on the connector's route ([4.6](04-connectors.md#connector-labels)).
 
 **Formatting.** Text formatting applies to the whole selection, one undo step per change, from the
-Format bar, the Format menu or the command palette:
+the format controls of the ribbon's *Home* tab, the Format menu or the command palette:
 
 | Setting | Where |
 |---|---|
-| Font family | Format bar |
-| Size | Format bar, Inspector → *Text* |
-| Bold, italic, underline | Format bar, Format menu, <kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>I</kbd> / <kbd>U</kbd> |
-| Colour | Format bar, Inspector → *Text* |
-| Horizontal alignment: left, centre, right, justified | Format bar, Format menu |
-| Vertical alignment: top, middle, bottom | Format bar, Format menu |
-| Bullets | Format bar, Format menu |
+| Font family | Home tab |
+| Size | Home tab, Inspector → *Text* |
+| Bold, italic, underline | Home tab, Format menu, <kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>I</kbd> / <kbd>U</kbd> |
+| Colour | Home tab, Inspector → *Text* |
+| Horizontal alignment: left, centre, right, justified | Home tab, Format menu |
+| Vertical alignment: top, middle, bottom | Home tab, Format menu |
+| Bullets | Home tab, Format menu |
 
 Text is laid out inside the shape's text block (by default the shape's box), centred unless
 formatted otherwise, and wraps at the block's width. The canvas, printing and export use the same
@@ -188,7 +188,7 @@ The grid, the selection and other on-screen aids never appear in printouts or ex
 ## 3.11 Styles and the Format Painter
 
 Fill colour, line colour, weight and pattern, arrow heads and text format are set for the whole
-selection with the **Format bar** ([2.2](02-workspace.md#the-format-bar)) and the **Inspector**
+selection with the **format controls** ([2.2](02-workspace.md#the-format-bar)) and the **Inspector**
 ([2.7](02-workspace.md#inspector)).
 
 **Format Painter** (*Edit → Format Painter*, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>):
@@ -197,7 +197,7 @@ format*. The next shapes you select take the source shape's format (fill, line a
 
 ## 3.12 Drawing tools and vertex editing {#drawing-tools}
 
-The drawing tools are on the main toolbar, in the Tools menu and in the command palette. They stay
+The drawing tools are on the ribbon's *Home* tab, in the Tools menu and in the command palette. They stay
 active after a shape is drawn; <kbd>Esc</kbd> (with nothing in progress) returns to the Pointer.
 Points snap to the grid (<kbd>Alt</kbd>: free).
 

@@ -20,7 +20,7 @@ it, and connectors can glue to its signal transitions, which are its connection 
 ## 7.2 Editing in place {#editing-in-place}
 
 **Double-click** a waveform with the Pointer tool to edit it in place. A frame and the cell grid
-appear, and the **Waveform bar** takes the place of the format bar. The status bar shows a short
+appear, and the ribbon shows the **Waveform** tab. The status bar shows a short
 hint:
 
 > Drag paints · 0 1 x z p = . | set values · type on a bus to label · drag a transition to retime or
@@ -63,11 +63,14 @@ undo step.
 
 While a waveform is edited, these keys act on the waveform instead of zooming the view.
 
-### Waveform bar
+### Waveform tab
 
-**+ Signal**, **− Signal**, **Group**, **Ungroup**, **Value** (a list of all values), **Clock**,
-**+ Cycle**, **− Cycle**, **Edge** (the Edge tool, a toggle), **Arrow Style** (of the selected edge),
-**Source** (shows the WaveJSON Source panel) and **Done**.
+The ribbon's **Waveform** tab, shown while a waveform is edited: *Signals* (**+ Signal**,
+**− Signal**, **Group**, **Ungroup**), *Values* (**0**, **1**, **x**, **z**, **Clock** and **Value**, a
+list of all values), *Cycles* (**+ Cycle**, **− Cycle**), *Edges* (**Edge**, the Edge tool, a toggle,
+and **Arrow**, the style of the selected edge), and **Source** (shows the WaveJSON Source panel) and
+**Done**. With *Classic Toolbars* on, the same controls form the Waveform bar in the format bar's
+place.
 
 ### Context menu
 
@@ -115,7 +118,7 @@ DiagCraft does not draw are not lost.
 
 ## 7.4 The WaveJSON Source panel {#wavejson-source}
 
-*Schematic → WaveJSON Source* (or **Source** in the Waveform bar) shows the WaveJSON of the
+*Schematic → WaveJSON Source* (or **Source** in the Waveform tab) shows the WaveJSON of the
 waveform being edited, or of the one waveform that is selected. Text and drawing stay in sync both
 ways:
 

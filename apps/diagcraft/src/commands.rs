@@ -13,13 +13,13 @@ pub enum DiagCommand {
     Open,
     #[command(icon = "save", label = "Save", default = "Cmd+S")]
     Save,
-    #[command(label = "Save As…", default = "Cmd+Shift+S")]
+    #[command(icon = "save", label = "Save As…", default = "Cmd+Shift+S")]
     SaveAs,
     #[command(icon = "export", label = "Export…", default = "Cmd+E")]
     Export,
-    #[command(label = "Print…", default = "Cmd+P")]
+    #[command(icon = "file", label = "Print…", default = "Cmd+P")]
     Print,
-    #[command(label = "Print Preview…")]
+    #[command(icon = "eye", label = "Print Preview…")]
     PrintPreview,
     #[command(icon = "copy", label = "Duplicate", default = "Cmd+D")]
     Duplicate,
@@ -31,9 +31,9 @@ pub enum DiagCommand {
     BringToFront,
     #[command(icon = "arrow_down", label = "Send to Back", default = "Cmd+Shift+B")]
     SendToBack,
-    #[command(label = "Bring Forward")]
+    #[command(icon = "arrow_up", label = "Bring Forward")]
     BringForward,
-    #[command(label = "Send Backward")]
+    #[command(icon = "arrow_down", label = "Send Backward")]
     SendBackward,
     #[command(icon = "align_edge_left", label = "Align Left")]
     AlignLeft,
@@ -59,7 +59,7 @@ pub enum DiagCommand {
     FlipHorizontal,
     #[command(icon = "flip_vertical", label = "Flip Vertical", default = "Cmd+J")]
     FlipVertical,
-    #[command(label = "Reset Route")]
+    #[command(icon = "reset", label = "Reset Route")]
     ResetRoute,
     #[command(icon = "route_elbow", label = "Right-Angle Connector")]
     RightAngleConnector,
@@ -97,17 +97,17 @@ pub enum DiagCommand {
     FormatPainter,
     #[command(icon = "square_plus", label = "Insert Page")]
     InsertPage,
-    #[command(label = "Duplicate Page")]
+    #[command(icon = "copy", label = "Duplicate Page")]
     DuplicatePage,
-    #[command(label = "Delete Page")]
+    #[command(icon = "trash", label = "Delete Page")]
     DeletePage,
-    #[command(label = "Move Page Left")]
+    #[command(icon = "chevron_left", label = "Move Page Left")]
     MovePageLeft,
-    #[command(label = "Move Page Right")]
+    #[command(icon = "chevron_right", label = "Move Page Right")]
     MovePageRight,
-    #[command(label = "Previous Page", default = "Cmd+PageUp")]
+    #[command(icon = "chevrons_left", label = "Previous Page", default = "Cmd+PageUp")]
     PreviousPage,
-    #[command(label = "Next Page", default = "Cmd+PageDown")]
+    #[command(icon = "chevrons_right", label = "Next Page", default = "Cmd+PageDown")]
     NextPage,
     #[command(icon = "grid", label = "Grid", kind = "toggle")]
     Grid,
@@ -119,23 +119,23 @@ pub enum DiagCommand {
     Inspector,
     #[command(icon = "panel_left", label = "Shapes", kind = "toggle", default = "F2")]
     ShapesPanel,
-    #[command(label = "Symbol Style: IEC 60617", kind = "toggle")]
+    #[command(icon = "square", label = "Symbol Style: IEC 60617", kind = "toggle")]
     SymbolStyleIec,
-    #[command(label = "Symbol Style: ANSI / IEEE 315", kind = "toggle")]
+    #[command(icon = "triangle", label = "Symbol Style: ANSI / IEEE 315", kind = "toggle")]
     SymbolStyleAnsi,
-    #[command(label = "Import KiCad Symbol Library…")]
+    #[command(icon = "import", label = "Import KiCad Symbol Library…")]
     ImportKicad,
-    #[command(label = "Open Stencil…")]
+    #[command(icon = "swatch_book", label = "Open Stencil…")]
     OpenStencil,
-    #[command(label = "Reload Symbol Libraries")]
+    #[command(icon = "refresh", label = "Reload Symbol Libraries")]
     ReloadLibraries,
-    #[command(label = "Script Console", kind = "toggle", default = "Cmd+Shift+J")]
+    #[command(icon = "keyboard", label = "Script Console", kind = "toggle", default = "Cmd+Shift+J")]
     ScriptConsole,
     #[command(icon = "sparkles", label = "Assistant", kind = "toggle", default = "Cmd+Shift+A")]
     AssistantPanel,
-    #[command(label = "Run Script…")]
+    #[command(icon = "play", label = "Run Script…")]
     RunScript,
-    #[command(label = "Reload Startup Scripts")]
+    #[command(icon = "refresh", label = "Reload Startup Scripts")]
     ReloadScripts,
     /// The app-wide consent to AI agents (attach mode) and the Assistant.
     #[command(icon = "sparkles", label = "Let AI Agents Use DiagCraft", kind = "toggle")]
@@ -143,47 +143,53 @@ pub enum DiagCommand {
     #[command(icon = "search", label = "Command Palette…", default = "Cmd+K")]
     Palette,
     /// Opens the user manual in the browser.
-    #[command(label = "User Manual", default = "F1")]
+    #[command(icon = "question_mark", label = "User Manual", default = "F1")]
     UserManual,
     /// The version and the licences.
-    #[command(label = "About DiagCraft")]
+    #[command(icon = "info", label = "About DiagCraft")]
     About,
     #[command(icon = "list_numbered", label = "Annotate (Keep Existing)")]
     Annotate,
-    #[command(label = "Annotate (Renumber All)")]
+    #[command(icon = "list_numbered", label = "Annotate (Renumber All)")]
     AnnotateAll,
     #[command(icon = "bug", label = "Electrical Rules Check")]
     Erc,
     #[command(icon = "network", label = "Schematic Panel", kind = "toggle")]
     SchematicPanel,
-    #[command(label = "Clean Up Junctions")]
+    #[command(icon = "brush_cleaning", label = "Clean Up Junctions")]
     CleanUpJunctions,
-    #[command(label = "Line Jumps", kind = "toggle")]
+    #[command(icon = "route_curved", label = "Line Jumps", kind = "toggle")]
     LineJumps,
-    #[command(label = "Place Net Label")]
+    #[command(icon = "bookmark", label = "Place Net Label")]
     PlaceNetLabel,
-    #[command(label = "Place Ground")]
+    #[command(icon = "chevron_down", label = "Place Ground")]
     PlaceGround,
-    #[command(label = "Place VCC")]
+    #[command(icon = "chevron_up", label = "Place VCC")]
     PlaceVcc,
-    #[command(label = "Place No-Connect")]
+    #[command(icon = "close", label = "Place No-Connect")]
     PlaceNoConnect,
-    #[command(label = "Place Bus Entry")]
+    #[command(icon = "slash", label = "Place Bus Entry")]
     PlaceBusEntry,
-    #[command(label = "Place Junction")]
+    #[command(icon = "circle_filled", label = "Place Junction")]
     PlaceJunction,
-    #[command(label = "Export Netlist (KiCad)…")]
+    #[command(icon = "network", label = "Export Netlist (KiCad)…")]
     NetlistKicad,
-    #[command(label = "Export Netlist (SPICE)…")]
+    #[command(icon = "export", label = "Export Netlist (SPICE)…")]
     NetlistSpice,
-    #[command(label = "Export Netlist (CSV)…")]
+    #[command(icon = "export", label = "Export Netlist (CSV)…")]
     NetlistCsv,
-    #[command(label = "Export Bill of Materials…")]
+    #[command(icon = "list", label = "Export Bill of Materials…")]
     ExportBom,
     #[command(icon = "audio", label = "Insert Waveform")]
     InsertWaveform,
     #[command(icon = "code", label = "WaveJSON Source", kind = "toggle")]
     WaveSource,
+    /// Shows or hides the ribbon's command groups (the tabs stay).
+    #[command(icon = "panels_top_left", label = "Collapse the Ribbon", kind = "toggle", default = "Cmd+F1")]
+    ToggleRibbon,
+    /// The toolbar and format bar of earlier versions in the ribbon's place.
+    #[command(icon = "app_window", label = "Classic Toolbars", kind = "toggle")]
+    ClassicToolbars,
 }
 
 /// The canvas tools.

@@ -3,8 +3,8 @@
 | Area | Content |
 |---|---|
 | Title bar | the drawing's name (a dot in front of it while there are unsaved changes) and the menu bar: File, Edit, Arrange, Page, Format, View, Tools, Schematic |
-| Main toolbar | file, edit, tool and arrange buttons; *Search commands…* (the command palette) in the middle |
-| Format bar | the second row: font, size, text style and alignment, colours, line and arrows. While a waveform is being edited, the waveform bar takes its place ([chapter 7](07-waveforms.md)) |
+| Quick access bar | Save, Undo and Redo, next to the menus |
+| Ribbon | the commands in tabs of titled groups, with *Search commands…* (the command palette) at the right end; a Connector tab while connectors are selected and a Waveform tab while a waveform is edited (2.1) |
 | Shapes panel | left: the symbol libraries and the symbol search |
 | Canvas | the current page on a grey pasteboard, the grid and the rulers; the page tabs below it |
 | Panels on the right | Inspector, Script Console, Assistant, WaveJSON Source and Schematic, each shown or hidden from the menus |
@@ -14,33 +14,56 @@ Every button, menu entry and shortcut runs the same command, and every menu comm
 the command palette. Commands that need a selection are greyed out without one; toggles show a
 check mark (menus) or a highlight (buttons) while on.
 
-## 2.1 The main toolbar {#the-main-toolbar}
+## 2.1 The ribbon {#the-ribbon}
 
-Hover a button to see its name and shortcut.
+The ribbon under the menus holds the commands in tabs. Each tab shows titled groups of buttons;
+hover a button to see its name and shortcut. *Search commands…* at the right end of the tabs opens
+the command palette (2.4).
 
-| Button | Shortcut | What it does |
-|---|---|---|
-| New Drawing | <kbd>Ctrl</kbd>+<kbd>N</kbd> | a new drawing with one A4 landscape page (asks to save changes first) |
-| Open… | <kbd>Ctrl</kbd>+<kbd>O</kbd> | opens a DiagCraft or VSDX file ([1.3](01-introduction.md#13-file-formats)) |
-| Save | <kbd>Ctrl</kbd>+<kbd>S</kbd> | saves; *Save As…* (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>) is in the File menu |
-| Undo | <kbd>Ctrl</kbd>+<kbd>Z</kbd> | one step back; a script run or an AI agent's message is one step |
-| Redo | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> | one step forward |
-| Cut, Copy, Paste | <kbd>Ctrl</kbd>+<kbd>X</kbd>, <kbd>C</kbd>, <kbd>V</kbd> | the clipboard ([3.4](03-drawing.md#clipboard)) |
-| Delete | <kbd>Delete</kbd> / <kbd>Backspace</kbd> | removes the selection |
-| Pointer | <kbd>V</kbd> | select, move, resize, rotate, edit text and vertices |
-| Connector | <kbd>C</kbd> | draws connectors ([chapter 4](04-connectors.md)) |
-| Text | <kbd>T</kbd> | places a text block and opens it for typing |
-| Rectangle, Ellipse, Diamond | <kbd>R</kbd>, <kbd>E</kbd>, <kbd>D</kbd> | basic shapes ([3.1](03-drawing.md#shapes)) |
-| Line, Polyline, Arc, Freeform | <kbd>Ctrl</kbd>+<kbd>6</kbd>, <kbd>4</kbd>, <kbd>7</kbd>, <kbd>5</kbd> | drawing tools ([3.12](03-drawing.md#drawing-tools)) |
-| Group, Ungroup | <kbd>Ctrl</kbd>+<kbd>G</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> | [3.5](03-drawing.md#groups) |
-| Bring to Front, Send to Back | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> | stacking order |
-| Rotate Right 90° | <kbd>Ctrl</kbd>+<kbd>R</kbd> | rotates the selection clockwise |
-| Flip Horizontal | <kbd>Ctrl</kbd>+<kbd>H</kbd> | mirrors the selection left to right |
-| Search commands… | <kbd>Ctrl</kbd>+<kbd>K</kbd> | the command palette (2.4) |
+| Tab | Groups |
+|---|---|
+| Home | Clipboard (Paste, Cut, Copy, Format Painter); Tools (Pointer, Connector, Text, Rectangle, Ellipse, Diamond, Line, Polyline, Arc, Freeform); Font; Paragraph (text alignment and bullets); Shape Style (fill and line colour, line weight and pattern); Editing (Duplicate, Delete, Select All) |
+| Insert | Pages (Insert Page); Diagrams (Insert Waveform); Symbols (Shapes panel, Open Stencil…, Import KiCad Symbol Library…, Reload Symbol Libraries) |
+| Design | Pages (duplicate, delete, move and go to pages); Symbol Style (IEC 60617, ANSI / IEEE 315) |
+| Arrange | Group (Group, Ungroup); Order (Bring to Front, Send to Back, and in their menus Bring Forward, Send Backward); Align; Distribute; Rotate and Flip |
+| Schematic | Wiring (Wire, Bus); Net Symbols; Check (Electrical Rules Check, Annotate, Clean Up Junctions, Line Jumps, Schematic Panel); Export (netlists, bill of materials) |
+| View | Zoom; Show (Grid, Rulers); Drawing Aids; Panels; Window (Command Palette…, Collapse the Ribbon, Classic Toolbars); Help |
+| Tools | Scripts (Script Console, Run Script…, Reload Startup Scripts); AI (Assistant, Let AI Agents Use DiagCraft) |
 
-## 2.2 The Format bar {#the-format-bar}
+Two tabs show only when they apply, in the accent colour:
 
-The Format bar shows the format of the **first selected shape** and applies a change to the
+* **Connector**, while one or more connectors are selected: the routing style, Reset Route, Line
+  Jumps, the line colour, weight and pattern, and the arrows at both ends.
+* **Waveform**, while a waveform is being edited: it opens by itself and gives way to the tab you
+  were on when you press *Done* ([chapter 7](07-waveforms.md)).
+
+When the window is narrow, the groups at the right end first drop their labels and then fold into
+one button each, which opens the group. The File commands are in the **File** menu; *Save*, *Undo*
+and *Redo* also sit next to the menus, in the quick access bar.
+
+**Collapse the ribbon** with a double click on a tab, with <kbd>Ctrl</kbd>+<kbd>F1</kbd> or from the
+ribbon's context menu: only the tabs stay, and the same again brings the groups back.
+**Classic Toolbars** (*View* menu or *View* tab) shows the toolbar and format bar of earlier
+versions instead of the ribbon. DiagCraft remembers the tab shown and both choices.
+
+| Command | Shortcut |
+|---|---|
+| New Drawing, Open…, Save, Save As… | <kbd>Ctrl</kbd>+<kbd>N</kbd>, <kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Ctrl</kbd>+<kbd>S</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> |
+| Undo, Redo | <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>; a script run or an AI agent's message is one step |
+| Cut, Copy, Paste | <kbd>Ctrl</kbd>+<kbd>X</kbd>, <kbd>C</kbd>, <kbd>V</kbd> ([3.4](03-drawing.md#clipboard)) |
+| Delete | <kbd>Delete</kbd> / <kbd>Backspace</kbd> |
+| Pointer, Connector, Text | <kbd>V</kbd>, <kbd>C</kbd>, <kbd>T</kbd> |
+| Rectangle, Ellipse, Diamond | <kbd>R</kbd>, <kbd>E</kbd>, <kbd>D</kbd> ([3.1](03-drawing.md#shapes)) |
+| Line, Polyline, Arc, Freeform | <kbd>Ctrl</kbd>+<kbd>6</kbd>, <kbd>4</kbd>, <kbd>7</kbd>, <kbd>5</kbd> ([3.12](03-drawing.md#drawing-tools)) |
+| Group, Ungroup | <kbd>Ctrl</kbd>+<kbd>G</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> ([3.5](03-drawing.md#groups)) |
+| Bring to Front, Send to Back | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> |
+| Rotate Right 90°, Flip Horizontal | <kbd>Ctrl</kbd>+<kbd>R</kbd>, <kbd>Ctrl</kbd>+<kbd>H</kbd> |
+| Collapse the Ribbon | <kbd>Ctrl</kbd>+<kbd>F1</kbd> |
+| Search commands… | <kbd>Ctrl</kbd>+<kbd>K</kbd> (2.4) |
+
+## 2.2 Format controls {#the-format-bar}
+
+The format controls of the *Home* tab (Font, Paragraph, Shape Style) and of the *Connector* tab show the format of the **first selected shape** and applies a change to the
 **whole selection**, one undo step per change. While you drag in a colour picker the drawing shows
 the colour live; it becomes one step when you let go.
 
@@ -70,7 +93,7 @@ The text commands are also in the **Format** menu.
 | Arrange | Group, Ungroup; Bring to Front, Bring Forward, Send Backward, Send to Back; Align Left / Center / Right / Top / Middle / Bottom, Distribute Horizontally / Vertically; Rotate Right 90°, Rotate Left 90°, Flip Horizontal, Flip Vertical; Reset Route, Right-Angle Connector, Straight Connector |
 | Page | Insert Page, Duplicate Page, Delete Page; Move Page Left, Move Page Right; Previous Page, Next Page |
 | Format | Bold, Italic, Underline; Align Text Left, Center Text, Align Text Right, Justify Text; Align Text Top, Align Text Middle, Align Text Bottom; Bullets |
-| View | Fit on Screen, Zoom In, Zoom Out; Rulers, Grid, Snap to Grid, Glue, Auto Anchor Points, AutoConnect, Shapes, Inspector; Assistant, Command Palette…; Language |
+| View | Fit on Screen, Zoom In, Zoom Out; Rulers, Grid, Snap to Grid, Glue, Auto Anchor Points, AutoConnect, Shapes, Inspector; Assistant, Command Palette…, Collapse the Ribbon, Classic Toolbars; Language |
 | Tools | the twelve tools (Pointer, Rectangle, Ellipse, Diamond, Text, Connector, Line, Polyline, Arc, Freeform, Wire, Bus); Symbol Style: IEC 60617, Symbol Style: ANSI / IEEE 315, Import KiCad Symbol Library…, Open Stencil…, Reload Symbol Libraries; Script Console, Run Script…, Reload Startup Scripts; Let AI Agents Use DiagCraft |
 | Schematic | Wire, Bus; Place Net Label, Place Ground, Place VCC, Place No-Connect, Place Bus Entry, Place Junction; Annotate (Keep Existing), Annotate (Renumber All), Electrical Rules Check, Clean Up Junctions, Line Jumps, Schematic Panel; Insert Waveform, WaveJSON Source; Export Netlist (KiCad)…, Export Netlist (SPICE)…, Export Netlist (CSV)…, Export Bill of Materials… |
 | Help | User Manual, Command Palette… |
@@ -82,7 +105,7 @@ Every command with its shortcut is listed in [11.1](11-reference.md#keyboard-sho
 
 ## 2.4 Command palette
 
-<kbd>Ctrl</kbd>+<kbd>K</kbd> (or a click on *Search commands…* in the toolbar) opens a search over
+<kbd>Ctrl</kbd>+<kbd>K</kbd> (or a click on *Search commands…* at the right end of the ribbon) opens a search over
 every menu command and every command that a script registered. Type part of a command's name; the
 search tolerates typos and knows common synonyms. Use the arrow keys to pick an entry,
 <kbd>Enter</kbd> to run it and <kbd>Esc</kbd> to close the palette. Entries show the menu they

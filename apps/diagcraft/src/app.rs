@@ -12,7 +12,7 @@ use crate::shapes::{Shapes, ShapesAction};
 use crate::side::Edge;
 use craft::behavior::IconId;
 use craft::behavior::edit_history::Step as HistoryStep;
-use craft::ui::bars::{Bar, BarKind};
+use craft::ui::bars::{Bar, BarItem, BarItems, BarKind};
 use craft::ui::buttons::IconButton;
 use craft::ui::canvas::ViewCommands;
 use craft::ui::contract::Tracked;
@@ -104,6 +104,8 @@ pub struct DiagCraft {
     close_now: bool,
     /// The interface preferences (`ui.json`): the language.
     ui_prefs: crate::i18n::UiPrefs,
+    /// The ribbon's tab and context.
+    ribbon: crate::ribbon::RibbonState,
 }
 
 impl DiagCraft {
@@ -167,6 +169,7 @@ impl DiagCraft {
             clip: None,
             may_close: false,
             close_now: false,
+            ribbon: crate::ribbon::RibbonState::new(crate::ribbon::TabId::from_key(&ui_prefs.ribbon_tab)),
             ui_prefs,
         }
     }
@@ -610,6 +613,14 @@ impl DiagCraft {
             DiagCommand::ExportBom => self.files.ask_netlist(crate::schematic::NetFormat::Bom),
             DiagCommand::InsertWaveform => self.insert_waveform(),
             DiagCommand::WaveSource => self.show_wave_source = !self.show_wave_source,
+            DiagCommand::ToggleRibbon => {
+                self.ui_prefs.ribbon_minimised = !self.ui_prefs.ribbon_minimised;
+                self.save_prefs();
+            }
+            DiagCommand::ClassicToolbars => {
+                self.ui_prefs.classic_toolbars = !self.ui_prefs.classic_toolbars;
+                self.save_prefs();
+            }
             DiagCommand::SnapToGrid => {
                 self.snap = !self.snap;
                 editor.grid = self.snap.then_some(GRID_STEP);
@@ -700,14 +711,52 @@ impl DiagCraft {
             s.set(command, CommandState::new().checked(on));
         }
         for command in [
+            DiagCommand::Duplicate,
             DiagCommand::Ungroup,
             DiagCommand::BringToFront,
+            DiagCommand::BringForward,
+            DiagCommand::SendBackward,
             DiagCommand::SendToBack,
             DiagCommand::RotateRight,
+            DiagCommand::RotateLeft,
             DiagCommand::FlipHorizontal,
+            DiagCommand::FlipVertical,
         ] {
             s.set(command, CommandState::new().enabled(selected > 0));
         }
+        for command in [
+            DiagCommand::AlignLeft,
+            DiagCommand::AlignCenter,
+            DiagCommand::AlignRight,
+            DiagCommand::AlignTop,
+            DiagCommand::AlignMiddle,
+            DiagCommand::AlignBottom,
+        ] {
+            s.set(command, CommandState::new().enabled(selected > 1));
+        }
+        for command in [DiagCommand::DistributeHorizontally, DiagCommand::DistributeVertically] {
+            s.set(command, CommandState::new().enabled(selected > 2));
+        }
+        let connectors = editor.page().map_or(0, |p| {
+            editor.selection().iter().filter(|id| p.shape(**id).is_some_and(|s| s.is_connector())).count()
+        });
+        for command in [DiagCommand::ResetRoute, DiagCommand::RightAngleConnector, DiagCommand::StraightConnector] {
+            s.set(command, CommandState::new().enabled(connectors > 0));
+        }
+        let (pages, page) = (self.page_count(), editor.page_index());
+        s.set(DiagCommand::DeletePage, CommandState::new().enabled(pages > 1));
+        for command in [DiagCommand::MovePageLeft, DiagCommand::PreviousPage] {
+            s.set(command, CommandState::new().enabled(page > 0));
+        }
+        for command in [DiagCommand::MovePageRight, DiagCommand::NextPage] {
+            s.set(command, CommandState::new().enabled(page + 1 < pages));
+        }
+        s.set(DiagCommand::FormatPainter, CommandState::new().enabled(selected == 1).checked(self.painter.is_some()));
+        let style = document_style(editor.session.document());
+        s.set(DiagCommand::SymbolStyleIec, CommandState::new().checked(style == Style::Iec));
+        s.set(DiagCommand::SymbolStyleAnsi, CommandState::new().checked(style == Style::Ansi));
+        s.set(DiagCommand::ToggleRibbon, CommandState::new().checked(self.ui_prefs.ribbon_minimised));
+        s.set(DiagCommand::ClassicToolbars, CommandState::new().checked(self.ui_prefs.classic_toolbars));
         translate_titles(&mut s);
         s
     }
@@ -759,10 +808,40 @@ impl DiagCraft {
         if let Some(fonts) = &mut self.fonts {
             fonts.language_changed();
         }
+        self.save_prefs();
+    }
+
+    /// Writes the interface preferences.
+    fn save_prefs(&mut self) {
         if let Some(dir) = diagcraft_agents::settings_dir()
             && let Err(error) = crate::i18n::save(&dir, &self.ui_prefs)
         {
             self.status = Some(error);
+        }
+    }
+
+    /// Shows the ribbon in the toolbars' place.
+    fn ribbon(&mut self, ui: &mut Ui) {
+        let editor = &self.editor;
+        let connectors = editor.page().map_or(0, |p| {
+            editor.selection().iter().filter(|id| p.shape(**id).is_some_and(|s| s.is_connector())).count()
+        });
+        let fonts = self.fonts.get_or_insert_with(crate::formatbar::Fonts::default);
+        let cx = crate::ribbon::Context {
+            editor: &mut self.editor,
+            fonts,
+            wave: &mut self.canvas.wave,
+            kept: crate::ribbon::TabId::from_key(&self.ui_prefs.ribbon_tab),
+            minimised: &mut self.ui_prefs.ribbon_minimised,
+            connectors,
+        };
+        let shown = crate::ribbon::show(ui, &mut self.ribbon, cx);
+        self.take_source_request();
+        if let Some(tab) = shown.picked_fixed {
+            self.ui_prefs.ribbon_tab = tab.key().to_owned();
+        }
+        if shown.picked_fixed.is_some() || shown.minimised_changed {
+            self.save_prefs();
         }
     }
 
@@ -956,6 +1035,7 @@ impl ShellApp for DiagCraft {
 
     fn ui(&mut self, ui: &mut Ui) {
         let title = self.window_title();
+        let classic = self.ui_prefs.classic_toolbars;
         AppShell::new(WindowKey::main())
             .window_title(title)
             .title_bar(
@@ -967,9 +1047,18 @@ impl ShellApp for DiagCraft {
                 },
             )
             .status(true, |_| None, |ui, _, app: &mut DiagCraft| status_bar(ui, app))
-            .top(Slot::new("toolbar"), |_| None, |ui, _, _: &mut DiagCraft| crate::toolbar::main_toolbar(ui))
             .top(
-                Slot::new("format"),
+                Slot::new("ribbon").visible(!classic).size(SlotSize::Content),
+                |_| None,
+                |ui, _, app: &mut DiagCraft| app.ribbon(ui),
+            )
+            .top(
+                Slot::new("toolbar").visible(classic),
+                |_| None,
+                |ui, _, _: &mut DiagCraft| crate::toolbar::main_toolbar(ui),
+            )
+            .top(
+                Slot::new("format").visible(classic),
                 |_| None,
                 |ui, _, app: &mut DiagCraft| {
                     // the waveform bar takes the format bar's place while a waveform is edited
@@ -1095,15 +1184,7 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) -> Option<String> {
         |ui, _| {
             let titles = vec![
                 MenuTitle::new(tr("&File"), |ui| {
-                    for command in [
-                        DiagCommand::New,
-                        DiagCommand::Open,
-                        DiagCommand::Save,
-                        DiagCommand::SaveAs,
-                        DiagCommand::Export,
-                        DiagCommand::Print,
-                        DiagCommand::PrintPreview,
-                    ] {
+                    for command in crate::ribbon::FILE_COMMANDS {
                         MenuItem::command(command).show(ui);
                     }
                 }),
@@ -1205,6 +1286,8 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) -> Option<String> {
                     Divider::horizontal().show(ui);
                     MenuItem::command(DiagCommand::AssistantPanel).check(app.show_assistant).show(ui);
                     MenuItem::command(DiagCommand::Palette).show(ui);
+                    MenuItem::command(DiagCommand::ToggleRibbon).show(ui);
+                    MenuItem::command(DiagCommand::ClassicToolbars).show(ui);
                     Divider::horizontal().show(ui);
                     if let Some(choice) = language_menu(ui, &app.ui_prefs.language) {
                         *picked.borrow_mut() = Some(choice);
@@ -1273,6 +1356,15 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) -> Option<String> {
                 }),
             ];
             MenuBar::new(tr("Main menu"), titles).show(ui);
+            if !app.ui_prefs.classic_toolbars {
+                // the quick access bar: what the toolbar's first buttons were
+                let quick = vec![
+                    BarItem::new(DiagCommand::Save),
+                    BarItem::new(EditCommands::Undo),
+                    BarItem::new(EditCommands::Redo),
+                ];
+                let _ = BarItems::new(quick).show(ui);
+            }
         },
         |_, _| {},
     );

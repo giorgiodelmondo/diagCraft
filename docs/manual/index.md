@@ -10,7 +10,7 @@ electrical and electronic schematics.
 | Chapter | Read it when you want to… |
 |---|---|
 | [1 Introduction](01-introduction.md) | know what DiagCraft does, start it, understand its file formats |
-| [2 The workspace](02-workspace.md) | find your way around: toolbars, menus, panels, command palette, status bar, recovery |
+| [2 The workspace](02-workspace.md) | find your way around: the ribbon, menus, panels, command palette, status bar, recovery |
 | [3 Drawing](03-drawing.md) | place and edit shapes, text, groups and pages; print and export |
 | [4 Connectors and routing](04-connectors.md) | connect shapes: glue, AutoConnect, the orthogonal router, moving segments |
 | [5 Symbol libraries](05-libraries.md) | use the built-in libraries, KiCad libraries and VSDX stencils, write your own |
