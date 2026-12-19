@@ -236,7 +236,7 @@ impl TabDef {
                     "copy",
                     &[
                         Item::Big(D(Dc::PageSetup)),
-                        Item::Column(&[D(Dc::DuplicatePage), D(Dc::DeletePage)]),
+                        Item::Column(&[D(Dc::DuplicatePage), D(Dc::DeletePage), D(Dc::BackgroundPage)]),
                         Item::Column(&[D(Dc::MovePageLeft), D(Dc::MovePageRight)]),
                         Item::Column(&[D(Dc::PreviousPage), D(Dc::NextPage)]),
                     ],

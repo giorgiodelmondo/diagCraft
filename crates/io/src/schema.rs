@@ -309,6 +309,12 @@ fn page_to_json(p: &Page) -> Value {
         o.insert("scale".into(), n(p.scale));
         o.insert("units".into(), json!(p.units.symbol()));
     }
+    if p.background {
+        o.insert("background".into(), json!(true));
+    }
+    if let Some(back) = p.back_page {
+        o.insert("backPage".into(), json!(back.0.to_string()));
+    }
     if !p.pass_through.is_empty() {
         o.insert("passThrough".into(), Value::Object(p.pass_through.clone()));
     }
@@ -344,6 +350,8 @@ fn page_from_json(o: &Obj) -> Page {
     page.layers = arr(o, "layers").iter().filter_map(Value::as_object).map(layer_from_json).collect();
     page.scale = Some(num(o, "scale", 1.0)).filter(|s| s.is_finite() && *s > 0.0).unwrap_or(1.0);
     page.units = Unit::from_symbol(text(o, "units")).unwrap_or_default();
+    page.background = o.get("background").and_then(Value::as_bool).unwrap_or(false);
+    page.back_page = uuid(o, "backPage").map(PageId);
     page
 }
 

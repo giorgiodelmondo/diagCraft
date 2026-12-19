@@ -117,6 +117,8 @@
 	Delete Cycle	Elimina ciclo
 	Delete Edge	Elimina fronte
 	Delete Page	Elimina pagina
+	Background Page	Pagina di sfondo
+	Background	Sfondo
 	Deny	Rifiuta
 	DiagCraft drawing	Disegno DiagCraft
 	diagcraft-cli was not found next to DiagCraft: the agent can't reach the drawing	diagcraft-cli non è stato trovato accanto a DiagCraft: l'agente non può raggiungere il disegno

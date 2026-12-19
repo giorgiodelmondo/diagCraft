@@ -138,8 +138,9 @@ fn page(doc: &Document, index: usize) -> Result<&Page> {
     doc.pages.get(index).ok_or(Error::NoPage(index))
 }
 
-fn svg_of(page: &Page, index: usize, options: &SvgOptions<'_>, min_stroke: f64) -> String {
-    let prepared = content::prepare(page, index, &options.content, options.background);
+fn svg_of(doc: &Document, index: usize, options: &SvgOptions<'_>, min_stroke: f64) -> String {
+    let page = &doc.pages[index];
+    let prepared = content::prepare(doc, index, &options.content, options.background);
     let style = svg::Style {
         background: (!options.transparent).then_some(options.background),
         min_stroke,
@@ -150,7 +151,7 @@ fn svg_of(page: &Page, index: usize, options: &SvgOptions<'_>, min_stroke: f64) 
 
 /// The SVG of page `page_index`; an empty string when there is no such page.
 pub fn page_svg(doc: &Document, page_index: usize, options: &SvgOptions<'_>) -> String {
-    doc.pages.get(page_index).map_or_else(String::new, |p| svg_of(p, page_index, options, MIN_STROKE_MM))
+    if page_index < doc.pages.len() { svg_of(doc, page_index, options, MIN_STROKE_MM) } else { String::new() }
 }
 
 /// A PDF of `pages` (page indices, in order), one PDF page per diagram page at its size.
@@ -160,7 +161,7 @@ pub fn pages_pdf(doc: &Document, pages: &[usize], options: &PdfOptions<'_>) -> R
     }
     let prepared = pages
         .iter()
-        .map(|&i| page(doc, i).map(|p| content::prepare(p, i, &options.content, options.background)))
+        .map(|&i| page(doc, i).map(|_| content::prepare(doc, i, &options.content, options.background)))
         .collect::<Result<Vec<_>>>()?;
     let background = (!options.transparent).then_some(options.background);
     pdf::write(&prepared, background, &pdf::Info { title: options.title.as_deref() })
@@ -200,7 +201,8 @@ pub fn tiled_pdf(
     }
     let mut prepared = Vec::new();
     for &i in pages {
-        let whole = content::prepare(page(doc, i)?, i, &options.content, options.background);
+        page(doc, i)?;
+        let whole = content::prepare(doc, i, &options.content, options.background);
         for area in tiles(whole.area.size(), paper, overlap) {
             let area = area + whole.area.origin().to_vec2();
             let mut scene = whole.scene.clone();
@@ -228,9 +230,9 @@ pub fn page_rgba(doc: &Document, page_index: usize, options: &PngOptions<'_>) ->
 
 /// The SVG a raster of the page draws, and the raster's pixel size.
 fn raster_svg(doc: &Document, page_index: usize, options: &PngOptions<'_>) -> Result<(String, (u32, u32))> {
-    let p = page(doc, page_index)?;
+    page(doc, page_index)?;
     let dpi = if options.dpi.is_finite() && options.dpi > 0.0 { options.dpi } else { 200.0 };
-    let prepared = content::prepare(p, page_index, &options.content, options.background);
+    let prepared = content::prepare(doc, page_index, &options.content, options.background);
     let area = prepared.area;
     let wanted = dpi / 25.4;
     let fit =
@@ -292,7 +294,11 @@ pub fn export_file(doc: &Document, pages: &[usize], path: &Path, options: &Expor
                 title: true,
                 content: options.content,
             };
-            svg_of(page(doc, index)?, index, &svg_options, MIN_STROKE_MM).into_bytes()
+            {
+                page(doc, index)?;
+                svg_of(doc, index, &svg_options, MIN_STROKE_MM)
+            }
+            .into_bytes()
         } else {
             let png_options = PngOptions {
                 dpi: options.dpi,

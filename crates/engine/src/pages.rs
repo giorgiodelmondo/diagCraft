@@ -43,6 +43,54 @@ pub fn rename_page(doc: &mut Document, index: usize, name: &str) -> bool {
     })
 }
 
+/// Makes page `index` a background page (`on`) or a foreground one again; a page that stops being
+/// a background is no longer the background of any page.
+pub fn set_background(doc: &mut Document, index: usize, on: bool) -> bool {
+    let Some(page) = doc.pages.get_mut(index) else { return false };
+    if page.background == on {
+        return false;
+    }
+    page.background = on;
+    let id = page.id;
+    if !on {
+        for p in doc.pages.iter_mut().filter(|p| p.back_page == Some(id)) {
+            p.back_page = None;
+        }
+    }
+    true
+}
+
+/// Draws background page `back` behind page `index` (`None`: no background). Refused when `back`
+/// is not a background page, or would end up behind itself.
+pub fn set_back_page(doc: &mut Document, index: usize, back: Option<usize>) -> bool {
+    let Some(target) = back.map(|b| doc.pages.get(b).filter(|p| p.background).map(|p| p.id)) else {
+        return doc.pages.get_mut(index).is_some_and(|p| p.back_page.take().is_some());
+    };
+    let (Some(id), Some(own)) = (target, doc.pages.get(index).map(|p| p.id)) else { return false };
+    let before = doc.pages[index].back_page;
+    doc.pages[index].back_page = Some(id);
+    // no loops: the chain behind the page must not come back to it
+    let looped = back == Some(index) || {
+        let mut at = Some(id);
+        let mut steps = 0;
+        let mut hit = false;
+        while let Some(i) = at.and_then(|x| doc.page_index(x)) {
+            if doc.pages[i].id == own || steps > doc.pages.len() {
+                hit = true;
+                break;
+            }
+            at = doc.pages[i].back_page;
+            steps += 1;
+        }
+        hit
+    };
+    if looped {
+        doc.pages[index].back_page = before;
+        return false;
+    }
+    before != Some(id)
+}
+
 /// Applies Page Setup to page `index`. Auto Size grows the page to the content again when the
 /// session re-applies it after the edit.
 pub fn page_setup(doc: &mut Document, index: usize, setup: PageSetup) -> bool {

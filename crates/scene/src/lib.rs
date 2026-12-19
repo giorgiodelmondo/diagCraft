@@ -214,6 +214,36 @@ pub fn build(page: &Page, options: &Options<'_>) -> Scene {
     Scene { page: page.rect(), items }
 }
 
+/// The scene items of the background pages behind page `index` of `doc`, the farthest first; each
+/// background page routed on its own. Shown as they are on their pages: on the canvas, in print and
+/// in exports, behind the page's own shapes.
+pub fn background_items(
+    doc: &diagcraft_model::Document,
+    index: usize,
+    router: diagcraft_routing::RouterOptions,
+    background: Color,
+    printing: bool,
+) -> Vec<Item> {
+    let mut items = Vec::new();
+    for i in doc.background_chain(index) {
+        let page = &doc.pages[i];
+        let mut cache = diagcraft_routing::RouteCache::new(router);
+        cache.update(page);
+        let routes = |page: &Page, connector: &Shape| cache.points(page, connector);
+        let jumps = |id: ShapeId| cache.route(id).map(|r| r.jumps.clone()).unwrap_or_default();
+        let options = Options {
+            background,
+            routes: &routes,
+            jumps: &jumps,
+            jump_radius: cache.options().jump_radius,
+            hide_text_of: None,
+            printing,
+        };
+        items.extend(build(page, &options).items);
+    }
+    items
+}
+
 /// The primitives of one shape; `None` when it draws nothing. A connector's label is laid out on
 /// its own (in [`build`] it also keeps off the other connectors' labels).
 pub fn build_item(page: &Page, s: &Shape, options: &Options<'_>) -> Option<Item> {

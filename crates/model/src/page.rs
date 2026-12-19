@@ -52,6 +52,11 @@ pub struct Page {
     pub scale: f64,
     /// The units drawing lengths are shown in.
     pub units: Unit,
+    /// A background page: drawn behind the pages that name it as their background, not printed or
+    /// exported on its own when only foreground pages are asked for.
+    pub background: bool,
+    /// The background page drawn behind this one (which may have a background of its own).
+    pub back_page: Option<PageId>,
     /// Opaque data kept from imported files (the raw VSDX PageSheet).
     pub pass_through: PassThrough,
 }
@@ -76,6 +81,8 @@ impl Page {
             layers: Vec::new(),
             scale: 1.0,
             units: Unit::Millimetre,
+            background: false,
+            back_page: None,
             pass_through: PassThrough::new(),
         }
     }

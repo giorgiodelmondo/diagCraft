@@ -42,6 +42,34 @@ impl Document {
         self.pages.iter().position(|p| p.id == id)
     }
 
+    /// The background pages drawn behind page `index`, the farthest first: its background, that
+    /// page's background and so on (a loop or a missing page ends the chain).
+    pub fn background_chain(&self, index: usize) -> Vec<usize> {
+        let mut chain: Vec<usize> = Vec::new();
+        let mut at = self.pages.get(index).and_then(|p| p.back_page);
+        while let Some(i) = at.and_then(|id| self.page_index(id)) {
+            if i == index || chain.contains(&i) {
+                break;
+            }
+            chain.push(i);
+            at = self.pages[i].back_page;
+        }
+        chain.reverse();
+        chain
+    }
+
+    /// The pages printed or exported as "all pages": every page but the backgrounds, which show
+    /// behind the pages that use them (all pages when every page is a background).
+    pub fn foreground_pages(&self) -> Vec<usize> {
+        let pages: Vec<usize> = (0..self.pages.len()).filter(|&i| !self.pages[i].background).collect();
+        if pages.is_empty() { (0..self.pages.len()).collect() } else { pages }
+    }
+
+    /// The background pages, by index.
+    pub fn background_pages(&self) -> Vec<usize> {
+        (0..self.pages.len()).filter(|&i| self.pages[i].background).collect()
+    }
+
     /// Inserts `page` at `index` (appends when out of range) and returns where it went.
     pub fn insert_page(&mut self, page: Page, index: Option<usize>) -> usize {
         match index {

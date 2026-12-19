@@ -101,7 +101,7 @@ fn with_members(page: &Page, ids: &[ShapeId]) -> Vec<ShapeId> {
 pub fn run(editor: &Editor, settings: Settings, path: &Path) -> Result<Vec<PathBuf>, String> {
     let doc = editor.session.document();
     let shown = editor.page_index();
-    let pages: Vec<usize> = if settings.all_pages { (0..doc.pages.len()).collect() } else { vec![shown] };
+    let pages: Vec<usize> = if settings.all_pages { doc.foreground_pages() } else { vec![shown] };
     let only = match (settings.selection_only, doc.pages.get(shown)) {
         (true, Some(page)) if !editor.selection().is_empty() => Some(with_members(page, &editor.selection())),
         _ => None,

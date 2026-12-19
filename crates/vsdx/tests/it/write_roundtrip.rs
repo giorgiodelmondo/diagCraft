@@ -527,3 +527,22 @@ fn character_runs_round_trip() {
     let (third, _) = write(&edited).unwrap();
     assert_eq!(runs::runs(&first(&read(&third).unwrap().document)).len(), 3);
 }
+
+#[test]
+fn background_pages_round_trip() {
+    let mut doc = native_doc();
+    let mut back = diagcraft_model::Page::new("Frame");
+    back.background = true;
+    let back_id = back.id;
+    doc.pages.push(back);
+    doc.pages[0].back_page = Some(back_id);
+    let (bytes, warnings) = write(&doc).unwrap();
+    assert!(warnings.is_empty(), "{warnings:?}");
+    let read_back = read(&bytes).unwrap();
+    assert!(read_back.warnings.iter().all(|w| !w.contains("Background")), "{:?}", read_back.warnings);
+    let d = read_back.document;
+    let last = d.pages.len() - 1;
+    assert!(d.pages[last].background && !d.pages[0].background);
+    assert_eq!(d.pages[0].back_page, Some(d.pages[last].id));
+    assert_eq!(d.background_chain(0), vec![last]);
+}

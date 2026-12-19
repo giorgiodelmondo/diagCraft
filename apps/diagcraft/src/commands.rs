@@ -128,6 +128,9 @@ pub enum DiagCommand {
     DuplicatePage,
     #[command(icon = "trash", label = "Delete Page")]
     DeletePage,
+    /// The shown page becomes a background: drawn behind the pages that name it.
+    #[command(icon = "layers", label = "Background Page", kind = "toggle")]
+    BackgroundPage,
     #[command(icon = "chevron_left", label = "Move Page Left")]
     MovePageLeft,
     #[command(icon = "chevron_right", label = "Move Page Right")]

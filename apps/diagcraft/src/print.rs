@@ -162,7 +162,7 @@ impl Printing {
     /// The pages the print takes.
     fn pages(&self, editor: &Editor) -> Vec<usize> {
         match Range::of(&self.fields) {
-            Range::All => (0..editor.session.document().pages.len()).collect(),
+            Range::All => editor.session.document().foreground_pages(),
             Range::Current => vec![editor.page_index()],
         }
     }

@@ -405,7 +405,17 @@ pub fn show(
                 jump_radius: editor.router_options().jump_radius,
                 ..Options::default()
             };
-            state.scene = Some((generation, index, diagcraft_scene::build(page, &options)));
+            let mut scene = diagcraft_scene::build(page, &options);
+            // the background pages' shapes, behind the page's own (not editable here)
+            let behind = diagcraft_scene::background_items(
+                editor.session.document(),
+                index,
+                editor.router_options(),
+                Color::WHITE,
+                false,
+            );
+            scene.items.splice(0..0, behind);
+            state.scene = Some((generation, index, scene));
             state.scene_hides = hides;
         }
         let mut shapes = Vec::new();

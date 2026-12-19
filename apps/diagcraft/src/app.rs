@@ -1012,6 +1012,7 @@ impl DiagCraft {
             (DiagCommand::ScriptConsole, self.show_console),
             (DiagCommand::AssistantPanel, self.show_assistant),
             (DiagCommand::LineJumps, editor.router_options().jumps),
+            (DiagCommand::BackgroundPage, editor.page().is_some_and(|p| p.background)),
         ];
         for (command, on) in toggles {
             s.set(command, CommandState::new().checked(on));
@@ -1281,6 +1282,10 @@ pub fn editor_command(editor: &mut Editor, command: DiagCommand) -> bool {
         DiagCommand::DeletePage => {
             editor.delete_page();
         }
+        DiagCommand::BackgroundPage => {
+            let on = editor.page().is_some_and(|p| p.background);
+            editor.set_background_page(!on);
+        }
         DiagCommand::MovePageLeft if page > 0 => editor.move_page(page, page - 1),
         DiagCommand::MovePageRight if page + 1 < pages => editor.move_page(page, page + 1),
         DiagCommand::PreviousPage if page > 0 => editor.set_page(page - 1),
@@ -1403,6 +1408,7 @@ impl ShellApp for DiagCraft {
                     Some(MenuPick::Language(choice)) => app.set_language(&choice),
                     Some(MenuPick::Recent(path)) => app.open_guarded(path),
                     Some(MenuPick::Template(id)) => app.template_guarded(id),
+                    Some(MenuPick::BackPage(back)) => app.editor.set_back_page(back),
                     None => {}
                 },
             )
@@ -1534,6 +1540,8 @@ enum MenuPick {
     Recent(PathBuf),
     /// A template in File > New from Template.
     Template(TemplatePick),
+    /// A background in Page > Background: a page index, or none.
+    BackPage(Option<usize>),
 }
 
 /// A template picked in File > New from Template.
@@ -1654,6 +1662,13 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) -> Option<MenuPick> {
                     MenuItem::command(DiagCommand::PageSetup).show(ui);
                     MenuItem::command(DiagCommand::DuplicatePage).show(ui);
                     MenuItem::command(DiagCommand::DeletePage).enabled(pages > 1).show(ui);
+                    Divider::horizontal().show(ui);
+                    MenuItem::command(DiagCommand::BackgroundPage)
+                        .check(editor.page().is_some_and(|p| p.background))
+                        .show(ui);
+                    if let Some(back) = back_page_menu(ui, editor.session.document(), page) {
+                        *picked.borrow_mut() = Some(MenuPick::BackPage(back));
+                    }
                     Divider::horizontal().show(ui);
                     MenuItem::command(DiagCommand::MovePageLeft).enabled(page > 0).show(ui);
                     MenuItem::command(DiagCommand::MovePageRight).enabled(page + 1 < pages).show(ui);
@@ -1808,6 +1823,27 @@ fn template_menu(ui: &mut Ui) -> Option<TemplatePick> {
         for (name, path) in mine {
             if MenuItem::new(name).show(ui).ran {
                 picked = Some(TemplatePick::User(path));
+            }
+        }
+    });
+    picked
+}
+
+/// Page > Background: the background pages the shown page can be drawn on; the one picked.
+fn back_page_menu(ui: &mut Ui, doc: &diagcraft_model::Document, page: usize) -> Option<Option<usize>> {
+    let mut picked = None;
+    let current = doc.pages.get(page).and_then(|p| p.back_page);
+    Menu::submenu_row(ui, tr("Background"), |ui, _| {
+        if MenuItem::new(tr("None")).check(current.is_none()).show(ui).ran {
+            picked = Some(None);
+        }
+        // a background cannot sit on itself, nor on a page that sits on it
+        let candidates =
+            doc.background_pages().into_iter().filter(|&i| i != page && !doc.background_chain(i).contains(&page));
+        for i in candidates {
+            let p = &doc.pages[i];
+            if MenuItem::new(p.name.clone()).check(current == Some(p.id)).show(ui).ran {
+                picked = Some(Some(i));
             }
         }
     });

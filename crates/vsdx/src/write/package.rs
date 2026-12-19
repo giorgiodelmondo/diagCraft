@@ -122,10 +122,13 @@ impl Writer<'_> {
             let rid = format!("rId{}", i + 1);
             rels.push(Rel { id: rid.clone(), ty: REL_PAGE.into(), target: format!("page{}.xml", i + 1) });
             let name = if p.name.is_empty() { format!("Page-{}", i + 1) } else { p.name.clone() };
+            let back = p.back_page.and_then(|id| pages.iter().position(|q| q.id == id && q.background));
             w.tag("Page")
                 .attr("ID", i)
                 .attr("NameU", &name)
                 .attr("Name", &name)
+                .attr_opt("Background", p.background.then_some("1"))
+                .attr_opt("BackPage", back)
                 .attr("ViewScale", "-1")
                 .attr("ViewCenterX", num(p.size.width / MM_PER_INCH / 2.0))
                 .attr("ViewCenterY", num(p.size.height / MM_PER_INCH / 2.0))

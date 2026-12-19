@@ -306,3 +306,35 @@ fn character_runs_are_nested_tspans() {
     assert_eq!(parts[3].attr("fill"), Some("#ff0000"));
     assert_eq!(children(lines[1], "tspan")[0].attr("font-size"), Some("8.467"));
 }
+
+#[test]
+fn the_background_page_is_drawn_first() {
+    let mut front = page();
+    let a = rect(&mut front, (50.0, 40.0), (40.0, 20.0));
+    set(&mut front, a, names::FILL_FOREGND, "#0000ff");
+    let mut back = page();
+    back.name = "Frame".into();
+    back.background = true;
+    let b = rect(&mut back, (20.0, 20.0), (10.0, 10.0));
+    set(&mut back, b, names::FILL_FOREGND, "#ff0000");
+    front.back_page = Some(back.id);
+    let mut doc = doc_with(front);
+    doc.pages.push(back);
+    let fills = |root: &El| -> Vec<String> {
+        children(root, "path")
+            .iter()
+            .filter_map(|p| p.attr("fill"))
+            .filter(|f| *f != "none")
+            .map(str::to_owned)
+            .collect()
+    };
+    let (_, root) = svg_of(&doc);
+    assert_eq!(fills(&root), ["#ff0000", "#0000ff"]);
+    // only the shapes asked for: no background
+    let options = SvgOptions { content: Content { only: Some(&[a]), ..Content::default() }, ..SvgOptions::default() };
+    let root = parse(page_svg(&doc, 0, &options).as_bytes()).unwrap();
+    assert_eq!(fills(&root), ["#0000ff"]);
+    // the background page alone
+    let root = parse(page_svg(&doc, 1, &SvgOptions::default()).as_bytes()).unwrap();
+    assert_eq!(fills(&root), ["#ff0000"]);
+}

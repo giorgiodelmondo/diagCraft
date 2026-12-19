@@ -285,9 +285,19 @@ impl Reader {
         }
         let root = self.xml(&pages_part).map_err(|e| Error::Format(format!("Invalid pages part: {e}")))?;
         let mut doc = Document::empty();
+        // background pages: (page, its ID, the ID of the page behind it)
+        let mut backs: Vec<(usize, Option<&str>, Option<&str>)> = Vec::new();
         for p in root.children("Page").take(MAX_PAGES) {
-            let page = self.read_page(p, &pages_part);
+            let mut page = self.read_page(p, &pages_part);
+            page.background = p.attr("Background").is_some_and(|v| v == "1" || v.eq_ignore_ascii_case("true"));
+            backs.push((doc.pages.len(), p.attr("ID"), p.attr("BackPage")));
             doc.pages.push(page);
+        }
+        for &(i, _, back) in &backs {
+            let found = back.and_then(|b| backs.iter().find(|(j, id, _)| *j != i && *id == Some(b)));
+            if let Some(&(j, _, _)) = found {
+                doc.pages[i].back_page = Some(doc.pages[j].id);
+            }
         }
         if doc.pages.is_empty() {
             doc.add_page();
@@ -303,9 +313,6 @@ impl Reader {
         let mut name = p.attr("Name").unwrap_or_default();
         if name.is_empty() {
             name = p.attr("NameU").unwrap_or_default();
-        }
-        if p.attr("Background") == Some("1") {
-            self.warn("Background pages are imported as ordinary pages.");
         }
         let mut page = Page::new(name);
         let (mut w_in, mut h_in) = (11.0, 8.5);

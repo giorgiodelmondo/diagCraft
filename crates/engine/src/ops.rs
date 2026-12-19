@@ -344,7 +344,9 @@ impl Editor {
         let at = self.page_index() + 1;
         self.cancel();
         let index = self.session.edit("Add Page", |d| {
-            let page = diagcraft_model::Page::new(d.next_page_name());
+            let mut page = diagcraft_model::Page::new(d.next_page_name());
+            // a new page after a foreground page takes its background
+            page.back_page = d.pages.get(at - 1).filter(|p| !p.background).and_then(|p| p.back_page);
             d.insert_page(page, Some(at))
         });
         self.set_page(index);
@@ -398,6 +400,20 @@ impl Editor {
     }
 
     /// Page Setup of the shown page.
+    /// Makes the shown page a background page, or a foreground one again.
+    pub fn set_background_page(&mut self, on: bool) {
+        let at = self.page_index();
+        self.cancel();
+        self.session.edit("Background Page", |d| pages::set_background(d, at, on));
+    }
+
+    /// Draws background page `back` behind the shown page (`None`: none).
+    pub fn set_back_page(&mut self, back: Option<usize>) {
+        let at = self.page_index();
+        self.cancel();
+        self.session.edit("Background", |d| pages::set_back_page(d, at, back));
+    }
+
     pub fn page_setup(&mut self, setup: pages::PageSetup) {
         let at = self.page_index();
         self.cancel();

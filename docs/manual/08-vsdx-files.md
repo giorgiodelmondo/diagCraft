@@ -9,7 +9,7 @@ other program needs to be installed for this.
 Use *File → Open…* (the file dialog has a *VSDX drawing* filter) or pass the file on the command
 line. DiagCraft reads:
 
-* **Pages**, including their size. Background pages become ordinary pages.
+* **Pages**, including their size, and background pages with the pages drawn on them.
 * **Masters** with inheritance: an instance takes everything it does not override from its master,
   including the shapes inside master groups.
 * **Styles and themes**: line, fill and text styles and the document theme's colours.
@@ -28,10 +28,9 @@ does not display them).
 ### Warnings
 
 When something could not be imported exactly, the status bar says so after opening, for example
-`Opened plan.vsdx (3 warnings; first: Background pages are imported as ordinary pages.)`. Typical
+`Opened plan.vsdx (3 warnings; first: Embedded OLE objects and ink are not supported yet and were skipped.)`. Typical
 warnings:
 
-* Background pages are imported as ordinary pages.
 * Glue to connectors or missing shapes is imported as unglued ends.
 * Embedded OLE objects and ink are not supported and are skipped.
 * Infinite lines and unknown geometry rows are skipped.

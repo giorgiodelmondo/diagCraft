@@ -202,6 +202,7 @@ Curved outlines stay curves. In `.vsdx` files the results are written as ordinar
 | Drawing scale and units | *Page Setup…* → *Drawing scale (1 : n)* and *Drawing units* (millimetres, centimetres, metres, inches, feet): at 1 : 100 in metres, 10 mm of paper read 1 m. The rulers and the Inspector's X, Y, W and H show and take drawing lengths; line weights and text sizes stay paper sizes. In `.vsdx` files the page is stored in drawing units with its *PageScale* and *DrawingScale*, and scaled files are read back at their scale |
 | Duplicate | *Page → Duplicate Page* |
 | Delete | *Page → Delete Page* (a drawing keeps at least one page) |
+| Background pages | *Page → Background Page* (also on the ribbon's Design tab) makes the shown page a background: a title block, a frame or a logo drawn once. *Page → Background* picks the background a page is drawn on; its shapes show behind the page's own, in print and in exports, but can only be edited on the background page itself. A background can have a background of its own; a page inserted after another takes its background. `.vsdx` background pages are read and written as such |
 | Rename | double-click the tab and type in the Inspector's *Name* field |
 | Reorder | drag a tab, or *Page → Move Page Left / Right* |
 | Go to another page | click its tab, or <kbd>Ctrl</kbd>+<kbd>Page Up</kbd> / <kbd>Ctrl</kbd>+<kbd>Page Down</kbd> |

@@ -168,3 +168,36 @@ fn char_style_bits_keep_the_others() {
     e.set_char_style("Bold", 1, false);
     assert_eq!((style(&e, a), style(&e, b)), (0, 2));
 }
+
+#[test]
+fn background_pages_are_drawn_behind_and_never_loop() {
+    let mut e = Editor::default();
+    e.add_page();
+    e.edit_page("Add", |p| add_rect(p, (10.0, 10.0), (10.0, 10.0)));
+    // page 2 becomes a background; page 1 uses it
+    e.set_background_page(true);
+    assert!(e.page().unwrap().background);
+    e.set_page(0);
+    e.set_back_page(Some(1));
+    let doc = e.session.document();
+    assert_eq!(doc.pages[0].back_page, Some(doc.pages[1].id));
+    assert_eq!(doc.background_chain(0), vec![1]);
+    assert_eq!(doc.foreground_pages(), vec![0]);
+    // a foreground page cannot be a background, nor a page its own
+    e.set_back_page(Some(0));
+    assert_eq!(e.session.document().background_chain(0), vec![1]);
+    // a new page after page 1 takes its background
+    e.add_page();
+    assert_eq!(e.session.document().background_chain(1), vec![2]);
+    // the background behind the background cannot come back to it
+    e.set_page(2);
+    e.set_back_page(Some(2));
+    assert_eq!(e.session.document().pages[2].back_page, None);
+    // a background page that stops being one is dropped from the pages it was behind
+    e.set_background_page(false);
+    let doc = e.session.document();
+    assert!(doc.pages.iter().all(|p| p.back_page.is_none()));
+    // one undo step brings it back
+    assert!(e.session.undo());
+    assert_eq!(e.session.document().background_chain(0), vec![2]);
+}
