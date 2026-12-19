@@ -21,7 +21,6 @@
 | **Group** | a shape that frames member shapes and moves, rotates and copies them as a unit |
 | **Junction** | a small node shape where three or more wires meet; drawn as a dot |
 | **`.diagcraft`** | DiagCraft's native file format (JSON text) |
-| **`.ldgt`** | the file format of lDiagrams, DiagCraft's predecessor; opened as an import |
 | **Library** | a collection of symbols in categories (`library.json` plus one file per category) |
 | **Line jump** | a small arc where two connectors cross without being connected |
 | **MCP** | Model Context Protocol: lets an AI agent use DiagCraft's tools through `diagcraft-cli mcp` |

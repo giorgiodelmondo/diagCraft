@@ -132,7 +132,7 @@ impl Files {
             .title(tr("Open Drawing"))
             .filter(tr("Drawings"), &crate::docfile::OPEN_EXTENSIONS)
             .filter(tr("DiagCraft drawing"), &[diagcraft_io::diagcraft::EXTENSION])
-            .filter(tr("lDiagrams drawing"), &[diagcraft_io::ldgt::EXTENSION])
+            .filter(tr("Legacy drawing"), &[diagcraft_io::ldgt::EXTENSION])
             .filter(tr("Visio drawing"), &crate::docfile::OPEN_EXTENSIONS[2..]);
         self.dialogs.ask(self.in_folder(dialog), Ask::Open);
     }

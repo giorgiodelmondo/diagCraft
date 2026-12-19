@@ -21,7 +21,7 @@ Hover a button to see its name and shortcut.
 | Button | Shortcut | What it does |
 |---|---|---|
 | New Drawing | <kbd>Ctrl</kbd>+<kbd>N</kbd> | a new drawing with one A4 landscape page (asks to save changes first) |
-| Open… | <kbd>Ctrl</kbd>+<kbd>O</kbd> | opens a DiagCraft, lDiagrams or Visio file ([1.3](01-introduction.md#13-file-formats)) |
+| Open… | <kbd>Ctrl</kbd>+<kbd>O</kbd> | opens a DiagCraft or Visio file ([1.3](01-introduction.md#13-file-formats)) |
 | Save | <kbd>Ctrl</kbd>+<kbd>S</kbd> | saves; *Save As…* (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>) is in the File menu |
 | Undo | <kbd>Ctrl</kbd>+<kbd>Z</kbd> | one step back; a script run or an AI agent's message is one step |
 | Redo | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> | one step forward |

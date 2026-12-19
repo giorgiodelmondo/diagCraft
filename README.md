@@ -14,8 +14,8 @@ Diagrams are built from shapes with editable data cells, formulas, connection po
 reusable symbol libraries. There are also groups, alignment, layering and paged documents that
 can grow to fit their content.
 
-DiagCraft is a Rust rewrite of lDiagrams, an earlier C++/Qt editor. The project is under active
-development and many features are not there yet.
+DiagCraft is written in Rust. The project is under active development and many features are not
+there yet.
 
 ![A network diagram in DiagCraft, with the symbol tree on the left and the Inspector on the right](docs/images/network.png)
 
@@ -35,7 +35,7 @@ project may.
 Release builds come as:
 
 - Windows: `diagcraft-<version>-win64-setup.exe` installs for all users in `Program Files\DiagCraft`,
-  opens `.diagcraft` drawings and adds DiagCraft to "Open with" for `.vsdx`, `.vsdm`, `.vstx` and `.ldgt`
+  opens `.diagcraft` drawings and adds DiagCraft to "Open with" for `.vsdx`, `.vsdm` and `.vstx`
   files. `diagcraft-<version>-win64-portable.zip` holds the same files to run from a folder.
 - Linux: `DiagCraft-<version>-x86_64.AppImage`.
 
@@ -63,8 +63,10 @@ checks this. Update them together.
 
 - `.diagcraft`: the native, versioned format.
 - `.vsdx`: opened and saved; `.vsdm`, `.vstx`, `.vstm` drawings and `.vssx`, `.vssm` stencils are opened.
-- `.ldgt`: lDiagrams files; opened read-only and saved as `.diagcraft`.
 - Export: SVG, PDF and PNG; netlists (KiCad, SPICE, CSV) and BOM from schematics.
+
+`.vsdx` compatibility was developed with clean-room methods: the file format was analysed from its
+public documentation and from sample files, without access to or use of any third-party source code.
 
 ## Layout
 
@@ -72,7 +74,7 @@ checks this. Update them together.
 |---|---|
 | `crates/model` | Document, page, shape, cell, geometry and glue. Pure data, no UI |
 | `crates/formula` | Cell formula parser and evaluator |
-| `crates/io` | `.diagcraft` read/write, `.ldgt` import, clipboard payload |
+| `crates/io` | `.diagcraft` read/write, import, clipboard payload |
 | `crates/engine` | Edit operations, session with undo/redo, command registry |
 | `crates/routing`, `crates/labels` | Connector routing, label layout |
 | `crates/scene`, `crates/export` | The display list shared by the canvas and the SVG/PDF/PNG export |

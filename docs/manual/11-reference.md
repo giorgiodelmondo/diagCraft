@@ -132,7 +132,7 @@ Wire tool keys are listed in [6.2](06-schematic.md#wire-tool), waveform editor k
 diagcraft [FILE]
 ```
 
-Starts DiagCraft and opens `FILE` (a `.diagcraft`, `.ldgt` or Visio file) if given.
+Starts DiagCraft and opens `FILE` (a `.diagcraft` or Visio file) if given.
 
 ### diagcraft-cli
 
@@ -140,7 +140,7 @@ Starts DiagCraft and opens `FILE` (a `.diagcraft`, `.ldgt` or Visio file) if giv
 
 | Command | What it does |
 |---|---|
-| `diagcraft-cli convert <in> <out.diagcraft\|out.vsdx>` | converts a `.diagcraft`, `.ldgt` or Visio drawing to `.diagcraft` or `.vsdx`; warnings go to standard error |
+| `diagcraft-cli convert <in> <out.diagcraft\|out.vsdx>` | converts a `.diagcraft` or Visio drawing to `.diagcraft` or `.vsdx`; warnings go to standard error |
 | `diagcraft-cli export <in> <out.svg\|out.png\|out.pdf> [all]` | exports the first page, or all pages with `all`. A PDF holds all pages; SVG and PNG write one file per page, named `<name>-1.svg`, `<name>-2.svg` … |
 | `diagcraft-cli script <file.rhai> [options] [args...]` | runs a script ([9.8](09-scripting.md#running-scripts-from-the-command-line)) |
 | `diagcraft-cli mcp [options]` | the MCP server for AI agents ([10.5](10-ai-agents.md#attaching-over-mcp)) |

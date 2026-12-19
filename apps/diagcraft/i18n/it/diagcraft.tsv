@@ -214,7 +214,7 @@
 	KiCad netlist	Netlist KiCad
 	KiCad symbol library	Libreria di simboli KiCad
 	Language	Lingua
-	lDiagrams drawing	Disegno lDiagrams
+	Legacy drawing	Disegno legacy
 	Let AI Agents Use DiagCraft	Consenti agli agenti IA di usare DiagCraft
 	Line	Linea
 	Line Color	Colore linea

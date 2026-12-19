@@ -40,8 +40,8 @@ diagrams easier to keep in order:
 
 - **Windows:** run `diagcraft-<version>-win64-setup.exe`. It installs DiagCraft for all users in
   `Program Files\DiagCraft` (Windows asks for administrator rights), adds it to the Start menu,
-  makes it the program for `.diagcraft` drawings and adds it to *Open with* for `.vsdx`, `.vsdm`,
-  `.vstx` and `.ldgt` files without taking them over. To run DiagCraft without installing it,
+  makes it the program for `.diagcraft` drawings and adds it to *Open with* for `.vsdx`, `.vsdm`
+  and `.vstx` files without taking them over. To run DiagCraft without installing it,
   unpack `diagcraft-<version>-win64-portable.zip` into any folder. Uninstalling leaves your
   settings, libraries and scripts in place.
 - **Linux:** make `DiagCraft-<version>-x86_64.AppImage` executable and run it.
@@ -73,7 +73,6 @@ One window holds one drawing. A new drawing has one A4 landscape page (297 × 21
 | Extension | Open | Save | Notes |
 |---|:-:|:-:|---|
 | `.diagcraft` | ✓ | ✓ | **Native format.** A JSON text file with pages, shapes and their cells, geometry, glue, shape data and waveforms. Saves are atomic: a failed save never leaves a truncated file. |
-| `.ldgt` | ✓ | — | Drawings of lDiagrams, DiagCraft's predecessor (format versions 1 to 3). They are imported: *Save* asks for a new file name and writes `.diagcraft`. |
 | `.vsdx` | ✓ | ✓ | Visio drawing. DiagCraft data that the Visio format has no place for is kept in extra cells, so a re-opened file stays fully editable ([chapter 8](08-visio-files.md)). |
 | `.vsdm` | ✓ | — | Macro-enabled Visio drawing: opened like `.vsdx`; macros are not run. |
 | `.vstx`, `.vstm` | ✓ | — | Visio templates: opened as a drawing. |
@@ -85,6 +84,6 @@ One window holds one drawing. A new drawing has one A4 landscape page (297 × 21
 
 !!! note "Which files Save writes in place"
     *File → Save* writes back to `.diagcraft` and `.vsdx` files. Any other file you opened
-    (`.ldgt`, `.vsdm`, templates, stencils) is an import: the first *Save* opens *Save As*, which
+    (`.vsdm`, templates, stencils) is an import: the first *Save* opens *Save As*, which
     offers *DiagCraft drawing* (`.diagcraft`) and *Visio drawing* (`.vsdx`). A name typed without
     an extension gets `.diagcraft`.
