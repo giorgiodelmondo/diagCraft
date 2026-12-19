@@ -2,7 +2,7 @@ use crate::cell::names;
 use crate::geom::{bounds_of, union};
 use crate::glue::connector_waypoints;
 use crate::shape::{GlueMode, Shape, ShapeId};
-use crate::{A4_LANDSCAPE, Layer, PassThrough};
+use crate::{A4_LANDSCAPE, Layer, PassThrough, Unit};
 use kurbo::{Point, Rect, Size};
 use std::fmt;
 use uuid::Uuid;
@@ -48,6 +48,10 @@ pub struct Page {
     pub shapes: Vec<Shape>,
     /// The page's layers; shapes name theirs by index (`LayerMember`).
     pub layers: Vec<Layer>,
+    /// Drawing scale: drawing length per paper length (100 = 1:100).
+    pub scale: f64,
+    /// The units drawing lengths are shown in.
+    pub units: Unit,
     /// Opaque data kept from imported files (the raw VSDX PageSheet).
     pub pass_through: PassThrough,
 }
@@ -70,6 +74,8 @@ impl Page {
             auto_size: true,
             shapes: Vec::new(),
             layers: Vec::new(),
+            scale: 1.0,
+            units: Unit::Millimetre,
             pass_through: PassThrough::new(),
         }
     }

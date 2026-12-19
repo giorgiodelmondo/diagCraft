@@ -5,7 +5,7 @@
 use diagcraft_model::kurbo::{Point, Size, Vec2};
 use diagcraft_model::{
     Cell, ConnectionPoint, Document, Endpoint, GeomRowType, GeometryRow, GeometrySection, GlueMode, Layer, Page,
-    PageId, PassThrough, Shape, ShapeId, ShapeKind,
+    PageId, PassThrough, Shape, ShapeId, ShapeKind, Unit,
 };
 use serde_json::{Map, Value, json};
 use std::collections::BTreeMap;
@@ -305,6 +305,10 @@ fn page_to_json(p: &Page) -> Value {
             p.layers.iter().map(|l| json!({"name": l.name, "visible": l.visible, "print": l.print, "lock": l.lock}));
         o.insert("layers".into(), Value::Array(layers.collect()));
     }
+    if p.is_scaled() {
+        o.insert("scale".into(), n(p.scale));
+        o.insert("units".into(), json!(p.units.symbol()));
+    }
     if !p.pass_through.is_empty() {
         o.insert("passThrough".into(), Value::Object(p.pass_through.clone()));
     }
@@ -338,6 +342,8 @@ fn page_from_json(o: &Obj) -> Page {
     page.pass_through = obj(o, "passThrough").cloned().unwrap_or_default();
     page.shapes = arr(o, "shapes").iter().filter_map(Value::as_object).filter_map(shape_from_json).collect();
     page.layers = arr(o, "layers").iter().filter_map(Value::as_object).map(layer_from_json).collect();
+    page.scale = Some(num(o, "scale", 1.0)).filter(|s| s.is_finite() && *s > 0.0).unwrap_or(1.0);
+    page.units = Unit::from_symbol(text(o, "units")).unwrap_or_default();
     page
 }
 

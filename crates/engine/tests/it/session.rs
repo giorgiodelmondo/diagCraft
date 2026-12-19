@@ -137,7 +137,11 @@ fn page_commands_undo_redo() {
     assert_eq!(s.document().pages.len(), 2);
     assert_eq!(s.document().page_index(first), None);
     s.edit("Page Setup", |d| {
-        pages::page_setup(d, 0, pages::PageSetup { size: Size::new(210.0, 297.0), auto_size: false })
+        pages::page_setup(
+            d,
+            0,
+            pages::PageSetup { size: Size::new(210.0, 297.0), auto_size: false, ..Default::default() },
+        )
     });
     assert_eq!(s.document().pages[0].size, Size::new(210.0, 297.0));
     assert!(!s.document().pages[0].auto_size);

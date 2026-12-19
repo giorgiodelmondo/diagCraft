@@ -28,7 +28,8 @@ use craft::xml::El;
 use diagcraft_formula::{Engine, Theme};
 use diagcraft_model::kurbo::{Affine, Size};
 use diagcraft_model::layer::format_layer_members;
-use diagcraft_model::{Document, Layer, Page, PassThrough, names};
+use diagcraft_model::scale::scale_page;
+use diagcraft_model::{Document, Layer, Page, PassThrough, Unit, names};
 use serde_json::Value;
 use shape::PageCtx;
 use std::cell::{Cell, RefCell};
@@ -312,6 +313,7 @@ impl Reader {
         let mut tile_in = Size::ZERO;
         let mut part = String::new();
         let mut layer_ix: Vec<i32> = Vec::new();
+        let mut drawing_per_paper = 1.0;
         for el in p.elements() {
             match el.name.as_str() {
                 "PageSheet" => {
@@ -333,10 +335,14 @@ impl Reader {
                             _ => {}
                         }
                     }
-                    if let (Some(a), Some(b)) = (ps.cell("PageScale"), ps.cell("DrawingScale"))
-                        && (a.number().unwrap_or(0.0) - b.number().unwrap_or(0.0)).abs() > 1e-9
-                    {
-                        self.warn("Scaled drawings are imported at page scale (drawing scale ignored).");
+                    // Drawing scale: coordinates are in drawing units, DrawingScale of them per
+                    // PageScale of paper; DrawingScale's unit is the one lengths are shown in.
+                    if let (Some(a), Some(b)) = (ps.cell("PageScale"), ps.cell("DrawingScale")) {
+                        let (paper, drawing) = (a.number().unwrap_or(0.0), b.number().unwrap_or(0.0));
+                        if paper > 0.0 && drawing > 0.0 {
+                            drawing_per_paper = clean(drawing / paper);
+                        }
+                        page.units = Unit::from_vsdx(&b.u).unwrap_or_default();
                     }
                 }
                 "Rel" => part = self.pkg.target_by_id(pages_part, rel_id(el)),
@@ -349,6 +355,7 @@ impl Reader {
             page.tile = Size::new(clean(tile_in.width * MM_PER_INCH), clean(tile_in.height * MM_PER_INCH));
         }
         if part.is_empty() {
+            to_paper(&mut page, drawing_per_paper);
             return page;
         }
         match parse_contents(self.pkg.part(&part), MAX_XML) {
@@ -359,6 +366,7 @@ impl Reader {
             }
             Err(e) => self.warn(format!("Page \"{name}\" could not be read: {e}")),
         }
+        to_paper(&mut page, drawing_per_paper);
         page
     }
 
@@ -494,6 +502,14 @@ fn read_layers(ps: &RawShape, page: &mut Page) -> Vec<i32> {
 
 /// Maps the shapes' `LayerMember` row indexes onto the positions of [`read_layers`] (the same
 /// unless the file skips indexes).
+/// Brings a page read in drawing units to paper millimetres and records its scale.
+fn to_paper(page: &mut Page, drawing_per_paper: f64) {
+    if drawing_per_paper > 0.0 && (drawing_per_paper - 1.0).abs() > 1e-12 {
+        scale_page(page, 1.0 / drawing_per_paper);
+        page.scale = drawing_per_paper;
+    }
+}
+
 fn renumber_layer_members(page: &mut Page, layer_ix: &[i32]) {
     if layer_ix.iter().enumerate().all(|(i, ix)| *ix == i as i32) {
         return;

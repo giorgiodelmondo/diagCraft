@@ -33,9 +33,11 @@ mod util;
 pub use stencil::write_stencil;
 
 use crate::Result;
+use diagcraft_model::scale::scale_page;
 use diagcraft_model::{Document, Page};
 use package::{app_xml, core_xml, relative_target, rels_xml};
 use serde_json::Value;
+use std::borrow::Cow;
 use std::collections::HashSet;
 use std::path::Path;
 use util::{bytes_of, pt_bytes};
@@ -188,7 +190,21 @@ impl<'d> Writer<'d> {
         self.add_part(DOC_PART, document, CT_DRAWING);
         self.add_part("visio/_rels/document.xml.rels", rels_xml(&doc_rels), "");
 
-        let pages: Vec<&Page> = doc.pages.iter().collect();
+        // VSDX stores a scaled page in drawing units.
+        let drawn: Vec<Cow<Page>> = doc
+            .pages
+            .iter()
+            .map(|p| {
+                if (p.scale - 1.0).abs() < 1e-12 {
+                    return Cow::Borrowed(p);
+                }
+                let mut p = p.clone();
+                let factor = p.scale;
+                scale_page(&mut p, factor);
+                Cow::Owned(p)
+            })
+            .collect();
+        let pages: Vec<&Page> = drawn.iter().map(|p| p.as_ref()).collect();
         let mut page_rels = Vec::new();
         let pages_xml = self.pages_xml(&pages, &mut page_rels);
         self.add_part(PAGES_PART, pages_xml, CT_PAGES);

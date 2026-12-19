@@ -9,7 +9,7 @@ use super::{Rel, Writer};
 use craft::xml::Writer as Xml;
 use diagcraft_model::kurbo::Size;
 use diagcraft_model::text::CHAR_FONT;
-use diagcraft_model::{A4_LANDSCAPE, Document, Layer, Page};
+use diagcraft_model::{A4_LANDSCAPE, Document, Layer, Page, Unit};
 
 pub(super) const REL_PAGE: &str = "http://schemas.microsoft.com/visio/2010/relationships/page";
 
@@ -149,6 +149,19 @@ impl Writer<'_> {
         sheet.cells.insert("DrawingResizeType".into(), RawCell::value(resize));
         set_tile_rows(&mut sheet, p.tile_size());
         set_layer_rows(&mut sheet, &p.layers);
+        // drawing scale: one paper millimetre is `scale` millimetres of drawing (left as it is on
+        // unscaled pages, unless an imported sheet still holds another scale)
+        let ratio = |n: &str| sheet.cells.get(n).and_then(RawCell::number).unwrap_or(1.0);
+        let stale = (ratio("DrawingScale") - ratio("PageScale")).abs() > 1e-12;
+        let unit = sheet.cells.get("DrawingScale").and_then(|c| Unit::from_vsdx(&c.u));
+        let other_unit = p.units != Unit::Millimetre && unit != Some(p.units);
+        if (p.scale - 1.0).abs() > 1e-12 || stale || other_unit {
+            let mm = num(1.0 / MM_PER_INCH);
+            sheet.cells.insert("PageScale".into(), RawCell::new(mm, "", "MM"));
+            sheet.cells.insert("DrawingScale".into(), RawCell::new(num(p.scale / MM_PER_INCH), "", p.units.vsdx()));
+            let custom = if (p.scale - 1.0).abs() > 1e-12 { "3" } else { "0" };
+            sheet.cells.insert("DrawingScaleType".into(), RawCell::value(custom));
+        }
         // the page size, keeping the display unit of an imported page
         for (n, v) in [("PageWidth", p.size.width), ("PageHeight", p.size.height)] {
             let unit = sheet.cells.get(n).map_or_else(|| "MM".to_owned(), |c| c.u.clone());

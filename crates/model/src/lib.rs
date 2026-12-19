@@ -16,6 +16,7 @@ mod glue;
 pub mod group;
 pub mod layer;
 mod page;
+pub mod scale;
 mod shape;
 pub mod text;
 
@@ -30,6 +31,7 @@ pub use glue::{
 };
 pub use layer::Layer;
 pub use page::{Page, PageId};
+pub use scale::Unit;
 pub use shape::{
     ConnectionPoint, Endpoint, GeomRowType, GeometryRow, GeometrySection, GlueMode, Shape, ShapeId, ShapeKind,
     ShapePaths,

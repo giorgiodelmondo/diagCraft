@@ -54,7 +54,7 @@ use craft::ui::text::TextField;
 use diagcraft_engine::transform::grid_box;
 use diagcraft_engine::{Editor, PointerAt, VertexHandle};
 use diagcraft_model::text::{HAlign, PT_TO_MM, VAlign};
-use diagcraft_model::{Color, Page, Shape, ShapeId, drawing, names};
+use diagcraft_model::{Color, Page, Shape, ShapeId, Unit, drawing, names};
 use diagcraft_scene::{Options, Prim, Scene, Stroke, TextBlock};
 use egui::epaint::TextShape;
 use egui::text::{LayoutJob, TextFormat};
@@ -282,6 +282,7 @@ pub fn show(
     let mut to_pointer = false;
     let Some(page) = editor.page() else { return false };
     let page_rect = page.rect();
+    let (per_mm, units) = (page.to_drawing(1.0), page.units);
     let extent = editor.selection_bounds().map_or(page_rect, |b| b.union(page_rect));
     let view = state.view;
     let canvas_id = ui.scope_id().with("diagram canvas");
@@ -295,7 +296,15 @@ pub fn show(
     let editing_wave = state.wave.is_some();
     let pages = [PageFrame::new(page_rect).fill(DataColor(color32(Color::WHITE)))];
     let target = ViewTarget::over(extent).fit_ceiling(FIT_CEILING);
-    let mm = || RulerText::new(RulerUnits::new(1.0, Ticks::decimal(false)), UnitKind::Millimetres);
+    // the rulers read drawing lengths in the page's units
+    let kind = match units {
+        Unit::Millimetre => UnitKind::Millimetres,
+        Unit::Centimetre => UnitKind::Centimetres,
+        Unit::Metre => UnitKind::Metres,
+        Unit::Inch => UnitKind::Inches,
+        Unit::Foot => UnitKind::Feet,
+    };
+    let mm = || RulerText::new(RulerUnits::new(per_mm, Ticks::decimal(false)), kind);
     let rulers = look.rulers.then(|| Rulers::new(tr("Rulers"), Bind::bound(&mut state.ruler_zero)));
     let canvas =
         Canvas::new(tr("Diagram")).id(canvas_id).view(view).document(target).rulers(mm(), mm()).with_rulers(rulers);

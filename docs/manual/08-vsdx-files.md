@@ -32,7 +32,6 @@ When something could not be imported exactly, the status bar says so after openi
 warnings:
 
 * Background pages are imported as ordinary pages.
-* Scaled drawings are imported at page scale (the drawing scale is ignored).
 * Rich text with several character formats is imported as plain text.
 * Glue to connectors or missing shapes is imported as unglued ends.
 * Embedded OLE objects and ink are not supported and are skipped.

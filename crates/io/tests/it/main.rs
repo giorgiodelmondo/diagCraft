@@ -161,3 +161,13 @@ fn layers_round_trip() {
     assert_eq!(back, doc);
     assert!(diagcraft::to_json(&sample_document())["pages"][0].get("layers").is_none());
 }
+
+#[test]
+fn drawing_scale_round_trips() {
+    let mut doc = sample_document();
+    doc.pages[0].scale = 50.0;
+    doc.pages[0].units = diagcraft_model::Unit::Centimetre;
+    let back = diagcraft::from_json(diagcraft::to_json(&doc)).expect("reads its own file");
+    assert_eq!(back, doc);
+    assert!(diagcraft::to_json(&sample_document())["pages"][0].get("scale").is_none());
+}

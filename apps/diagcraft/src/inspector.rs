@@ -25,7 +25,7 @@ use diagcraft_engine::Editor;
 use diagcraft_library::Catalog;
 use diagcraft_model::kurbo::{Point, Size};
 use diagcraft_model::layer::layer_members;
-use diagcraft_model::{CellValue, Color, Layer, Shape, ShapeId, names};
+use diagcraft_model::{CellValue, Color, Layer, Page, Shape, ShapeId, Unit, names};
 use diagcraft_scene::style::{ARROW_STYLES, LINE_PATTERNS};
 use egui::Ui;
 
@@ -54,9 +54,29 @@ fn millimetres() -> LengthUnits {
     LengthUnits::new(UnitKind::Millimetres, UnitKind::Millimetres, 96.0)
 }
 
+/// Lengths in a page's drawing units: the unit kind, and drawing units per paper millimetre.
+#[derive(Clone, Copy)]
+struct Drawn {
+    kind: UnitKind,
+    per_mm: f64,
+}
+
+impl Drawn {
+    fn of(page: &Page) -> Self {
+        let kind = match page.units {
+            Unit::Millimetre => UnitKind::Millimetres,
+            Unit::Centimetre => UnitKind::Centimetres,
+            Unit::Metre => UnitKind::Metres,
+            Unit::Inch => UnitKind::Inches,
+            Unit::Foot => UnitKind::Feet,
+        };
+        Drawn { kind, per_mm: page.to_drawing(1.0) }
+    }
+}
+
 /// A labelled row holding a number field: `glyph` is a short label drawn beside the field (its name
-/// otherwise); `mm` makes it a length. The value typed this pass.
-fn field(ui: &mut Ui, name: &str, glyph: Option<&str>, value: f64, mm: bool) -> Option<f64> {
+/// otherwise); `units` makes it a length in those units. The value typed this pass.
+fn field(ui: &mut Ui, name: &str, glyph: Option<&str>, value: f64, units: Option<LengthUnits>) -> Option<f64> {
     let side = match glyph {
         Some(g) => SideLabel::new().kind(LabelKind::Glyph(GlyphLabel::caption(Label::from(g.to_owned())))).scrub(true),
         None => SideLabel::new().scrub(true),
@@ -66,9 +86,9 @@ fn field(ui: &mut Ui, name: &str, glyph: Option<&str>, value: f64, mm: bool) -> 
     let mut typed = None;
     let _ = Field::new(Label::from(name.to_owned())).side(side).show(ui, |ui, _| {
         let label = Label::from(name.to_owned());
-        let number = match mm {
-            true => NumberField::length(label, Bind::given(Some(value)), millimetres()),
-            false => NumberField::new(label, Bind::given(Some(value))),
+        let number = match units {
+            Some(units) => NumberField::length(label, Bind::given(Some(value)), units),
+            None => NumberField::new(label, Bind::given(Some(value))),
         };
         if let Some(v) = number.scrub_by_label().show(ui).edit.events.committed().copied().flatten() {
             typed = Some(v);
@@ -79,20 +99,23 @@ fn field(ui: &mut Ui, name: &str, glyph: Option<&str>, value: f64, mm: bool) -> 
 
 /// A length field (mm) labelled `name`; the value typed this pass.
 fn length(ui: &mut Ui, name: &str, value: f64) -> Option<f64> {
-    field(ui, name, None, value, true)
+    field(ui, name, None, value, Some(millimetres()))
 }
 
 /// A number field labelled `name`; the value typed this pass.
 fn number(ui: &mut Ui, name: &str, value: f64) -> Option<f64> {
-    field(ui, name, None, value, false)
+    field(ui, name, None, value, None)
 }
 
 /// Two glyph-labelled length fields sharing a row, as X and Y.
-fn pair(ui: &mut Ui, a: (&str, &str, f64), b: (&str, &str, f64)) -> [Option<f64>; 2] {
+fn pair(ui: &mut Ui, drawn: Drawn, a: (&str, &str, f64), b: (&str, &str, f64)) -> [Option<f64>; 2] {
     let mut out = [None, None];
+    let units = LengthUnits::new(drawn.kind, drawn.kind, 96.0);
+    let shown = |mm: f64| mm * drawn.per_mm;
+    let typed = |v: Option<f64>| v.filter(|_| drawn.per_mm > 0.0).map(|v| v / drawn.per_mm);
     let _ = Row::new().fill_width().show(ui, |ui, _| {
-        out[0] = out[0].or(field(ui, a.0, Some(a.1), a.2, true));
-        out[1] = out[1].or(field(ui, b.0, Some(b.1), b.2, true));
+        out[0] = out[0].or(typed(field(ui, a.0, Some(a.1), shown(a.2), Some(units))));
+        out[1] = out[1].or(typed(field(ui, b.0, Some(b.1), shown(b.2), Some(units))));
     });
     out
 }
@@ -521,9 +544,14 @@ fn panel(ui: &mut Ui, editor: &mut Editor, catalog: &Catalog, rename: &mut bool)
                         let _ = Section::fixed(tr("Size & Position")).show(ui, |ui, _| {
                             let mut typed = [None; 5];
                             group(ui, tr("Size & Position"), |ui| {
-                                let [x, y] = pair(ui, ("X", "X", pin.x), ("Y", "Y", pin.y));
-                                let [w, h] =
-                                    pair(ui, (tr("Width"), tr("W"), size.width), (tr("Height"), tr("H"), size.height));
+                                let drawn = Drawn::of(page);
+                                let [x, y] = pair(ui, drawn, ("X", "X", pin.x), ("Y", "Y", pin.y));
+                                let [w, h] = pair(
+                                    ui,
+                                    drawn,
+                                    (tr("Width"), tr("W"), size.width),
+                                    (tr("Height"), tr("H"), size.height),
+                                );
                                 let a = number(ui, tr("Angle (°)"), angle);
                                 for (slot, v) in typed.iter_mut().zip([x, y, w, h, a]) {
                                     *slot = slot.or(v);

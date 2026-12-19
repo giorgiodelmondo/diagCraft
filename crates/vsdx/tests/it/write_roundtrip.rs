@@ -440,3 +440,28 @@ fn transparency_and_shadow_round_trip() {
     assert!(near(offset.x, 3.0, 1e-6) && near(offset.y, 1.5, 1e-6), "{offset:?}");
     assert_eq!(b.fill_paint().a, 128);
 }
+
+#[test]
+fn drawing_scale_round_trips_in_drawing_units() {
+    let mut doc = native_doc();
+    let page = &mut doc.pages[0];
+    page.scale = 100.0;
+    page.units = diagcraft_model::Unit::Metre;
+    let before: Vec<(Point, Size)> =
+        page.shapes.iter().filter(|s| !s.is_connector()).map(|s| (s.pin(), s.size())).collect();
+    let (bytes, warnings) = write(&doc).unwrap();
+    assert!(warnings.is_empty(), "{warnings:?}");
+    // coordinates are stored in drawing units: a hundred times the paper lengths
+    let xml = part(&open(&bytes), "visio/pages/pages.xml");
+    assert!(xml.contains(r#"N="DrawingScale" V="3.937007874015748" U="M""#), "{xml}");
+    let back = &read(&bytes).unwrap().document.pages[0];
+    assert!((back.scale - 100.0).abs() < 1e-9, "{}", back.scale);
+    assert_eq!(back.units, diagcraft_model::Unit::Metre);
+    assert!((back.size.width - doc.pages[0].size.width).abs() < 1e-6);
+    let after: Vec<(Point, Size)> =
+        back.shapes.iter().filter(|s| !s.is_connector()).map(|s| (s.pin(), s.size())).collect();
+    assert_eq!(after.len(), before.len());
+    for ((p0, s0), (p1, s1)) in before.iter().zip(&after) {
+        assert!((*p0 - *p1).hypot() < 1e-6 && (s0.width - s1.width).abs() < 1e-6, "{p0:?} {s0:?} -> {p1:?} {s1:?}");
+    }
+}

@@ -2,7 +2,7 @@
 
 use crate::edit::with_new_ids;
 use diagcraft_model::kurbo::{Point, Size};
-use diagcraft_model::{Document, Page};
+use diagcraft_model::{Document, Page, Unit};
 use std::collections::HashSet;
 
 /// The Page Setup dialog's values.
@@ -11,11 +11,22 @@ pub struct PageSetup {
     /// The page size in mm; with Auto Size the base tile.
     pub size: Size,
     pub auto_size: bool,
+    /// Drawing scale: drawing length per paper length (100 = 1:100).
+    pub scale: f64,
+    /// The units drawing lengths are shown in.
+    pub units: Unit,
+}
+
+impl PageSetup {
+    /// The setup of `page`.
+    pub fn of(page: &Page) -> Self {
+        PageSetup { size: page.tile_size(), auto_size: page.auto_size, scale: page.scale, units: page.units }
+    }
 }
 
 impl Default for PageSetup {
     fn default() -> Self {
-        PageSetup { size: diagcraft_model::A4_LANDSCAPE, auto_size: true }
+        PageSetup { size: diagcraft_model::A4_LANDSCAPE, auto_size: true, scale: 1.0, units: Unit::Millimetre }
     }
 }
 
@@ -39,6 +50,10 @@ pub fn page_setup(doc: &mut Document, index: usize, setup: PageSetup) -> bool {
     page.auto_size = setup.auto_size;
     page.set_size(setup.size);
     page.origin = Point::ZERO;
+    if setup.scale.is_finite() && setup.scale > 0.0 {
+        page.scale = setup.scale;
+    }
+    page.units = setup.units;
     true
 }
 

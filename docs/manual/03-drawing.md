@@ -154,6 +154,7 @@ Curved outlines stay curves. In `.vsdx` files the results are written as ordinar
 |---|---|
 | Add a page | the **+** button right of the page tabs, or *Page → Insert Page*. New pages are A4 landscape (297 × 210 mm) and named *Page-n* |
 | Size and orientation | *Page → Page Setup…* (also on the ribbon's Design tab): a paper size (A5 to A0, Letter, Legal, Tabloid) or a custom width and height, portrait or landscape, Auto Size on or off, for the shown page or for all pages. With Auto Size the size you choose is the tile the page grows by ([3.8](#auto-size-pages)) |
+| Drawing scale and units | *Page Setup…* → *Drawing scale (1 : n)* and *Drawing units* (millimetres, centimetres, metres, inches, feet): at 1 : 100 in metres, 10 mm of paper read 1 m. The rulers and the Inspector's X, Y, W and H show and take drawing lengths; line weights and text sizes stay paper sizes. In `.vsdx` files the page is stored in drawing units with its *PageScale* and *DrawingScale*, and scaled files are read back at their scale |
 | Duplicate | *Page → Duplicate Page* |
 | Delete | *Page → Delete Page* (a drawing keeps at least one page) |
 | Rename | double-click the tab and type in the Inspector's *Name* field |
