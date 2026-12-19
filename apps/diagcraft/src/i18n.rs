@@ -194,6 +194,11 @@ mod tests {
                 missing.insert(def.label);
             }
         }
+        for t in diagcraft_ops::templates::TEMPLATES {
+            if !rows.contains(t.name) {
+                missing.insert(t.name.to_owned());
+            }
+        }
         assert!(missing.is_empty(), "no Italian row for:\n{}", missing.into_iter().collect::<Vec<_>>().join("\n"));
     }
 

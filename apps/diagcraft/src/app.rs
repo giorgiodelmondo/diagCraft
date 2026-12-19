@@ -162,6 +162,8 @@ pub struct DiagCraft {
     ribbon: crate::ribbon::RibbonState,
     /// The file [`After::OpenHeld`] opens.
     held_open: Option<PathBuf>,
+    /// The template [`After::Template`] starts from.
+    held_template: Option<&'static str>,
 }
 
 impl DiagCraft {
@@ -230,6 +232,7 @@ impl DiagCraft {
             close_now: false,
             ribbon: crate::ribbon::RibbonState::new(crate::ribbon::TabId::from_key(&ui_prefs.ribbon_tab)),
             held_open: None,
+            held_template: None,
             ui_prefs,
         };
         if let Some(path) = app.files.path.clone() {
@@ -271,6 +274,11 @@ impl DiagCraft {
             After::OpenHeld => {
                 if let Some(path) = self.held_open.take() {
                     self.open(path);
+                }
+            }
+            After::Template => {
+                if let Some(id) = self.held_template.take() {
+                    self.new_from_template(id);
                 }
             }
             After::Close => {
@@ -334,6 +342,25 @@ impl DiagCraft {
     }
 
     /// Opens `path` after asking about the unsaved changes.
+    /// A new drawing from built-in template `id` (after asking to save the current one).
+    fn template_guarded(&mut self, id: &'static str) {
+        self.held_template = Some(id);
+        self.guard(After::Template);
+    }
+
+    fn new_from_template(&mut self, id: &str) {
+        let Some(template) = diagcraft_ops::templates::TEMPLATES.iter().find(|t| t.id == id) else { return };
+        match diagcraft_ops::templates::build(&self.shapes.catalog, id) {
+            Ok(document) => {
+                self.replace(document, None);
+                self.status = Some(trf("New drawing from the {name} template", &[("name", tr(template.name))]));
+            }
+            Err(message) => {
+                self.status = Some(trf("The template could not be made: {message}", &[("message", &message)]));
+            }
+        }
+    }
+
     fn open_guarded(&mut self, path: PathBuf) {
         self.held_open = Some(path);
         self.guard(After::OpenHeld);
@@ -1349,6 +1376,7 @@ impl ShellApp for DiagCraft {
                 |ui, _, app: &mut DiagCraft| match title_bar(ui, app) {
                     Some(MenuPick::Language(choice)) => app.set_language(&choice),
                     Some(MenuPick::Recent(path)) => app.open_guarded(path),
+                    Some(MenuPick::Template(id)) => app.template_guarded(id),
                     None => {}
                 },
             )
@@ -1478,6 +1506,8 @@ enum MenuPick {
     Language(String),
     /// A drawing in File > Open Recent.
     Recent(PathBuf),
+    /// A template in File > New from Template.
+    Template(&'static str),
 }
 
 /// The title bar with the menus; what was picked in them that no command carries.
@@ -1500,6 +1530,11 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) -> Option<MenuPick> {
                 MenuTitle::new(tr("&File"), |ui| {
                     for command in crate::ribbon::FILE_COMMANDS {
                         MenuItem::command(command).show(ui);
+                        if command == DiagCommand::New
+                            && let Some(id) = template_menu(ui)
+                        {
+                            *picked.borrow_mut() = Some(MenuPick::Template(id));
+                        }
                         if command == DiagCommand::Open
                             && let Some(path) = recent_menu(ui, &app.ui_prefs.recent)
                         {
@@ -1721,6 +1756,19 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) -> Option<MenuPick> {
 }
 
 /// The Open Recent submenu: the recent drawings by name, numbered, with their folder.
+/// The File > New from Template submenu: the built-in templates; the one picked.
+fn template_menu(ui: &mut Ui) -> Option<&'static str> {
+    let mut picked = None;
+    Menu::submenu_row(ui, tr("New from Template"), |ui, _| {
+        for t in diagcraft_ops::templates::TEMPLATES {
+            if MenuItem::new(tr(t.name)).show(ui).ran {
+                picked = Some(t.id);
+            }
+        }
+    });
+    picked
+}
+
 fn recent_menu(ui: &mut Ui, recent: &[String]) -> Option<PathBuf> {
     let mut picked = None;
     Menu::submenu_row(ui, tr("Open Recent"), |ui, _| {

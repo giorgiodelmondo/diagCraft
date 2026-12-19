@@ -21,6 +21,8 @@ pub enum After {
     Open,
     /// Open the file the app holds for it (a recent file, a file dropped on the window).
     OpenHeld,
+    /// A new drawing from the template the app holds for it.
+    Template,
     Close,
 }
 

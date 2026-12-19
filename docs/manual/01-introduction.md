@@ -69,6 +69,19 @@ the program (on Linux, from `share/diagcraft` beside its `bin` folder).
 
 One window holds one drawing. A new drawing has one A4 landscape page (297 × 210 mm).
 
+*File → New from Template* starts a drawing from a small example made of library shapes, to edit
+rather than draw from nothing:
+
+| Template | What it holds |
+|---|---|
+| Flowchart | a process with a decision, on an A4 portrait page |
+| BPMN Process | a pool with start and end events, tasks and an exclusive gateway |
+| Organisation Chart | an executive with an assistant, three managers and their staff |
+| Floor Plan | two rooms with walls, doors, windows, furniture and dimension lines, on an A3 page at 1:50 (lengths in metres) |
+| Roadmap | a year in months with three phases, an event and two milestones |
+
+As with *New Drawing*, you are asked first whether to save changes to the open drawing.
+
 You can also drag a drawing from the file manager onto the window to open it (a VSDX stencil dropped
 there is added to the Shapes panel). *File → Open Recent* lists the last ten drawings you opened or
 saved.

@@ -10,6 +10,7 @@ mod lookup;
 mod pins;
 mod shapes;
 mod symbols;
+mod templates;
 
 use diagcraft_library::{Catalog, LibraryKind};
 use diagcraft_model::kurbo::Point;

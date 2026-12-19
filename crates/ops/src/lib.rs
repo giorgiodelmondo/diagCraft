@@ -12,7 +12,8 @@
 //! - [`connect`]: connectors glued between shapes, pins or free points;
 //! - [`lookup`]: pages by index or name, shapes by id, traversal along glued connectors;
 //! - [`values`]: JSON <-> cell value conversion and colour parsing;
-//! - [`export`]: saving a copy of the drawing by extension.
+//! - [`export`]: saving a copy of the drawing by extension;
+//! - [`templates`]: the built-in templates, new drawings made of library shapes.
 //!
 //! Nothing here touches undo: the operations either read the model or return new shapes (and
 //! cell lists) for the caller to apply as one undoable step.
@@ -27,6 +28,7 @@ pub mod lookup;
 pub mod pins;
 pub mod shapes;
 pub mod symbols;
+pub mod templates;
 pub mod values;
 
 pub use connect::{ConnectOptions, EndSpec, ShapeEnd, connector, endpoint_for};

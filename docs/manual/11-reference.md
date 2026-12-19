@@ -118,7 +118,7 @@ Wire tool keys are listed in [6.2](06-schematic.md#wire-tool), waveform editor k
 
 | Menu | Commands |
 |---|---|
-| **File** | New Drawing, Open…, Open Recent, Save, Save As…, Export…, Print…, Print Preview… |
+| **File** | New Drawing, New from Template, Open…, Open Recent, Save, Save As…, Export…, Print…, Print Preview… |
 | **Edit** | Undo, Redo · Cut, Copy, Paste, Duplicate, Delete · Select All, Find…, Replace…, Format Painter |
 | **Arrange** | Group, Ungroup · Bring to Front, Bring Forward, Send Backward, Send to Back · Align Left, Align Center, Align Right, Align Top, Align Middle, Align Bottom, Distribute Horizontally, Distribute Vertically · Rotate Right 90°, Rotate Left 90°, Flip Horizontal, Flip Vertical · Reset Route, Right-Angle Connector, Straight Connector, Curved Connector |
 | **Page** | Insert Page, Page Setup…, Duplicate Page, Delete Page · Move Page Left, Move Page Right · Previous Page, Next Page |

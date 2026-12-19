@@ -27,6 +27,7 @@ diagcraft-io = { workspace = true }
 diagcraft-kicad = { workspace = true }
 diagcraft-library = { workspace = true }
 diagcraft-model = { workspace = true }
+diagcraft-ops = { workspace = true }
 diagcraft-scene = { workspace = true }
 diagcraft-schematic = { workspace = true }
 diagcraft-tools = { workspace = true }

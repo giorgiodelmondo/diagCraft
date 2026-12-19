@@ -238,6 +238,14 @@
 	Nets	Reti
 	New Chat	Nuova chat
 	New drawing	Nuovo disegno
+	New from Template	Nuovo da modello
+	Flowchart	Diagramma di flusso
+	BPMN Process	Processo BPMN
+	Organisation Chart	Organigramma
+	Floor Plan	Planimetria
+	Roadmap	Roadmap
+	New drawing from the {name} template	Nuovo disegno dal modello {name}
+	The template could not be made: {message}	Impossibile creare il modello: {message}
 	New Drawing	Nuovo disegno
 	Next Page	Pagina successiva
 	No coding agent was found. Install one, sign in to it once in a terminal, then press Refresh:	Nessun agente di programmazione trovato. Installane uno, accedi una volta da un terminale, poi premi Aggiorna:
