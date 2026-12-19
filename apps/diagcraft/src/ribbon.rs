@@ -194,7 +194,10 @@ impl TabDef {
                     "editing",
                     "Editing",
                     "selection_arrow",
-                    &[Item::Column(&[D(Dc::Duplicate), E(EditCommands::Delete), E(EditCommands::SelectAll)])],
+                    &[
+                        Item::Column(&[D(Dc::Duplicate), E(EditCommands::Delete), E(EditCommands::SelectAll)]),
+                        Item::Column(&[D(Dc::Find), D(Dc::Replace)]),
+                    ],
                 ),
             ],
         },

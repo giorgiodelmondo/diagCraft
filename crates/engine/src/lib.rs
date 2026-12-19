@@ -15,6 +15,7 @@ pub mod commands;
 mod connect;
 pub mod edit;
 mod editor;
+pub mod find;
 mod formulas;
 pub mod glue;
 pub mod ops;

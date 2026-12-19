@@ -71,6 +71,7 @@ pub struct DiagCraft {
     about: Option<crate::about::About>,
     export: crate::export::Export,
     page_setup: crate::pagesetup::PageSetupDialog,
+    find: crate::findreplace::FindReplace,
     printing: crate::print::Printing,
     /// The font families of the format bar, read when it first shows.
     fonts: Option<crate::formatbar::Fonts>,
@@ -150,6 +151,7 @@ impl DiagCraft {
             about: None,
             export: crate::export::Export::default(),
             page_setup: crate::pagesetup::PageSetupDialog::default(),
+            find: crate::findreplace::FindReplace::default(),
             printing: crate::print::Printing::default(),
             fonts: None,
             print_pdf: None,
@@ -254,6 +256,27 @@ impl DiagCraft {
             Err(error) => {
                 self.forget_recent(&path);
                 self.files.tell_error(tr("Open"), format!("{}: {error}", path.display()));
+            }
+        }
+    }
+
+    /// Runs a search or a replacement; the status line telling what it did.
+    fn found(&mut self, asked: crate::findreplace::Asked) -> String {
+        use crate::findreplace::Asked;
+        match asked {
+            Asked::Find { text, options } => match self.editor.find(&text, options) {
+                Some((_, n)) => {
+                    let page = self.editor.page().map(|p| p.name.clone()).unwrap_or_default();
+                    trf(
+                        "{count} shape(s) with “{text}” on {page}",
+                        &[("count", &n.to_string()), ("text", &text), ("page", &page)],
+                    )
+                }
+                None => trf("“{text}” was not found", &[("text", &text)]),
+            },
+            Asked::Replace { text, with, options } => {
+                let n = self.editor.replace_all(&text, &with, options);
+                trf("{count} replacement(s) of “{text}”", &[("count", &n.to_string()), ("text", &text)])
             }
         }
     }
@@ -617,6 +640,8 @@ impl DiagCraft {
             DiagCommand::Save => self.save(After::Nothing),
             DiagCommand::SaveAs => self.files.ask_save_as(After::Nothing),
             DiagCommand::Export => self.export.asking = true,
+            DiagCommand::Find => self.find.open_find(),
+            DiagCommand::Replace => self.find.open_replace(),
             DiagCommand::PageSetup => {
                 if let Some(page) = self.editor.page() {
                     self.page_setup.open(page);
@@ -1289,6 +1314,8 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) -> Option<MenuPick> {
                     MenuItem::command(EditCommands::Delete).enabled(selected > 0).show(ui);
                     Divider::horizontal().show(ui);
                     MenuItem::command(EditCommands::SelectAll).show(ui);
+                    MenuItem::command(DiagCommand::Find).show(ui);
+                    MenuItem::command(DiagCommand::Replace).show(ui);
                     MenuItem::command(DiagCommand::FormatPainter)
                         .enabled(selected == 1)
                         .check(app.painter.is_some())
@@ -1615,6 +1642,9 @@ fn body(ui: &mut Ui, cx: &mut BodyCx<'_>, app: &mut DiagCraft) {
     let has_selection = !app.editor.selection().is_empty();
     if let Some(settings) = app.export.show(ui, has_selection) {
         app.files.ask_export(settings);
+    }
+    if let Some(asked) = app.find.show(ui) {
+        app.status = Some(app.found(asked));
     }
     if let Some(chosen) = app.page_setup.show(ui) {
         if chosen.all_pages {

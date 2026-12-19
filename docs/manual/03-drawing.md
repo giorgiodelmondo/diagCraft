@@ -55,6 +55,13 @@ its text selected, so typing replaces it. <kbd>Enter</kbd> starts a new line;
 <kbd>Esc</kbd> drops the change. A new text block placed with the Text tool opens for typing right
 away.
 
+**Find and Replace.** *Edit → Find…* (<kbd>Ctrl</kbd>+<kbd>F</kbd>) selects the shapes whose
+text holds what you type; with *All pages* it goes to the first page, from the shown one on, that
+has any. *Edit → Replace…* replaces it everywhere on the page, or on every page, as one undo step.
+Both can also look in the shapes' data values (*Search shape data too*) and tell upper and lower
+case apart (*Match case*). The status bar says how many shapes were found or how many
+replacements were made.
+
 Groups and connectors have no text field of their own on the canvas. Connector text, which scripts
 and AI agents can set, is drawn on the connector's route ([4.6](04-connectors.md#connector-labels)).
 

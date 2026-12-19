@@ -524,3 +524,15 @@
 	Remove {field}	Togli {field}
 	New field	Nuovo campo
 	Name, then Enter	Nome, poi Invio
+	Find…	Trova…
+	Replace…	Sostituisci…
+	Find	Trova
+	Replace	Sostituisci
+	Find what	Trova
+	Replace with	Sostituisci con
+	Match case	Maiuscole/minuscole
+	Search shape data too	Cerca anche nei dati forma
+	All pages	Tutte le pagine
+	{count} shape(s) with “{text}” on {page}	{count} forme con “{text}” in {page}
+	“{text}” was not found	“{text}” non trovato
+	{count} replacement(s) of “{text}”	{count} sostituzioni di “{text}”

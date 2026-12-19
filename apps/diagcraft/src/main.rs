@@ -12,6 +12,7 @@ mod connectors;
 mod docfile;
 mod export;
 mod files;
+mod findreplace;
 mod formatbar;
 mod i18n;
 mod inspector;

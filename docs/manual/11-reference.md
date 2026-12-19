@@ -29,6 +29,7 @@ palette (<kbd>Ctrl</kbd>+<kbd>K</kbd>).
 | Duplicate | <kbd>Ctrl</kbd>+<kbd>D</kbd> |
 | Delete | <kbd>Delete</kbd> or <kbd>Backspace</kbd> |
 | Select All | <kbd>Ctrl</kbd>+<kbd>A</kbd> |
+| Find… | <kbd>Ctrl</kbd>+<kbd>F</kbd> |
 | Format Painter | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> |
 
 ### Arrange
@@ -118,7 +119,7 @@ Wire tool keys are listed in [6.2](06-schematic.md#wire-tool), waveform editor k
 | Menu | Commands |
 |---|---|
 | **File** | New Drawing, Open…, Open Recent, Save, Save As…, Export…, Print…, Print Preview… |
-| **Edit** | Undo, Redo · Cut, Copy, Paste, Duplicate, Delete · Select All, Format Painter |
+| **Edit** | Undo, Redo · Cut, Copy, Paste, Duplicate, Delete · Select All, Find…, Replace…, Format Painter |
 | **Arrange** | Group, Ungroup · Bring to Front, Bring Forward, Send Backward, Send to Back · Align Left, Align Center, Align Right, Align Top, Align Middle, Align Bottom, Distribute Horizontally, Distribute Vertically · Rotate Right 90°, Rotate Left 90°, Flip Horizontal, Flip Vertical · Reset Route, Right-Angle Connector, Straight Connector |
 | **Page** | Insert Page, Page Setup…, Duplicate Page, Delete Page · Move Page Left, Move Page Right · Previous Page, Next Page |
 | **Format** | Bold, Italic, Underline, Align Text Left, Center Text, Align Text Right, Justify Text, Align Text Top, Align Text Middle, Align Text Bottom, Bullets |

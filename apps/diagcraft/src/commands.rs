@@ -23,6 +23,12 @@ pub enum DiagCommand {
     PrintPreview,
     #[command(icon = "copy", label = "Duplicate", default = "Cmd+D")]
     Duplicate,
+    /// Selects the shapes whose text holds what is looked for.
+    #[command(icon = "search", label = "Find…", default = "Cmd+F")]
+    Find,
+    /// Replaces a text in the shapes' text and shape data.
+    #[command(icon = "swap_horizontal", label = "Replace…")]
+    Replace,
     #[command(icon = "link_layers", label = "Group", default = "Cmd+G")]
     Group,
     #[command(icon = "unlink", label = "Ungroup", default = "Cmd+Shift+G")]

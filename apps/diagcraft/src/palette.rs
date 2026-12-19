@@ -118,7 +118,7 @@ pub fn menu_of(command: DiagCommand) -> &'static str {
     use DiagCommand::*;
     match command {
         New | Open | Save | SaveAs | Export | Print | PrintPreview => "File",
-        Duplicate | FormatPainter => "Edit",
+        Duplicate | FormatPainter | Find | Replace => "Edit",
         Bold | Italic | Underline | TextLeft | TextCenter | TextRight | TextJustify | TextTop | TextMiddle
         | TextBottom | Bullets => "Format",
         Group
