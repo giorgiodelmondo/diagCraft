@@ -44,7 +44,7 @@ impl<'p> PageCtx<'p> {
 }
 
 /// Cells consumed by the transform and the formatting cells (not passed through).
-const CONSUMED: [&str; 20] = [
+const CONSUMED: [&str; 27] = [
     "PinX",
     "PinY",
     "Width",
@@ -65,6 +65,13 @@ const CONSUMED: [&str; 20] = [
     "LineWeight",
     "BeginArrow",
     "EndArrow",
+    "FillForegndTrans",
+    "LineColorTrans",
+    "ShdwPattern",
+    "ShdwForegnd",
+    "ShdwForegndTrans",
+    "ShapeShdwOffsetX",
+    "ShapeShdwOffsetY",
 ];
 
 /// A raw value as a cell value: a finite number, else the text.
@@ -402,7 +409,36 @@ impl Reader {
         shape.set_cell(names::FILL_FOREGND, styled(self.color(fill.as_ref(), "#ffffff"), fill.as_ref()));
         let pattern = self.lookup(eff, "FillPattern", StyleKind::Fill);
         shape.set_cell(names::FILL_PATTERN, styled(num_of(pattern.as_ref(), 1.0), pattern.as_ref()));
+        self.effects(&mut shape, eff);
         shape
+    }
+
+    /// Fill transparency and the drop shadow (offsets from inches, y up, to mm, y down); cells at
+    /// their defaults are left out.
+    fn effects(&self, shape: &mut Shape, eff: &RawShape) {
+        let fill = |name: &str| self.lookup(eff, name, StyleKind::Fill);
+        for (vsdx, model) in [
+            ("FillForegndTrans", names::FILL_TRANS),
+            ("ShdwPattern", names::SHADOW_PATTERN),
+            ("ShdwForegndTrans", names::SHADOW_TRANS),
+        ] {
+            let c = fill(vsdx);
+            let v = num_of(c.as_ref(), 0.0);
+            if v != 0.0 {
+                shape.set_cell(model, styled(v, c.as_ref()));
+            }
+        }
+        if shape.number_or(names::SHADOW_PATTERN, 0.0) == 0.0 {
+            return;
+        }
+        let c = fill("ShdwForegnd");
+        shape.set_cell(names::SHADOW_COLOR, styled(self.color(c.as_ref(), "#808080"), c.as_ref()));
+        let (x, y) = (fill("ShapeShdwOffsetX"), fill("ShapeShdwOffsetY"));
+        let (x_in, y_in) = (num_of(x.as_ref(), 0.0), num_of(y.as_ref(), 0.0));
+        if x_in != 0.0 || y_in != 0.0 {
+            shape.set_value(names::SHADOW_OFFSET_X, clean(x_in * MM_PER_INCH));
+            shape.set_value(names::SHADOW_OFFSET_Y, clean(-y_in * MM_PER_INCH));
+        }
     }
 
     /// Line and text formatting (shared by 1-D and 2-D shapes).
@@ -412,6 +448,10 @@ impl Reader {
         shape.set_cell(names::LINE_COLOR, styled(self.color(c.as_ref(), "#000000"), c.as_ref()));
         let c = line("LinePattern");
         shape.set_cell(names::LINE_PATTERN, styled(num_of(c.as_ref(), 1.0), c.as_ref()));
+        let c = line("LineColorTrans");
+        if num_of(c.as_ref(), 0.0) != 0.0 {
+            shape.set_cell(names::LINE_TRANS, styled(num_of(c.as_ref(), 0.0), c.as_ref()));
+        }
         let c = line("LineWeight");
         shape.set_cell(names::LINE_WEIGHT, styled(clean(num_of(c.as_ref(), 0.01) * MM_PER_INCH), c.as_ref()));
         let c = line("BeginArrow");

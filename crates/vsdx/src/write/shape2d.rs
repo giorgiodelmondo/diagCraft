@@ -146,6 +146,14 @@ impl Writer<'_> {
             RawCell::new(color_name(s.fill_color()), formula_of(s, names::FILL_FOREGND), ""),
         );
         put(cells, "FillPattern", s.number_or(names::FILL_PATTERN, 1.0), &formula_of(s, names::FILL_PATTERN));
+        if let Some((_, offset)) = s.shadow() {
+            let color = s.text_value(names::SHADOW_COLOR);
+            let color = diagcraft_model::Color::parse(&color).unwrap_or(diagcraft_model::Color::rgb(128, 128, 128));
+            cells.insert("ShdwForegnd".into(), RawCell::new(color_name(color), formula_of(s, names::SHADOW_COLOR), ""));
+            put(cells, "ShapeShdwOffsetX", offset.x / MM_PER_INCH, "");
+            put(cells, "ShapeShdwOffsetY", -offset.y / MM_PER_INCH, "");
+            cells.entry("ShapeShdwType".into()).or_insert_with(|| RawCell::new("1", "", ""));
+        }
         symbol_text_block(s, cells);
 
         // geometry, in VSDX shape-local inches (y up) at the current size

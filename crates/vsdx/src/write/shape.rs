@@ -45,9 +45,24 @@ const OWN_CELLS: [&str; 20] = [
     "EndArrow",
 ];
 
+/// Model cells written as ShapeSheet cells of the same name, as they are.
+const PLAIN_CELLS: [&str; 8] = [
+    names::LOCK_ASPECT,
+    names::COMMENT,
+    names::LAYER_MEMBER,
+    names::FILL_TRANS,
+    names::LINE_TRANS,
+    names::SHADOW_PATTERN,
+    names::SHADOW_TRANS,
+    "ShapeShdwType",
+];
+
 /// Model cells written elsewhere (Character / Paragraph rows, glue, groups) or not at all.
-const SKIPPED_CELLS: [&str; 9] = [
+const SKIPPED_CELLS: [&str; 12] = [
     names::GROUP_ID,
+    names::SHADOW_COLOR,
+    names::SHADOW_OFFSET_X,
+    names::SHADOW_OFFSET_Y,
     names::ROUTE_STYLE,
     names::CHAR_SIZE,
     names::CHAR_COLOR,
@@ -79,7 +94,7 @@ impl Writer<'_> {
             {
                 continue;
             }
-            let plain = [names::LOCK_ASPECT, names::COMMENT, names::LAYER_MEMBER].contains(&key.as_str());
+            let plain = PLAIN_CELLS.contains(&key.as_str());
             if !plain && !listed.contains(key.as_str()) && !is_text_cell(s, key) {
                 self.warn(&format!("Cells without a Visio equivalent (e.g. \"{key}\") were not exported."));
                 continue;

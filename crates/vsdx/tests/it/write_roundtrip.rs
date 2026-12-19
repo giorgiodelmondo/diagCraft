@@ -417,3 +417,26 @@ fn layers_round_trip() {
     let (again, _) = write(&back).unwrap();
     assert_eq!(read(&again).unwrap().document.pages[0].layers, doc.pages[0].layers);
 }
+
+#[test]
+fn transparency_and_shadow_round_trip() {
+    let mut doc = native_doc();
+    let page = &mut doc.pages[0];
+    let id = page.shapes.iter().find(|s| !s.is_connector() && !s.is_group()).unwrap().id;
+    let s = page.shape_mut(id).unwrap();
+    s.set_value(names::FILL_TRANS, 0.5);
+    s.set_value(names::LINE_TRANS, 0.25);
+    s.set_value(names::SHADOW_PATTERN, 1.0);
+    s.set_value(names::SHADOW_COLOR, "#336699");
+    s.set_value(names::SHADOW_OFFSET_X, 3.0);
+    s.set_value(names::SHADOW_OFFSET_Y, 1.5);
+    let (bytes, warnings) = write(&doc).unwrap();
+    assert!(warnings.is_empty(), "{warnings:?}");
+    let back = read(&bytes).unwrap().document;
+    let b = back.pages[0].shapes.iter().find(|s| s.number_or(names::FILL_TRANS, 0.0) > 0.0).expect("transparency kept");
+    assert!(near(b.number(names::FILL_TRANS), 0.5, 1e-9) && near(b.number(names::LINE_TRANS), 0.25, 1e-9));
+    let (color, offset) = b.shadow().expect("shadow kept");
+    assert_eq!(color, diagcraft_model::Color::rgb(0x33, 0x66, 0x99));
+    assert!(near(offset.x, 3.0, 1e-6) && near(offset.y, 1.5, 1e-6), "{offset:?}");
+    assert_eq!(b.fill_paint().a, 128);
+}

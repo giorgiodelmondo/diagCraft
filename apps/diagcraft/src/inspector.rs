@@ -169,8 +169,10 @@ fn format_rows(ui: &mut Ui, first: &diagcraft_model::Shape, actions: &mut Vec<Ac
                 labelled(ui, tr("Colour"), |ui| {
                     color(ui, (tr("Fill Color"), "Fill Color"), names::FILL_FOREGND, fill, actions)
                 });
+                transparency(ui, first, ("Fill Transparency", names::FILL_TRANS), actions);
             });
         });
+        shadow_rows(ui, first, actions);
     }
     let _ = Section::fixed(tr("Line")).show(ui, |ui, _| {
         group(ui, tr("Line"), |ui| {
@@ -184,6 +186,7 @@ fn format_rows(ui: &mut Ui, first: &diagcraft_model::Shape, actions: &mut Vec<Ac
             if let Some(w) = length(ui, tr("Weight"), weight) {
                 actions.push(Action::Cell { label: "Line Weight", name: names::LINE_WEIGHT, value: w.max(0.0).into() });
             }
+            transparency(ui, first, ("Line Transparency", names::LINE_TRANS), actions);
             if first.takes_arrows() {
                 let arrows: Vec<_> = ARROW_STYLES.iter().map(|a| Entry::new(a.index, style_name(a.name))).collect();
                 let at = |name| first.number_or(name, 0.0) as i32;
@@ -208,6 +211,38 @@ fn format_rows(ui: &mut Ui, first: &diagcraft_model::Shape, actions: &mut Vec<Ac
                     name: names::CHAR_SIZE,
                     value: pt.clamp(1.0, 400.0).into(),
                 });
+            }
+        });
+    });
+}
+
+/// A transparency field in percent over the 0 to 1 cell `name`.
+fn transparency(ui: &mut Ui, first: &Shape, (label, name): (&'static str, &'static str), actions: &mut Vec<Action>) {
+    let now = (first.number_or(name, 0.0) * 100.0).round();
+    if let Some(percent) = number(ui, tr("Transparency (%)"), now) {
+        actions.push(Action::Cell { label, name, value: (percent.clamp(0.0, 100.0) / 100.0).into() });
+    }
+}
+
+/// The drop shadow: on or off, its colour and transparency.
+fn shadow_rows(ui: &mut Ui, first: &Shape, actions: &mut Vec<Action>) {
+    let shadow = first.shadow();
+    let _ = Section::fixed(tr("Shadow")).show(ui, |ui, _| {
+        group(ui, tr("Shadow"), |ui| {
+            labelled(ui, tr("Show"), |ui| {
+                let out = Switch::new(Bind::given(shadow.is_some())).show(ui);
+                if let Some(on) = out.events.committed() {
+                    let value = CellValue::from(if *on { 1.0 } else { 0.0 });
+                    actions.push(Action::Cell { label: "Shadow", name: names::SHADOW_PATTERN, value });
+                }
+            });
+            if shadow.is_some() {
+                let now = first.value(names::SHADOW_COLOR).and_then(|v| Color::parse(&v.to_text()));
+                let now = now.unwrap_or(Color::rgb(128, 128, 128));
+                labelled(ui, tr("Colour"), |ui| {
+                    color(ui, (tr("Shadow Color"), "Shadow Color"), names::SHADOW_COLOR, now, actions)
+                });
+                transparency(ui, first, ("Shadow Transparency", names::SHADOW_TRANS), actions);
             }
         });
     });

@@ -2,6 +2,9 @@ use crate::cell::{Cell, CellValue, names};
 use crate::geom::{GEOM_EPS, PathBuilder};
 use crate::{Color, PassThrough};
 use kurbo::{Affine, BezPath, Point, Rect, Size, Vec2};
+
+/// How far a drop shadow lies right and down from its shape unless set, mm.
+pub const DEFAULT_SHADOW_MM: f64 = 2.0;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use std::f64::consts::PI;
@@ -525,6 +528,30 @@ impl Shape {
 
     pub fn line_color(&self) -> Color {
         self.color_or(names::LINE_COLOR, Color::BLACK)
+    }
+
+    /// The fill colour as drawn: [`fill_color`](Self::fill_color) through its transparency.
+    pub fn fill_paint(&self) -> Color {
+        self.fill_color().with_transparency(self.number_or(names::FILL_TRANS, 0.0))
+    }
+
+    /// The line colour as drawn: [`line_color`](Self::line_color) through its transparency.
+    pub fn line_paint(&self) -> Color {
+        self.line_color().with_transparency(self.number_or(names::LINE_TRANS, 0.0))
+    }
+
+    /// The drop shadow, when the shape has one: its colour (through its transparency) and how far
+    /// it lies from the shape (mm, y down; 2 mm right and down unless set).
+    pub fn shadow(&self) -> Option<(Color, Vec2)> {
+        if self.number_or(names::SHADOW_PATTERN, 0.0) == 0.0 {
+            return None;
+        }
+        let color = self.color_or(names::SHADOW_COLOR, Color::rgb(128, 128, 128));
+        let offset = Vec2::new(
+            self.number_or(names::SHADOW_OFFSET_X, DEFAULT_SHADOW_MM),
+            self.number_or(names::SHADOW_OFFSET_Y, DEFAULT_SHADOW_MM),
+        );
+        Some((color.with_transparency(self.number_or(names::SHADOW_TRANS, 0.0)), offset))
     }
 
     pub fn text_color(&self) -> Color {

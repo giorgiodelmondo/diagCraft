@@ -169,6 +169,17 @@ pub mod names {
     pub const BEGIN_ARROW: &str = "BeginArrow";
     pub const END_ARROW: &str = "EndArrow";
     pub const ROUTE_STYLE: &str = "RouteStyle";
+    /// Transparency of the fill and of the line, 0 (opaque) to 1 (invisible).
+    pub const FILL_TRANS: &str = "FillForegndTrans";
+    pub const LINE_TRANS: &str = "LineColorTrans";
+    /// The shape's drop shadow: on when not 0.
+    pub const SHADOW_PATTERN: &str = "ShdwPattern";
+    pub const SHADOW_COLOR: &str = "ShdwForegnd";
+    /// Transparency of the shadow, 0 to 1.
+    pub const SHADOW_TRANS: &str = "ShdwForegndTrans";
+    /// How far the shadow lies from the shape, mm (y down).
+    pub const SHADOW_OFFSET_X: &str = "ShapeShdwOffsetX";
+    pub const SHADOW_OFFSET_Y: &str = "ShapeShdwOffsetY";
     /// The indexes of the page layers the shape belongs to, `;`-separated.
     pub const LAYER_MEMBER: &str = "LayerMember";
     /// The shape's comment (a VSDX editor's screen tip).

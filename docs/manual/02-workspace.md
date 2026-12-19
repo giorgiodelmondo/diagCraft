@@ -165,8 +165,9 @@ and each shape's `LayerMember` cell).
 | Shape Data | the shape's data fields (`Prop.*` cells: *Reference*, *Value*, then the others by name), each editable; the bin beside a field removes it, and *New field* adds one: type its name and press <kbd>Enter</kbd> (spaces become underscores) |
 | Hyperlink | the shape's link (an address — a web page or a file — and a description, kept in the `Hyperlink` section of a VSDX file); type an address to add one; the open button follows it and the bin removes it. A shape with a link also offers *Open Hyperlink* in its right-click menu |
 | Comment | a note on the shape, several lines; it is kept in the shape's `Comment` cell (the screen tip of a VSDX file). Shapes with a comment carry a small yellow mark at their top right corner, and resting the pointer on a shape shows its comment and hyperlink as a tip |
-| Fill | **Show** (fill on or off) and **Colour**. Not shown for lines and connectors |
-| Line | **Pattern**, **Colour**, **Weight** (mm); for lines and connectors also the **Begin** and **End** arrows |
+| Fill | **Show** (fill on or off), **Colour** and **Transparency (%)**. Not shown for lines and connectors |
+| Shadow | **Show** a drop shadow 2 mm right and down of the shape, its **Colour** and **Transparency (%)**. Not shown for lines and connectors |
+| Line | **Pattern**, **Colour**, **Weight** (mm), **Transparency (%)**; for lines and connectors also the **Begin** and **End** arrows |
 | Text | **Colour** and **Size (pt)** |
 
 You can drag a field's label sideways to change its value by scrubbing.

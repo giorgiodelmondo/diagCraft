@@ -164,7 +164,7 @@ fn cell_i32(s: &Shape, name: &str) -> i32 {
 
 fn shape_stroke(s: &Shape, join: Join, cap: Cap) -> Stroke {
     Stroke {
-        color: s.line_color(),
+        color: s.line_paint(),
         width: s.line_weight(),
         dash: style::dash_pattern(cell_i32(s, names::LINE_PATTERN)),
         join,
@@ -245,7 +245,7 @@ fn item(
                         cell_i32(s, cell),
                         from,
                         to,
-                        s.line_color(),
+                        s.line_paint(),
                         s.line_weight(),
                         options.background,
                     ));
@@ -273,8 +273,17 @@ fn item(
         prims.extend(waveform_prims(s));
     } else {
         let paths = s.draw_paths();
+        if let Some((color, offset)) = s.shadow() {
+            let moved = Affine::translate(offset);
+            if fill_visible(s) && !paths.fill.elements().is_empty() {
+                prims.push(Prim::Fill { path: moved * paths.fill.clone(), color });
+            } else if line_visible(s) && !paths.stroke.elements().is_empty() {
+                let stroke = Stroke { color, ..shape_stroke(s, Join::Miter, Cap::Flat) };
+                prims.push(Prim::Stroke { path: moved * paths.stroke.clone(), stroke });
+            }
+        }
         if fill_visible(s) && !paths.fill.elements().is_empty() {
-            prims.push(Prim::Fill { path: paths.fill, color: s.fill_color() });
+            prims.push(Prim::Fill { path: paths.fill, color: s.fill_paint() });
         }
         if picture::has_picture(s) {
             prims.extend(picture_prims(s));
@@ -409,10 +418,10 @@ fn path_arrows(s: &Shape, background: Color) -> Vec<Prim> {
     let at = |t: f64| outline.point_at(t);
     let mut out = Vec::new();
     if end != 0 {
-        out.extend(style::arrow_head(end, at(1.0 - t), at(1.0 - 1e-9), s.line_color(), s.line_weight(), background));
+        out.extend(style::arrow_head(end, at(1.0 - t), at(1.0 - 1e-9), s.line_paint(), s.line_weight(), background));
     }
     if begin != 0 {
-        out.extend(style::arrow_head(begin, at(t), at(0.0), s.line_color(), s.line_weight(), background));
+        out.extend(style::arrow_head(begin, at(t), at(0.0), s.line_paint(), s.line_weight(), background));
     }
     out
 }

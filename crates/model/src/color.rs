@@ -18,6 +18,12 @@ impl Color {
         Color { r, g, b, a: 255 }
     }
 
+    /// The colour made `transparency` (0 opaque, 1 invisible) more see-through.
+    pub fn with_transparency(self, transparency: f64) -> Self {
+        let t = if transparency.is_finite() { transparency.clamp(0.0, 1.0) } else { 0.0 };
+        Color { a: (f64::from(self.a) * (1.0 - t)).round() as u8, ..self }
+    }
+
     /// Parses `#rgb`, `#rrggbb` or `#aarrggbb` (alpha first, as Qt writes it).
     pub fn parse(text: &str) -> Option<Self> {
         let hex = text.trim().strip_prefix('#')?;
