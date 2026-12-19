@@ -327,6 +327,11 @@ impl TabDef {
                     &[
                         Item::Big(V(ViewCommands::FitOnScreen)),
                         Item::Column(&[V(ViewCommands::ZoomIn), V(ViewCommands::ZoomOut)]),
+                        Item::Column(&[
+                            D(DiagCommand::ZoomActualSize),
+                            D(DiagCommand::ZoomPageWidth),
+                            D(DiagCommand::ZoomToSelection),
+                        ]),
                     ],
                 ),
                 group("show", "Show", "grid", &[Item::Column(&[D(Dc::Grid), D(Dc::Rulers)])]),

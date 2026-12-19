@@ -1,7 +1,7 @@
 //! The app state the shell drives: the open document's editor, the canvas, the file and its dialogs,
 //! the menus, the status bar and the command handling.
 
-use crate::canvas::{self, CanvasState, Look};
+use crate::canvas::{self, CanvasState, Look, Zoom};
 use crate::commands::{DiagCommand, Tool};
 use crate::files::{After, Files, Step};
 use crate::i18n::{tr, trf};
@@ -621,6 +621,9 @@ impl DiagCraft {
                 self.ui_prefs.classic_toolbars = !self.ui_prefs.classic_toolbars;
                 self.save_prefs();
             }
+            DiagCommand::ZoomActualSize => self.canvas.zoom(&self.editor, Zoom::ActualSize, POINTS_PER_MM),
+            DiagCommand::ZoomPageWidth => self.canvas.zoom(&self.editor, Zoom::PageWidth, POINTS_PER_MM),
+            DiagCommand::ZoomToSelection => self.canvas.zoom(&self.editor, Zoom::Selection, POINTS_PER_MM),
             DiagCommand::SnapToGrid => {
                 self.snap = !self.snap;
                 editor.grid = self.snap.then_some(GRID_STEP);
@@ -751,6 +754,7 @@ impl DiagCraft {
         for command in [DiagCommand::MovePageRight, DiagCommand::NextPage] {
             s.set(command, CommandState::new().enabled(page + 1 < pages));
         }
+        s.set(DiagCommand::ZoomToSelection, CommandState::new().enabled(selected > 0));
         s.set(DiagCommand::FormatPainter, CommandState::new().enabled(selected == 1).checked(self.painter.is_some()));
         let style = document_style(editor.session.document());
         s.set(DiagCommand::SymbolStyleIec, CommandState::new().checked(style == Style::Iec));
@@ -1273,6 +1277,11 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) -> Option<String> {
                         (ViewCommands::ZoomOut, tr("Zoom Out")),
                     ] {
                         MenuItem::command(command).label(label).show(ui);
+                    }
+                    for command in
+                        [DiagCommand::ZoomActualSize, DiagCommand::ZoomPageWidth, DiagCommand::ZoomToSelection]
+                    {
+                        MenuItem::command(command).show(ui);
                     }
                     Divider::horizontal().show(ui);
                     MenuItem::command(DiagCommand::Rulers).check(app.show_rulers).show(ui);

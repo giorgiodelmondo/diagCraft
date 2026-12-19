@@ -22,7 +22,7 @@
 //! A double click on a waveform with the Pointer edits it in place (`crate::waveedit`): the
 //! waveform editor's tool takes the Pointer's place until Escape, Done or a click outside.
 
-use crate::commands::Tool;
+use crate::commands::{DiagCommand, Tool};
 use crate::connectors::{Arrows, ConnectTool, paint_feedback, paint_segment_handles, pointer_at};
 use crate::i18n::tr;
 use crate::shapes::SymbolDrag;
@@ -35,13 +35,17 @@ use craft::behavior::{CancelReason, CanvasView, Cursor, CursorIcon, EditEvent, M
 use craft::draw::ui::transform::{RotateZone, TransformBox};
 use craft::theme::variant::Tone;
 use craft::ui::canvas::{
-    Canvas, CanvasScrollbars, CanvasTool, Momentary, NavigationOptions, PageFrame, Pasteboard, RulerText, Rulers, Snap,
-    ToolAction, ToolClaims, ToolContext, ToolHost, ToolHostResponse, ToolKey, ToolPath, ToolPointer, ViewTarget,
-    canvas_space, tool_pass,
+    Canvas, CanvasScrollbars, CanvasTool, ContextSource, Momentary, NavigationOptions, PageFrame, Pasteboard,
+    RulerText, Rulers, Snap, ToolAction, ToolClaims, ToolContext, ToolHost, ToolHostResponse, ToolKey, ToolPath,
+    ToolPointer, ViewTarget, canvas_space, tool_pass,
 };
 use craft::ui::canvas_controls::{SelectionOutline, line_run, path_runs};
+use craft::ui::contract::overlay::Anchor;
 use craft::ui::contract::{Bind, Props as _, Show as _, ShowContainer as _};
+use craft::ui::display::Divider;
+use craft::ui::menu::{Menu, MenuItem};
 use craft::ui::primitives::{Draw, HandleShape, PaintShape, StrokeWidth, fill_polygon};
+use craft::ui::runtime::commands::EditCommands;
 use craft::ui::runtime::drag::{self, DropMark, DropTarget, DropZone};
 use craft::ui::runtime::env::UnitKind;
 use craft::ui::runtime::focus::FocusRequest;
@@ -152,6 +156,8 @@ pub struct CanvasState {
     bars_grab: bool,
     /// The pointer is over the selected shape's text handle.
     text_hot: bool,
+    /// The canvas menu, open at this point on screen.
+    menu: Option<Pos2>,
 }
 
 /// How the canvas is shown this pass.
@@ -194,6 +200,7 @@ impl Default for CanvasState {
             dropped: None,
             wire: crate::wire::WireDraft::default(),
             wave: None,
+            menu: None,
         }
     }
 }
@@ -210,7 +217,47 @@ impl CanvasState {
     pub fn invalidate_scene(&mut self) {
         self.scene = None;
     }
+
+    /// Zooms the view to `zoom`: `actual` is the zoom (screen points per millimetre) of 100 %.
+    pub fn zoom(&mut self, editor: &Editor, zoom: Zoom, actual: f64) {
+        let rect = self.view.rect;
+        let Some(page) = editor.page().map(Page::rect) else { return };
+        if !rect.is_positive() {
+            return;
+        }
+        let room = Vec2::new(f64::from(rect.width()), f64::from(rect.height())) - Vec2::new(2.0, 2.0) * FRAME_PX;
+        let clamp = |z: f64| z.clamp(ZOOM_FLOOR, FIT_CEILING);
+        match zoom {
+            Zoom::ActualSize => self.view.zoom = actual,
+            Zoom::PageWidth => {
+                let z = clamp(room.x / page.width().max(f64::EPSILON));
+                self.view.zoom = z;
+                // the page's top edge just below the window's
+                let below_top = (f64::from(rect.height()) / 2.0 - FRAME_PX) / z;
+                self.view.center = Point::new(page.center().x, page.y0 + below_top.min(page.height() / 2.0));
+            }
+            Zoom::Selection => {
+                let Some(b) = editor.selection_bounds() else { return };
+                let z = (room.x / b.width().max(f64::EPSILON)).min(room.y / b.height().max(f64::EPSILON));
+                self.view.zoom = clamp(z);
+                self.view.center = b.center();
+            }
+        }
+    }
 }
+
+/// What [`CanvasState::zoom`] shows.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Zoom {
+    ActualSize,
+    PageWidth,
+    Selection,
+}
+
+/// The room Page Width and Zoom to Selection leave around what they show, points.
+const FRAME_PX: f64 = 16.0;
+/// The smallest zoom Page Width and Zoom to Selection set, points per millimetre.
+const ZOOM_FLOOR: f64 = 0.05;
 
 /// A model colour as an egui colour.
 pub fn color32(c: Color) -> Color32 {
@@ -316,8 +363,34 @@ pub fn show(
         }
         let Some(space) = canvas_space(&body.env) else { return };
         shown_view = Some(space.view);
-        if let Some(request) = reported.as_ref().and_then(|r| r.context.as_ref()).filter(|_| editing_wave) {
-            crate::waveedit::open_menu(editor, &mut state.wave, request.at, &space.view);
+        if let Some(request) = reported.as_ref().and_then(|r| r.context.as_ref()) {
+            if editing_wave {
+                crate::waveedit::open_menu(editor, &mut state.wave, request.at, &space.view);
+            } else if look.tool == Tool::Pointer && state.text_edit.is_none() {
+                // a right click on a shape outside the selection selects it, one on the page clears it
+                if request.source == ContextSource::Pointer {
+                    let at = space.view.to_doc(request.at);
+                    let picked =
+                        editor.pick_at(at, space.view.doc_len(VERTEX_PX)).or_else(|| editor.connector_label_at(at));
+                    match picked {
+                        Some(id) if !editor.selection().contains(&id) => editor.set_selection(&[id]),
+                        None => editor.clear_selection(),
+                        Some(_) => {}
+                    }
+                }
+                state.menu = Some(request.at);
+            }
+        }
+        if let Some(at) = state.menu {
+            let opener = ui.interact(body.rect, canvas_id.with("canvas menu"), egui::Sense::hover());
+            let mut open = true;
+            let shown = Menu::context(tr("Diagram"), &opener)
+                .open(Bind::bound(&mut open))
+                .anchor(Anchor::Point(at))
+                .show(ui, |ui, _| canvas_menu(ui, editor.selection().len()));
+            if shown.output.closed.is_some() || !open {
+                state.menu = None;
+            }
         }
         let zone = DropZone::new(ui.layer_id(), body.rect);
         if let Some((id, at)) = drag::zone_target(ui, canvas_id.with("symbol drop"), zone, &TakesSymbols(body.rect)) {
@@ -397,6 +470,42 @@ pub fn show(
         }
     }
     to_pointer
+}
+
+/// The canvas menu's rows: what applies to the selection, else to the page.
+fn canvas_menu(ui: &mut Ui, selected: usize) {
+    if selected == 0 {
+        MenuItem::command(EditCommands::Paste).show(ui);
+        MenuItem::command(EditCommands::SelectAll).show(ui);
+        Divider::horizontal().show(ui);
+        for command in [DiagCommand::ZoomActualSize, DiagCommand::ZoomPageWidth] {
+            MenuItem::command(command).show(ui);
+        }
+        Divider::horizontal().show(ui);
+        MenuItem::command(DiagCommand::Grid).show(ui);
+        MenuItem::command(DiagCommand::SnapToGrid).show(ui);
+        return;
+    }
+    for command in [EditCommands::Cut, EditCommands::Copy, EditCommands::Paste] {
+        MenuItem::command(command).show(ui);
+    }
+    MenuItem::command(DiagCommand::Duplicate).show(ui);
+    MenuItem::command(EditCommands::Delete).show(ui);
+    Divider::horizontal().show(ui);
+    MenuItem::command(DiagCommand::FormatPainter).show(ui);
+    Divider::horizontal().show(ui);
+    for command in [DiagCommand::Group, DiagCommand::Ungroup] {
+        MenuItem::command(command).show(ui);
+    }
+    for command in [DiagCommand::BringToFront, DiagCommand::SendToBack] {
+        MenuItem::command(command).show(ui);
+    }
+    Divider::horizontal().show(ui);
+    for command in [DiagCommand::RotateRight, DiagCommand::FlipHorizontal, DiagCommand::FlipVertical] {
+        MenuItem::command(command).show(ui);
+    }
+    Divider::horizontal().show(ui);
+    MenuItem::command(DiagCommand::ZoomToSelection).show(ui);
 }
 
 /// The canvas's snapping, which its controls (the transform box's handles) read: to the grid lines

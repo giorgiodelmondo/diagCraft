@@ -190,6 +190,15 @@ pub enum DiagCommand {
     /// The toolbar and format bar of earlier versions in the ribbon's place.
     #[command(icon = "app_window", label = "Classic Toolbars", kind = "toggle")]
     ClassicToolbars,
+    /// Shows the page at its printed size: 100 %.
+    #[command(icon = "scaling", label = "Actual Size", default = "Cmd+Shift+1")]
+    ZoomActualSize,
+    /// Fits the page's width in the window.
+    #[command(icon = "scale_horizontal", label = "Page Width", default = "Cmd+Shift+2")]
+    ZoomPageWidth,
+    /// Fits the selection in the window.
+    #[command(icon = "scan", label = "Zoom to Selection", default = "Cmd+Shift+3")]
+    ZoomToSelection,
 }
 
 /// The canvas tools.
