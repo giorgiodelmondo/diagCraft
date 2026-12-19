@@ -482,20 +482,26 @@ fn context_menu(
         }
     }
     if let Some(at) = *menu {
+        let link = match editor.selection()[..] {
+            [id] => editor.page().and_then(|p| p.shape(id)).and_then(crate::inspector::hyperlink).map(|(_, a, _)| a),
+            _ => None,
+        }
+        .filter(|a| !a.is_empty());
         let opener = ui.interact(rect, id, egui::Sense::hover());
         let mut open = true;
         let shown = Menu::context(tr("Diagram"), &opener)
             .open(Bind::bound(&mut open))
             .anchor(Anchor::Point(at))
-            .show(ui, |ui, _| canvas_menu(ui, editor.selection().len()));
+            .show(ui, |ui, _| canvas_menu(ui, editor.selection().len(), link.as_deref()));
         if shown.output.closed.is_some() || !open {
             *menu = None;
         }
     }
 }
 
-/// The canvas menu's rows: what applies to the selection, else to the page.
-fn canvas_menu(ui: &mut Ui, selected: usize) {
+/// The canvas menu's rows: what applies to the selection, else to the page; `link` is the
+/// selected shape's hyperlink.
+fn canvas_menu(ui: &mut Ui, selected: usize, link: Option<&str>) {
     if selected == 0 {
         MenuItem::command(EditCommands::Paste).show(ui);
         MenuItem::command(EditCommands::SelectAll).show(ui);
@@ -507,6 +513,14 @@ fn canvas_menu(ui: &mut Ui, selected: usize) {
         MenuItem::command(DiagCommand::Grid).show(ui);
         MenuItem::command(DiagCommand::SnapToGrid).show(ui);
         return;
+    }
+    if let Some(address) = link {
+        if MenuItem::new(tr("Open Hyperlink")).show(ui).ran
+            && let Err(error) = craft::platform::open::open_external(address)
+        {
+            log::warn!("{address}: {error}");
+        }
+        Divider::horizontal().show(ui);
     }
     for command in [EditCommands::Cut, EditCommands::Copy, EditCommands::Paste] {
         MenuItem::command(command).show(ui);

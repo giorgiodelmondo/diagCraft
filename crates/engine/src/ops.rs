@@ -217,6 +217,20 @@ impl Editor {
         self.arrange(label, 1, |p, ids| edit::set_cell(p, ids, name, value));
     }
 
+    /// Removes the hyperlinks of shape `id` (its `Hyperlink.*` cells), one undo step.
+    pub fn remove_hyperlinks(&mut self, id: ShapeId) -> bool {
+        let has = |s: &Shape| s.cells.keys().any(|k| k.starts_with("Hyperlink."));
+        if !self.page().and_then(|p| p.shape(id)).is_some_and(has) {
+            return false;
+        }
+        self.edit_page("Remove Hyperlink", |p| {
+            if let Some(s) = p.shape_mut(id) {
+                s.cells.retain(|k, _| !k.starts_with("Hyperlink."));
+            }
+        })
+        .is_some()
+    }
+
     /// Removes the shape data field `name` (a `Prop.*` cell) of shape `id`, one undo step.
     pub fn remove_shape_data(&mut self, id: ShapeId, name: &str) -> bool {
         if self.page().and_then(|p| p.shape(id)).is_none_or(|s| s.value(name).is_none()) {

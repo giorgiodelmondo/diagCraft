@@ -153,6 +153,7 @@ puts the cursor there).
 |---|---|
 | Size & Position | **X**, **Y** (the centre, mm), **W**, **H** (mm) and **Angle** (degrees). Not shown for connectors |
 | Shape Data | the shape's data fields (`Prop.*` cells: *Reference*, *Value*, then the others by name), each editable; the bin beside a field removes it, and *New field* adds one: type its name and press <kbd>Enter</kbd> (spaces become underscores) |
+| Hyperlink | the shape's link (an address — a web page or a file — and a description, kept in the `Hyperlink` section of a VSDX file); type an address to add one; the open button follows it and the bin removes it. A shape with a link also offers *Open Hyperlink* in its right-click menu |
 | Fill | **Show** (fill on or off) and **Colour**. Not shown for lines and connectors |
 | Line | **Pattern**, **Colour**, **Weight** (mm); for lines and connectors also the **Begin** and **End** arrows |
 | Text | **Colour** and **Size (pt)** |

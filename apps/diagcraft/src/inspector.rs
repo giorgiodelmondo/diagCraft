@@ -41,6 +41,8 @@ enum Action {
     RenamePage(String),
     Data { id: ShapeId, name: String, value: CellValue },
     RemoveData { id: ShapeId, name: String },
+    OpenLink(String),
+    RemoveLinks(ShapeId),
 }
 
 fn millimetres() -> LengthUnits {
@@ -269,6 +271,55 @@ fn data_rows(ui: &mut Ui, s: &Shape, actions: &mut Vec<Action>) {
     });
 }
 
+/// The first hyperlink of `s`: its row key (`Hyperlink.<row>.Address`), address and description.
+pub fn hyperlink(s: &Shape) -> Option<(String, String, String)> {
+    let row = s.cells.keys().find_map(|k| k.strip_prefix("Hyperlink.")?.strip_suffix(".Address"))?.to_owned();
+    let address = s.text_value(&format!("Hyperlink.{row}.Address"));
+    let description = s.text_value(&format!("Hyperlink.{row}.Description"));
+    Some((row, address, description))
+}
+
+/// The shape's hyperlink: its address and description, a button that opens it and one that
+/// removes it. Typing an address on a shape without one adds it.
+fn link_rows(ui: &mut Ui, s: &Shape, actions: &mut Vec<Action>) {
+    let (row, address, description) = hyperlink(s).unwrap_or_else(|| ("Row_1".into(), String::new(), String::new()));
+    let _ = Section::fixed(tr("Hyperlink")).show(ui, |ui, _| {
+        group(ui, tr("Hyperlink"), |ui| {
+            labelled(ui, tr("Address"), |ui| {
+                let _ = Row::new().show(ui, |ui, _| {
+                    let out = TextField::new(tr("Address"), Bind::given(address.clone()))
+                        .placeholder(tr("https://… or a file"))
+                        .submits()
+                        .show(ui);
+                    if let Some(new) = out.events.committed().map(|n| n.trim().to_owned()).filter(|n| *n != address) {
+                        let name = format!("Hyperlink.{row}.Address");
+                        actions.push(Action::Data { id: s.id, name, value: CellValue::from(new) });
+                    }
+                    if !address.is_empty() {
+                        let open = IconButton::new(IconSpec::svg(IconId::new("open"))).label(tr("Open Hyperlink"));
+                        if open.show(ui).clicked() {
+                            actions.push(Action::OpenLink(address.clone()));
+                        }
+                        let remove = IconButton::new(IconSpec::svg(IconId::new("trash"))).label(tr("Remove Hyperlink"));
+                        if remove.show(ui).clicked() {
+                            actions.push(Action::RemoveLinks(s.id));
+                        }
+                    }
+                });
+            });
+            if !address.is_empty() {
+                labelled(ui, tr("Description"), |ui| {
+                    let out = TextField::new(tr("Description"), Bind::given(description.clone())).submits().show(ui);
+                    if let Some(new) = out.events.committed().filter(|n| **n != description) {
+                        let name = format!("Hyperlink.{row}.Description");
+                        actions.push(Action::Data { id: s.id, name, value: CellValue::from(new.clone()) });
+                    }
+                });
+            }
+        });
+    });
+}
+
 /// A typed field name as a cell name's key: letters, digits and underscores, spaces as underscores.
 fn field_key(typed: &str) -> String {
     typed
@@ -372,6 +423,7 @@ fn panel(ui: &mut Ui, editor: &mut Editor, catalog: &Catalog, rename: &mut bool)
                         });
                     }
                     data_rows(ui, s, &mut actions);
+                    link_rows(ui, s, &mut actions);
                     format_rows(ui, s, &mut actions);
                 })
         }
@@ -401,6 +453,14 @@ fn panel(ui: &mut Ui, editor: &mut Editor, catalog: &Catalog, rename: &mut bool)
             }
             Action::RemoveData { id, name } => {
                 editor.remove_shape_data(id, &name);
+            }
+            Action::OpenLink(address) => {
+                if let Err(error) = craft::platform::open::open_external(&address) {
+                    log::warn!("{address}: {error}");
+                }
+            }
+            Action::RemoveLinks(id) => {
+                editor.remove_hyperlinks(id);
             }
             Action::RenamePage(name) => {
                 let index = editor.page_index();
