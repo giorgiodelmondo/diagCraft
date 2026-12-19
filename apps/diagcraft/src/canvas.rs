@@ -972,6 +972,7 @@ impl CanvasTool for PointerTool<'_> {
             text_handle(draw, &space.view, self.editor);
         }
         paint_feedback(draw, &space.view, self.editor);
+        snap_guides(draw, &space.view, self.editor);
         paint_segment_handles(draw, cx, &space.view, self.editor);
         self.arrows.paint(draw, &space.view, self.editor);
     }
@@ -996,6 +997,14 @@ impl CanvasTool for PointerTool<'_> {
 
     fn command_form(&self) -> ToolPath {
         ToolPath::Command(tr("the Arrange and Edit menu commands"))
+    }
+}
+
+/// The lines a move is lined up on (snap to shapes), dashed in the accent colour.
+fn snap_guides(draw: &Draw<'_>, view: &CanvasView, editor: &Editor) {
+    let accent = draw.role(|c| c.accent.solid);
+    for line in editor.snap_guides() {
+        draw.dashed(&[view.to_screen(line.p0), view.to_screen(line.p1)], draw.dashes(), StrokeWidth::Thin, accent);
     }
 }
 

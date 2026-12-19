@@ -144,8 +144,9 @@ pub fn menu_of(command: DiagCommand) -> &'static str {
         | StraightConnector => "Arrange",
         InsertPage | PageSetup | DuplicatePage | DeletePage | MovePageLeft | MovePageRight | PreviousPage
         | NextPage => "Page",
-        Grid | Rulers | SnapToGrid | Glue | AutoAnchors | AutoConnect | Inspector | ShapesPanel | Palette
-        | ToggleRibbon | ClassicToolbars | ZoomActualSize | ZoomPageWidth | ZoomToSelection => "View",
+        Grid | Rulers | SnapToGrid | SnapToShapes | GridSpacing1 | GridSpacing2 | GridSpacing5 | GridSpacing10
+        | Glue | AutoAnchors | AutoConnect | Inspector | ShapesPanel | Palette | ToggleRibbon | ClassicToolbars
+        | ZoomActualSize | ZoomPageWidth | ZoomToSelection => "View",
         SymbolStyleIec | SymbolStyleAnsi | ImportKicad | OpenStencil | ReloadLibraries | ScriptConsole
         | AssistantPanel | RunScript | ReloadScripts | AgentAccess => "Tools",
         UserManual | About => "Help",

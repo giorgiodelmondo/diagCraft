@@ -74,6 +74,7 @@ pub fn drawing_aids(ui: &mut egui::Ui) {
     let items = [
         DiagCommand::Grid,
         DiagCommand::SnapToGrid,
+        DiagCommand::SnapToShapes,
         DiagCommand::Rulers,
         DiagCommand::Glue,
         DiagCommand::AutoAnchors,

@@ -535,3 +535,9 @@
 	{count} shape(s) with “{text}” on {page}	{count} forme con “{text}” in {page}
 	“{text}” was not found	“{text}” non trovato
 	{count} replacement(s) of “{text}”	{count} sostituzioni di “{text}”
+	Snap to Shapes	Aggancia alle forme
+	Grid Spacing: 1 mm	Passo griglia: 1 mm
+	Grid Spacing: 2 mm	Passo griglia: 2 mm
+	Grid Spacing: 5 mm	Passo griglia: 5 mm
+	Grid Spacing: 10 mm	Passo griglia: 10 mm
+	Grid Spacing	Passo griglia

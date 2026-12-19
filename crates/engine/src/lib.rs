@@ -18,6 +18,7 @@ mod editor;
 pub mod find;
 mod formulas;
 pub mod glue;
+pub mod guides;
 pub mod ops;
 pub mod pages;
 mod router;

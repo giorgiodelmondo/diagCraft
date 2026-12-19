@@ -41,7 +41,13 @@ use std::path::{Path, PathBuf};
 use std::time::Instant;
 
 /// The grid step, mm.
-const GRID_STEP: f64 = 5.0;
+/// The grid spacings offered, mm, with their commands.
+const GRID_SPACINGS: [(DiagCommand, f64); 4] = [
+    (DiagCommand::GridSpacing1, 1.0),
+    (DiagCommand::GridSpacing2, 2.0),
+    (DiagCommand::GridSpacing5, 5.0),
+    (DiagCommand::GridSpacing10, 10.0),
+];
 /// A side panel's width until the user drags it, points.
 const SIDE_WIDTH: f32 = 280.0;
 /// Screen points per millimetre at 100 % zoom (96 points per inch).
@@ -123,7 +129,8 @@ impl DiagCraft {
         };
         let ui_prefs = diagcraft_agents::settings_dir().map(|dir| crate::i18n::load(&dir)).unwrap_or_default();
         crate::i18n::apply(&ui_prefs.language);
-        let mut editor = editor_over(document, true);
+        let mut editor = editor_over(document, Some(ui_prefs.grid_step));
+        editor.snap_shapes = ui_prefs.snap_shapes;
         let catalog = load_catalog().0;
         let mut scripting = crate::scripting::Scripting::new(load_catalog().0);
         scripting.set_document_path(path.clone());
@@ -233,9 +240,10 @@ impl DiagCraft {
         self.assistant.abort(&mut self.editor);
         self.recovery.forget();
         let (glue, anchors) = (self.editor.glue, self.editor.auto_anchors);
-        self.editor = editor_over(document, self.snap);
+        self.editor = editor_over(document, self.snap.then_some(self.ui_prefs.grid_step));
         self.editor.glue = glue;
         self.editor.auto_anchors = anchors;
+        self.editor.snap_shapes = self.ui_prefs.snap_shapes;
         self.canvas = CanvasState::default();
         self.wave_source = crate::wavesource::WaveSource::default();
         self.schematic.reset();
@@ -721,9 +729,21 @@ impl DiagCraft {
             DiagCommand::ZoomActualSize => self.canvas.zoom(&self.editor, Zoom::ActualSize, POINTS_PER_MM),
             DiagCommand::ZoomPageWidth => self.canvas.zoom(&self.editor, Zoom::PageWidth, POINTS_PER_MM),
             DiagCommand::ZoomToSelection => self.canvas.zoom(&self.editor, Zoom::Selection, POINTS_PER_MM),
+            DiagCommand::SnapToShapes => {
+                self.ui_prefs.snap_shapes = !self.ui_prefs.snap_shapes;
+                self.editor.snap_shapes = self.ui_prefs.snap_shapes;
+                self.save_prefs();
+            }
+            command if GRID_SPACINGS.iter().any(|(c, _)| *c == command) => {
+                let step = GRID_SPACINGS.iter().find(|(c, _)| *c == command).map_or(5.0, |(_, s)| *s);
+                self.ui_prefs.grid_step = step;
+                self.editor.grid = self.snap.then_some(step);
+                self.show_grid = true;
+                self.save_prefs();
+            }
             DiagCommand::SnapToGrid => {
                 self.snap = !self.snap;
-                editor.grid = self.snap.then_some(GRID_STEP);
+                editor.grid = self.snap.then_some(self.ui_prefs.grid_step);
             }
             _ => {}
         }
@@ -778,6 +798,11 @@ impl DiagCraft {
             (DiagCommand::Grid, self.show_grid),
             (DiagCommand::Rulers, self.show_rulers),
             (DiagCommand::SnapToGrid, self.snap),
+            (DiagCommand::SnapToShapes, editor.snap_shapes),
+            (DiagCommand::GridSpacing1, self.ui_prefs.grid_step == 1.0),
+            (DiagCommand::GridSpacing2, self.ui_prefs.grid_step == 2.0),
+            (DiagCommand::GridSpacing5, self.ui_prefs.grid_step == 5.0),
+            (DiagCommand::GridSpacing10, self.ui_prefs.grid_step == 10.0),
             (DiagCommand::Glue, editor.glue),
             (DiagCommand::AutoAnchors, editor.auto_anchors),
             (DiagCommand::AutoConnect, self.auto_connect),
@@ -1072,9 +1097,9 @@ pub(crate) fn load_catalog() -> (Catalog, Vec<String>) {
     (catalog, errors)
 }
 
-fn editor_over(document: Document, snap: bool) -> Editor {
+fn editor_over(document: Document, grid: Option<f64>) -> Editor {
     let mut editor = Editor::new(Session::new(document));
-    editor.grid = snap.then_some(GRID_STEP);
+    editor.grid = grid;
     editor.auto_anchors = true;
     editor
 }
@@ -1400,7 +1425,13 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) -> Option<MenuPick> {
                     Divider::horizontal().show(ui);
                     MenuItem::command(DiagCommand::Rulers).check(app.show_rulers).show(ui);
                     MenuItem::command(DiagCommand::Grid).check(app.show_grid).show(ui);
+                    Menu::submenu_row(ui, tr("Grid Spacing"), |ui, _| {
+                        for (command, _) in GRID_SPACINGS {
+                            MenuItem::command(command).show(ui);
+                        }
+                    });
                     MenuItem::command(DiagCommand::SnapToGrid).check(app.snap).show(ui);
+                    MenuItem::command(DiagCommand::SnapToShapes).show(ui);
                     MenuItem::command(DiagCommand::Glue).check(app.editor.glue).show(ui);
                     MenuItem::command(DiagCommand::AutoAnchors).check(app.editor.auto_anchors).show(ui);
                     MenuItem::command(DiagCommand::AutoConnect).check(app.auto_connect).show(ui);
@@ -1682,7 +1713,7 @@ fn body(ui: &mut Ui, cx: &mut BodyCx<'_>, app: &mut DiagCraft) {
         }
         let look = Look {
             tool: Tool::Pointer,
-            grid: app.show_grid.then_some(GRID_STEP),
+            grid: app.show_grid.then_some(app.ui_prefs.grid_step),
             rulers: app.show_rulers,
             auto_connect: false,
             marks: None,
@@ -1716,7 +1747,7 @@ fn body(ui: &mut Ui, cx: &mut BodyCx<'_>, app: &mut DiagCraft) {
     }
     let look = Look {
         tool: app.tool,
-        grid: app.show_grid.then_some(GRID_STEP),
+        grid: app.show_grid.then_some(app.ui_prefs.grid_step),
         rulers: app.show_rulers,
         auto_connect: app.auto_connect,
         marks: app.assistant.marks(),

@@ -153,13 +153,20 @@ there.
 ## 3.9 Grid and snapping {#grid-and-snapping}
 
 **Grid.** The grid has a line every 5 mm, every fifth line darker (25 mm). When you zoom out, lines
-closer than a few pixels are thinned out. *View → Grid* hides or shows it.
+closer than a few pixels are thinned out. *View → Grid* hides or shows it; *View → Grid Spacing*
+(also the arrow beside *Grid* on the ribbon's View tab) sets the spacing to 1, 2, 5 or 10 mm, which
+DiagCraft remembers.
 
-**Snap to Grid** (*View → Snap to Grid*, on by default) snaps to the 5 mm grid:
+**Snap to Grid** (*View → Snap to Grid*, on by default) snaps to the grid:
 
 * a moved selection's centre;
 * the sides of a shape being resized;
 * new shapes, placed symbols and inserted waveforms, and the points of the drawing tools.
+
+**Snap to Shapes** (*View → Snap to Shapes*, on by default) lines a moved selection up with the
+other shapes on the page: when its left or right edge, its centre, or its top or bottom edge comes
+within a few pixels of the same line of another shape, it snaps there and a dashed guide shows the
+line it shares, across both shapes. Connectors are not snapped to.
 
 Hold <kbd>Alt</kbd> while dragging or drawing to turn snapping off for that gesture. Schematic
 wires snap to a 1 mm grid of their own ([6.2](06-schematic.md#wire-tool)).

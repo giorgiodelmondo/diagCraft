@@ -11,7 +11,7 @@ use crate::autoconnect::Direction;
 use crate::edit;
 use crate::glue::GlueHit;
 use diagcraft_model::group::{is_descendant_of, selectable_ancestor, shapes_bounds};
-use diagcraft_model::kurbo::{Point, Rect, Vec2};
+use diagcraft_model::kurbo::{Line, Point, Rect, Vec2};
 use diagcraft_model::{Endpoint, Page, Shape, ShapeId};
 use diagcraft_scene::{hit_test, shapes_inside};
 use std::collections::HashMap;
@@ -69,6 +69,8 @@ pub(crate) enum Gesture {
         group_click: Option<(ShapeId, ShapeId)>,
         /// The point snapped to the grid: the pin of the pressed 2-D shape.
         anchor: Option<Point>,
+        /// The bounds of what moves at the press, and the other shapes' lines they snap to.
+        frame: Option<Box<(Rect, crate::guides::Targets)>>,
         applied: Vec2,
         /// Ctrl+click on a segment of the vertex-edited shape: the segment and the point on it, where
         /// a vertex is added on release unless it became a (copy) drag.
@@ -139,6 +141,10 @@ pub struct Editor {
     pub(crate) glue_hover: Option<GlueHit>,
     /// The grid step moves snap to, mm; `None` = free.
     pub grid: Option<f64>,
+    /// Moves line up with the edges and centres of the other shapes (a dynamic grid).
+    pub snap_shapes: bool,
+    /// The lines a move is lined up on now, page millimetres.
+    pub(crate) guides: Vec<Line>,
     pub(crate) router: crate::router::Router,
     /// Repeated pastes of the same clipboard step by 5 mm each.
     pub(crate) paste: (String, i32),
@@ -163,6 +169,8 @@ impl Editor {
             auto_anchors: false,
             glue_hover: None,
             grid: None,
+            snap_shapes: true,
+            guides: Vec::new(),
             router: crate::router::Router::default(),
             paste: (String::new(), 0),
         }
@@ -332,7 +340,12 @@ impl Editor {
             self.selection = vec![hit];
         }
         let originals = self.selection();
+        let frame = self.page().and_then(|page| {
+            let bounds = shapes_bounds(page, &originals)?;
+            Some(Box::new((bounds, crate::guides::Targets::of(page, &originals, self.entered_group))))
+        });
         self.gesture = Gesture::Move {
+            frame,
             press: at.point,
             selection_before: originals.clone(),
             originals,
@@ -358,7 +371,7 @@ impl Editor {
             Gesture::Connect { .. } | Gesture::EndDrag { .. } => self.drag_connect(at),
             Gesture::Segment { .. } => self.drag_segment(at),
             Gesture::TextBlock { .. } => self.drag_text_block(at),
-            Gesture::Move { press, started, pending_toggle, anchor, add_vertex, .. } => {
+            Gesture::Move { press, started, pending_toggle, anchor, add_vertex, frame, .. } => {
                 if !*started {
                     if (at.point - *press).hypot() < at.drag_threshold {
                         return;
@@ -373,6 +386,13 @@ impl Editor {
                     let snapped = Point::new((target.x / step).round() * step, (target.y / step).round() * step);
                     delta = snapped - a;
                 }
+                let mut guides = Vec::new();
+                if let Some((bounds, targets)) = frame.as_deref().filter(|_| self.snap_shapes && !at.mods.alt) {
+                    let (shift, lines) = targets.snap(*bounds + delta, crate::guides::SNAP_POINTS * at.pixel);
+                    delta += shift;
+                    guides = lines;
+                }
+                self.guides = guides;
                 self.apply_move(delta, at.mods.ctrl);
                 self.update_split(at);
             }
@@ -404,6 +424,7 @@ impl Editor {
 
     /// The button was released.
     pub fn release(&mut self, at: PointerAt) {
+        self.guides.clear();
         match std::mem::replace(&mut self.gesture, Gesture::None) {
             Gesture::None => {}
             Gesture::Marquee { press, additive, .. } => {
@@ -440,6 +461,7 @@ impl Editor {
                         pending_toggle: None,
                         group_click: None,
                         anchor: None,
+                        frame: None,
                         applied,
                         add_vertex: None,
                         split: None,
@@ -480,6 +502,7 @@ impl Editor {
     /// Abandons the gesture: a move or copy in progress is undone.
     pub fn cancel(&mut self) {
         self.glue_hover = None;
+        self.guides.clear();
         if let Gesture::Move { selection_before, .. } = std::mem::replace(&mut self.gesture, Gesture::None) {
             self.selection = selection_before;
         }
@@ -559,6 +582,11 @@ impl Editor {
             then(p);
         });
         self.selection.clear();
+    }
+
+    /// The lines the move under way is lined up on (snap to shapes), page millimetres.
+    pub fn snap_guides(&self) -> &[Line] {
+        &self.guides
     }
 
     /// The bounds of the selection (shapes and connector routes).

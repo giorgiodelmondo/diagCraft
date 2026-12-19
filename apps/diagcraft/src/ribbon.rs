@@ -338,14 +338,25 @@ impl TabDef {
                         ]),
                     ],
                 ),
-                group("show", "Show", "grid", &[Item::Column(&[D(Dc::Grid), D(Dc::Rulers)])]),
+                group(
+                    "show",
+                    "Show",
+                    "grid",
+                    &[
+                        Item::Splits(&[(
+                            D(Dc::Grid),
+                            &[D(Dc::GridSpacing1), D(Dc::GridSpacing2), D(Dc::GridSpacing5), D(Dc::GridSpacing10)],
+                        )]),
+                        Item::Column(&[D(Dc::Rulers)]),
+                    ],
+                ),
                 group(
                     "aids",
                     "Drawing Aids",
                     "snap",
                     &[
-                        Item::Column(&[D(Dc::SnapToGrid), D(Dc::Glue), D(Dc::AutoAnchors)]),
-                        Item::Column(&[D(Dc::AutoConnect)]),
+                        Item::Column(&[D(Dc::SnapToGrid), D(Dc::SnapToShapes), D(Dc::Glue)]),
+                        Item::Column(&[D(Dc::AutoAnchors), D(Dc::AutoConnect)]),
                     ],
                 ),
                 group(

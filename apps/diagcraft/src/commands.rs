@@ -124,6 +124,17 @@ pub enum DiagCommand {
     Rulers,
     #[command(icon = "snap", label = "Snap to Grid", kind = "toggle")]
     SnapToGrid,
+    /// Moves line up with the edges and centres of the other shapes, showing guides.
+    #[command(icon = "layout_grid", label = "Snap to Shapes", kind = "toggle")]
+    SnapToShapes,
+    #[command(icon = "grid_small", label = "Grid Spacing: 1 mm", kind = "toggle")]
+    GridSpacing1,
+    #[command(icon = "grid_small", label = "Grid Spacing: 2 mm", kind = "toggle")]
+    GridSpacing2,
+    #[command(icon = "grid", label = "Grid Spacing: 5 mm", kind = "toggle")]
+    GridSpacing5,
+    #[command(icon = "grid", label = "Grid Spacing: 10 mm", kind = "toggle")]
+    GridSpacing10,
     #[command(icon = "panel_right", label = "Inspector", kind = "toggle", default = "F3")]
     Inspector,
     #[command(icon = "panel_left", label = "Shapes", kind = "toggle", default = "F2")]

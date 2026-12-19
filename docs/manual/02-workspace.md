@@ -191,7 +191,7 @@ From left to right:
 * the selection (*No selection*, *n selected*);
 * in a schematic, the net of the selected wire or port ([6.3](06-schematic.md#net-highlight));
 * the zoom;
-* the **drawing-aid toggles**: Grid, Snap to Grid, Rulers, Glue, Auto Anchor Points and
+* the **drawing-aid toggles**: Grid, Snap to Grid, Snap to Shapes, Rulers, Glue, Auto Anchor Points and
   AutoConnect (also in the View menu);
 * the last message: what a command did, import warnings, hints;
 * while AI agents may connect, *Agents: on, port n* ([chapter 10](10-ai-agents.md)).

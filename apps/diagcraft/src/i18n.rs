@@ -77,6 +77,10 @@ pub struct UiPrefs {
     pub classic_toolbars: bool,
     /// The drawings last opened or saved, the latest first.
     pub recent: Vec<String>,
+    /// The grid's spacing, mm.
+    pub grid_step: f64,
+    /// Moves line up with the other shapes.
+    pub snap_shapes: bool,
 }
 
 impl Default for UiPrefs {
@@ -88,6 +92,8 @@ impl Default for UiPrefs {
             ribbon_minimised: false,
             classic_toolbars: false,
             recent: Vec::new(),
+            grid_step: 5.0,
+            snap_shapes: true,
         }
     }
 }
