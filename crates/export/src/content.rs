@@ -49,6 +49,7 @@ pub(crate) fn prepare(page: &Page, index: usize, content: &Content<'_>, backgrou
         jumps: &jumps,
         jump_radius: cache.options().jump_radius,
         hide_text_of: None,
+        printing: true,
     };
     let mut scene = build(page, &options);
     if let Some(only) = content.only {

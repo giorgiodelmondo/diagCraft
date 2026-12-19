@@ -12,6 +12,7 @@ use crate::edit;
 use crate::glue::GlueHit;
 use diagcraft_model::group::{is_descendant_of, selectable_ancestor, shapes_bounds};
 use diagcraft_model::kurbo::{Line, Point, Rect, Vec2};
+use diagcraft_model::layer::{layer_locked, layer_visible};
 use diagcraft_model::{Endpoint, Page, Shape, ShapeId};
 use diagcraft_scene::{hit_test, shapes_inside};
 use std::collections::HashMap;
@@ -234,6 +235,9 @@ impl Editor {
     /// of the entered group.
     pub fn is_selectable(&self, page: &Page, id: ShapeId) -> bool {
         if selectable_ancestor(page, id, self.entered_group) != id {
+            return false;
+        }
+        if page.shape(id).is_some_and(|s| !layer_visible(page, s) || layer_locked(page, s)) {
             return false;
         }
         match self.entered_group {

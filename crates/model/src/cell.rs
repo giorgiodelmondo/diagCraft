@@ -169,6 +169,8 @@ pub mod names {
     pub const BEGIN_ARROW: &str = "BeginArrow";
     pub const END_ARROW: &str = "EndArrow";
     pub const ROUTE_STYLE: &str = "RouteStyle";
+    /// The indexes of the page layers the shape belongs to, `;`-separated.
+    pub const LAYER_MEMBER: &str = "LayerMember";
     /// The shape's comment (a VSDX editor's screen tip).
     pub const COMMENT: &str = "Comment";
     /// Mirrors the local geometry about the box centre.

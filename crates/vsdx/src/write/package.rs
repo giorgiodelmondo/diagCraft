@@ -9,7 +9,7 @@ use super::{Rel, Writer};
 use craft::xml::Writer as Xml;
 use diagcraft_model::kurbo::Size;
 use diagcraft_model::text::CHAR_FONT;
-use diagcraft_model::{A4_LANDSCAPE, Document, Page};
+use diagcraft_model::{A4_LANDSCAPE, Document, Layer, Page};
 
 pub(super) const REL_PAGE: &str = "http://schemas.microsoft.com/visio/2010/relationships/page";
 
@@ -148,6 +148,7 @@ impl Writer<'_> {
         let resize = if p.auto_size { "1" } else { "2" };
         sheet.cells.insert("DrawingResizeType".into(), RawCell::value(resize));
         set_tile_rows(&mut sheet, p.tile_size());
+        set_layer_rows(&mut sheet, &p.layers);
         // the page size, keeping the display unit of an imported page
         for (n, v) in [("PageWidth", p.size.width), ("PageHeight", p.size.height)] {
             let unit = sheet.cells.get(n).map_or_else(|| "MM".to_owned(), |c| c.u.clone());
@@ -238,6 +239,41 @@ fn set_tile_rows(sheet: &mut RawSheet, tile: Size) {
         r.cells.insert("Prompt".into(), RawCell::default());
         user.rows.push(r);
     }
+}
+
+/// The PageSheet's Layer section from the page's layers: an imported row keeps its other cells
+/// (colour, snap, glue...); no layers, no section.
+fn set_layer_rows(sheet: &mut RawSheet, layers: &[Layer]) {
+    let at = sheet.sections.iter().position(|s| s.n == "Layer");
+    let old = at.map(|i| sheet.sections.remove(i));
+    if layers.is_empty() {
+        return;
+    }
+    let mut section = RawSection::new("Layer", -1);
+    for (i, layer) in layers.iter().enumerate() {
+        let kept = old.as_ref().and_then(|s| s.rows.iter().find(|r| r.ix == i as i64));
+        let mut r = kept.cloned().unwrap_or_else(|| RawRow::indexed(i as i64));
+        r.ix = i as i64;
+        let flag = |on: bool| RawCell::value(if on { "1" } else { "0" });
+        for (n, c) in [
+            ("Name", RawCell::value(layer.name.as_str())),
+            ("NameUniv", RawCell::value(layer.name.as_str())),
+            ("Visible", flag(layer.visible)),
+            ("Print", flag(layer.print)),
+            ("Lock", flag(layer.lock)),
+        ] {
+            r.cells.insert(n.into(), c);
+        }
+        for (n, v) in
+            [("Color", "255"), ("Status", "0"), ("Active", "0"), ("Snap", "1"), ("Glue", "1"), ("ColorTrans", "0")]
+        {
+            r.cells.entry(n.into()).or_insert_with(|| RawCell::value(v));
+        }
+        section.rows.push(r);
+    }
+    // where the imported section was, so the sheet keeps its order
+    let at = at.unwrap_or(sheet.sections.len()).min(sheet.sections.len());
+    sheet.sections.insert(at, section);
 }
 
 /// A sheet element (`PageSheet`) with style ids, cells and sections.

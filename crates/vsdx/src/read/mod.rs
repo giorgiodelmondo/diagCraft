@@ -27,7 +27,8 @@ use crate::{Error, Imported, Result};
 use craft::xml::El;
 use diagcraft_formula::{Engine, Theme};
 use diagcraft_model::kurbo::{Affine, Size};
-use diagcraft_model::{Document, Page, PassThrough};
+use diagcraft_model::layer::format_layer_members;
+use diagcraft_model::{Document, Layer, Page, PassThrough, names};
 use serde_json::Value;
 use shape::PageCtx;
 use std::cell::{Cell, RefCell};
@@ -310,10 +311,12 @@ impl Reader {
         let mut auto_size = false;
         let mut tile_in = Size::ZERO;
         let mut part = String::new();
+        let mut layer_ix: Vec<i32> = Vec::new();
         for el in p.elements() {
             match el.name.as_str() {
                 "PageSheet" => {
                     let ps = parse_shape(el, 0, &mut false);
+                    layer_ix = read_layers(&ps, &mut page);
                     page.pass_through.insert("vsdx.pageSheet".into(), Value::String(sheet_to_xml(&ps, "PageSheet")));
                     let size = |n: &str| ps.cell(n).and_then(|c| c.number()).filter(|v| *v > 0.0);
                     w_in = size("PageWidth").unwrap_or(w_in);
@@ -352,6 +355,7 @@ impl Reader {
             Ok(contents) => {
                 let mut ctx = PageCtx::new(&mut page, part, h_in);
                 self.convert_contents(&contents, &mut ctx);
+                renumber_layer_members(&mut page, &layer_ix);
             }
             Err(e) => self.warn(format!("Page \"{name}\" could not be read: {e}")),
         }
@@ -460,5 +464,55 @@ impl Reader {
         }
         self.convert_shapes(&contents.shapes, Affine::IDENTITY, None, None, ctx, 0);
         self.apply_connects(&contents.connects, ctx);
+    }
+}
+
+/// The page's layers from the PageSheet's Layer section, in row order; the rows' IX values (what
+/// shapes' `LayerMember` cells name).
+fn read_layers(ps: &RawShape, page: &mut Page) -> Vec<i32> {
+    let mut rows: Vec<&crate::sheet::RawRow> =
+        ps.sections.iter().filter(|s| s.n == "Layer" && !s.del).flat_map(|s| &s.rows).filter(|r| !r.del).collect();
+    rows.sort_by_key(|r| r.ix);
+    let flag = |r: &crate::sheet::RawRow, name: &str, default: bool| {
+        r.cell(name).and_then(|c| c.number()).map_or(default, |v| v != 0.0)
+    };
+    page.layers = rows
+        .iter()
+        .enumerate()
+        .map(|(i, r)| {
+            let name = r.cell("Name").map(|c| c.v.clone()).filter(|n| !n.is_empty());
+            Layer {
+                name: name.unwrap_or_else(|| format!("Layer {}", i + 1)),
+                visible: flag(r, "Visible", true),
+                print: flag(r, "Print", true),
+                lock: flag(r, "Lock", false),
+            }
+        })
+        .collect();
+    rows.iter().enumerate().map(|(i, r)| if r.ix < 0 { i as i32 } else { r.ix }).collect()
+}
+
+/// Maps the shapes' `LayerMember` row indexes onto the positions of [`read_layers`] (the same
+/// unless the file skips indexes).
+fn renumber_layer_members(page: &mut Page, layer_ix: &[i32]) {
+    if layer_ix.iter().enumerate().all(|(i, ix)| *ix == i as i32) {
+        return;
+    }
+    for s in &mut page.shapes {
+        let raw = s.text_value(names::LAYER_MEMBER);
+        if raw.is_empty() {
+            continue;
+        }
+        let members: Vec<usize> = raw
+            .split([';', ','])
+            .filter_map(|p| p.trim().parse::<i32>().ok())
+            .filter_map(|ix| layer_ix.iter().position(|l| *l == ix))
+            .collect();
+        match format_layer_members(&members) {
+            Some(v) => s.set_value(names::LAYER_MEMBER, v),
+            None => {
+                s.remove_cell(names::LAYER_MEMBER);
+            }
+        }
     }
 }

@@ -394,3 +394,26 @@ fn comments_hyperlinks_and_curved_connectors_round_trip() {
     let curved = page.shapes.iter().filter(|s| s.text_value(names::ROUTE_STYLE) == "curved").count();
     assert_eq!(curved, 1, "connector {cid:?} stays curved");
 }
+
+#[test]
+fn layers_round_trip() {
+    let mut doc = native_doc();
+    let page = &mut doc.pages[0];
+    let mut cabling = diagcraft_model::Layer::new("Cabling & <wires>");
+    cabling.visible = false;
+    cabling.print = false;
+    cabling.lock = true;
+    page.layers = vec![diagcraft_model::Layer::new("Devices"), cabling];
+    let ids: Vec<_> = page.shapes.iter().map(|s| s.id).take(2).collect();
+    page.shape_mut(ids[0]).unwrap().set_value(names::LAYER_MEMBER, "0;1");
+    page.shape_mut(ids[1]).unwrap().set_value(names::LAYER_MEMBER, "1");
+    let (bytes, warnings) = write(&doc).unwrap();
+    assert!(warnings.is_empty(), "{warnings:?}");
+    let back = read(&bytes).unwrap().document;
+    assert_eq!(back.pages[0].layers, doc.pages[0].layers);
+    let members: Vec<String> = back.pages[0].shapes.iter().map(|s| s.text_value(names::LAYER_MEMBER)).collect();
+    assert!(members.contains(&"0;1".to_owned()) && members.contains(&"1".to_owned()), "{members:?}");
+    // the second generation keeps one Layer section
+    let (again, _) = write(&back).unwrap();
+    assert_eq!(read(&again).unwrap().document.pages[0].layers, doc.pages[0].layers);
+}

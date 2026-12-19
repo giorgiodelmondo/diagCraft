@@ -147,11 +147,21 @@ one undo step; colours picked in a colour picker show live and land as one step.
 **Nothing selected:** the page. Its *Name* field renames the page (a double click on a page tab
 puts the cursor there).
 
+*Layers* lists the page's layers: named sets of shapes that are shown, printed or locked together.
+Each row holds the layer's name (type to rename it), then three toggles: the eye shows or hides the
+layer's shapes, the sheet lets them print or leaves them out of prints and exports, the padlock
+locks them (they stay visible but cannot be selected). The bin removes the layer; its shapes stay
+on the page. Type a name in *New layer* and press <kbd>Enter</kbd> to add one. A shape on no layer
+is always shown and selectable; a shape on several layers (from a VSDX file) is shown while any of
+them is visible. Layers are kept in both the native file and VSDX files (the page's `Layer` section
+and each shape's `LayerMember` cell).
+
 **One shape:** the header names its kind (*Rectangle*, *Path*, *Group*, *Connector*, …), followed by:
 
 | Section | Fields |
 |---|---|
 | Size & Position | **X**, **Y** (the centre, mm), **W**, **H** (mm) and **Angle** (degrees). Not shown for connectors |
+| Layer | the layer the shape is on (*None* for none); picking one puts the shape on it. Shown when the page has layers, also for several shapes |
 | Shape Data | the shape's data fields (`Prop.*` cells: *Reference*, *Value*, then the others by name), each editable; the bin beside a field removes it, and *New field* adds one: type its name and press <kbd>Enter</kbd> (spaces become underscores) |
 | Hyperlink | the shape's link (an address — a web page or a file — and a description, kept in the `Hyperlink` section of a VSDX file); type an address to add one; the open button follows it and the bin removes it. A shape with a link also offers *Open Hyperlink* in its right-click menu |
 | Comment | a note on the shape, several lines; it is kept in the shape's `Comment` cell (the screen tip of a VSDX file). Shapes with a comment carry a small yellow mark at their top right corner, and resting the pointer on a shape shows its comment and hyperlink as a tip |

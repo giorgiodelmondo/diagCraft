@@ -14,6 +14,7 @@ pub mod drawing;
 pub mod geom;
 mod glue;
 pub mod group;
+pub mod layer;
 mod page;
 mod shape;
 pub mod text;
@@ -27,6 +28,7 @@ pub use glue::{
     Resolved, connection_point_attachment, connector_waypoints, format_waypoints, is_junction, is_routing_point_node,
     parse_waypoints, resolve_end, resolve_endpoint,
 };
+pub use layer::Layer;
 pub use page::{Page, PageId};
 pub use shape::{
     ConnectionPoint, Endpoint, GeomRowType, GeometryRow, GeometrySection, GlueMode, Shape, ShapeId, ShapeKind,

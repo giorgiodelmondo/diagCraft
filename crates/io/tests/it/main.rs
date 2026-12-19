@@ -148,3 +148,16 @@ fn clipboard_round_trip_and_ldiagrams_payloads() {
     assert_eq!(got[0].cell("Width").map(|c| c.formula.as_str()), Some("5 mm*2"));
     assert!(clipboard::read(b"hello").is_err());
 }
+
+#[test]
+fn layers_round_trip() {
+    let mut doc = sample_document();
+    let mut hidden = diagcraft_model::Layer::new("Cabling");
+    hidden.visible = false;
+    hidden.lock = true;
+    doc.pages[0].layers = vec![diagcraft_model::Layer::new("Devices"), hidden];
+    doc.pages[0].shapes[0].set_value(diagcraft_model::names::LAYER_MEMBER, "0;1");
+    let back = diagcraft::from_json(diagcraft::to_json(&doc)).expect("reads its own file");
+    assert_eq!(back, doc);
+    assert!(diagcraft::to_json(&sample_document())["pages"][0].get("layers").is_none());
+}

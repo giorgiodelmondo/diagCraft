@@ -2,7 +2,7 @@ use crate::cell::names;
 use crate::geom::{bounds_of, union};
 use crate::glue::connector_waypoints;
 use crate::shape::{GlueMode, Shape, ShapeId};
-use crate::{A4_LANDSCAPE, PassThrough};
+use crate::{A4_LANDSCAPE, Layer, PassThrough};
 use kurbo::{Point, Rect, Size};
 use std::fmt;
 use uuid::Uuid;
@@ -46,6 +46,8 @@ pub struct Page {
     pub auto_size: bool,
     /// Shapes, back to front.
     pub shapes: Vec<Shape>,
+    /// The page's layers; shapes name theirs by index (`LayerMember`).
+    pub layers: Vec<Layer>,
     /// Opaque data kept from imported files (the raw VSDX PageSheet).
     pub pass_through: PassThrough,
 }
@@ -67,6 +69,7 @@ impl Page {
             origin: Point::ZERO,
             auto_size: true,
             shapes: Vec::new(),
+            layers: Vec::new(),
             pass_through: PassThrough::new(),
         }
     }

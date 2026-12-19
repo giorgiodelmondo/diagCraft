@@ -79,7 +79,7 @@ impl Writer<'_> {
             {
                 continue;
             }
-            let plain = key == names::LOCK_ASPECT || key == names::COMMENT;
+            let plain = [names::LOCK_ASPECT, names::COMMENT, names::LAYER_MEMBER].contains(&key.as_str());
             if !plain && !listed.contains(key.as_str()) && !is_text_cell(s, key) {
                 self.warn(&format!("Cells without a Visio equivalent (e.g. \"{key}\") were not exported."));
                 continue;

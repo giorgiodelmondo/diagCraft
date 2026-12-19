@@ -7,7 +7,7 @@ use crate::i18n::{tr, trf};
 use craft::behavior::{EditEvent, IconId};
 use craft::color_ui::ui::{ColorPopover, PickedColor};
 use craft::theme::Srgba;
-use craft::ui::buttons::IconButton;
+use craft::ui::buttons::{IconButton, ToggleButton};
 use craft::ui::choice::Switch;
 use craft::ui::contract::{
     Bind, Entry, GlyphLabel, LabelKind, LabelScheme, Props as _, Show as _, ShowContainer as _, SideLabel,
@@ -24,7 +24,8 @@ use craft::ui::text::{NumberField, TextField};
 use diagcraft_engine::Editor;
 use diagcraft_library::Catalog;
 use diagcraft_model::kurbo::{Point, Size};
-use diagcraft_model::{CellValue, Color, Shape, ShapeId, names};
+use diagcraft_model::layer::layer_members;
+use diagcraft_model::{CellValue, Color, Layer, Shape, ShapeId, names};
 use diagcraft_scene::style::{ARROW_STYLES, LINE_PATTERNS};
 use egui::Ui;
 
@@ -43,6 +44,10 @@ enum Action {
     RemoveData { id: ShapeId, name: String },
     OpenLink(String),
     RemoveLinks(ShapeId),
+    AddLayer(String),
+    SetLayer(usize, Layer),
+    RemoveLayer(usize),
+    AssignLayer(Option<usize>),
 }
 
 fn millimetres() -> LengthUnits {
@@ -320,6 +325,62 @@ fn link_rows(ui: &mut Ui, s: &Shape, actions: &mut Vec<Action>) {
     });
 }
 
+/// The page's layers, one row each: the name, then toggles to show, print and lock the layer's
+/// shapes, and a button that removes the layer (its shapes stay). *New layer* adds one.
+fn layer_list(ui: &mut Ui, layers: &[Layer], actions: &mut Vec<Action>) {
+    let _ = Section::fixed(tr("Layers")).show(ui, |ui, _| {
+        for (i, layer) in layers.iter().enumerate() {
+            let _ = Row::new().id_salt(("layer", i)).show(ui, |ui, _| {
+                let out = TextField::new(tr("Layer name"), Bind::given(layer.name.clone())).submits().show(ui);
+                if let Some(name) = out.events.committed().map(|n| n.trim().to_owned()).filter(|n| !n.is_empty()) {
+                    actions.push(Action::SetLayer(i, Layer { name, ..layer.clone() }));
+                }
+                let flags = [
+                    (tr("Visible"), "eye", layer.visible),
+                    (tr("Print"), "file", layer.print),
+                    (tr("Lock"), "lock", layer.lock),
+                ];
+                for (k, (label, icon, on)) in flags.into_iter().enumerate() {
+                    let out = ToggleButton::new(label, Bind::given(on)).icon(IconId::new(icon)).icon_only().show(ui);
+                    if let Some(now) = out.edit.events.committed().copied() {
+                        let mut changed = layer.clone();
+                        *[&mut changed.visible, &mut changed.print, &mut changed.lock][k] = now;
+                        actions.push(Action::SetLayer(i, changed));
+                    }
+                }
+                let remove = trf("Remove {field}", &[("field", &layer.name)]);
+                if IconButton::new(IconSpec::svg(IconId::new("trash"))).label(remove).show(ui).clicked() {
+                    actions.push(Action::RemoveLayer(i));
+                }
+            });
+        }
+        let out = TextField::new(tr("New layer"), Bind::given(String::new()))
+            .placeholder(tr("New layer name, then Enter"))
+            .submits()
+            .show(ui);
+        if let Some(name) = out.events.committed().map(|n| n.trim().to_owned()).filter(|n| !n.is_empty()) {
+            actions.push(Action::AddLayer(name));
+        }
+    });
+}
+
+/// The layer of the selected shapes (the first one's first layer), to put them on another.
+fn layer_pick(ui: &mut Ui, layers: &[Layer], shapes: &[&Shape], actions: &mut Vec<Action>) {
+    if layers.is_empty() {
+        return;
+    }
+    let now = shapes.first().and_then(|s| layer_members(s).first().copied()).map_or(-1, |i| i as i32);
+    let mut entries = vec![Entry::new(-1, tr("None"))];
+    entries.extend(layers.iter().enumerate().map(|(i, l)| Entry::new(i as i32, l.name.clone())));
+    let _ = Section::fixed(tr("Layer")).show(ui, |ui, _| {
+        group(ui, tr("Layer"), |ui| {
+            if let Some(picked) = pick(ui, tr("Layer"), now, &entries) {
+                actions.push(Action::AssignLayer(usize::try_from(picked).ok()));
+            }
+        });
+    });
+}
+
 /// The shape's comment, several lines: it shows as the shape's tip on the canvas, which marks
 /// the shapes that have one.
 fn comment_rows(ui: &mut Ui, s: &Shape, actions: &mut Vec<Action>) {
@@ -409,6 +470,7 @@ fn panel(ui: &mut Ui, editor: &mut Editor, catalog: &Catalog, rename: &mut bool)
                         });
                     });
                 });
+                layer_list(ui, &page.layers, &mut actions);
             })
         }
         [s] => {
@@ -441,6 +503,7 @@ fn panel(ui: &mut Ui, editor: &mut Editor, catalog: &Catalog, rename: &mut bool)
                             }
                         });
                     }
+                    layer_pick(ui, &page.layers, &shapes, &mut actions);
                     data_rows(ui, s, &mut actions);
                     link_rows(ui, s, &mut actions);
                     comment_rows(ui, s, &mut actions);
@@ -452,6 +515,7 @@ fn panel(ui: &mut Ui, editor: &mut Editor, catalog: &Catalog, rename: &mut bool)
             inspector.target("selection").header(trf("{count} shapes", &[("count", &count.to_string())])).show(
                 ui,
                 |ui, _| {
+                    layer_pick(ui, &page.layers, &shapes, &mut actions);
                     format_rows(ui, first, &mut actions);
                 },
             )
@@ -481,6 +545,18 @@ fn panel(ui: &mut Ui, editor: &mut Editor, catalog: &Catalog, rename: &mut bool)
             }
             Action::RemoveLinks(id) => {
                 editor.remove_hyperlinks(id);
+            }
+            Action::AddLayer(name) => {
+                editor.add_layer(&name);
+            }
+            Action::SetLayer(index, layer) => {
+                editor.set_layer(index, layer);
+            }
+            Action::RemoveLayer(index) => {
+                editor.remove_layer(index);
+            }
+            Action::AssignLayer(layer) => {
+                editor.assign_layer(&selection, layer);
             }
             Action::RenamePage(name) => {
                 let index = editor.page_index();

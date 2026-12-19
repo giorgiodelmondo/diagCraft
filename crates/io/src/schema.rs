@@ -4,8 +4,8 @@
 
 use diagcraft_model::kurbo::{Point, Size, Vec2};
 use diagcraft_model::{
-    Cell, ConnectionPoint, Document, Endpoint, GeomRowType, GeometryRow, GeometrySection, GlueMode, Page, PageId,
-    PassThrough, Shape, ShapeId, ShapeKind,
+    Cell, ConnectionPoint, Document, Endpoint, GeomRowType, GeometryRow, GeometrySection, GlueMode, Layer, Page,
+    PageId, PassThrough, Shape, ShapeId, ShapeKind,
 };
 use serde_json::{Map, Value, json};
 use std::collections::BTreeMap;
@@ -300,10 +300,26 @@ fn page_to_json(p: &Page) -> Value {
         o.insert("originX".into(), n(p.origin.x));
         o.insert("originY".into(), n(p.origin.y));
     }
+    if !p.layers.is_empty() {
+        let layers =
+            p.layers.iter().map(|l| json!({"name": l.name, "visible": l.visible, "print": l.print, "lock": l.lock}));
+        o.insert("layers".into(), Value::Array(layers.collect()));
+    }
     if !p.pass_through.is_empty() {
         o.insert("passThrough".into(), Value::Object(p.pass_through.clone()));
     }
     Value::Object(o)
+}
+
+/// A page layer; flags missing from the file take the defaults of a new layer.
+fn layer_from_json(o: &Obj) -> Layer {
+    let flag = |key: &str, default: bool| o.get(key).and_then(Value::as_bool).unwrap_or(default);
+    Layer {
+        name: text(o, "name").to_owned(),
+        visible: flag("visible", true),
+        print: flag("print", true),
+        lock: flag("lock", false),
+    }
 }
 
 fn page_from_json(o: &Obj) -> Page {
@@ -321,6 +337,7 @@ fn page_from_json(o: &Obj) -> Page {
     page.origin = Point::new(num(o, "originX", 0.0), num(o, "originY", 0.0));
     page.pass_through = obj(o, "passThrough").cloned().unwrap_or_default();
     page.shapes = arr(o, "shapes").iter().filter_map(Value::as_object).filter_map(shape_from_json).collect();
+    page.layers = arr(o, "layers").iter().filter_map(Value::as_object).map(layer_from_json).collect();
     page
 }
 

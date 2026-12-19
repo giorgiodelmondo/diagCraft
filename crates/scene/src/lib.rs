@@ -12,6 +12,7 @@ pub mod style;
 
 use diagcraft_model::geom::{distance_to_polyline, union};
 use diagcraft_model::kurbo::{Affine, BezPath, PathEl, Point, Rect, Shape as _, Size};
+use diagcraft_model::layer::{layer_locked, layer_prints, layer_visible};
 use diagcraft_model::text::{self, Format};
 use diagcraft_model::{Color, Outline, Page, Shape, ShapeId, ShapeKind, connector_waypoints, names, resolve_endpoint};
 use std::collections::HashMap;
@@ -124,6 +125,8 @@ pub struct Options<'a> {
     pub jump_radius: f64,
     /// A shape whose text is not drawn (edited in place).
     pub hide_text_of: Option<ShapeId>,
+    /// The scene is printed or exported: shapes on layers that do not print are left out.
+    pub printing: bool,
 }
 
 impl Default for Options<'_> {
@@ -134,6 +137,7 @@ impl Default for Options<'_> {
             jumps: &no_jumps,
             jump_radius: 1.2,
             hide_text_of: None,
+            printing: false,
         }
     }
 }
@@ -193,7 +197,8 @@ fn prim_bounds(prim: &Prim) -> Rect {
 pub fn build(page: &Page, options: &Options<'_>) -> Scene {
     // connector labels are laid out together, so they keep off one another
     let labels = diagcraft_labels::layout_connector_labels(page, &|c| (options.routes)(page, c));
-    let items = page.shapes.iter().filter_map(|s| item(page, s, options, Some(&labels))).collect();
+    let shown = |s: &&Shape| if options.printing { layer_prints(page, s) } else { layer_visible(page, s) };
+    let items = page.shapes.iter().filter(shown).filter_map(|s| item(page, s, options, Some(&labels))).collect();
     Scene { page: page.rect(), items }
 }
 
@@ -395,7 +400,7 @@ pub fn hit_test(page: &Page, p: Point, tolerance: f64, routes: Routes<'_>) -> Op
 }
 
 fn hits(page: &Page, s: &Shape, p: Point, tol: f64, routes: Routes<'_>) -> bool {
-    if s.is_group() && s.geometry.is_empty() {
+    if (s.is_group() && s.geometry.is_empty()) || !pickable(page, s) {
         return false;
     }
     if s.is_connector() {
@@ -464,11 +469,17 @@ pub fn distance_to_path(path: &BezPath, p: Point) -> f64 {
     best
 }
 
+/// Whether `s` can be picked: on a visible layer that is not locked (or on none).
+fn pickable(page: &Page, s: &Shape) -> bool {
+    layer_visible(page, s) && !layer_locked(page, s)
+}
+
 /// The shapes whose outline (or route) lies entirely inside `rect` (marquee selection), back to
 /// front. Groups count by their box; the caller keeps the selectable ones.
 pub fn shapes_inside(page: &Page, rect: Rect, routes: Routes<'_>) -> Vec<ShapeId> {
     page.shapes
         .iter()
+        .filter(|s| pickable(page, s))
         .filter(|s| {
             let b = if s.is_connector() { bounds_of(&routes(page, s)) } else { Some(s.outline().bounding_box()) };
             b.is_some_and(|b| rect.contains_rect(b))
