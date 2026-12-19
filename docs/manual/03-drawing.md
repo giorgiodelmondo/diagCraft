@@ -185,7 +185,12 @@ collation, two-sided printing and grayscale, and in the *Pages* section:
 
 * *Print*: **All pages** or **Current page**;
 * *Shrink pages larger than the paper* (on by default): a page larger than the sheet is scaled down
-  to fit; off, it prints at its real size.
+  to fit; off, it prints at its real size;
+* *Print at full size on several sheets* (tiling): each page prints at its real size, split over as
+  many sheets of the chosen *Sheet* size (A5 to A0, Letter, Legal, Tabloid; *Landscape sheets* turns
+  them) as it needs, row by row. Neighbouring sheets share the *Overlap* (10 mm by default, up to
+  30 mm), so the prints can be trimmed and taped together. The preview's caption tells how many
+  sheets the shown page takes. *Save as PDF* writes the sheets too.
 
 The status bar reports when the job was sent to the printer.
 

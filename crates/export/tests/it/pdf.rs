@@ -2,7 +2,7 @@
 
 use crate::{BLACK, connector, doc_with, page, rect, set, text};
 use craft::pdf::cos::{Dict, Document, Object};
-use diagcraft_export::{PdfOptions, pages_pdf};
+use diagcraft_export::{PdfOptions, pages_pdf, tiled_pdf, tiles};
 use diagcraft_model::kurbo::Size;
 use diagcraft_model::{Page, names};
 use std::sync::Arc;
@@ -145,4 +145,26 @@ fn courier_and_times_faces() {
 fn fmt(v: f64) -> String {
     let s = format!("{v:.4}");
     s.trim_end_matches('0').trim_end_matches('.').to_owned()
+}
+
+#[test]
+fn large_pages_tile_onto_sheets() {
+    let a4 = Size::new(210.0, 297.0);
+    // 297 mm wide on 210 mm sheets sharing 10 mm: two columns, one row
+    let t = tiles(Size::new(297.0, 210.0), a4, 10.0);
+    assert_eq!(t.len(), 2);
+    assert!(near(t[1].x0, 200.0) && near(t[1].width(), 210.0) && near(t[1].height(), 297.0), "{t:?}");
+    assert_eq!(tiles(Size::new(100.0, 50.0), a4, 10.0).len(), 1);
+    assert_eq!(tiles(Size::new(840.0, 1188.0), a4, 0.0).len(), 4 * 4);
+    assert_eq!(tiles(Size::new(841.0, 1189.0), a4, 0.0).len(), 5 * 5);
+    let doc = two_pages();
+    let pdf = read(tiled_pdf(&doc, &[0, 1], a4, 10.0, &PdfOptions::default()).unwrap());
+    assert_eq!(pdf.pages.len(), 3);
+    for page in 0..3 {
+        let mb = pdf.media_box(page);
+        assert!(near(mb[2], 210.0 * PT) && near(mb[3], 297.0 * PT), "{mb:?}");
+    }
+    // the second sheet shows the right part of the page: its origin is moved 200 mm left
+    assert!(pdf.content(1).contains(&format!("{} ", fmt(-200.0 * PT))), "{}", pdf.content(1));
+    assert!(tiled_pdf(&doc, &[], a4, 10.0, &PdfOptions::default()).is_err());
 }

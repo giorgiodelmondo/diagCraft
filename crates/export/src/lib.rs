@@ -27,6 +27,7 @@ mod text;
 pub use content::Content;
 pub use fonts::{font_database, font_families};
 
+use diagcraft_model::kurbo::{Rect, Size};
 use diagcraft_model::{Color, Document, Page};
 use std::path::{Path, PathBuf};
 
@@ -161,6 +162,52 @@ pub fn pages_pdf(doc: &Document, pages: &[usize], options: &PdfOptions<'_>) -> R
         .iter()
         .map(|&i| page(doc, i).map(|p| content::prepare(p, i, &options.content, options.background)))
         .collect::<Result<Vec<_>>>()?;
+    let background = (!options.transparent).then_some(options.background);
+    pdf::write(&prepared, background, &pdf::Info { title: options.title.as_deref() })
+}
+
+/// The sheets that tile a page of `page` size (mm) on paper of `paper` size, at full size: rows
+/// then columns, each sheet's rectangle on the page. Neighbouring sheets share `overlap` mm, so the
+/// prints can be trimmed and taped together.
+pub fn tiles(page: Size, paper: Size, overlap: f64) -> Vec<Rect> {
+    let count = |page: f64, paper: f64| {
+        let step = (paper - overlap).max(1.0);
+        if page <= paper + 1e-6 { 1 } else { ((page - overlap) / step).ceil().max(1.0) as usize }
+    };
+    let (cols, rows) = (count(page.width, paper.width), count(page.height, paper.height));
+    let step = Size::new((paper.width - overlap).max(1.0), (paper.height - overlap).max(1.0));
+    let mut out = Vec::with_capacity(cols * rows);
+    for row in 0..rows {
+        for col in 0..cols {
+            let at = (col as f64 * step.width, row as f64 * step.height);
+            out.push(Rect::new(at.0, at.1, at.0 + paper.width, at.1 + paper.height));
+        }
+    }
+    out
+}
+
+/// A PDF of `pages` printed at full size on sheets of `paper` size (mm): each page split into the
+/// [`tiles`] that cover it, one PDF page per sheet.
+pub fn tiled_pdf(
+    doc: &Document,
+    pages: &[usize],
+    paper: Size,
+    overlap: f64,
+    options: &PdfOptions<'_>,
+) -> Result<Vec<u8>> {
+    if pages.is_empty() {
+        return Err(Error::NoPages);
+    }
+    let mut prepared = Vec::new();
+    for &i in pages {
+        let whole = content::prepare(page(doc, i)?, i, &options.content, options.background);
+        for area in tiles(whole.area.size(), paper, overlap) {
+            let area = area + whole.area.origin().to_vec2();
+            let mut scene = whole.scene.clone();
+            scene.items.retain(|item| item.bounds.overlaps(area) || area.contains_rect(item.bounds));
+            prepared.push(content::Prepared { area, scene });
+        }
+    }
     let background = (!options.transparent).then_some(options.background);
     pdf::write(&prepared, background, &pdf::Info { title: options.title.as_deref() })
 }

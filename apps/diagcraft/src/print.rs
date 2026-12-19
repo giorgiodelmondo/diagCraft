@@ -3,6 +3,7 @@
 //! own size) to the system spooler; Save as PDF hands the bytes back to the app for a file.
 
 use crate::i18n::{tr, trf};
+use crate::pagesetup::{PAPERS, paper_label};
 use craft::host::ThreadJobs;
 use craft::print::spool::Spool;
 use craft::print::ui::{
@@ -14,7 +15,8 @@ use craft::ui::contract::Bind;
 use craft::ui::patterns::form_dialogs::{DialogFields, PagerStep, PanePager, Param, ParamKind};
 use craft::ui::runtime::env::Label;
 use diagcraft_engine::Editor;
-use diagcraft_export::{Content, PdfOptions, PngOptions, page_rgba, pages_pdf};
+use diagcraft_export::{Content, PdfOptions, PngOptions, page_rgba, pages_pdf, tiled_pdf, tiles};
+use diagcraft_model::kurbo::Size;
 use egui::{ColorImage, Pos2, TextureHandle, TextureOptions, Ui, Vec2, pos2};
 use std::sync::Arc;
 
@@ -24,6 +26,9 @@ const PT_PER_MM: f32 = 72.0 / 25.4;
 const PREVIEW_SIDE: f64 = 1400.0;
 /// The finest preview resolution, dots per inch.
 const PREVIEW_DPI: f64 = 150.0;
+/// Sheets that tile a large page share this much, mm, to trim and tape them together.
+const TILE_OVERLAP_MM: (f64, f64, f64) = (0.0, 30.0, 10.0);
+
 /// The sheet the preview shows when there is no page to print: A4 portrait, points.
 const EMPTY_SHEET: [f32; 2] = [595.0, 842.0];
 
@@ -79,6 +84,10 @@ impl Default for Printing {
         let mut fields = DialogFields::new();
         fields.set(Range::KEY, "all".to_owned());
         fields.set("fit", true);
+        fields.set("tile", false);
+        fields.set("sheet", "a4".to_owned());
+        fields.set("landscape", false);
+        fields.set("overlap", TILE_OVERLAP_MM.2);
         Printing {
             open: false,
             title: tr("Print"),
@@ -95,6 +104,8 @@ impl Default for Printing {
 }
 
 fn sections() -> Vec<PrintSection> {
+    let sheets: Vec<(String, Label)> =
+        PAPERS.iter().map(|(key, name, w, h)| ((*key).to_owned(), Label::from(paper_label(name, *w, *h)))).collect();
     let range =
         vec![("all".to_owned(), Label::from(tr("All pages"))), ("current".to_owned(), Label::from(tr("Current page")))];
     vec![
@@ -106,7 +117,35 @@ fn sections() -> Vec<PrintSection> {
             ],
         )
         .untitled(),
+        PrintSection::new(
+            tr("Tiling"),
+            vec![
+                Param::new("tile", Label::from(tr("Print at full size on several sheets")), ParamKind::bool(false)),
+                Param::new("sheet", Label::from(tr("Sheet")), ParamKind::choice(sheets, Some("a4".to_owned()))),
+                Param::new("landscape", Label::from(tr("Landscape sheets")), ParamKind::bool(false)),
+                Param::new(
+                    "overlap",
+                    Label::from(tr("Overlap (mm)")),
+                    ParamKind::number(Some(TILE_OVERLAP_MM.0), Some(TILE_OVERLAP_MM.1), TILE_OVERLAP_MM.2, 1.0, 0),
+                ),
+            ],
+        )
+        .untitled(),
     ]
+}
+
+/// The sheet a tiled print uses, mm: `None` when the print is not tiled.
+fn tile_sheet(fields: &DialogFields) -> Option<Size> {
+    if !fields.bool("tile").unwrap_or(false) {
+        return None;
+    }
+    let key = fields.text("sheet").unwrap_or("a4");
+    let (_, _, w, h) = PAPERS.iter().find(|(k, ..)| *k == key).unwrap_or(&PAPERS[1]);
+    Some(if fields.bool("landscape").unwrap_or(false) { Size::new(*h, *w) } else { Size::new(*w, *h) })
+}
+
+fn overlap(fields: &DialogFields) -> f64 {
+    fields.number("overlap").unwrap_or(TILE_OVERLAP_MM.2).clamp(TILE_OVERLAP_MM.0, TILE_OVERLAP_MM.1)
 }
 
 impl Printing {
@@ -215,7 +254,7 @@ impl Printing {
         if let Some(texture) = self.picture(ui, editor, page) {
             sheet_page = sheet_page.picture(texture, egui::Rect::from_min_max(Pos2::ZERO, pos2(1.0, 1.0)));
         }
-        let readout = format!(
+        let mut readout = format!(
             "{} — {} × {} mm",
             if p.name.is_empty() {
                 trf("Page {number}", &[("number", &(page + 1).to_string())])
@@ -225,6 +264,11 @@ impl Printing {
             p.size.width.round(),
             p.size.height.round()
         );
+        if let Some(sheet) = tile_sheet(&self.fields) {
+            let sheets = tiles(p.size, sheet, overlap(&self.fields)).len();
+            readout.push_str(" — ");
+            readout.push_str(&trf("{count} sheets", &[("count", &sheets.to_string())]));
+        }
         PrintSheet::pages(paper, vec![sheet_page], readout.into()).count(count)
     }
 
@@ -261,7 +305,12 @@ impl Printing {
             content: Content { router: editor.router_options(), ..Content::default() },
             ..PdfOptions::default()
         };
-        let pdf = match pages_pdf(doc, pages, &options) {
+        let tiled = tile_sheet(&self.fields);
+        let made = match tiled {
+            Some(sheet) => tiled_pdf(doc, pages, sheet, overlap(&self.fields), &options),
+            None => pages_pdf(doc, pages, &options),
+        };
+        let pdf = match made {
             Ok(pdf) => pdf,
             Err(error) => {
                 return Some(PrintAction::Status(trf("Printing failed: {error}", &[("error", &error.to_string())])));
@@ -281,7 +330,11 @@ impl Printing {
                 Duplex::ShortEdge => craft::print::Duplex::ShortEdge,
                 _ => craft::print::Duplex::Off,
             }),
-            scaling: if self.fields.bool("fit").unwrap_or(true) { Scaling::ShrinkToFit } else { Scaling::Exact },
+            scaling: if tiled.is_none() && self.fields.bool("fit").unwrap_or(true) {
+                Scaling::ShrinkToFit
+            } else {
+                Scaling::Exact
+            },
             grayscale: settings.grayscale,
             title: tr("DiagCraft drawing").to_owned(),
             ..Job::default()

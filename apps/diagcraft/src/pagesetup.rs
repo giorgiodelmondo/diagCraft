@@ -10,7 +10,7 @@ use diagcraft_model::kurbo::Size;
 use egui::Ui;
 
 /// The paper sizes offered, portrait, in millimetres: key, name, width, height.
-const PAPERS: [(&str, &str, f64, f64); 9] = [
+pub const PAPERS: [(&str, &str, f64, f64); 9] = [
     ("a5", "A5", 148.0, 210.0),
     ("a4", "A4", 210.0, 297.0),
     ("a3", "A3", 297.0, 420.0),
@@ -89,7 +89,7 @@ impl PageSetupDialog {
 }
 
 /// A paper's name in the list: its name and its size.
-fn paper_label(name: &str, w: f64, h: f64) -> String {
+pub fn paper_label(name: &str, w: f64, h: f64) -> String {
     format!("{name} ({w} × {h} mm)")
 }
 
