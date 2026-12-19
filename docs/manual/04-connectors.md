@@ -94,6 +94,10 @@ The router draws **right-angle** routes around shapes:
   usual in electrical drawings. *Schematic → Line Jumps* turns them off and on.
 * **Straight connectors:** *Arrange → Straight Connector* draws the selected connectors as direct
   lines; *Arrange → Right-Angle Connector* routes them with right angles again.
+* **Curved connectors:** *Arrange → Curved Connector* routes the selected connectors like right-angle
+  ones but draws them as a smooth curve, which leaves and enters each shape along the end segment and
+  passes through the middle of every inner segment. The segments can still be dragged. In VSDX files
+  the style is the curved line route (`ConLineRouteExt` = 2).
 
 ### 4.5.1 Moving segments by hand {#moving-segments}
 

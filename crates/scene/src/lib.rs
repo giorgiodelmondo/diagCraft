@@ -220,7 +220,9 @@ fn item(
         if route.len() >= 2 {
             if line_visible(s) {
                 let jumps = (options.jumps)(s.id);
-                let path = if jumps.is_empty() {
+                let path = if diagcraft_routing::is_curved(s) {
+                    diagcraft_routing::curved_path(&route)
+                } else if jumps.is_empty() {
                     polyline(&route)
                 } else {
                     diagcraft_routing::jump_path(&route, &jumps, options.jump_radius)
@@ -397,7 +399,10 @@ fn hits(page: &Page, s: &Shape, p: Point, tol: f64, routes: Routes<'_>) -> bool 
         return false;
     }
     if s.is_connector() {
-        let route = routes(page, s);
+        let mut route = routes(page, s);
+        if diagcraft_routing::is_curved(s) {
+            route = diagcraft_routing::curved_points(&route, tol / 4.0);
+        }
         return bounds_of(&route).is_some_and(|r| r.inflate(tol, tol).contains(p))
             && distance_to_polyline(&route, p) <= tol;
     }

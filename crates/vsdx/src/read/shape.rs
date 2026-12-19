@@ -325,7 +325,12 @@ impl Reader {
             shape.ends[i].point = Point::new(clean(p.x), clean(p.y));
         }
         let straight = n("ConLineRouteExt") == 1.0 || n("ShapeRouteStyle") == 16.0;
-        shape.set_value(names::ROUTE_STYLE, if dynamic && !straight { "orthogonal" } else { "straight" });
+        let style = match () {
+            _ if !dynamic || straight => "straight",
+            _ if n("ConLineRouteExt") == 2.0 => diagcraft_routing::CURVED,
+            _ => "orthogonal",
+        };
+        shape.set_value(names::ROUTE_STYLE, style);
         shape
     }
 

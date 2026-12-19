@@ -404,6 +404,7 @@ impl TabDef {
                 &[
                     Item::Big(D(Dc::RightAngleConnector)),
                     Item::Big(D(Dc::StraightConnector)),
+                    Item::Big(D(Dc::CurvedConnector)),
                     Item::Column(&[D(Dc::ResetRoute), D(Dc::LineJumps)]),
                 ],
             ),

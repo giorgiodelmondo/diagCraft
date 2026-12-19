@@ -217,7 +217,7 @@ fn reset_route_and_route_style() {
     assert!(e.reset_route());
     assert!(!e.page().unwrap().shape(c).unwrap().has_cell(names::WAYPOINTS));
     assert!(!e.reset_route());
-    e.set_route_style(false);
+    e.set_route_style("straight");
     assert_eq!(e.page().unwrap().shape(c).unwrap().text_value(names::ROUTE_STYLE), "straight");
     assert!(!e.page().unwrap().shape(a).unwrap().has_cell(names::ROUTE_STYLE));
     assert_eq!(e.session.undo_text(), Some("Straight Connector"));

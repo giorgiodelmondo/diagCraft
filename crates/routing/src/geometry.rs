@@ -6,10 +6,49 @@
 //! glued shapes (see [`crate::RouteCache`]).
 
 use diagcraft_model::geom::simplify_polyline;
-use diagcraft_model::kurbo::{Point, Vec2};
+use diagcraft_model::kurbo::{BezPath, Point, Vec2};
 use diagcraft_model::{Page, Shape, names, resolve_end};
 
 pub use diagcraft_model::geom::distance_to_polyline;
+
+/// The `curved` route style: routed like `orthogonal`, drawn as a smooth curve.
+pub const CURVED: &str = "curved";
+
+/// Whether `connector` is drawn as a curve.
+pub fn is_curved(connector: &Shape) -> bool {
+    connector.text_value(names::ROUTE_STYLE) == CURVED
+}
+
+/// The smooth curve of a curved connector along `route`: it leaves the first point and reaches
+/// the last one along the end segments, and passes through the midpoint of every inner segment
+/// (a clamped quadratic B-spline), so the ends keep their direction and the segments stay where
+/// they can be dragged.
+pub fn curved_path(route: &[Point]) -> BezPath {
+    let pts = simplify_polyline(route);
+    let mut path = BezPath::new();
+    let Some((first, rest)) = pts.split_first() else { return path };
+    path.move_to(*first);
+    let n = pts.len();
+    if n < 3 {
+        rest.iter().for_each(|p| path.line_to(*p));
+        return path;
+    }
+    for i in 1..n - 1 {
+        let to = if i == n - 2 { pts[n - 1] } else { pts[i].midpoint(pts[i + 1]) };
+        path.quad_to(pts[i], to);
+    }
+    path
+}
+
+/// [`curved_path`] as a polyline (for hit-testing and bounds), within `tolerance` mm.
+pub fn curved_points(route: &[Point], tolerance: f64) -> Vec<Point> {
+    let mut out = Vec::new();
+    diagcraft_model::kurbo::flatten(curved_path(route), tolerance, |el| match el {
+        diagcraft_model::kurbo::PathEl::MoveTo(p) | diagcraft_model::kurbo::PathEl::LineTo(p) => out.push(p),
+        _ => {}
+    });
+    out
+}
 
 /// Options of [`move_route_segment`].
 #[derive(Clone, Copy, Debug, PartialEq)]

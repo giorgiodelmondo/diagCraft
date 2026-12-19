@@ -71,6 +71,8 @@ pub enum DiagCommand {
     RightAngleConnector,
     #[command(icon = "route_straight", label = "Straight Connector")]
     StraightConnector,
+    #[command(icon = "route_curved", label = "Curved Connector")]
+    CurvedConnector,
     #[command(icon = "link", label = "Glue", kind = "toggle")]
     Glue,
     #[command(icon = "target", label = "Auto Anchor Points", kind = "toggle")]

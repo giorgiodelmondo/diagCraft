@@ -370,11 +370,15 @@ impl Editor {
         manual
     }
 
-    /// Routes the selected connectors with right angles (`false`: straight lines).
-    pub fn set_route_style(&mut self, right_angle: bool) {
+    /// Routes the selected connectors in `style`: `orthogonal` (right angles), `straight` or
+    /// `curved` (routed with right angles, drawn as a smooth curve).
+    pub fn set_route_style(&mut self, style: &str) {
         let ids = self.selected_connectors();
-        let (label, style) =
-            if right_angle { ("Right-Angle Connector", "orthogonal") } else { ("Straight Connector", "straight") };
+        let label = match style {
+            "straight" => "Straight Connector",
+            "curved" => "Curved Connector",
+            _ => "Right-Angle Connector",
+        };
         if !ids.is_empty() {
             self.edit_page(label, |p| edit::set_cell(p, &ids, names::ROUTE_STYLE, Some(style.into())));
         }

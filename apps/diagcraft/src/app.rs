@@ -865,7 +865,12 @@ impl DiagCraft {
         let connectors = editor.page().map_or(0, |p| {
             editor.selection().iter().filter(|id| p.shape(**id).is_some_and(|s| s.is_connector())).count()
         });
-        for command in [DiagCommand::ResetRoute, DiagCommand::RightAngleConnector, DiagCommand::StraightConnector] {
+        for command in [
+            DiagCommand::ResetRoute,
+            DiagCommand::RightAngleConnector,
+            DiagCommand::StraightConnector,
+            DiagCommand::CurvedConnector,
+        ] {
             s.set(command, CommandState::new().enabled(connectors > 0));
         }
         let (pages, page) = (self.page_count(), editor.page_index());
@@ -1059,8 +1064,9 @@ pub fn editor_command(editor: &mut Editor, command: DiagCommand) -> bool {
         DiagCommand::ResetRoute => {
             editor.reset_route();
         }
-        DiagCommand::RightAngleConnector => editor.set_route_style(true),
-        DiagCommand::StraightConnector => editor.set_route_style(false),
+        DiagCommand::RightAngleConnector => editor.set_route_style("orthogonal"),
+        DiagCommand::StraightConnector => editor.set_route_style("straight"),
+        DiagCommand::CurvedConnector => editor.set_route_style("curved"),
         _ => return false,
     }
     true
@@ -1382,9 +1388,12 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) -> Option<MenuPick> {
                         MenuItem::command(command).enabled(selected > 0).show(ui);
                     }
                     Divider::horizontal().show(ui);
-                    for command in
-                        [DiagCommand::ResetRoute, DiagCommand::RightAngleConnector, DiagCommand::StraightConnector]
-                    {
+                    for command in [
+                        DiagCommand::ResetRoute,
+                        DiagCommand::RightAngleConnector,
+                        DiagCommand::StraightConnector,
+                        DiagCommand::CurvedConnector,
+                    ] {
                         MenuItem::command(command).enabled(connectors > 0).show(ui);
                     }
                 }),

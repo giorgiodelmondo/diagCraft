@@ -20,8 +20,8 @@ mod types;
 
 pub use cache::{RouteCache, Stats};
 pub use geometry::{
-    SegmentDragOptions, distance_to_polyline, move_route_segment, route_connector, route_interior_points,
-    simplify_orthogonal,
+    CURVED, SegmentDragOptions, curved_path, curved_points, distance_to_polyline, is_curved, move_route_segment,
+    route_connector, route_interior_points, simplify_orthogonal,
 };
 pub use jumps::{compute_jumps, jump_path};
 pub use nudging::{NudgeEnd, NudgeRoute, nudge_routes};

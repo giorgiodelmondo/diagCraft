@@ -93,15 +93,29 @@ impl Writer<'_> {
         put(cells, "Angle", 0.0, "");
         put(cells, "ObjType", 2.0, "");
         let straight = s.text_value(names::ROUTE_STYLE) == "straight";
+        let curved = diagcraft_routing::is_curved(s);
         put(cells, "ShapeRouteStyle", if straight { 2.0 } else { 1.0 }, "");
-        put(cells, "ConLineRouteExt", if straight { 1.0 } else { 0.0 }, "");
+        put(
+            cells,
+            "ConLineRouteExt",
+            if straight {
+                1.0
+            } else if curved {
+                2.0
+            } else {
+                0.0
+            },
+            "",
+        );
 
         let glue = ctx.glue.get(&s.id).copied().unwrap_or_default();
         write_end(cells, secs, 0, &glue[0], bv);
         write_end(cells, secs, 1, &glue[1], ev);
 
         let pts = if route.len() < 2 { vec![b, e] } else { route };
-        secs.sections.push(route_section(ctx, &pts, bv));
+        // A curved connector's geometry is its curve, flattened to lines.
+        let drawn = if curved { diagcraft_routing::curved_points(&pts, 0.05) } else { pts.clone() };
+        secs.sections.push(route_section(ctx, &drawn, bv));
         label_block(ctx, s, &pts, bv, cells);
     }
 }

@@ -257,3 +257,19 @@ fn nudging_ignores_manual_segments() {
     assert!(vertical_at(&route_of(&mut cache, &pg, c2), 70.0, 10.0).is_some());
     assert!(orthogonal(&route_of(&mut cache, &pg, c3)));
 }
+
+#[test]
+fn a_curved_route_keeps_its_ends_and_passes_through_the_inner_midpoints() {
+    use diagcraft_model::kurbo::{ParamCurve, PathSeg};
+    let route = [Point::new(0.0, 0.0), Point::new(10.0, 0.0), Point::new(10.0, 20.0), Point::new(30.0, 20.0)];
+    let path = diagcraft_routing::curved_path(&route);
+    let segs: Vec<PathSeg> = path.segments().collect();
+    assert_eq!(segs.len(), 2);
+    assert_eq!(segs[0].start(), route[0]);
+    assert_eq!(segs[0].end(), Point::new(10.0, 10.0));
+    assert_eq!(segs[1].end(), route[3]);
+    let flat = diagcraft_routing::curved_points(&route, 0.01);
+    assert_eq!((flat[0], flat[flat.len() - 1]), (route[0], route[3]));
+    // two points: a straight line
+    assert_eq!(diagcraft_routing::curved_path(&route[..2]).segments().count(), 1);
+}

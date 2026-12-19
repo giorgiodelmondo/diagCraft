@@ -90,7 +90,7 @@ The text commands are also in the **Format** menu.
 |---|---|
 | File | New Drawing, Open…, Open Recent, Save, Save As…, Export…, Print…, Print Preview… |
 | Edit | Undo, Redo; Cut, Copy, Paste, Duplicate, Delete; Select All, Find…, Replace…, Format Painter |
-| Arrange | Group, Ungroup; Bring to Front, Bring Forward, Send Backward, Send to Back; Align Left / Center / Right / Top / Middle / Bottom, Distribute Horizontally / Vertically; Rotate Right 90°, Rotate Left 90°, Flip Horizontal, Flip Vertical; Reset Route, Right-Angle Connector, Straight Connector |
+| Arrange | Group, Ungroup; Bring to Front, Bring Forward, Send Backward, Send to Back; Align Left / Center / Right / Top / Middle / Bottom, Distribute Horizontally / Vertically; Rotate Right 90°, Rotate Left 90°, Flip Horizontal, Flip Vertical; Reset Route, Right-Angle Connector, Straight Connector, Curved Connector |
 | Page | Insert Page, Page Setup…, Duplicate Page, Delete Page; Move Page Left, Move Page Right; Previous Page, Next Page |
 | Format | Bold, Italic, Underline; Align Text Left, Center Text, Align Text Right, Justify Text; Align Text Top, Align Text Middle, Align Text Bottom; Bullets |
 | View | Fit on Screen, Zoom In, Zoom Out, Actual Size, Page Width, Zoom to Selection; Rulers, Grid, Snap to Grid, Glue, Auto Anchor Points, AutoConnect, Shapes, Inspector; Assistant, Command Palette…, Collapse the Ribbon, Classic Toolbars; Language |
