@@ -281,7 +281,7 @@
 	Paste	Incolla
 	Paste WaveJSON: the clipboard holds no text	Incolla WaveJSON: gli appunti non contengono testo
 	Paste WaveJSON: the clipboard holds no valid WaveJSON: {error}	Incolla WaveJSON: gli appunti non contengono WaveJSON valido: {error}
-	Paste: the clipboard holds no shapes	Incolla: gli appunti non contengono forme
+	Paste: the clipboard holds nothing DiagCraft pastes	Incolla: negli appunti non c'è nulla che DiagCraft sappia incollare
 	Paste: {error}	Incolla: {error}
 	Pasteboard	Area di lavoro
 	Path	Tracciato

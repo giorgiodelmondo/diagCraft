@@ -21,7 +21,7 @@ workspace = true
 [dependencies]
 # pictures: their encoded bytes (base64 in the pass-through data) and decoding
 base64 = "0.22"
-craft = { workspace = true, features = ["image-codecs"] }
+craft = { workspace = true, features = ["image-codecs", "png"] }
 serde_json = { workspace = true }
 diagcraft-labels = { workspace = true }
 diagcraft-model = { workspace = true }

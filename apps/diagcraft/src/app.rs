@@ -12,6 +12,7 @@ use crate::shapes::{Shapes, ShapesAction};
 use crate::side::Edge;
 use craft::behavior::IconId;
 use craft::behavior::edit_history::Step as HistoryStep;
+use craft::platform::clipboard::{Flavor, TEXT};
 use craft::ui::bars::{Bar, BarItem, BarItems, BarKind};
 use craft::ui::buttons::IconButton;
 use craft::ui::canvas::ViewCommands;
@@ -149,9 +150,12 @@ pub struct DiagCraft {
     painter: Option<ShapeId>,
     /// The status bar's message.
     status: Option<String>,
-    /// The last shapes payload copied. The shell's `run` installs egui's clipboard, which carries
-    /// text and images only, so shapes stay here too; Paste prefers the system clipboard's.
+    /// The last shapes payload copied, kept for when the system clipboard cannot be written.
     clip: Option<Vec<u8>>,
+    /// The system clipboard, opened on the first copy or paste: shapes go on it with their text,
+    /// and pictures, picture files and text from other applications paste from it. (The shell's
+    /// `run` installs egui's clipboard, which cannot read.)
+    system_clip: Option<craft::platform::clipboard::Clipboard>,
     /// The user agreed to close the window (saved or discarded the changes).
     may_close: bool,
     /// Close the window on the next `logic`.
@@ -228,6 +232,7 @@ impl DiagCraft {
                 startup_notes.pop()
             },
             clip: None,
+            system_clip: None,
             may_close: false,
             close_now: false,
             ribbon: crate::ribbon::RibbonState::new(crate::ribbon::TabId::from_key(&ui_prefs.ribbon_tab)),
@@ -551,25 +556,14 @@ impl DiagCraft {
     /// half the view.
     fn insert_picture(&mut self, path: &Path) {
         const LARGEST: u64 = 64 << 20;
-        const MM_PER_PX: f64 = 25.4 / 96.0;
         let read = std::fs::metadata(path)
             .map_err(|e| e.to_string())
             .and_then(|m| if m.len() > LARGEST { Err(tr("The picture is too large").to_owned()) } else { Ok(()) })
             .and_then(|()| std::fs::read(path).map_err(|e| e.to_string()));
+        let view = self.canvas.view.visible();
         let shape = read.and_then(|bytes| {
-            let format = diagcraft_scene::picture::sniff_format(&bytes)
-                .ok_or_else(|| tr("Not a picture DiagCraft reads").to_owned())?;
-            let mut s = diagcraft_scene::picture::picture_shape(&bytes, format, Size::new(1.0, 1.0));
-            let picture = diagcraft_scene::picture::picture_of(&s)
-                .ok_or_else(|| tr("The picture could not be read").to_owned())?;
-            let natural = Size::new(f64::from(picture.width) * MM_PER_PX, f64::from(picture.height) * MM_PER_PX);
-            let room = self.canvas.view.visible().size() * 0.5;
-            let scale = (room.width / natural.width).min(room.height / natural.height).min(1.0);
-            let size = Size::new((natural.width * scale).max(1.0), (natural.height * scale).max(1.0));
-            s.set_size(size);
-            s.ref_size = size;
-            s.set_pin(self.canvas.view.visible().center());
-            Ok(s)
+            diagcraft_scene::picture::placed_picture(&bytes, view.size() * 0.5, view.center())
+                .map_err(|why| tr(why).to_owned())
         });
         match shape {
             Ok(s) => {
@@ -963,24 +957,19 @@ impl DiagCraft {
                     return;
                 }
                 let bytes = clipboard::write(&shapes);
-                // egui's clipboard refuses the shapes type; the copy kept in `clip` still pastes
-                let _ = ClipboardHandle::of(ctx).offer(&[ClipItem::custom(clipboard::MIME_TYPE, bytes.clone())]);
+                // the shapes' text goes too, for other applications
+                let text: Vec<&str> = shapes.iter().map(|s| s.text.trim()).filter(|t| !t.is_empty()).collect();
+                let mut flavors = vec![Flavor::new(clipboard::MIME_TYPE, bytes.clone())];
+                if !text.is_empty() {
+                    flavors.push(Flavor::new(TEXT, text.join("\n").into_bytes()));
+                }
+                if self.system_clipboard().write(&flavors).is_err() {
+                    // no system clipboard: the shapes still paste here
+                    let _ = ClipboardHandle::of(ctx).offer(&[ClipItem::custom(clipboard::MIME_TYPE, bytes.clone())]);
+                }
                 self.clip = Some(bytes);
             }
-            EditCommands::Paste => {
-                let system = ClipboardHandle::of(ctx).read(&[clipboard::MIME_TYPE, clipboard::LDIAGRAMS_MIME_TYPE]);
-                let Some(bytes) = system.ok().flatten().map(|flavor| flavor.data).or_else(|| self.clip.clone()) else {
-                    self.status = Some(tr("Paste: the clipboard holds no shapes").into());
-                    return;
-                };
-                match clipboard::read(&bytes) {
-                    Ok(shapes) => {
-                        let signature = String::from_utf8_lossy(&bytes).into_owned();
-                        self.editor.paste(shapes, &signature, None);
-                    }
-                    Err(error) => self.status = Some(trf("Paste: {error}", &[("error", &error.to_string())])),
-                }
-            }
+            EditCommands::Paste => self.paste(),
             EditCommands::SelectAll => self.editor.select_all(),
             // junctions no wire needs any more go with the deleted wires
             EditCommands::Delete => self.editor.delete_selection_then(|page| {
@@ -988,6 +977,86 @@ impl DiagCraft {
             }),
             _ => {}
         }
+    }
+
+    /// Pastes what was copied last: shapes (from DiagCraft, kept while nothing newer was copied),
+    /// else picture files, a picture or text copied in another application.
+    fn paste(&mut self) {
+        let board = self.system_clipboard();
+        let theirs = board.read(&[clipboard::MIME_TYPE, clipboard::LDIAGRAMS_MIME_TYPE]).ok().flatten();
+        let ours_kept = board.holds_ours();
+        let shapes = theirs.map(|flavor| flavor.data).or_else(|| self.clip.clone().filter(|_| ours_kept));
+        if let Some(bytes) = shapes {
+            self.paste_shapes(&bytes);
+            return;
+        }
+        if self.paste_from_other_apps() {
+            return;
+        }
+        match self.clip.clone() {
+            Some(bytes) => self.paste_shapes(&bytes),
+            None => self.status = Some(tr("Paste: the clipboard holds nothing DiagCraft pastes").into()),
+        }
+    }
+
+    /// The system clipboard, opened on first use.
+    fn system_clipboard(&mut self) -> &mut craft::platform::clipboard::Clipboard {
+        self.system_clip.get_or_insert_with(|| {
+            craft::platform::clipboard::Clipboard::new(craft::platform::clipboard::SystemClipboard::new())
+        })
+    }
+
+    fn paste_shapes(&mut self, bytes: &[u8]) {
+        match clipboard::read(bytes) {
+            Ok(shapes) => {
+                let signature = String::from_utf8_lossy(bytes).into_owned();
+                self.editor.paste(shapes, &signature, None);
+            }
+            Err(error) => self.status = Some(trf("Paste: {error}", &[("error", &error.to_string())])),
+        }
+    }
+
+    /// Copied picture files, a picture or text from another application, placed in the middle of
+    /// the view; whether there was any.
+    fn paste_from_other_apps(&mut self) -> bool {
+        const LARGEST: u64 = 64 << 20;
+        let view = self.canvas.view.visible();
+        let room = view.size() * 0.5;
+        let board = self.system_clipboard();
+        let files = board.read_files().ok().flatten().unwrap_or_default();
+        let image = board.read_image().ok().flatten();
+        let text = board.read_text().ok().flatten();
+        let mut pictures = Vec::new();
+        for (n, path) in files.iter().enumerate() {
+            let small = std::fs::metadata(path).is_ok_and(|m| m.is_file() && m.len() <= LARGEST);
+            let Some(bytes) = small.then(|| std::fs::read(path).ok()).flatten() else { continue };
+            let at = view.center()
+                + diagcraft_model::kurbo::Vec2::splat(diagcraft_engine::ops::PASTE_STEP * pictures.len() as f64);
+            if let Ok(s) = diagcraft_scene::picture::placed_picture(&bytes, room, at) {
+                pictures.push(s);
+            } else if n == 0 && files.len() == 1 {
+                break; // one file that is no picture: its name may be pasted as text below
+            }
+        }
+        if pictures.is_empty()
+            && let Some(image) = image
+            && let Some(png) = diagcraft_scene::picture::png_from_rgba(image.width, image.height, &image.rgba)
+            && let Ok(s) = diagcraft_scene::picture::placed_picture(&png, room, view.center())
+        {
+            pictures.push(s);
+        }
+        if !pictures.is_empty() {
+            self.canvas.finish_wave(&mut self.editor);
+            self.editor.add_shapes("Paste Picture", pictures);
+            self.set_tool(Tool::Pointer);
+            return true;
+        }
+        let Some(text) = text else { return false };
+        if self.editor.paste_text(&text, view.center()).is_none() {
+            return false;
+        }
+        self.set_tool(Tool::Pointer);
+        true
     }
 
     /// The Format Painter's second step: once other shapes are selected, they take the source's

@@ -104,8 +104,8 @@ colour and size.
 
 | Command | Keys | Behaviour |
 |---|---|---|
-| Cut / Copy | <kbd>Ctrl</kbd>+<kbd>X</kbd> / <kbd>Ctrl</kbd>+<kbd>C</kbd> | the selected shapes go to the clipboard; they paste into any page, and into another drawing opened in the same window |
-| Paste | <kbd>Ctrl</kbd>+<kbd>V</kbd> | pastes the shapes; a repeated paste lands 5 mm further each time |
+| Cut / Copy | <kbd>Ctrl</kbd>+<kbd>X</kbd> / <kbd>Ctrl</kbd>+<kbd>C</kbd> | the selected shapes go to the system clipboard; they paste into any page, into another drawing and into another DiagCraft window. Other applications receive the shapes' text |
+| Paste | <kbd>Ctrl</kbd>+<kbd>V</kbd> | pastes the shapes; a repeated paste lands 5 mm further each time. What was copied in another application pastes too, in the middle of the view: picture files (PNG, JPEG, GIF, BMP, WebP, TIFF) copied in the file manager, a picture copied from a browser or an image editor, or text, which becomes a text shape sized to it |
 | Duplicate | <kbd>Ctrl</kbd>+<kbd>D</kbd> | a copy 5 mm away; inside an entered group the copy stays a member |
 | Copy by dragging | <kbd>Ctrl</kbd>+drag | the copy lands where you release the mouse |
 

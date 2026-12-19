@@ -5,7 +5,7 @@
 //! Decoded pictures are kept in a small cache keyed by their encoded data, so a scene built again
 //! does not decode them again.
 
-use diagcraft_model::kurbo::Affine;
+use diagcraft_model::kurbo::{Affine, Point, Size};
 use diagcraft_model::{Shape, ShapeKind};
 use serde_json::Value;
 use std::collections::HashMap;
@@ -131,7 +131,7 @@ pub fn unit_square_to_page(s: &Shape) -> Affine {
 }
 
 /// A rectangle shape holding a picture of `width` × `height` mm drawn with no line or fill.
-pub fn picture_shape(bytes: &[u8], format: &str, size: diagcraft_model::kurbo::Size) -> Shape {
+pub fn picture_shape(bytes: &[u8], format: &str, size: Size) -> Shape {
     let mut s = Shape::new(ShapeKind::Rectangle);
     s.set_size(size);
     s.ref_size = size;
@@ -139,6 +139,31 @@ pub fn picture_shape(bytes: &[u8], format: &str, size: diagcraft_model::kurbo::S
     s.set_value(diagcraft_model::names::FILL_PATTERN, 0.0);
     set_picture(&mut s, bytes, format);
     s
+}
+
+/// Dots per inch a picture is placed at.
+const MM_PER_PX: f64 = 25.4 / 96.0;
+
+/// PNG bytes of straight-alpha RGBA8 pixels (a bitmap from the clipboard).
+pub fn png_from_rgba(width: u32, height: u32, rgba: &[u8]) -> Option<Vec<u8>> {
+    let mut out = Vec::new();
+    craft::png::write_8bit(&mut out, width, height, craft::png::Layout::Rgba, rgba).ok()?;
+    Some(out)
+}
+
+/// A picture shape of the encoded picture `bytes` centred on `center`, at 96 dots per inch but no
+/// larger than `room`. The error is a message to show (English, to translate).
+pub fn placed_picture(bytes: &[u8], room: Size, center: Point) -> Result<Shape, &'static str> {
+    let format = sniff_format(bytes).ok_or("Not a picture DiagCraft reads")?;
+    let mut s = picture_shape(bytes, format, Size::new(1.0, 1.0));
+    let picture = picture_of(&s).ok_or("The picture could not be read")?;
+    let natural = Size::new(f64::from(picture.width) * MM_PER_PX, f64::from(picture.height) * MM_PER_PX);
+    let scale = (room.width / natural.width).min(room.height / natural.height).min(1.0);
+    let size = Size::new((natural.width * scale).max(1.0), (natural.height * scale).max(1.0));
+    s.set_size(size);
+    s.ref_size = size;
+    s.set_pin(center);
+    Ok(s)
 }
 
 fn base64_encode(bytes: &[u8]) -> String {

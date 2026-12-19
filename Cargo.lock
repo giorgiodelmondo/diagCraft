@@ -1640,22 +1640,32 @@ name = "craft-platform"
 version = "0.1.0"
 source = "git+https://github.com/storytold/craft-libs?rev=8817e4234047604ed3db2234e12f2150462241e0#8817e4234047604ed3db2234e12f2150462241e0"
 dependencies = [
+ "arboard",
  "async-channel",
  "async-io",
  "async-process",
+ "clipboard-win",
  "craft-appkit",
  "craft-atomic",
  "craft-docpath",
  "craft-host",
  "craft-i18n",
+ "craft-png",
  "craft-theme",
+ "craft-wayland",
+ "craft-win32",
  "futures-lite",
+ "getrandom 0.3.4",
+ "image",
  "js-sys",
+ "libc",
  "log",
  "notify",
  "objc2-app-kit 0.3.2",
  "objc2-core-foundation",
  "objc2-core-graphics",
+ "objc2-foundation 0.3.2",
+ "raw-window-handle",
  "rfd",
  "serde",
  "serde_json",
@@ -1667,6 +1677,7 @@ dependencies = [
  "web-time",
  "winapi-util",
  "windows",
+ "wl-clipboard-rs",
  "x11rb",
  "xcap",
  "zbus 5.19.0",
@@ -2107,6 +2118,18 @@ dependencies = [
  "winreg 0.55.0",
  "winsafe",
  "zip",
+]
+
+[[package]]
+name = "craft-wayland"
+version = "0.1.0"
+source = "git+https://github.com/storytold/craft-libs?rev=8817e4234047604ed3db2234e12f2150462241e0#8817e4234047604ed3db2234e12f2150462241e0"
+dependencies = [
+ "raw-window-handle",
+ "rustix 1.1.6",
+ "wayland-backend",
+ "wayland-client",
+ "wayland-protocols",
 ]
 
 [[package]]

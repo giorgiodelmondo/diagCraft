@@ -201,3 +201,23 @@ fn background_pages_are_drawn_behind_and_never_loop() {
     assert!(e.session.undo());
     assert_eq!(e.session.document().background_chain(0), vec![2]);
 }
+
+#[test]
+fn text_from_other_apps_pastes_as_a_text_shape() {
+    let mut e = Editor::default();
+    assert!(e.paste_text(" \r\n\t", Point::new(50.0, 50.0)).is_none());
+    let id = e.paste_text("First line\r\nA longer second line\r\n\r\n", Point::new(50.0, 50.0)).unwrap();
+    let s = e.page().unwrap().shape(id).unwrap();
+    assert_eq!(s.kind, ShapeKind::Text);
+    assert_eq!(s.text, "First line\nA longer second line");
+    assert_eq!(s.pin(), Point::new(50.0, 50.0));
+    // wide enough for the longer line, two lines high
+    let other = e.paste_text("A longer second line", Point::ZERO).unwrap();
+    let one = e.page().unwrap().shape(other).unwrap().size();
+    let two = e.page().unwrap().shape(id).unwrap().size();
+    assert_eq!(one.width, two.width);
+    assert!(two.height > one.height * 1.5);
+    assert_eq!(e.selection().len(), 1);
+    assert!(e.session.undo());
+    assert_eq!(e.page().unwrap().shapes.len(), 1);
+}

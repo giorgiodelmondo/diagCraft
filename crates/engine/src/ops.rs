@@ -62,6 +62,28 @@ impl Editor {
         self.add_shapes(&format!("Add {}", kind.name()), vec![s]).first().copied()
     }
 
+    /// Text pasted from another application: a text shape centred on `center` (snapped to the grid),
+    /// sized to the text, selected. Line ends become `\n`; trailing blank lines and over-long texts
+    /// are cut. `None` for blank text.
+    pub fn paste_text(&mut self, text: &str, center: Point) -> Option<ShapeId> {
+        /// The most characters a pasted text keeps.
+        const MOST: usize = 100_000;
+        let text: String = text.replace("\r\n", "\n").replace('\r', "\n").chars().take(MOST).collect();
+        let text = text.trim_end();
+        if text.trim().is_empty() {
+            return None;
+        }
+        let mut s = Shape::create(ShapeKind::Text, self.snap_point(center), default_shape_size(ShapeKind::Text));
+        let em = s.char_size() * diagcraft_model::text::PT_TO_MM;
+        let longest = text.lines().map(|l| l.chars().count()).max().unwrap_or(1) as f64;
+        let lines = text.lines().count().max(1) as f64;
+        // about half an em a character, the line height 1.2 em, and a margin
+        let size = Size::new((longest * em * 0.55 + 4.0).clamp(10.0, 200.0), lines * em * 1.2 + 2.0);
+        s.set_size(size);
+        s.text = text.to_owned();
+        self.add_shapes("Paste Text", vec![s]).first().copied()
+    }
+
     /// A shape tool's drag: a shape filling `rect` (corners snapped to the grid); a rectangle
     /// smaller than 1 mm on a side is a click at its centre.
     pub fn draw_shape(&mut self, kind: ShapeKind, rect: Rect) -> Option<ShapeId> {
