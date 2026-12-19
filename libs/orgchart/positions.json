@@ -1,0 +1,1150 @@
+{
+    "id": "positions",
+    "name": "Positions",
+    "symbols": [
+        {
+            "description": "The head of the organisation or of a division",
+            "id": "executive",
+            "keywords": "org chart executive ceo director president head chief leader",
+            "name": "Executive",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#ffffff",
+                        "CharSize": 10,
+                        "CharStyle": 1,
+                        "FillForegnd": "#1f4e79",
+                        "FillPattern": 1,
+                        "Height": 20,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.5,
+                        "PinX": 20,
+                        "PinY": 10,
+                        "Width": 40
+                    },
+                    "connections": [
+                        {
+                            "dirX": 0,
+                            "dirY": -1,
+                            "x": 20,
+                            "y": 0
+                        },
+                        {
+                            "dirX": 1,
+                            "dirY": 0,
+                            "x": 40,
+                            "y": 10
+                        },
+                        {
+                            "dirX": 0,
+                            "dirY": 1,
+                            "x": 20,
+                            "y": 20
+                        },
+                        {
+                            "dirX": -1,
+                            "dirY": 0,
+                            "x": 0,
+                            "y": 10
+                        }
+                    ],
+                    "geometry": {
+                        "refHeight": 20,
+                        "refWidth": 40,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "1.5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 1.5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-1.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 38.5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "a": -0.4393,
+                                        "f": {
+                                            "A": "-0.4393 mm",
+                                            "X": "Width",
+                                            "Y": "Height-1.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 40,
+                                        "y": 1.5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "1.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 40,
+                                        "y": 18.5
+                                    },
+                                    {
+                                        "a": -0.4393,
+                                        "f": {
+                                            "A": "-0.4393 mm",
+                                            "X": "Width-1.5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 38.5,
+                                        "y": 20
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "1.5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 1.5,
+                                        "y": 20
+                                    },
+                                    {
+                                        "a": -0.4393,
+                                        "f": {
+                                            "A": "-0.4393 mm",
+                                            "Y": "1.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 0,
+                                        "y": 18.5
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "Height-1.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 1.5
+                                    },
+                                    {
+                                        "a": -0.4393,
+                                        "f": {
+                                            "A": "-0.4393 mm",
+                                            "X": "1.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 1.5,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Name\nTitle"
+                }
+            ]
+        },
+        {
+            "description": "Leads a department or a team",
+            "id": "manager",
+            "keywords": "org chart manager head of department lead supervisor",
+            "name": "Manager",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#ffffff",
+                        "CharSize": 10,
+                        "FillForegnd": "#2e75b6",
+                        "FillPattern": 1,
+                        "Height": 18,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 18,
+                        "PinY": 9,
+                        "Width": 36
+                    },
+                    "connections": [
+                        {
+                            "dirX": 0,
+                            "dirY": -1,
+                            "x": 18,
+                            "y": 0
+                        },
+                        {
+                            "dirX": 1,
+                            "dirY": 0,
+                            "x": 36,
+                            "y": 9
+                        },
+                        {
+                            "dirX": 0,
+                            "dirY": 1,
+                            "x": 18,
+                            "y": 18
+                        },
+                        {
+                            "dirX": -1,
+                            "dirY": 0,
+                            "x": 0,
+                            "y": 9
+                        }
+                    ],
+                    "geometry": {
+                        "refHeight": 18,
+                        "refWidth": 36,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "1.5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 1.5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-1.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 34.5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "a": -0.4393,
+                                        "f": {
+                                            "A": "-0.4393 mm",
+                                            "X": "Width",
+                                            "Y": "Height-1.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 36,
+                                        "y": 1.5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "1.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 36,
+                                        "y": 16.5
+                                    },
+                                    {
+                                        "a": -0.4393,
+                                        "f": {
+                                            "A": "-0.4393 mm",
+                                            "X": "Width-1.5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 34.5,
+                                        "y": 18
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "1.5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 1.5,
+                                        "y": 18
+                                    },
+                                    {
+                                        "a": -0.4393,
+                                        "f": {
+                                            "A": "-0.4393 mm",
+                                            "Y": "1.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 0,
+                                        "y": 16.5
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "Height-1.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 1.5
+                                    },
+                                    {
+                                        "a": -0.4393,
+                                        "f": {
+                                            "A": "-0.4393 mm",
+                                            "X": "1.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 1.5,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Name\nTitle"
+                }
+            ]
+        },
+        {
+            "description": "A member of staff",
+            "id": "position",
+            "keywords": "org chart position employee staff role person job box",
+            "name": "Position",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#dbe7f3",
+                        "FillPattern": 1,
+                        "Height": 16,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 16,
+                        "PinY": 8,
+                        "Width": 32
+                    },
+                    "connections": [
+                        {
+                            "dirX": 0,
+                            "dirY": -1,
+                            "x": 16,
+                            "y": 0
+                        },
+                        {
+                            "dirX": 1,
+                            "dirY": 0,
+                            "x": 32,
+                            "y": 8
+                        },
+                        {
+                            "dirX": 0,
+                            "dirY": 1,
+                            "x": 16,
+                            "y": 16
+                        },
+                        {
+                            "dirX": -1,
+                            "dirY": 0,
+                            "x": 0,
+                            "y": 8
+                        }
+                    ],
+                    "geometry": {
+                        "refHeight": 16,
+                        "refWidth": 32,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "1.5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 1.5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-1.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 30.5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "a": -0.4393,
+                                        "f": {
+                                            "A": "-0.4393 mm",
+                                            "X": "Width",
+                                            "Y": "Height-1.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 32,
+                                        "y": 1.5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "1.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 32,
+                                        "y": 14.5
+                                    },
+                                    {
+                                        "a": -0.4393,
+                                        "f": {
+                                            "A": "-0.4393 mm",
+                                            "X": "Width-1.5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 30.5,
+                                        "y": 16
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "1.5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 1.5,
+                                        "y": 16
+                                    },
+                                    {
+                                        "a": -0.4393,
+                                        "f": {
+                                            "A": "-0.4393 mm",
+                                            "Y": "1.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 0,
+                                        "y": 14.5
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "Height-1.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 1.5
+                                    },
+                                    {
+                                        "a": -0.4393,
+                                        "f": {
+                                            "A": "-0.4393 mm",
+                                            "X": "1.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 1.5,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Name\nTitle"
+                }
+            ]
+        },
+        {
+            "description": "Assists a position, placed beside it",
+            "id": "assistant",
+            "keywords": "org chart assistant secretary staff support aide",
+            "name": "Assistant",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 9,
+                        "FillForegnd": "#f2f2f2",
+                        "FillPattern": 1,
+                        "Height": 14,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 14,
+                        "PinY": 7,
+                        "Width": 28
+                    },
+                    "connections": [
+                        {
+                            "dirX": 0,
+                            "dirY": -1,
+                            "x": 14,
+                            "y": 0
+                        },
+                        {
+                            "dirX": 1,
+                            "dirY": 0,
+                            "x": 28,
+                            "y": 7
+                        },
+                        {
+                            "dirX": 0,
+                            "dirY": 1,
+                            "x": 14,
+                            "y": 14
+                        },
+                        {
+                            "dirX": -1,
+                            "dirY": 0,
+                            "x": 0,
+                            "y": 7
+                        }
+                    ],
+                    "geometry": {
+                        "refHeight": 14,
+                        "refWidth": 28,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "1.5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 1.5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-1.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 26.5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "a": -0.4393,
+                                        "f": {
+                                            "A": "-0.4393 mm",
+                                            "X": "Width",
+                                            "Y": "Height-1.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 28,
+                                        "y": 1.5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "1.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 28,
+                                        "y": 12.5
+                                    },
+                                    {
+                                        "a": -0.4393,
+                                        "f": {
+                                            "A": "-0.4393 mm",
+                                            "X": "Width-1.5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 26.5,
+                                        "y": 14
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "1.5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 1.5,
+                                        "y": 14
+                                    },
+                                    {
+                                        "a": -0.4393,
+                                        "f": {
+                                            "A": "-0.4393 mm",
+                                            "Y": "1.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 0,
+                                        "y": 12.5
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "Height-1.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 1.5
+                                    },
+                                    {
+                                        "a": -0.4393,
+                                        "f": {
+                                            "A": "-0.4393 mm",
+                                            "X": "1.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 1.5,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Name\nAssistant"
+                }
+            ]
+        },
+        {
+            "description": "Someone outside the line of reports",
+            "id": "consultant",
+            "keywords": "org chart consultant external contractor advisor dashed",
+            "name": "Consultant",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 16,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 2,
+                        "LineWeight": 0.35,
+                        "PinX": 16,
+                        "PinY": 8,
+                        "Width": 32
+                    },
+                    "connections": [
+                        {
+                            "dirX": 0,
+                            "dirY": -1,
+                            "x": 16,
+                            "y": 0
+                        },
+                        {
+                            "dirX": 1,
+                            "dirY": 0,
+                            "x": 32,
+                            "y": 8
+                        },
+                        {
+                            "dirX": 0,
+                            "dirY": 1,
+                            "x": 16,
+                            "y": 16
+                        },
+                        {
+                            "dirX": -1,
+                            "dirY": 0,
+                            "x": 0,
+                            "y": 8
+                        }
+                    ],
+                    "geometry": {
+                        "refHeight": 16,
+                        "refWidth": 32,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "1.5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 1.5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-1.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 30.5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "a": -0.4393,
+                                        "f": {
+                                            "A": "-0.4393 mm",
+                                            "X": "Width",
+                                            "Y": "Height-1.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 32,
+                                        "y": 1.5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "1.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 32,
+                                        "y": 14.5
+                                    },
+                                    {
+                                        "a": -0.4393,
+                                        "f": {
+                                            "A": "-0.4393 mm",
+                                            "X": "Width-1.5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 30.5,
+                                        "y": 16
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "1.5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 1.5,
+                                        "y": 16
+                                    },
+                                    {
+                                        "a": -0.4393,
+                                        "f": {
+                                            "A": "-0.4393 mm",
+                                            "Y": "1.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 0,
+                                        "y": 14.5
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "Height-1.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 1.5
+                                    },
+                                    {
+                                        "a": -0.4393,
+                                        "f": {
+                                            "A": "-0.4393 mm",
+                                            "X": "1.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 1.5,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Name\nConsultant"
+                }
+            ]
+        },
+        {
+            "description": "A position not filled yet",
+            "id": "vacancy",
+            "keywords": "org chart vacancy open position hiring vacant tbd dashed",
+            "name": "Vacancy",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "CharStyle": 2,
+                        "FillForegnd": "#fbe5d6",
+                        "FillPattern": 1,
+                        "Height": 16,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 2,
+                        "LineWeight": 0.35,
+                        "PinX": 16,
+                        "PinY": 8,
+                        "Width": 32
+                    },
+                    "connections": [
+                        {
+                            "dirX": 0,
+                            "dirY": -1,
+                            "x": 16,
+                            "y": 0
+                        },
+                        {
+                            "dirX": 1,
+                            "dirY": 0,
+                            "x": 32,
+                            "y": 8
+                        },
+                        {
+                            "dirX": 0,
+                            "dirY": 1,
+                            "x": 16,
+                            "y": 16
+                        },
+                        {
+                            "dirX": -1,
+                            "dirY": 0,
+                            "x": 0,
+                            "y": 8
+                        }
+                    ],
+                    "geometry": {
+                        "refHeight": 16,
+                        "refWidth": 32,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "1.5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 1.5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-1.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 30.5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "a": -0.4393,
+                                        "f": {
+                                            "A": "-0.4393 mm",
+                                            "X": "Width",
+                                            "Y": "Height-1.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 32,
+                                        "y": 1.5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "1.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 32,
+                                        "y": 14.5
+                                    },
+                                    {
+                                        "a": -0.4393,
+                                        "f": {
+                                            "A": "-0.4393 mm",
+                                            "X": "Width-1.5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 30.5,
+                                        "y": 16
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "1.5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 1.5,
+                                        "y": 16
+                                    },
+                                    {
+                                        "a": -0.4393,
+                                        "f": {
+                                            "A": "-0.4393 mm",
+                                            "Y": "1.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 0,
+                                        "y": 14.5
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "Height-1.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 1.5
+                                    },
+                                    {
+                                        "a": -0.4393,
+                                        "f": {
+                                            "A": "-0.4393 mm",
+                                            "X": "1.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 1.5,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Vacant\nTitle"
+                }
+            ]
+        },
+        {
+            "description": "A position with room for a photo on the left",
+            "id": "person",
+            "keywords": "org chart person photo picture employee portrait card",
+            "name": "Person with Photo",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "FillPattern": 0,
+                        "Height": 18,
+                        "LinePattern": 0,
+                        "PinX": 22,
+                        "PinY": 9,
+                        "Width": 44
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Group"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#dbe7f3",
+                        "FillPattern": 1,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 18,
+                        "LeftMargin": 0.62992126,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 22,
+                        "PinY": 9,
+                        "RightMargin": 0.03937008,
+                        "TopMargin": 0.03937008,
+                        "Width": 44
+                    },
+                    "connections": [
+                        {
+                            "dirX": 0,
+                            "dirY": -1,
+                            "x": 22,
+                            "y": 0
+                        },
+                        {
+                            "dirX": 1,
+                            "dirY": 0,
+                            "x": 44,
+                            "y": 9
+                        },
+                        {
+                            "dirX": 0,
+                            "dirY": 1,
+                            "x": 22,
+                            "y": 18
+                        },
+                        {
+                            "dirX": -1,
+                            "dirY": 0,
+                            "x": 0,
+                            "y": 9
+                        }
+                    ],
+                    "geometry": {
+                        "refHeight": 18,
+                        "refWidth": 44,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "1.5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 1.5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-1.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 42.5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "a": -0.4393,
+                                        "f": {
+                                            "A": "-0.4393 mm",
+                                            "X": "Width",
+                                            "Y": "Height-1.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 44,
+                                        "y": 1.5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "1.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 44,
+                                        "y": 16.5
+                                    },
+                                    {
+                                        "a": -0.4393,
+                                        "f": {
+                                            "A": "-0.4393 mm",
+                                            "X": "Width-1.5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 42.5,
+                                        "y": 18
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "1.5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 1.5,
+                                        "y": 18
+                                    },
+                                    {
+                                        "a": -0.4393,
+                                        "f": {
+                                            "A": "-0.4393 mm",
+                                            "Y": "1.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 0,
+                                        "y": 16.5
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "Height-1.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 1.5
+                                    },
+                                    {
+                                        "a": -0.4393,
+                                        "f": {
+                                            "A": "-0.4393 mm",
+                                            "X": "1.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 1.5,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000002",
+                    "kind": "Path",
+                    "text": "Name\nTitle"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#f2f2f2",
+                        "FillPattern": 1,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 13,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.25,
+                        "LockAspect": 1,
+                        "PinX": 8,
+                        "PinY": 9,
+                        "Width": 12
+                    },
+                    "geometry": {
+                        "refHeight": 13,
+                        "refWidth": 12,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 12,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 12,
+                                        "y": 13
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 13
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "a": 8.6,
+                                        "b": 4.5,
+                                        "c": 6,
+                                        "d": 7.1,
+                                        "t": "Ellipse",
+                                        "x": 6,
+                                        "y": 4.5
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 1.5,
+                                        "y": 12.5
+                                    },
+                                    {
+                                        "a": -4.2,
+                                        "t": "ArcTo",
+                                        "x": 10.5,
+                                        "y": 12.5
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000003",
+                    "kind": "Path"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,501 @@
+{
+    "id": "walls",
+    "name": "Walls & Openings",
+    "symbols": [
+        {
+            "description": "A wall 200 mm thick; stretch it to its length",
+            "id": "wall",
+            "keywords": "floor plan wall partition structure thick solid",
+            "name": "Wall",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#595959",
+                        "FillPattern": 1,
+                        "Height": 4,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 50,
+                        "PinY": 2,
+                        "Width": 100
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Rectangle"
+                }
+            ]
+        },
+        {
+            "description": "A partition 100 mm thick",
+            "id": "thin_wall",
+            "keywords": "floor plan partition wall thin stud drywall",
+            "name": "Partition Wall",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#a6a6a6",
+                        "FillPattern": 1,
+                        "Height": 2,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.25,
+                        "PinX": 50,
+                        "PinY": 1,
+                        "Width": 100
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Rectangle"
+                }
+            ]
+        },
+        {
+            "description": "A single door (900 mm) with its swing",
+            "id": "door",
+            "keywords": "floor plan door single swing opening leaf arc entrance",
+            "name": "Door",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "Height": 18,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "LockAspect": 1,
+                        "PinX": 9,
+                        "PinY": 9,
+                        "Width": 18
+                    },
+                    "geometry": {
+                        "refHeight": 18,
+                        "refWidth": 18,
+                        "sections": [
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 18
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "a": -5.272,
+                                        "t": "ArcTo",
+                                        "x": 18,
+                                        "y": 18
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "Two leaves of 750 mm",
+            "id": "double_door",
+            "keywords": "floor plan double door two leaves swing opening entrance",
+            "name": "Double Door",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "Height": 15,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "LockAspect": 1,
+                        "PinX": 15,
+                        "PinY": 7.5,
+                        "Width": 30
+                    },
+                    "geometry": {
+                        "refHeight": 15,
+                        "refWidth": 30,
+                        "sections": [
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 15
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "a": -4.393,
+                                        "t": "ArcTo",
+                                        "x": 15,
+                                        "y": 15
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 30,
+                                        "y": 15
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 30,
+                                        "y": 0
+                                    },
+                                    {
+                                        "a": 4.393,
+                                        "t": "ArcTo",
+                                        "x": 15,
+                                        "y": 15
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "Two sliding panels",
+            "id": "sliding_door",
+            "keywords": "floor plan sliding door pocket slide opening",
+            "name": "Sliding Door",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 4,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.25,
+                        "PinX": 15,
+                        "PinY": 2,
+                        "Width": 30
+                    },
+                    "geometry": {
+                        "refHeight": 4,
+                        "refWidth": 30,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 16,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 16,
+                                        "y": 1.6
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 1.6
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 14,
+                                        "y": 2.4
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 30,
+                                        "y": 2.4
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 30,
+                                        "y": 4
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 14,
+                                        "y": 4
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 14,
+                                        "y": 2.4
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "A window in a 200 mm wall; stretch it to its width",
+            "id": "window",
+            "keywords": "floor plan window glazing pane opening wall",
+            "name": "Window",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 4,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.25,
+                        "PinX": 12,
+                        "PinY": 2,
+                        "Width": 24
+                    },
+                    "geometry": {
+                        "refHeight": 4,
+                        "refWidth": 24,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 24,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 24,
+                                        "y": 4
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 4
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 1.6
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 24,
+                                        "y": 1.6
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 2.4
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 24,
+                                        "y": 2.4
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "A doorway without a door",
+            "id": "opening",
+            "keywords": "floor plan opening doorway gap passage archway",
+            "name": "Opening",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "Height": 4,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 2,
+                        "LineWeight": 0.25,
+                        "PinX": 9,
+                        "PinY": 2,
+                        "Width": 18
+                    },
+                    "geometry": {
+                        "refHeight": 4,
+                        "refWidth": 18,
+                        "sections": [
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 4
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 18,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 18,
+                                        "y": 4
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 2
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 18,
+                                        "y": 2
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "A 400 mm column",
+            "id": "column",
+            "keywords": "floor plan column pillar post structure square",
+            "name": "Column",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#595959",
+                        "FillPattern": 1,
+                        "Height": 8,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "LockAspect": 1,
+                        "PinX": 4,
+                        "PinY": 4,
+                        "Width": 8
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Rectangle"
+                }
+            ]
+        }
+    ]
+}

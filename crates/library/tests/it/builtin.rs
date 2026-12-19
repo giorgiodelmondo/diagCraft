@@ -14,7 +14,8 @@ use std::collections::HashSet;
 #[test]
 fn static_libraries_valid() {
     let (cat, errors, n) = load();
-    assert_eq!(n, 8); // electronics, electrical, rf, network, instruments; uml, statemachine, general (masters)
+    assert_eq!(n, 12); // electronics, electrical, rf, network, instruments; uml, statemachine, bpmn, orgchart,
+    // floorplan, timeline, general (masters)
     for e in &errors {
         assert!(e.contains("generator"), "{e}");
     }

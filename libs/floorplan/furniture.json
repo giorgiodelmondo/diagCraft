@@ -1,0 +1,689 @@
+{
+    "id": "furniture",
+    "name": "Furniture",
+    "symbols": [
+        {
+            "description": "A 1600 x 800 mm table",
+            "id": "table",
+            "keywords": "floor plan table dining rectangular meeting desk furniture",
+            "name": "Table",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 16,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.25,
+                        "PinX": 16,
+                        "PinY": 8,
+                        "Width": 32
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Rectangle"
+                }
+            ]
+        },
+        {
+            "description": "A table 1000 mm across",
+            "id": "round_table",
+            "keywords": "floor plan round table circular dining furniture",
+            "name": "Round Table",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 20,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.25,
+                        "LockAspect": 1,
+                        "PinX": 10,
+                        "PinY": 10,
+                        "Width": 20
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Ellipse"
+                }
+            ]
+        },
+        {
+            "description": "A chair (450 mm)",
+            "id": "chair",
+            "keywords": "floor plan chair seat furniture",
+            "name": "Chair",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 9,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.25,
+                        "LockAspect": 1,
+                        "PinX": 4.5,
+                        "PinY": 4.5,
+                        "Width": 9
+                    },
+                    "geometry": {
+                        "refHeight": 9,
+                        "refWidth": 9,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 1.8
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 9,
+                                        "y": 1.8
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 9,
+                                        "y": 9
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 9
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 1.8
+                                    }
+                                ]
+                            },
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0.5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 8.5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 8.5,
+                                        "y": 1.8
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0.5,
+                                        "y": 1.8
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0.5,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "A 1400 x 700 mm desk with its chair",
+            "id": "desk",
+            "keywords": "floor plan desk office workstation computer furniture",
+            "name": "Desk",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 22,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.25,
+                        "LockAspect": 1,
+                        "PinX": 14,
+                        "PinY": 11,
+                        "Width": 28
+                    },
+                    "geometry": {
+                        "refHeight": 22,
+                        "refWidth": 28,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 28,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 28,
+                                        "y": 14
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 14
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 9.5,
+                                        "y": 15
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 18.5,
+                                        "y": 15
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 18.5,
+                                        "y": 22
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 9.5,
+                                        "y": 22
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 9.5,
+                                        "y": 15
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "A three-seat sofa (2000 mm)",
+            "id": "sofa",
+            "keywords": "floor plan sofa couch settee three seater furniture",
+            "name": "Sofa",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 18,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.25,
+                        "LockAspect": 1,
+                        "PinX": 20,
+                        "PinY": 9,
+                        "Width": 40
+                    },
+                    "geometry": {
+                        "refHeight": 18,
+                        "refWidth": 40,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 40,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 40,
+                                        "y": 18
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 18
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 4,
+                                        "y": 4
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 36,
+                                        "y": 4
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 36,
+                                        "y": 18
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 4,
+                                        "y": 4
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 4,
+                                        "y": 18
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 15,
+                                        "y": 4
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 15,
+                                        "y": 18
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 25,
+                                        "y": 4
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 25,
+                                        "y": 18
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "A 1600 x 2000 mm bed",
+            "id": "bed",
+            "keywords": "floor plan bed double queen bedroom sleep furniture",
+            "name": "Double Bed",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 40,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.25,
+                        "LockAspect": 1,
+                        "PinX": 16,
+                        "PinY": 20,
+                        "Width": 32
+                    },
+                    "geometry": {
+                        "refHeight": 40,
+                        "refWidth": 32,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 32,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 32,
+                                        "y": 40
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 40
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 2.5,
+                                        "y": 2
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 14.5,
+                                        "y": 2
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 14.5,
+                                        "y": 8
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 2.5,
+                                        "y": 8
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 2.5,
+                                        "y": 2
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 17.5,
+                                        "y": 2
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 29.5,
+                                        "y": 2
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 29.5,
+                                        "y": 8
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 17.5,
+                                        "y": 8
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 17.5,
+                                        "y": 2
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 11
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 32,
+                                        "y": 11
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "A 900 x 2000 mm bed",
+            "id": "single_bed",
+            "keywords": "floor plan bed single twin bedroom sleep furniture",
+            "name": "Single Bed",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 40,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.25,
+                        "LockAspect": 1,
+                        "PinX": 9,
+                        "PinY": 20,
+                        "Width": 18
+                    },
+                    "geometry": {
+                        "refHeight": 40,
+                        "refWidth": 18,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 18,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 18,
+                                        "y": 40
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 40
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 2.5,
+                                        "y": 2
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 15.5,
+                                        "y": 2
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 15.5,
+                                        "y": 8
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 2.5,
+                                        "y": 8
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 2.5,
+                                        "y": 2
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 11
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 18,
+                                        "y": 11
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "A wardrobe 600 mm deep",
+            "id": "wardrobe",
+            "keywords": "floor plan wardrobe closet cupboard storage furniture",
+            "name": "Wardrobe",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 12,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.25,
+                        "PinX": 15,
+                        "PinY": 6,
+                        "Width": 30
+                    },
+                    "geometry": {
+                        "refHeight": 12,
+                        "refWidth": 30,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 30,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 30,
+                                        "y": 12
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 12
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 12
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 30,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        }
+    ]
+}

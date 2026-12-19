@@ -1,0 +1,423 @@
+{
+    "id": "flows",
+    "name": "Flows, Pools & Lanes",
+    "symbols": [
+        {
+            "description": "The order of activities",
+            "id": "sequence_flow",
+            "keywords": "bpmn sequence flow arrow order next",
+            "name": "Sequence Flow",
+            "shapes": [
+                {
+                    "begin": {
+                        "mode": "free",
+                        "x": 0,
+                        "y": 0
+                    },
+                    "cells": {
+                        "BeginArrow": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 9,
+                        "EndArrow": 5,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "RouteStyle": "orthogonal"
+                    },
+                    "end": {
+                        "mode": "free",
+                        "x": 30,
+                        "y": 0
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Connector"
+                }
+            ]
+        },
+        {
+            "description": "A sequence flow taken when its condition holds",
+            "id": "conditional_flow",
+            "keywords": "bpmn conditional sequence flow condition guard arrow diamond",
+            "name": "Conditional Flow",
+            "shapes": [
+                {
+                    "begin": {
+                        "mode": "free",
+                        "x": 0,
+                        "y": 0
+                    },
+                    "cells": {
+                        "BeginArrow": 23,
+                        "CharColor": "#1f2329",
+                        "CharSize": 9,
+                        "EndArrow": 5,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "RouteStyle": "orthogonal"
+                    },
+                    "end": {
+                        "mode": "free",
+                        "x": 30,
+                        "y": 0
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Connector",
+                    "text": "[condition]"
+                }
+            ]
+        },
+        {
+            "description": "The flow taken when no other condition holds",
+            "id": "default_flow",
+            "keywords": "bpmn default sequence flow otherwise else arrow",
+            "name": "Default Flow",
+            "shapes": [
+                {
+                    "begin": {
+                        "mode": "free",
+                        "x": 0,
+                        "y": 0
+                    },
+                    "cells": {
+                        "BeginArrow": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 9,
+                        "EndArrow": 5,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "RouteStyle": "orthogonal"
+                    },
+                    "end": {
+                        "mode": "free",
+                        "x": 30,
+                        "y": 0
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Connector",
+                    "text": "default"
+                }
+            ]
+        },
+        {
+            "description": "Messages between participants",
+            "id": "message_flow",
+            "keywords": "bpmn message flow dashed communication pool participant",
+            "name": "Message Flow",
+            "shapes": [
+                {
+                    "begin": {
+                        "mode": "free",
+                        "x": 0,
+                        "y": 0
+                    },
+                    "cells": {
+                        "BeginArrow": 10,
+                        "CharColor": "#1f2329",
+                        "CharSize": 9,
+                        "EndArrow": 3,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 2,
+                        "LineWeight": 0.35,
+                        "RouteStyle": "straight"
+                    },
+                    "end": {
+                        "mode": "free",
+                        "x": 30,
+                        "y": 0
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Connector"
+                }
+            ]
+        },
+        {
+            "description": "Links an artifact to an element",
+            "id": "association",
+            "keywords": "bpmn association dotted link artifact annotation",
+            "name": "Association",
+            "shapes": [
+                {
+                    "begin": {
+                        "mode": "free",
+                        "x": 0,
+                        "y": 0
+                    },
+                    "cells": {
+                        "BeginArrow": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 9,
+                        "EndArrow": 0,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 3,
+                        "LineWeight": 0.35,
+                        "RouteStyle": "straight"
+                    },
+                    "end": {
+                        "mode": "free",
+                        "x": 30,
+                        "y": 0
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Connector"
+                }
+            ]
+        },
+        {
+            "description": "A participant, its name in the band on the left",
+            "id": "pool",
+            "keywords": "bpmn pool participant swimlane organisation horizontal",
+            "name": "Pool",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "FillPattern": 0,
+                        "Height": 50,
+                        "LinePattern": 0,
+                        "PinX": 80,
+                        "PinY": 25,
+                        "Width": 160
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Group"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 50,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 80,
+                        "PinY": 25,
+                        "Width": 160
+                    },
+                    "geometry": {
+                        "refHeight": 50,
+                        "refWidth": 160,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 160,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 160,
+                                        "y": 50
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 50
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "8 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 8,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "8 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 8,
+                                        "y": 50
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000002",
+                    "kind": "Path"
+                },
+                {
+                    "cells": {
+                        "Angle": -90,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "CharStyle": 1,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 8,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 0,
+                        "LineWeight": 0.35,
+                        "PinX": 4,
+                        "PinY": 25,
+                        "Width": 50
+                    },
+                    "id": "00000000-0000-4000-8000-000000000003",
+                    "kind": "Text",
+                    "text": "Pool"
+                }
+            ]
+        },
+        {
+            "description": "A partition of a pool, its name in the band on the left",
+            "id": "lane",
+            "keywords": "bpmn lane swimlane role department partition",
+            "name": "Lane",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "FillPattern": 0,
+                        "Height": 25,
+                        "LinePattern": 0,
+                        "PinX": 76,
+                        "PinY": 12.5,
+                        "Width": 152
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Group"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 25,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 76,
+                        "PinY": 12.5,
+                        "Width": 152
+                    },
+                    "geometry": {
+                        "refHeight": 25,
+                        "refWidth": 152,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 152,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 152,
+                                        "y": 25
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 25
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "7 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 7,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "7 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 7,
+                                        "y": 25
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000002",
+                    "kind": "Path"
+                },
+                {
+                    "cells": {
+                        "Angle": -90,
+                        "CharColor": "#1f2329",
+                        "CharSize": 9,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 7,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 0,
+                        "LineWeight": 0.35,
+                        "PinX": 3.5,
+                        "PinY": 12.5,
+                        "Width": 25
+                    },
+                    "id": "00000000-0000-4000-8000-000000000003",
+                    "kind": "Text",
+                    "text": "Lane"
+                }
+            ]
+        }
+    ]
+}

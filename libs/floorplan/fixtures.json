@@ -1,0 +1,618 @@
+{
+    "id": "fixtures",
+    "name": "Kitchen & Bath",
+    "symbols": [
+        {
+            "description": "A toilet",
+            "id": "toilet",
+            "keywords": "floor plan toilet wc lavatory bathroom fixture",
+            "name": "Toilet",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 14,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.25,
+                        "LockAspect": 1,
+                        "PinX": 4,
+                        "PinY": 7,
+                        "Width": 8
+                    },
+                    "geometry": {
+                        "refHeight": 14,
+                        "refWidth": 8,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 8,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 8,
+                                        "y": 3.5
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 3.5
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "rows": [
+                                    {
+                                        "a": 7.5,
+                                        "b": 9,
+                                        "c": 4,
+                                        "d": 13.5,
+                                        "t": "Ellipse",
+                                        "x": 4,
+                                        "y": 9
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "A washbasin",
+            "id": "basin",
+            "keywords": "floor plan washbasin sink lavatory bathroom fixture",
+            "name": "Washbasin",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 9,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.25,
+                        "LockAspect": 1,
+                        "PinX": 6,
+                        "PinY": 4.5,
+                        "Width": 12
+                    },
+                    "geometry": {
+                        "refHeight": 9,
+                        "refWidth": 12,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 12,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 12,
+                                        "y": 9
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 9
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "a": 10,
+                                        "b": 5,
+                                        "c": 6,
+                                        "d": 8,
+                                        "t": "Ellipse",
+                                        "x": 6,
+                                        "y": 5
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "A 1700 x 750 mm bathtub",
+            "id": "bathtub",
+            "keywords": "floor plan bathtub bath tub bathroom fixture",
+            "name": "Bathtub",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 15,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.25,
+                        "LockAspect": 1,
+                        "PinX": 17,
+                        "PinY": 7.5,
+                        "Width": 34
+                    },
+                    "geometry": {
+                        "refHeight": 15,
+                        "refWidth": 34,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 34,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 34,
+                                        "y": 15
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 15
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 8.5,
+                                        "y": 2
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 25.5,
+                                        "y": 2
+                                    },
+                                    {
+                                        "a": -5.5,
+                                        "t": "ArcTo",
+                                        "x": 25.5,
+                                        "y": 13
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 8.5,
+                                        "y": 13
+                                    },
+                                    {
+                                        "a": -5.5,
+                                        "t": "ArcTo",
+                                        "x": 8.5,
+                                        "y": 2
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "A 900 x 900 mm shower tray",
+            "id": "shower",
+            "keywords": "floor plan shower tray cubicle bathroom fixture",
+            "name": "Shower",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 18,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.25,
+                        "LockAspect": 1,
+                        "PinX": 9,
+                        "PinY": 9,
+                        "Width": 18
+                    },
+                    "geometry": {
+                        "refHeight": 18,
+                        "refWidth": 18,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 18,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 18,
+                                        "y": 18
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 18
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 18,
+                                        "y": 18
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 18,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 18
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "a": 10.2,
+                                        "b": 9,
+                                        "c": 9,
+                                        "d": 10.2,
+                                        "t": "Ellipse",
+                                        "x": 9,
+                                        "y": 9
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "A double-bowl sink",
+            "id": "kitchen_sink",
+            "keywords": "floor plan kitchen sink double bowl fixture",
+            "name": "Kitchen Sink",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 12,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.25,
+                        "LockAspect": 1,
+                        "PinX": 12,
+                        "PinY": 6,
+                        "Width": 24
+                    },
+                    "geometry": {
+                        "refHeight": 12,
+                        "refWidth": 24,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 24,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 24,
+                                        "y": 12
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 12
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 1.5,
+                                        "y": 1.5
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 11,
+                                        "y": 1.5
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 11,
+                                        "y": 10.5
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 1.5,
+                                        "y": 10.5
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 1.5,
+                                        "y": 1.5
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 13,
+                                        "y": 1.5
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 22.5,
+                                        "y": 1.5
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 22.5,
+                                        "y": 10.5
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 13,
+                                        "y": 10.5
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 13,
+                                        "y": 1.5
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "A four-burner cooktop",
+            "id": "cooktop",
+            "keywords": "floor plan cooktop hob stove burners kitchen fixture",
+            "name": "Cooktop",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 12,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.25,
+                        "LockAspect": 1,
+                        "PinX": 6,
+                        "PinY": 6,
+                        "Width": 12
+                    },
+                    "geometry": {
+                        "refHeight": 12,
+                        "refWidth": 12,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 12,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 12,
+                                        "y": 12
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 12
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "a": 5.2,
+                                        "b": 3.2,
+                                        "c": 3.2,
+                                        "d": 5.2,
+                                        "t": "Ellipse",
+                                        "x": 3.2,
+                                        "y": 3.2
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "a": 10.8,
+                                        "b": 3.2,
+                                        "c": 8.8,
+                                        "d": 5.2,
+                                        "t": "Ellipse",
+                                        "x": 8.8,
+                                        "y": 3.2
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "a": 5.2,
+                                        "b": 8.8,
+                                        "c": 3.2,
+                                        "d": 10.8,
+                                        "t": "Ellipse",
+                                        "x": 3.2,
+                                        "y": 8.8
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "a": 10.8,
+                                        "b": 8.8,
+                                        "c": 8.8,
+                                        "d": 10.8,
+                                        "t": "Ellipse",
+                                        "x": 8.8,
+                                        "y": 8.8
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "A worktop 600 mm deep; stretch it to its length",
+            "id": "counter",
+            "keywords": "floor plan counter worktop kitchen cabinet base unit",
+            "name": "Counter",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#f2f2f2",
+                        "FillPattern": 1,
+                        "Height": 12,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.25,
+                        "PinX": 30,
+                        "PinY": 6,
+                        "Width": 60
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Rectangle"
+                }
+            ]
+        }
+    ]
+}

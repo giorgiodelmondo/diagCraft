@@ -1,0 +1,11 @@
+{
+    "categories": [
+        "walls",
+        "rooms",
+        "furniture",
+        "fixtures"
+    ],
+    "id": "floorplan",
+    "name": "Floor Plan",
+    "order": 76
+}

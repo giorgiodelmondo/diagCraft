@@ -1,0 +1,102 @@
+{
+    "id": "lines",
+    "name": "Reporting Lines",
+    "symbols": [
+        {
+            "description": "A solid line of report",
+            "id": "reports_to",
+            "keywords": "org chart reporting line reports to manager link hierarchy",
+            "name": "Reports To",
+            "shapes": [
+                {
+                    "begin": {
+                        "mode": "free",
+                        "x": 0,
+                        "y": 0
+                    },
+                    "cells": {
+                        "BeginArrow": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 9,
+                        "EndArrow": 0,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.5,
+                        "RouteStyle": "orthogonal"
+                    },
+                    "end": {
+                        "mode": "free",
+                        "x": 0,
+                        "y": 20
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Connector"
+                }
+            ]
+        },
+        {
+            "description": "A secondary (functional) line of report",
+            "id": "dotted_line",
+            "keywords": "org chart dotted line report matrix secondary functional",
+            "name": "Dotted-Line Report",
+            "shapes": [
+                {
+                    "begin": {
+                        "mode": "free",
+                        "x": 0,
+                        "y": 0
+                    },
+                    "cells": {
+                        "BeginArrow": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 9,
+                        "EndArrow": 0,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 3,
+                        "LineWeight": 0.5,
+                        "RouteStyle": "orthogonal"
+                    },
+                    "end": {
+                        "mode": "free",
+                        "x": 0,
+                        "y": 20
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Connector"
+                }
+            ]
+        },
+        {
+            "description": "Joins an assistant to the position it assists",
+            "id": "assistant_line",
+            "keywords": "org chart assistant line staff side straight",
+            "name": "Assistant Line",
+            "shapes": [
+                {
+                    "begin": {
+                        "mode": "free",
+                        "x": 0,
+                        "y": 0
+                    },
+                    "cells": {
+                        "BeginArrow": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 9,
+                        "EndArrow": 0,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.5,
+                        "RouteStyle": "straight"
+                    },
+                    "end": {
+                        "mode": "free",
+                        "x": 20,
+                        "y": 0
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Connector"
+                }
+            ]
+        }
+    ]
+}

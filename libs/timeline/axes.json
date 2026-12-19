@@ -1,0 +1,703 @@
+{
+    "id": "axes",
+    "name": "Axes",
+    "symbols": [
+        {
+            "description": "The time axis: a bar with ticks",
+            "id": "timeline",
+            "keywords": "timeline axis time line bar horizontal roadmap",
+            "name": "Timeline",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#1f2329",
+                        "FillPattern": 1,
+                        "Height": 5,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 80,
+                        "PinY": 2.5,
+                        "Width": 160
+                    },
+                    "geometry": {
+                        "refHeight": 5,
+                        "refWidth": 160,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 160,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 160,
+                                        "y": 3
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 3
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 3
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 5
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 20,
+                                        "y": 3
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 20,
+                                        "y": 5
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 40,
+                                        "y": 3
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 40,
+                                        "y": 5
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 60,
+                                        "y": 3
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 60,
+                                        "y": 5
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 80,
+                                        "y": 3
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 80,
+                                        "y": 5
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 100,
+                                        "y": 3
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 100,
+                                        "y": 5
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 120,
+                                        "y": 3
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 120,
+                                        "y": 5
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 140,
+                                        "y": 3
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 140,
+                                        "y": 5
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 160,
+                                        "y": 3
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 160,
+                                        "y": 5
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "A year in twelve labelled months",
+            "id": "year_months",
+            "keywords": "timeline year months axis calendar jan dec scale labels",
+            "name": "Year in Months",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "FillPattern": 0,
+                        "Height": 11,
+                        "LinePattern": 0,
+                        "PinX": 72,
+                        "PinY": 5.5,
+                        "Width": 144
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Group"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#1f2329",
+                        "FillPattern": 1,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 5,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 72,
+                        "PinY": 2.5,
+                        "Width": 144
+                    },
+                    "geometry": {
+                        "refHeight": 5,
+                        "refWidth": 144,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 144,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 144,
+                                        "y": 3
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 3
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 3
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 5
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 12,
+                                        "y": 3
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 12,
+                                        "y": 5
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 24,
+                                        "y": 3
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 24,
+                                        "y": 5
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 36,
+                                        "y": 3
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 36,
+                                        "y": 5
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 48,
+                                        "y": 3
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 48,
+                                        "y": 5
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 60,
+                                        "y": 3
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 60,
+                                        "y": 5
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 72,
+                                        "y": 3
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 72,
+                                        "y": 5
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 84,
+                                        "y": 3
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 84,
+                                        "y": 5
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 96,
+                                        "y": 3
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 96,
+                                        "y": 5
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 108,
+                                        "y": 3
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 108,
+                                        "y": 5
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 120,
+                                        "y": 3
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 120,
+                                        "y": 5
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 132,
+                                        "y": 3
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 132,
+                                        "y": 5
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 144,
+                                        "y": 3
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 144,
+                                        "y": 5
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000002",
+                    "kind": "Path"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 8,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 5,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 0,
+                        "LineWeight": 0.35,
+                        "PinX": 6,
+                        "PinY": 8.5,
+                        "Width": 12
+                    },
+                    "id": "00000000-0000-4000-8000-000000000003",
+                    "kind": "Text",
+                    "text": "Jan"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 8,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 5,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 0,
+                        "LineWeight": 0.35,
+                        "PinX": 18,
+                        "PinY": 8.5,
+                        "Width": 12
+                    },
+                    "id": "00000000-0000-4000-8000-000000000004",
+                    "kind": "Text",
+                    "text": "Feb"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 8,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 5,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 0,
+                        "LineWeight": 0.35,
+                        "PinX": 30,
+                        "PinY": 8.5,
+                        "Width": 12
+                    },
+                    "id": "00000000-0000-4000-8000-000000000005",
+                    "kind": "Text",
+                    "text": "Mar"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 8,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 5,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 0,
+                        "LineWeight": 0.35,
+                        "PinX": 42,
+                        "PinY": 8.5,
+                        "Width": 12
+                    },
+                    "id": "00000000-0000-4000-8000-000000000006",
+                    "kind": "Text",
+                    "text": "Apr"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 8,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 5,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 0,
+                        "LineWeight": 0.35,
+                        "PinX": 54,
+                        "PinY": 8.5,
+                        "Width": 12
+                    },
+                    "id": "00000000-0000-4000-8000-000000000007",
+                    "kind": "Text",
+                    "text": "May"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 8,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 5,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 0,
+                        "LineWeight": 0.35,
+                        "PinX": 66,
+                        "PinY": 8.5,
+                        "Width": 12
+                    },
+                    "id": "00000000-0000-4000-8000-000000000008",
+                    "kind": "Text",
+                    "text": "Jun"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 8,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 5,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 0,
+                        "LineWeight": 0.35,
+                        "PinX": 78,
+                        "PinY": 8.5,
+                        "Width": 12
+                    },
+                    "id": "00000000-0000-4000-8000-000000000009",
+                    "kind": "Text",
+                    "text": "Jul"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 8,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 5,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 0,
+                        "LineWeight": 0.35,
+                        "PinX": 90,
+                        "PinY": 8.5,
+                        "Width": 12
+                    },
+                    "id": "00000000-0000-4000-8000-000000000010",
+                    "kind": "Text",
+                    "text": "Aug"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 8,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 5,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 0,
+                        "LineWeight": 0.35,
+                        "PinX": 102,
+                        "PinY": 8.5,
+                        "Width": 12
+                    },
+                    "id": "00000000-0000-4000-8000-000000000011",
+                    "kind": "Text",
+                    "text": "Sep"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 8,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 5,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 0,
+                        "LineWeight": 0.35,
+                        "PinX": 114,
+                        "PinY": 8.5,
+                        "Width": 12
+                    },
+                    "id": "00000000-0000-4000-8000-000000000012",
+                    "kind": "Text",
+                    "text": "Oct"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 8,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 5,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 0,
+                        "LineWeight": 0.35,
+                        "PinX": 126,
+                        "PinY": 8.5,
+                        "Width": 12
+                    },
+                    "id": "00000000-0000-4000-8000-000000000013",
+                    "kind": "Text",
+                    "text": "Nov"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 8,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 5,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 0,
+                        "LineWeight": 0.35,
+                        "PinX": 138,
+                        "PinY": 8.5,
+                        "Width": 12
+                    },
+                    "id": "00000000-0000-4000-8000-000000000014",
+                    "kind": "Text",
+                    "text": "Dec"
+                }
+            ]
+        },
+        {
+            "description": "Marks the present on the axis",
+            "id": "today",
+            "keywords": "timeline today now current date marker dashed vertical line",
+            "name": "Today Marker",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 8,
+                        "FillForegnd": "#c00000",
+                        "FillPattern": 1,
+                        "Height": 40,
+                        "LineColor": "#c00000",
+                        "LinePattern": 2,
+                        "LineWeight": 0.35,
+                        "PinX": 2,
+                        "PinY": 20,
+                        "User.ldTxtH": 5,
+                        "User.ldTxtW": 20,
+                        "User.ldTxtX": 2,
+                        "User.ldTxtY": -3,
+                        "Width": 4
+                    },
+                    "geometry": {
+                        "refHeight": 40,
+                        "refWidth": 4,
+                        "sections": [
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 2,
+                                        "y": 4
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 2,
+                                        "y": 40
+                                    }
+                                ]
+                            },
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 4,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 2,
+                                        "y": 3
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Today"
+                }
+            ]
+        }
+    ]
+}

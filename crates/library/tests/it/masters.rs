@@ -1,5 +1,5 @@
-//! The shape libraries (UML, state machine, general): master symbols loaded from the library files,
-//! placed, serialized, drawn, resized.
+//! The shape libraries (UML, state machine, BPMN, organisation chart, floor plan, timeline,
+//! general): master symbols loaded from the library files, placed, serialized, drawn, resized.
 
 use crate::load;
 use diagcraft_engine::Session;
@@ -17,6 +17,10 @@ const SHAPE_LIBRARIES: &[(&str, &[(&str, usize)])] = &[
         &[("class", 11), ("relationships", 9), ("usecase", 6), ("sequence", 17), ("activity", 13), ("component", 11)],
     ),
     ("statemachine", &[("states", 7), ("pseudostates", 9), ("transitions", 4)]),
+    ("bpmn", &[("activities", 7), ("events", 9), ("gateways", 4), ("data", 4), ("flows", 7)]),
+    ("orgchart", &[("positions", 7), ("teams", 3), ("lines", 3)]),
+    ("floorplan", &[("walls", 8), ("rooms", 3), ("furniture", 8), ("fixtures", 7)]),
+    ("timeline", &[("axes", 3), ("markers", 4), ("spans", 5)]),
     ("general", &[("flowchart", 29), ("basic", 24), ("arrows", 12), ("containers", 9)]),
 ];
 

@@ -14,7 +14,7 @@ fn pin<'a>(s: &'a Symbol, num: &str) -> Option<&'a diagcraft_library::Pin> {
 fn builtin_libraries_valid() {
     let (cat, errors, n) = load();
     assert!(errors.is_empty(), "{}", errors[..errors.len().min(10)].join("\n"));
-    assert_eq!(n, 8); // five symbol libraries and three shape libraries
+    assert_eq!(n, 12); // five symbol libraries and seven shape libraries
     assert!(cat.count() >= 580, "{}", cat.count());
     let problems = cat.validate_all(2.54);
     assert!(problems.is_empty(), "{}", problems[..problems.len().min(20)].join("\n"));

@@ -1,0 +1,1295 @@
+{
+    "id": "activities",
+    "name": "Activities",
+    "symbols": [
+        {
+            "description": "An atomic piece of work",
+            "id": "task",
+            "keywords": "bpmn task activity step work action rounded",
+            "name": "Task",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 20,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 15,
+                        "PinY": 10,
+                        "Width": 30
+                    },
+                    "connections": [
+                        {
+                            "dirX": 0,
+                            "dirY": -1,
+                            "x": 15,
+                            "y": 0
+                        },
+                        {
+                            "dirX": 1,
+                            "dirY": 0,
+                            "x": 30,
+                            "y": 10
+                        },
+                        {
+                            "dirX": 0,
+                            "dirY": 1,
+                            "x": 15,
+                            "y": 20
+                        },
+                        {
+                            "dirX": -1,
+                            "dirY": 0,
+                            "x": 0,
+                            "y": 10
+                        }
+                    ],
+                    "geometry": {
+                        "refHeight": 20,
+                        "refWidth": 30,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "2.5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 2.5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-2.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 27.5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "a": -0.7322,
+                                        "f": {
+                                            "A": "-0.7322 mm",
+                                            "X": "Width",
+                                            "Y": "Height-2.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 30,
+                                        "y": 2.5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "2.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 30,
+                                        "y": 17.5
+                                    },
+                                    {
+                                        "a": -0.7322,
+                                        "f": {
+                                            "A": "-0.7322 mm",
+                                            "X": "Width-2.5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 27.5,
+                                        "y": 20
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "2.5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 2.5,
+                                        "y": 20
+                                    },
+                                    {
+                                        "a": -0.7322,
+                                        "f": {
+                                            "A": "-0.7322 mm",
+                                            "Y": "2.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 0,
+                                        "y": 17.5
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "Height-2.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 2.5
+                                    },
+                                    {
+                                        "a": -0.7322,
+                                        "f": {
+                                            "A": "-0.7322 mm",
+                                            "X": "2.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 2.5,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Task"
+                }
+            ]
+        },
+        {
+            "description": "Work done by a person with the help of software",
+            "id": "user_task",
+            "keywords": "bpmn user task human person manual activity",
+            "name": "User Task",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 20,
+                        "LeftMargin": 0.03937008,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 15,
+                        "PinY": 10,
+                        "RightMargin": 0.03937008,
+                        "TopMargin": 0.15748031,
+                        "Width": 30
+                    },
+                    "connections": [
+                        {
+                            "dirX": 0,
+                            "dirY": -1,
+                            "x": 15,
+                            "y": 0
+                        },
+                        {
+                            "dirX": 1,
+                            "dirY": 0,
+                            "x": 30,
+                            "y": 10
+                        },
+                        {
+                            "dirX": 0,
+                            "dirY": 1,
+                            "x": 15,
+                            "y": 20
+                        },
+                        {
+                            "dirX": -1,
+                            "dirY": 0,
+                            "x": 0,
+                            "y": 10
+                        }
+                    ],
+                    "geometry": {
+                        "refHeight": 20,
+                        "refWidth": 30,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "2.5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 2.5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-2.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 27.5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "a": -0.7322,
+                                        "f": {
+                                            "A": "-0.7322 mm",
+                                            "X": "Width",
+                                            "Y": "Height-2.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 30,
+                                        "y": 2.5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "2.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 30,
+                                        "y": 17.5
+                                    },
+                                    {
+                                        "a": -0.7322,
+                                        "f": {
+                                            "A": "-0.7322 mm",
+                                            "X": "Width-2.5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 27.5,
+                                        "y": 20
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "2.5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 2.5,
+                                        "y": 20
+                                    },
+                                    {
+                                        "a": -0.7322,
+                                        "f": {
+                                            "A": "-0.7322 mm",
+                                            "Y": "2.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 0,
+                                        "y": 17.5
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "Height-2.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 2.5
+                                    },
+                                    {
+                                        "a": -0.7322,
+                                        "f": {
+                                            "A": "-0.7322 mm",
+                                            "X": "2.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 2.5,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "a": 5.9,
+                                        "b": 3.5,
+                                        "c": 4.5,
+                                        "d": 4.9,
+                                        "t": "Ellipse",
+                                        "x": 4.5,
+                                        "y": 3.5
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "2 mm",
+                                            "Y": "Height-8 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 2,
+                                        "y": 8
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "2 mm",
+                                            "Y": "Height-6.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 2,
+                                        "y": 6.5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "7 mm",
+                                            "Y": "Height-6.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 7,
+                                        "y": 6.5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "7 mm",
+                                            "Y": "Height-8 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 7,
+                                        "y": 8
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "User Task"
+                }
+            ]
+        },
+        {
+            "description": "Work done by a service or an application",
+            "id": "service_task",
+            "keywords": "bpmn service task automatic system gear activity",
+            "name": "Service Task",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 20,
+                        "LeftMargin": 0.03937008,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 15,
+                        "PinY": 10,
+                        "RightMargin": 0.03937008,
+                        "TopMargin": 0.15748031,
+                        "Width": 30
+                    },
+                    "connections": [
+                        {
+                            "dirX": 0,
+                            "dirY": -1,
+                            "x": 15,
+                            "y": 0
+                        },
+                        {
+                            "dirX": 1,
+                            "dirY": 0,
+                            "x": 30,
+                            "y": 10
+                        },
+                        {
+                            "dirX": 0,
+                            "dirY": 1,
+                            "x": 15,
+                            "y": 20
+                        },
+                        {
+                            "dirX": -1,
+                            "dirY": 0,
+                            "x": 0,
+                            "y": 10
+                        }
+                    ],
+                    "geometry": {
+                        "refHeight": 20,
+                        "refWidth": 30,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "2.5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 2.5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-2.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 27.5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "a": -0.7322,
+                                        "f": {
+                                            "A": "-0.7322 mm",
+                                            "X": "Width",
+                                            "Y": "Height-2.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 30,
+                                        "y": 2.5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "2.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 30,
+                                        "y": 17.5
+                                    },
+                                    {
+                                        "a": -0.7322,
+                                        "f": {
+                                            "A": "-0.7322 mm",
+                                            "X": "Width-2.5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 27.5,
+                                        "y": 20
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "2.5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 2.5,
+                                        "y": 20
+                                    },
+                                    {
+                                        "a": -0.7322,
+                                        "f": {
+                                            "A": "-0.7322 mm",
+                                            "Y": "2.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 0,
+                                        "y": 17.5
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "Height-2.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 2.5
+                                    },
+                                    {
+                                        "a": -0.7322,
+                                        "f": {
+                                            "A": "-0.7322 mm",
+                                            "X": "2.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 2.5,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "a": 6.7,
+                                        "b": 4.5,
+                                        "c": 4.5,
+                                        "d": 6.7,
+                                        "t": "Ellipse",
+                                        "x": 4.5,
+                                        "y": 4.5
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "a": 5.4,
+                                        "b": 4.5,
+                                        "c": 4.5,
+                                        "d": 5.4,
+                                        "t": "Ellipse",
+                                        "x": 4.5,
+                                        "y": 4.5
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Service Task"
+                }
+            ]
+        },
+        {
+            "description": "A collapsed sub-process",
+            "id": "subprocess",
+            "keywords": "bpmn sub-process subprocess collapsed activity plus",
+            "name": "Sub-Process",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.19685039,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 20,
+                        "LeftMargin": 0.03937008,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 15,
+                        "PinY": 10,
+                        "RightMargin": 0.03937008,
+                        "TopMargin": 0.03937008,
+                        "Width": 30
+                    },
+                    "connections": [
+                        {
+                            "dirX": 0,
+                            "dirY": -1,
+                            "x": 15,
+                            "y": 0
+                        },
+                        {
+                            "dirX": 1,
+                            "dirY": 0,
+                            "x": 30,
+                            "y": 10
+                        },
+                        {
+                            "dirX": 0,
+                            "dirY": 1,
+                            "x": 15,
+                            "y": 20
+                        },
+                        {
+                            "dirX": -1,
+                            "dirY": 0,
+                            "x": 0,
+                            "y": 10
+                        }
+                    ],
+                    "geometry": {
+                        "refHeight": 20,
+                        "refWidth": 30,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "2.5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 2.5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-2.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 27.5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "a": -0.7322,
+                                        "f": {
+                                            "A": "-0.7322 mm",
+                                            "X": "Width",
+                                            "Y": "Height-2.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 30,
+                                        "y": 2.5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "2.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 30,
+                                        "y": 17.5
+                                    },
+                                    {
+                                        "a": -0.7322,
+                                        "f": {
+                                            "A": "-0.7322 mm",
+                                            "X": "Width-2.5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 27.5,
+                                        "y": 20
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "2.5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 2.5,
+                                        "y": 20
+                                    },
+                                    {
+                                        "a": -0.7322,
+                                        "f": {
+                                            "A": "-0.7322 mm",
+                                            "Y": "2.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 0,
+                                        "y": 17.5
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "Height-2.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 2.5
+                                    },
+                                    {
+                                        "a": -0.7322,
+                                        "f": {
+                                            "A": "-0.7322 mm",
+                                            "X": "2.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 2.5,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "Width*0.5-2 mm",
+                                            "Y": "5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 13,
+                                        "y": 15
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width*0.5+2 mm",
+                                            "Y": "5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 17,
+                                        "y": 15
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width*0.5+2 mm",
+                                            "Y": "1 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 17,
+                                        "y": 19
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width*0.5-2 mm",
+                                            "Y": "1 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 13,
+                                        "y": 19
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width*0.5-2 mm",
+                                            "Y": "5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 13,
+                                        "y": 15
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "Width*0.5",
+                                            "Y": "4.4 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 15,
+                                        "y": 15.6
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width*0.5",
+                                            "Y": "1.6 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 15,
+                                        "y": 18.4
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width*0.5-1.4 mm",
+                                            "Y": "3 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 13.6,
+                                        "y": 17
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width*0.5+1.4 mm",
+                                            "Y": "3 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 16.4,
+                                        "y": 17
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Sub-Process"
+                }
+            ]
+        },
+        {
+            "description": "A sub-process showing its own flow",
+            "id": "expanded_subprocess",
+            "keywords": "bpmn expanded sub-process subprocess container activity",
+            "name": "Expanded Sub-Process",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 50,
+                        "HorzAlign": 0,
+                        "LeftMargin": 0.07874016,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 40,
+                        "PinY": 25,
+                        "RightMargin": 0.07874016,
+                        "TopMargin": 0.05905512,
+                        "VerticalAlign": 0,
+                        "Width": 80
+                    },
+                    "geometry": {
+                        "refHeight": 50,
+                        "refWidth": 80,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "2.5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 2.5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-2.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 77.5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "a": -0.7322,
+                                        "f": {
+                                            "A": "-0.7322 mm",
+                                            "X": "Width",
+                                            "Y": "Height-2.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 80,
+                                        "y": 2.5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "2.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 80,
+                                        "y": 47.5
+                                    },
+                                    {
+                                        "a": -0.7322,
+                                        "f": {
+                                            "A": "-0.7322 mm",
+                                            "X": "Width-2.5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 77.5,
+                                        "y": 50
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "2.5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 2.5,
+                                        "y": 50
+                                    },
+                                    {
+                                        "a": -0.7322,
+                                        "f": {
+                                            "A": "-0.7322 mm",
+                                            "Y": "2.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 0,
+                                        "y": 47.5
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "Height-2.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 2.5
+                                    },
+                                    {
+                                        "a": -0.7322,
+                                        "f": {
+                                            "A": "-0.7322 mm",
+                                            "X": "2.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 2.5,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Sub-Process"
+                }
+            ]
+        },
+        {
+            "description": "Calls a process defined elsewhere",
+            "id": "call_activity",
+            "keywords": "bpmn call activity reusable global process thick",
+            "name": "Call Activity",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 20,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 1,
+                        "PinX": 15,
+                        "PinY": 10,
+                        "Width": 30
+                    },
+                    "connections": [
+                        {
+                            "dirX": 0,
+                            "dirY": -1,
+                            "x": 15,
+                            "y": 0
+                        },
+                        {
+                            "dirX": 1,
+                            "dirY": 0,
+                            "x": 30,
+                            "y": 10
+                        },
+                        {
+                            "dirX": 0,
+                            "dirY": 1,
+                            "x": 15,
+                            "y": 20
+                        },
+                        {
+                            "dirX": -1,
+                            "dirY": 0,
+                            "x": 0,
+                            "y": 10
+                        }
+                    ],
+                    "geometry": {
+                        "refHeight": 20,
+                        "refWidth": 30,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "2.5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 2.5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-2.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 27.5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "a": -0.7322,
+                                        "f": {
+                                            "A": "-0.7322 mm",
+                                            "X": "Width",
+                                            "Y": "Height-2.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 30,
+                                        "y": 2.5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "2.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 30,
+                                        "y": 17.5
+                                    },
+                                    {
+                                        "a": -0.7322,
+                                        "f": {
+                                            "A": "-0.7322 mm",
+                                            "X": "Width-2.5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 27.5,
+                                        "y": 20
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "2.5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 2.5,
+                                        "y": 20
+                                    },
+                                    {
+                                        "a": -0.7322,
+                                        "f": {
+                                            "A": "-0.7322 mm",
+                                            "Y": "2.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 0,
+                                        "y": 17.5
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "Height-2.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 2.5
+                                    },
+                                    {
+                                        "a": -0.7322,
+                                        "f": {
+                                            "A": "-0.7322 mm",
+                                            "X": "2.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 2.5,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Call Activity"
+                }
+            ]
+        },
+        {
+            "description": "A sub-process that succeeds or is undone as a whole",
+            "id": "transaction",
+            "keywords": "bpmn transaction sub-process double border compensation",
+            "name": "Transaction",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 26,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 20,
+                        "PinY": 13,
+                        "Width": 40
+                    },
+                    "connections": [
+                        {
+                            "dirX": 0,
+                            "dirY": -1,
+                            "x": 20,
+                            "y": 0
+                        },
+                        {
+                            "dirX": 1,
+                            "dirY": 0,
+                            "x": 40,
+                            "y": 13
+                        },
+                        {
+                            "dirX": 0,
+                            "dirY": 1,
+                            "x": 20,
+                            "y": 26
+                        },
+                        {
+                            "dirX": -1,
+                            "dirY": 0,
+                            "x": 0,
+                            "y": 13
+                        }
+                    ],
+                    "geometry": {
+                        "refHeight": 26,
+                        "refWidth": 40,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "2.5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 2.5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-2.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 37.5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "a": -0.7322,
+                                        "f": {
+                                            "A": "-0.7322 mm",
+                                            "X": "Width",
+                                            "Y": "Height-2.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 40,
+                                        "y": 2.5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "2.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 40,
+                                        "y": 23.5
+                                    },
+                                    {
+                                        "a": -0.7322,
+                                        "f": {
+                                            "A": "-0.7322 mm",
+                                            "X": "Width-2.5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 37.5,
+                                        "y": 26
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "2.5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 2.5,
+                                        "y": 26
+                                    },
+                                    {
+                                        "a": -0.7322,
+                                        "f": {
+                                            "A": "-0.7322 mm",
+                                            "Y": "2.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 0,
+                                        "y": 23.5
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "Height-2.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 2.5
+                                    },
+                                    {
+                                        "a": -0.7322,
+                                        "f": {
+                                            "A": "-0.7322 mm",
+                                            "X": "2.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 2.5,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "3 mm",
+                                            "Y": "Height-1 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 3,
+                                        "y": 1
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-3 mm",
+                                            "Y": "Height-1 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 37,
+                                        "y": 1
+                                    },
+                                    {
+                                        "a": -0.586,
+                                        "f": {
+                                            "A": "-0.586 mm",
+                                            "X": "Width-1 mm",
+                                            "Y": "Height-3 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 39,
+                                        "y": 3
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-1 mm",
+                                            "Y": "3 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 39,
+                                        "y": 23
+                                    },
+                                    {
+                                        "a": -0.586,
+                                        "f": {
+                                            "A": "-0.586 mm",
+                                            "X": "Width-3 mm",
+                                            "Y": "1 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 37,
+                                        "y": 25
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "3 mm",
+                                            "Y": "1 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 3,
+                                        "y": 25
+                                    },
+                                    {
+                                        "a": -0.586,
+                                        "f": {
+                                            "A": "-0.586 mm",
+                                            "X": "1 mm",
+                                            "Y": "3 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 1,
+                                        "y": 23
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "1 mm",
+                                            "Y": "Height-3 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 1,
+                                        "y": 3
+                                    },
+                                    {
+                                        "a": -0.586,
+                                        "f": {
+                                            "A": "-0.586 mm",
+                                            "X": "3 mm",
+                                            "Y": "Height-1 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 3,
+                                        "y": 1
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Transaction"
+                }
+            ]
+        }
+    ]
+}

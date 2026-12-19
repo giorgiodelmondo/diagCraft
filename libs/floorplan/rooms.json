@@ -1,0 +1,315 @@
+{
+    "id": "rooms",
+    "name": "Rooms & Stairs",
+    "symbols": [
+        {
+            "description": "A room with its name and area",
+            "id": "room",
+            "keywords": "floor plan room space area office kitchen bedroom label",
+            "name": "Room",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#f7f4ee",
+                        "FillPattern": 1,
+                        "Height": 60,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.25,
+                        "PinX": 40,
+                        "PinY": 30,
+                        "Width": 80
+                    },
+                    "connections": [
+                        {
+                            "dirX": 0,
+                            "dirY": -1,
+                            "x": 40,
+                            "y": 0
+                        },
+                        {
+                            "dirX": 1,
+                            "dirY": 0,
+                            "x": 80,
+                            "y": 30
+                        },
+                        {
+                            "dirX": 0,
+                            "dirY": 1,
+                            "x": 40,
+                            "y": 60
+                        },
+                        {
+                            "dirX": -1,
+                            "dirY": 0,
+                            "x": 0,
+                            "y": 30
+                        }
+                    ],
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Rectangle",
+                    "text": "Room\n12 m²"
+                }
+            ]
+        },
+        {
+            "description": "A straight flight with its direction",
+            "id": "stairs",
+            "keywords": "floor plan stairs staircase steps flight up arrow",
+            "name": "Stairs",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 50,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.25,
+                        "PinX": 10,
+                        "PinY": 25,
+                        "Width": 20
+                    },
+                    "geometry": {
+                        "refHeight": 50,
+                        "refWidth": 20,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 20,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 20,
+                                        "y": 50
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 50
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 20,
+                                        "y": 5
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 10
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 20,
+                                        "y": 10
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 15
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 20,
+                                        "y": 15
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 20
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 20,
+                                        "y": 20
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 25
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 20,
+                                        "y": 25
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 30
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 20,
+                                        "y": 30
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 35
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 20,
+                                        "y": 35
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 40
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 20,
+                                        "y": 40
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 45
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 20,
+                                        "y": 45
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 10,
+                                        "y": 46
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 10,
+                                        "y": 4
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 8,
+                                        "y": 7
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 10,
+                                        "y": 4
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 12,
+                                        "y": 7
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "A dimension line; type its length as the text",
+            "id": "dimension",
+            "keywords": "floor plan dimension measure length distance arrow",
+            "name": "Dimension Line",
+            "shapes": [
+                {
+                    "begin": {
+                        "mode": "free",
+                        "x": 0,
+                        "y": 0
+                    },
+                    "cells": {
+                        "BeginArrow": 1,
+                        "CharColor": "#1f2329",
+                        "CharSize": 9,
+                        "EndArrow": 1,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.18,
+                        "RouteStyle": "straight"
+                    },
+                    "end": {
+                        "mode": "free",
+                        "x": 50,
+                        "y": 0
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Connector",
+                    "text": "2.50 m"
+                }
+            ]
+        }
+    ]
+}

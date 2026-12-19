@@ -1,0 +1,501 @@
+{
+    "id": "gateways",
+    "name": "Gateways",
+    "symbols": [
+        {
+            "description": "One of the outgoing paths is taken",
+            "id": "exclusive_gateway",
+            "keywords": "bpmn exclusive gateway xor decision branch x diamond",
+            "name": "Exclusive Gateway",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 8,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 12,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "LockAspect": 1,
+                        "PinX": 6,
+                        "PinY": 6,
+                        "User.ldTxtH": 6,
+                        "User.ldTxtW": 24,
+                        "User.ldTxtX": 6,
+                        "User.ldTxtY": 15,
+                        "Width": 12
+                    },
+                    "connections": [
+                        {
+                            "dirX": 0,
+                            "dirY": -1,
+                            "x": 6,
+                            "y": 0
+                        },
+                        {
+                            "dirX": 1,
+                            "dirY": 0,
+                            "x": 12,
+                            "y": 6
+                        },
+                        {
+                            "dirX": 0,
+                            "dirY": 1,
+                            "x": 6,
+                            "y": 12
+                        },
+                        {
+                            "dirX": -1,
+                            "dirY": 0,
+                            "x": 0,
+                            "y": 6
+                        }
+                    ],
+                    "geometry": {
+                        "refHeight": 12,
+                        "refWidth": 12,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 6,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 12,
+                                        "y": 6
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 6,
+                                        "y": 12
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 6
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 6,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 4,
+                                        "y": 4
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 8,
+                                        "y": 8
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 8,
+                                        "y": 4
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 4,
+                                        "y": 8
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "All outgoing paths are taken; incoming paths are joined",
+            "id": "parallel_gateway",
+            "keywords": "bpmn parallel gateway and fork join plus diamond",
+            "name": "Parallel Gateway",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 8,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 12,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "LockAspect": 1,
+                        "PinX": 6,
+                        "PinY": 6,
+                        "User.ldTxtH": 6,
+                        "User.ldTxtW": 24,
+                        "User.ldTxtX": 6,
+                        "User.ldTxtY": 15,
+                        "Width": 12
+                    },
+                    "connections": [
+                        {
+                            "dirX": 0,
+                            "dirY": -1,
+                            "x": 6,
+                            "y": 0
+                        },
+                        {
+                            "dirX": 1,
+                            "dirY": 0,
+                            "x": 12,
+                            "y": 6
+                        },
+                        {
+                            "dirX": 0,
+                            "dirY": 1,
+                            "x": 6,
+                            "y": 12
+                        },
+                        {
+                            "dirX": -1,
+                            "dirY": 0,
+                            "x": 0,
+                            "y": 6
+                        }
+                    ],
+                    "geometry": {
+                        "refHeight": 12,
+                        "refWidth": 12,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 6,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 12,
+                                        "y": 6
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 6,
+                                        "y": 12
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 6
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 6,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 6,
+                                        "y": 3.2
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 6,
+                                        "y": 8.8
+                                    },
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 3.2,
+                                        "y": 6
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 8.8,
+                                        "y": 6
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "One or more outgoing paths are taken",
+            "id": "inclusive_gateway",
+            "keywords": "bpmn inclusive gateway or one or more circle diamond",
+            "name": "Inclusive Gateway",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 8,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 12,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "LockAspect": 1,
+                        "PinX": 6,
+                        "PinY": 6,
+                        "User.ldTxtH": 6,
+                        "User.ldTxtW": 24,
+                        "User.ldTxtX": 6,
+                        "User.ldTxtY": 15,
+                        "Width": 12
+                    },
+                    "connections": [
+                        {
+                            "dirX": 0,
+                            "dirY": -1,
+                            "x": 6,
+                            "y": 0
+                        },
+                        {
+                            "dirX": 1,
+                            "dirY": 0,
+                            "x": 12,
+                            "y": 6
+                        },
+                        {
+                            "dirX": 0,
+                            "dirY": 1,
+                            "x": 6,
+                            "y": 12
+                        },
+                        {
+                            "dirX": -1,
+                            "dirY": 0,
+                            "x": 0,
+                            "y": 6
+                        }
+                    ],
+                    "geometry": {
+                        "refHeight": 12,
+                        "refWidth": 12,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 6,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 12,
+                                        "y": 6
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 6,
+                                        "y": 12
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 6
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 6,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "a": 8.6,
+                                        "b": 6,
+                                        "c": 6,
+                                        "d": 8.6,
+                                        "t": "Ellipse",
+                                        "x": 6,
+                                        "y": 6
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "The path of the first event that happens is taken",
+            "id": "event_gateway",
+            "keywords": "bpmn event based gateway race wait first event pentagon",
+            "name": "Event-Based Gateway",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 8,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 12,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "LockAspect": 1,
+                        "PinX": 6,
+                        "PinY": 6,
+                        "User.ldTxtH": 6,
+                        "User.ldTxtW": 24,
+                        "User.ldTxtX": 6,
+                        "User.ldTxtY": 15,
+                        "Width": 12
+                    },
+                    "connections": [
+                        {
+                            "dirX": 0,
+                            "dirY": -1,
+                            "x": 6,
+                            "y": 0
+                        },
+                        {
+                            "dirX": 1,
+                            "dirY": 0,
+                            "x": 12,
+                            "y": 6
+                        },
+                        {
+                            "dirX": 0,
+                            "dirY": 1,
+                            "x": 6,
+                            "y": 12
+                        },
+                        {
+                            "dirX": -1,
+                            "dirY": 0,
+                            "x": 0,
+                            "y": 6
+                        }
+                    ],
+                    "geometry": {
+                        "refHeight": 12,
+                        "refWidth": 12,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 6,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 12,
+                                        "y": 6
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 6,
+                                        "y": 12
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 6
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 6,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "a": 9.2,
+                                        "b": 6,
+                                        "c": 6,
+                                        "d": 9.2,
+                                        "t": "Ellipse",
+                                        "x": 6,
+                                        "y": 6
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "a": 8.6,
+                                        "b": 6,
+                                        "c": 6,
+                                        "d": 8.6,
+                                        "t": "Ellipse",
+                                        "x": 6,
+                                        "y": 6
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 6,
+                                        "y": 4.4
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 7.6,
+                                        "y": 5.6
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 7,
+                                        "y": 7.5
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 5,
+                                        "y": 7.5
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 4.4,
+                                        "y": 5.6
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 6,
+                                        "y": 4.4
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        }
+    ]
+}

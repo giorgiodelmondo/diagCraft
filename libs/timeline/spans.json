@@ -1,0 +1,552 @@
+{
+    "id": "spans",
+    "name": "Spans & Phases",
+    "symbols": [
+        {
+            "description": "A period of time",
+            "id": "span",
+            "keywords": "timeline span bar duration interval period task gantt",
+            "name": "Span",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 8,
+                        "FillForegnd": "#9dc3e6",
+                        "FillPattern": 1,
+                        "Height": 7,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 25,
+                        "PinY": 3.5,
+                        "Width": 50
+                    },
+                    "connections": [
+                        {
+                            "dirX": 0,
+                            "dirY": -1,
+                            "x": 25,
+                            "y": 0
+                        },
+                        {
+                            "dirX": 1,
+                            "dirY": 0,
+                            "x": 50,
+                            "y": 3.5
+                        },
+                        {
+                            "dirX": 0,
+                            "dirY": 1,
+                            "x": 25,
+                            "y": 7
+                        },
+                        {
+                            "dirX": -1,
+                            "dirY": 0,
+                            "x": 0,
+                            "y": 3.5
+                        }
+                    ],
+                    "geometry": {
+                        "refHeight": 7,
+                        "refWidth": 50,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "1.5 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 1.5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-1.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 48.5,
+                                        "y": 0
+                                    },
+                                    {
+                                        "a": -0.4393,
+                                        "f": {
+                                            "A": "-0.4393 mm",
+                                            "X": "Width",
+                                            "Y": "Height-1.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 50,
+                                        "y": 1.5
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "1.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 50,
+                                        "y": 5.5
+                                    },
+                                    {
+                                        "a": -0.4393,
+                                        "f": {
+                                            "A": "-0.4393 mm",
+                                            "X": "Width-1.5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 48.5,
+                                        "y": 7
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "1.5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 1.5,
+                                        "y": 7
+                                    },
+                                    {
+                                        "a": -0.4393,
+                                        "f": {
+                                            "A": "-0.4393 mm",
+                                            "Y": "1.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 0,
+                                        "y": 5.5
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "Height-1.5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 1.5
+                                    },
+                                    {
+                                        "a": -0.4393,
+                                        "f": {
+                                            "A": "-0.4393 mm",
+                                            "X": "1.5 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 1.5,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Span"
+                }
+            ]
+        },
+        {
+            "description": "Marks a range of the axis",
+            "id": "bracket_span",
+            "keywords": "timeline bracket span period range interval brace",
+            "name": "Bracket",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 8,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "Height": 5,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 25,
+                        "PinY": 2.5,
+                        "User.ldTxtH": 5,
+                        "User.ldTxtW": 50,
+                        "User.ldTxtX": 25,
+                        "User.ldTxtY": -3,
+                        "Width": 50
+                    },
+                    "geometry": {
+                        "refHeight": 5,
+                        "refWidth": 50,
+                        "sections": [
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 5
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 50,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 50,
+                                        "y": 5
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Period"
+                }
+            ]
+        },
+        {
+            "description": "A phase of a roadmap; chevrons chain end to end",
+            "id": "phase",
+            "keywords": "timeline phase stage chevron roadmap step arrow",
+            "name": "Phase",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#ffffff",
+                        "CharSize": 10,
+                        "FillForegnd": "#2e75b6",
+                        "FillPattern": 1,
+                        "Height": 12,
+                        "LeftMargin": 0.23622047,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 20,
+                        "PinY": 6,
+                        "RightMargin": 0.23622047,
+                        "TopMargin": 0.03937008,
+                        "Width": 40
+                    },
+                    "connections": [
+                        {
+                            "dirX": 0,
+                            "dirY": -1,
+                            "x": 20,
+                            "y": 0
+                        },
+                        {
+                            "dirX": 1,
+                            "dirY": 0,
+                            "x": 40,
+                            "y": 6
+                        },
+                        {
+                            "dirX": 0,
+                            "dirY": 1,
+                            "x": 20,
+                            "y": 12
+                        },
+                        {
+                            "dirX": -1,
+                            "dirY": 0,
+                            "x": 0,
+                            "y": 6
+                        }
+                    ],
+                    "geometry": {
+                        "refHeight": 12,
+                        "refWidth": 40,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 35,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 40,
+                                        "y": 6
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 35,
+                                        "y": 12
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 12
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 5,
+                                        "y": 6
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Phase"
+                }
+            ]
+        },
+        {
+            "description": "The first phase of a roadmap, flat at its start",
+            "id": "first_phase",
+            "keywords": "timeline first phase start stage chevron roadmap",
+            "name": "First Phase",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#ffffff",
+                        "CharSize": 10,
+                        "FillForegnd": "#1f4e79",
+                        "FillPattern": 1,
+                        "Height": 12,
+                        "LeftMargin": 0.07874016,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 20,
+                        "PinY": 6,
+                        "RightMargin": 0.23622047,
+                        "TopMargin": 0.03937008,
+                        "Width": 40
+                    },
+                    "connections": [
+                        {
+                            "dirX": 0,
+                            "dirY": -1,
+                            "x": 20,
+                            "y": 0
+                        },
+                        {
+                            "dirX": 1,
+                            "dirY": 0,
+                            "x": 40,
+                            "y": 6
+                        },
+                        {
+                            "dirX": 0,
+                            "dirY": 1,
+                            "x": 20,
+                            "y": 12
+                        },
+                        {
+                            "dirX": -1,
+                            "dirY": 0,
+                            "x": 0,
+                            "y": 6
+                        }
+                    ],
+                    "geometry": {
+                        "refHeight": 12,
+                        "refWidth": 40,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-5 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 35,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 40,
+                                        "y": 6
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-5 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 35,
+                                        "y": 12
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 12
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Phase"
+                }
+            ]
+        },
+        {
+            "description": "A horizontal band for one workstream",
+            "id": "swimlane",
+            "keywords": "timeline track lane row swimlane workstream band",
+            "name": "Track",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#f2f2f2",
+                        "FillPattern": 1,
+                        "Height": 14,
+                        "HorzAlign": 0,
+                        "LeftMargin": 0.07874016,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.25,
+                        "PinX": 80,
+                        "PinY": 7,
+                        "RightMargin": 5.39370079,
+                        "TopMargin": 0.03937008,
+                        "Width": 160
+                    },
+                    "geometry": {
+                        "refHeight": 14,
+                        "refWidth": 160,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 160,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 160,
+                                        "y": 14
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 14
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "24 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 24,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "24 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 24,
+                                        "y": 14
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Track"
+                }
+            ]
+        }
+    ]
+}

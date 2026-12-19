@@ -1,0 +1,471 @@
+{
+    "id": "data",
+    "name": "Data & Artifacts",
+    "symbols": [
+        {
+            "description": "Information the process reads or writes",
+            "id": "data_object",
+            "keywords": "bpmn data object document file information folded",
+            "name": "Data Object",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 8,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 13,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 5,
+                        "PinY": 6.5,
+                        "User.ldTxtH": 6,
+                        "User.ldTxtW": 24,
+                        "User.ldTxtX": 5,
+                        "User.ldTxtY": 16,
+                        "Width": 10
+                    },
+                    "geometry": {
+                        "refHeight": 13,
+                        "refWidth": 10,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-3 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 7,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "Height-3 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 10,
+                                        "y": 3
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 10,
+                                        "y": 13
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 13
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "Width-3 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 7,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-3 mm",
+                                            "Y": "Height-3 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 7,
+                                        "y": 3
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "Height-3 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 10,
+                                        "y": 3
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "Information kept beyond the process",
+            "id": "data_store",
+            "keywords": "bpmn data store database storage persistent cylinder",
+            "name": "Data Store",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 8,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 13,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 7,
+                        "PinY": 6.5,
+                        "User.ldTxtH": 6,
+                        "User.ldTxtW": 24,
+                        "User.ldTxtX": 7,
+                        "User.ldTxtY": 16,
+                        "Width": 14
+                    },
+                    "geometry": {
+                        "refHeight": 13,
+                        "refWidth": 14,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "Y": "Height-2 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 2
+                                    },
+                                    {
+                                        "a": -2,
+                                        "f": {
+                                            "A": "-2 mm",
+                                            "X": "Width",
+                                            "Y": "Height-2 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 14,
+                                        "y": 2
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "2 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 14,
+                                        "y": 11
+                                    },
+                                    {
+                                        "a": -2,
+                                        "f": {
+                                            "A": "-2 mm",
+                                            "Y": "2 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 0,
+                                        "y": 11
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "Height-2 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 2
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "Y": "Height-2 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 2
+                                    },
+                                    {
+                                        "a": 2,
+                                        "f": {
+                                            "A": "2 mm",
+                                            "X": "Width",
+                                            "Y": "Height-2 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 14,
+                                        "y": 2
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "A comment for the reader",
+            "id": "text_annotation",
+            "keywords": "bpmn text annotation comment note bracket",
+            "name": "Text Annotation",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "Height": 14,
+                        "HorzAlign": 0,
+                        "LeftMargin": 0.07874016,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "PinX": 15,
+                        "PinY": 7,
+                        "RightMargin": 0.03937008,
+                        "TopMargin": 0.03937008,
+                        "Width": 30
+                    },
+                    "geometry": {
+                        "refHeight": 14,
+                        "refWidth": 30,
+                        "sections": [
+                            {
+                                "noLine": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 30,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 30,
+                                        "y": 14
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 14
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "3 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 3,
+                                        "y": 0
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 14
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "3 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 3,
+                                        "y": 14
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Annotation"
+                }
+            ]
+        },
+        {
+            "description": "Groups elements for documentation",
+            "id": "group",
+            "keywords": "bpmn group category dashed rounded frame",
+            "name": "Group",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "BottomMargin": 0.03937008,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 0,
+                        "Height": 40,
+                        "LeftMargin": 0.03937008,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 4,
+                        "LineWeight": 0.35,
+                        "PinX": 30,
+                        "PinY": 20,
+                        "RightMargin": 0.03937008,
+                        "TopMargin": 0.03937008,
+                        "VerticalAlign": 0,
+                        "Width": 60
+                    },
+                    "geometry": {
+                        "refHeight": 40,
+                        "refWidth": 60,
+                        "sections": [
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "f": {
+                                            "X": "3 mm"
+                                        },
+                                        "t": "MoveTo",
+                                        "x": 3,
+                                        "y": 0
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width-3 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 57,
+                                        "y": 0
+                                    },
+                                    {
+                                        "a": -0.8787,
+                                        "f": {
+                                            "A": "-0.8787 mm",
+                                            "X": "Width",
+                                            "Y": "Height-3 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 60,
+                                        "y": 3
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "Width",
+                                            "Y": "3 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 60,
+                                        "y": 37
+                                    },
+                                    {
+                                        "a": -0.8787,
+                                        "f": {
+                                            "A": "-0.8787 mm",
+                                            "X": "Width-3 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 57,
+                                        "y": 40
+                                    },
+                                    {
+                                        "f": {
+                                            "X": "3 mm",
+                                            "Y": "0 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 3,
+                                        "y": 40
+                                    },
+                                    {
+                                        "a": -0.8787,
+                                        "f": {
+                                            "A": "-0.8787 mm",
+                                            "Y": "3 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 0,
+                                        "y": 37
+                                    },
+                                    {
+                                        "f": {
+                                            "Y": "Height-3 mm"
+                                        },
+                                        "t": "LineTo",
+                                        "x": 0,
+                                        "y": 3
+                                    },
+                                    {
+                                        "a": -0.8787,
+                                        "f": {
+                                            "A": "-0.8787 mm",
+                                            "X": "3 mm"
+                                        },
+                                        "t": "ArcTo",
+                                        "x": 3,
+                                        "y": 0
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path",
+                    "text": "Group"
+                }
+            ]
+        }
+    ]
+}

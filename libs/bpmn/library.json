@@ -1,0 +1,12 @@
+{
+    "categories": [
+        "activities",
+        "events",
+        "gateways",
+        "data",
+        "flows"
+    ],
+    "id": "bpmn",
+    "name": "BPMN",
+    "order": 72
+}

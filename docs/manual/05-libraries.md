@@ -2,7 +2,7 @@
 
 ## 5.1 The built-in libraries
 
-DiagCraft ships **761 symbols in eight libraries**. They appear in the Shapes panel in this order:
+DiagCraft ships **843 symbols in twelve libraries**. They appear in the Shapes panel in this order:
 
 | Library | Symbols | Categories |
 |---|--:|---|
@@ -13,11 +13,19 @@ DiagCraft ships **761 symbols in eight libraries**. They appear in the Shapes pa
 | Test & Measurement | 68 | Oscilloscopes & Logic Analyzers, Spectrum & Signal Analyzers, Network & Impedance Analyzers, Signal Sources, Meters, Supplies & Loads, Comms, Optical & Timing, Probes & RF Accessories, Chambers & Antenna Test |
 | UML | 67 | Class, Relationships, Use Case, Sequence, Activity, Component & Deployment |
 | State Machine | 20 | States, Pseudostates, Transitions & Notes |
+| BPMN | 31 | Activities, Events, Gateways, Data & Artifacts, Flows, Pools & Lanes |
+| Organisation Chart | 13 | Positions, Teams & Units, Reporting Lines |
+| Floor Plan | 26 | Walls & Openings, Rooms & Stairs, Furniture, Kitchen & Bath |
+| Timeline | 12 | Axes, Milestones & Events, Spans & Phases |
 | General Shapes | 74 | Flowchart, Basic Shapes, Block Arrows, Containers & Callouts |
 
-* **General Shapes, UML and State Machine** are ready-made shapes for flowcharts, process maps, org
-  charts, software diagrams and general drawings. Their fill, line and text can be formatted like any
-  other shape.
+* **General Shapes, UML, State Machine, BPMN, Organisation Chart, Floor Plan and Timeline** are
+  ready-made shapes for flowcharts, business processes, org charts, software diagrams, floor plans,
+  roadmaps and general drawings. Their fill, line and text can be formatted like any other shape.
+  BPMN events and gateways and timeline markers carry their label beside them. Floor plan shapes are
+  sized for a page drawn at 1:50 (Page Setup → drawing scale): a 900 mm door is 18 mm on paper.
+  Organisation chart positions linked with reporting lines are arranged by Arrange → Layout → Top
+  to Bottom.
 * **Electronics, Electrical & Power and RF & Microwave** are schematic symbols drawn on a 2.54 mm
   (100 mil) pin grid, with named and numbered pins of an electrical type, a reference-designator
   prefix and a default value. RF symbols also carry shape data such as *Gain*, *NF* or *Frequency*,
@@ -134,7 +142,7 @@ Coordinates are symbol-local **millimetres**, origin at the top-left of the symb
 | `pins` | `number`, `name`, `type` (`passive`, `input`, `output`, `bidirectional`, `tri_state`, `power_in`, `power_out`, `open_collector`, `open_emitter`, `no_connect`, `unspecified`), `at` `[x, y]`, `dir` (`left`, `right`, `up`, `down`: the direction a wire leaves), optional `length` (a pin line drawn towards the body) |
 | `data` | default shape data (`Prop.<key>`) |
 | `generator`, `params` | parametric symbol: the name of a function in `generators.rhai` and its default parameters |
-| `shapes` | instead of `graphics` and `pins`: ready-made shapes in the drawing's own format, copied onto the page as they are (this is how the General Shapes, UML and State Machine libraries are built) |
+| `shapes` | instead of `graphics` and `pins`: ready-made shapes in the drawing's own format, copied onto the page as they are (this is how the General Shapes, UML, State Machine, BPMN, Organisation Chart, Floor Plan and Timeline libraries are built) |
 
 Drawing items: `{ "d": "<SVG path: M L H V C Q A Z>" }`, `{ "rect": [x, y, w, h] }`,
 `{ "circle": [cx, cy, r] }`, `{ "dot": [cx, cy, r] }` (filled), and

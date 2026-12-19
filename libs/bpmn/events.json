@@ -1,0 +1,974 @@
+{
+    "id": "events",
+    "name": "Events",
+    "symbols": [
+        {
+            "description": "Where a process starts",
+            "id": "start_event",
+            "keywords": "bpmn start event begin circle trigger",
+            "name": "Start Event",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 8,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 10,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "LockAspect": 1,
+                        "PinX": 5,
+                        "PinY": 5,
+                        "User.ldTxtH": 6,
+                        "User.ldTxtW": 24,
+                        "User.ldTxtX": 5,
+                        "User.ldTxtY": 13,
+                        "Width": 10
+                    },
+                    "connections": [
+                        {
+                            "dirX": 0,
+                            "dirY": -1,
+                            "x": 5,
+                            "y": 0
+                        },
+                        {
+                            "dirX": 1,
+                            "dirY": 0,
+                            "x": 10,
+                            "y": 5
+                        },
+                        {
+                            "dirX": 0,
+                            "dirY": 1,
+                            "x": 5,
+                            "y": 10
+                        },
+                        {
+                            "dirX": -1,
+                            "dirY": 0,
+                            "x": 0,
+                            "y": 5
+                        }
+                    ],
+                    "geometry": {
+                        "refHeight": 10,
+                        "refWidth": 10,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "a": 10,
+                                        "b": 5,
+                                        "c": 5,
+                                        "d": 10,
+                                        "t": "Ellipse",
+                                        "x": 5,
+                                        "y": 5
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "Starts on a message",
+            "id": "message_start_event",
+            "keywords": "bpmn message start event envelope receive begin",
+            "name": "Message Start Event",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 8,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 10,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "LockAspect": 1,
+                        "PinX": 5,
+                        "PinY": 5,
+                        "User.ldTxtH": 6,
+                        "User.ldTxtW": 24,
+                        "User.ldTxtX": 5,
+                        "User.ldTxtY": 13,
+                        "Width": 10
+                    },
+                    "connections": [
+                        {
+                            "dirX": 0,
+                            "dirY": -1,
+                            "x": 5,
+                            "y": 0
+                        },
+                        {
+                            "dirX": 1,
+                            "dirY": 0,
+                            "x": 10,
+                            "y": 5
+                        },
+                        {
+                            "dirX": 0,
+                            "dirY": 1,
+                            "x": 5,
+                            "y": 10
+                        },
+                        {
+                            "dirX": -1,
+                            "dirY": 0,
+                            "x": 0,
+                            "y": 5
+                        }
+                    ],
+                    "geometry": {
+                        "refHeight": 10,
+                        "refWidth": 10,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "a": 10,
+                                        "b": 5,
+                                        "c": 5,
+                                        "d": 10,
+                                        "t": "Ellipse",
+                                        "x": 5,
+                                        "y": 5
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 2.8,
+                                        "y": 3.4
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 7.2,
+                                        "y": 3.4
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 7.2,
+                                        "y": 6.6
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 2.8,
+                                        "y": 6.6
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 2.8,
+                                        "y": 3.4
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 2.8,
+                                        "y": 3.4
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 5,
+                                        "y": 5
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 7.2,
+                                        "y": 3.4
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "Starts at a time or a period",
+            "id": "timer_start_event",
+            "keywords": "bpmn timer start event clock schedule time begin",
+            "name": "Timer Start Event",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 8,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 10,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "LockAspect": 1,
+                        "PinX": 5,
+                        "PinY": 5,
+                        "User.ldTxtH": 6,
+                        "User.ldTxtW": 24,
+                        "User.ldTxtX": 5,
+                        "User.ldTxtY": 13,
+                        "Width": 10
+                    },
+                    "connections": [
+                        {
+                            "dirX": 0,
+                            "dirY": -1,
+                            "x": 5,
+                            "y": 0
+                        },
+                        {
+                            "dirX": 1,
+                            "dirY": 0,
+                            "x": 10,
+                            "y": 5
+                        },
+                        {
+                            "dirX": 0,
+                            "dirY": 1,
+                            "x": 5,
+                            "y": 10
+                        },
+                        {
+                            "dirX": -1,
+                            "dirY": 0,
+                            "x": 0,
+                            "y": 5
+                        }
+                    ],
+                    "geometry": {
+                        "refHeight": 10,
+                        "refWidth": 10,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "a": 10,
+                                        "b": 5,
+                                        "c": 5,
+                                        "d": 10,
+                                        "t": "Ellipse",
+                                        "x": 5,
+                                        "y": 5
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "a": 8,
+                                        "b": 5,
+                                        "c": 5,
+                                        "d": 8,
+                                        "t": "Ellipse",
+                                        "x": 5,
+                                        "y": 5
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 5,
+                                        "y": 2.8
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 5,
+                                        "y": 5
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 6.6,
+                                        "y": 5
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "Something that happens during the process",
+            "id": "intermediate_event",
+            "keywords": "bpmn intermediate event double circle catch throw",
+            "name": "Intermediate Event",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 8,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 10,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "LockAspect": 1,
+                        "PinX": 5,
+                        "PinY": 5,
+                        "User.ldTxtH": 6,
+                        "User.ldTxtW": 24,
+                        "User.ldTxtX": 5,
+                        "User.ldTxtY": 13,
+                        "Width": 10
+                    },
+                    "connections": [
+                        {
+                            "dirX": 0,
+                            "dirY": -1,
+                            "x": 5,
+                            "y": 0
+                        },
+                        {
+                            "dirX": 1,
+                            "dirY": 0,
+                            "x": 10,
+                            "y": 5
+                        },
+                        {
+                            "dirX": 0,
+                            "dirY": 1,
+                            "x": 5,
+                            "y": 10
+                        },
+                        {
+                            "dirX": -1,
+                            "dirY": 0,
+                            "x": 0,
+                            "y": 5
+                        }
+                    ],
+                    "geometry": {
+                        "refHeight": 10,
+                        "refWidth": 10,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "a": 10,
+                                        "b": 5,
+                                        "c": 5,
+                                        "d": 10,
+                                        "t": "Ellipse",
+                                        "x": 5,
+                                        "y": 5
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "a": 9.1,
+                                        "b": 5,
+                                        "c": 5,
+                                        "d": 9.1,
+                                        "t": "Ellipse",
+                                        "x": 5,
+                                        "y": 5
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "Waits for a message",
+            "id": "message_intermediate_event",
+            "keywords": "bpmn message intermediate event envelope catch wait",
+            "name": "Message Intermediate Event",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 8,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 10,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "LockAspect": 1,
+                        "PinX": 5,
+                        "PinY": 5,
+                        "User.ldTxtH": 6,
+                        "User.ldTxtW": 24,
+                        "User.ldTxtX": 5,
+                        "User.ldTxtY": 13,
+                        "Width": 10
+                    },
+                    "connections": [
+                        {
+                            "dirX": 0,
+                            "dirY": -1,
+                            "x": 5,
+                            "y": 0
+                        },
+                        {
+                            "dirX": 1,
+                            "dirY": 0,
+                            "x": 10,
+                            "y": 5
+                        },
+                        {
+                            "dirX": 0,
+                            "dirY": 1,
+                            "x": 5,
+                            "y": 10
+                        },
+                        {
+                            "dirX": -1,
+                            "dirY": 0,
+                            "x": 0,
+                            "y": 5
+                        }
+                    ],
+                    "geometry": {
+                        "refHeight": 10,
+                        "refWidth": 10,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "a": 10,
+                                        "b": 5,
+                                        "c": 5,
+                                        "d": 10,
+                                        "t": "Ellipse",
+                                        "x": 5,
+                                        "y": 5
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "a": 9.1,
+                                        "b": 5,
+                                        "c": 5,
+                                        "d": 9.1,
+                                        "t": "Ellipse",
+                                        "x": 5,
+                                        "y": 5
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 2.8,
+                                        "y": 3.4
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 7.2,
+                                        "y": 3.4
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 7.2,
+                                        "y": 6.6
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 2.8,
+                                        "y": 6.6
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 2.8,
+                                        "y": 3.4
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 2.8,
+                                        "y": 3.4
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 5,
+                                        "y": 5
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 7.2,
+                                        "y": 3.4
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "Waits for a time or a period",
+            "id": "timer_intermediate_event",
+            "keywords": "bpmn timer intermediate event clock delay wait",
+            "name": "Timer Intermediate Event",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 8,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 10,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "LockAspect": 1,
+                        "PinX": 5,
+                        "PinY": 5,
+                        "User.ldTxtH": 6,
+                        "User.ldTxtW": 24,
+                        "User.ldTxtX": 5,
+                        "User.ldTxtY": 13,
+                        "Width": 10
+                    },
+                    "connections": [
+                        {
+                            "dirX": 0,
+                            "dirY": -1,
+                            "x": 5,
+                            "y": 0
+                        },
+                        {
+                            "dirX": 1,
+                            "dirY": 0,
+                            "x": 10,
+                            "y": 5
+                        },
+                        {
+                            "dirX": 0,
+                            "dirY": 1,
+                            "x": 5,
+                            "y": 10
+                        },
+                        {
+                            "dirX": -1,
+                            "dirY": 0,
+                            "x": 0,
+                            "y": 5
+                        }
+                    ],
+                    "geometry": {
+                        "refHeight": 10,
+                        "refWidth": 10,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "a": 10,
+                                        "b": 5,
+                                        "c": 5,
+                                        "d": 10,
+                                        "t": "Ellipse",
+                                        "x": 5,
+                                        "y": 5
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "a": 9.1,
+                                        "b": 5,
+                                        "c": 5,
+                                        "d": 9.1,
+                                        "t": "Ellipse",
+                                        "x": 5,
+                                        "y": 5
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "a": 8,
+                                        "b": 5,
+                                        "c": 5,
+                                        "d": 8,
+                                        "t": "Ellipse",
+                                        "x": 5,
+                                        "y": 5
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 5,
+                                        "y": 2.8
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 5,
+                                        "y": 5
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 6.6,
+                                        "y": 5
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "Where a path of the process ends",
+            "id": "end_event",
+            "keywords": "bpmn end event stop finish thick circle",
+            "name": "End Event",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 8,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 10,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 1.2,
+                        "LockAspect": 1,
+                        "PinX": 5,
+                        "PinY": 5,
+                        "User.ldTxtH": 6,
+                        "User.ldTxtW": 24,
+                        "User.ldTxtX": 5,
+                        "User.ldTxtY": 13,
+                        "Width": 10
+                    },
+                    "connections": [
+                        {
+                            "dirX": 0,
+                            "dirY": -1,
+                            "x": 5,
+                            "y": 0
+                        },
+                        {
+                            "dirX": 1,
+                            "dirY": 0,
+                            "x": 10,
+                            "y": 5
+                        },
+                        {
+                            "dirX": 0,
+                            "dirY": 1,
+                            "x": 5,
+                            "y": 10
+                        },
+                        {
+                            "dirX": -1,
+                            "dirY": 0,
+                            "x": 0,
+                            "y": 5
+                        }
+                    ],
+                    "geometry": {
+                        "refHeight": 10,
+                        "refWidth": 10,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "a": 10,
+                                        "b": 5,
+                                        "c": 5,
+                                        "d": 10,
+                                        "t": "Ellipse",
+                                        "x": 5,
+                                        "y": 5
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        },
+        {
+            "description": "Ends the whole process at once",
+            "id": "terminate_end_event",
+            "keywords": "bpmn terminate end event stop all filled",
+            "name": "Terminate End Event",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "FillPattern": 0,
+                        "Height": 10,
+                        "LinePattern": 0,
+                        "PinX": 5,
+                        "PinY": 5,
+                        "Width": 10
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Group"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 8,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 10,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 1.2,
+                        "LockAspect": 1,
+                        "PinX": 5,
+                        "PinY": 5,
+                        "User.ldTxtH": 6,
+                        "User.ldTxtW": 24,
+                        "User.ldTxtX": 5,
+                        "User.ldTxtY": 13,
+                        "Width": 10
+                    },
+                    "connections": [
+                        {
+                            "dirX": 0,
+                            "dirY": -1,
+                            "x": 5,
+                            "y": 0
+                        },
+                        {
+                            "dirX": 1,
+                            "dirY": 0,
+                            "x": 10,
+                            "y": 5
+                        },
+                        {
+                            "dirX": 0,
+                            "dirY": 1,
+                            "x": 5,
+                            "y": 10
+                        },
+                        {
+                            "dirX": -1,
+                            "dirY": 0,
+                            "x": 0,
+                            "y": 5
+                        }
+                    ],
+                    "geometry": {
+                        "refHeight": 10,
+                        "refWidth": 10,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "a": 10,
+                                        "b": 5,
+                                        "c": 5,
+                                        "d": 10,
+                                        "t": "Ellipse",
+                                        "x": 5,
+                                        "y": 5
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000002",
+                    "kind": "Path"
+                },
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 10,
+                        "FillForegnd": "#1f2329",
+                        "FillPattern": 1,
+                        "GroupId": "00000000-0000-4000-8000-000000000001",
+                        "Height": 5.6,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 0.35,
+                        "LockAspect": 1,
+                        "PinX": 5,
+                        "PinY": 5,
+                        "Width": 5.6
+                    },
+                    "id": "00000000-0000-4000-8000-000000000003",
+                    "kind": "Ellipse"
+                }
+            ]
+        },
+        {
+            "description": "Ends with an error",
+            "id": "error_end_event",
+            "keywords": "bpmn error end event fault exception lightning",
+            "name": "Error End Event",
+            "shapes": [
+                {
+                    "cells": {
+                        "Angle": 0,
+                        "CharColor": "#1f2329",
+                        "CharSize": 8,
+                        "FillForegnd": "#ffffff",
+                        "FillPattern": 1,
+                        "Height": 10,
+                        "LineColor": "#1f2329",
+                        "LinePattern": 1,
+                        "LineWeight": 1.2,
+                        "LockAspect": 1,
+                        "PinX": 5,
+                        "PinY": 5,
+                        "User.ldTxtH": 6,
+                        "User.ldTxtW": 24,
+                        "User.ldTxtX": 5,
+                        "User.ldTxtY": 13,
+                        "Width": 10
+                    },
+                    "connections": [
+                        {
+                            "dirX": 0,
+                            "dirY": -1,
+                            "x": 5,
+                            "y": 0
+                        },
+                        {
+                            "dirX": 1,
+                            "dirY": 0,
+                            "x": 10,
+                            "y": 5
+                        },
+                        {
+                            "dirX": 0,
+                            "dirY": 1,
+                            "x": 5,
+                            "y": 10
+                        },
+                        {
+                            "dirX": -1,
+                            "dirY": 0,
+                            "x": 0,
+                            "y": 5
+                        }
+                    ],
+                    "geometry": {
+                        "refHeight": 10,
+                        "refWidth": 10,
+                        "sections": [
+                            {
+                                "rows": [
+                                    {
+                                        "a": 10,
+                                        "b": 5,
+                                        "c": 5,
+                                        "d": 10,
+                                        "t": "Ellipse",
+                                        "x": 5,
+                                        "y": 5
+                                    }
+                                ]
+                            },
+                            {
+                                "noFill": true,
+                                "rows": [
+                                    {
+                                        "t": "MoveTo",
+                                        "x": 3,
+                                        "y": 7.4
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 4.2,
+                                        "y": 3
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 5.8,
+                                        "y": 5.6
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 7,
+                                        "y": 2.6
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 5.8,
+                                        "y": 7
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 4.2,
+                                        "y": 4.4
+                                    },
+                                    {
+                                        "t": "LineTo",
+                                        "x": 3,
+                                        "y": 7.4
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "kind": "Path"
+                }
+            ]
+        }
+    ]
+}

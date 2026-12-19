@@ -19,8 +19,9 @@ diagrams easier to keep in order:
   point of a shape's outline, or to the shape as a whole. An obstacle-avoiding router draws
   right-angle routes, keeps unrelated routes still when you move a shape, separates parallel lines
   and draws small jumps where lines cross ([chapter 4](04-connectors.md)).
-* **761 built-in symbols** in eight libraries: General Shapes (flowchart, basic shapes, block
-  arrows, containers and callouts), UML, State Machine, Electronics, Electrical & Power, RF &
+* **843 built-in symbols** in twelve libraries: General Shapes (flowchart, basic shapes, block
+  arrows, containers and callouts), UML, State Machine, BPMN, Organisation Chart, Floor Plan,
+  Timeline, Electronics, Electrical & Power, RF &
   Microwave, Network Equipment and Test & Measurement. Electronic symbols come in IEC 60617 and
   ANSI / IEEE 315 styles; KiCad symbol libraries and VSDX stencils can be added
   ([chapter 5](05-libraries.md)).
