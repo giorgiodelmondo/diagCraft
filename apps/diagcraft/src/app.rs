@@ -37,7 +37,7 @@ use diagcraft_library::{Catalog, LibraryKind, Style, create_instances, document_
 use diagcraft_model::kurbo::Point;
 use diagcraft_model::{Document, Shape, ShapeId};
 use egui::{Context, Ui, ViewportId};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::time::Instant;
 
 /// The grid step, mm.
@@ -46,6 +46,8 @@ const GRID_STEP: f64 = 5.0;
 const SIDE_WIDTH: f32 = 280.0;
 /// Screen points per millimetre at 100 % zoom (96 points per inch).
 const POINTS_PER_MM: f64 = 96.0 / 25.4;
+/// How many drawings File > Open Recent lists.
+const RECENT_FILES: usize = 10;
 
 /// The running app.
 pub struct DiagCraft {
@@ -106,6 +108,8 @@ pub struct DiagCraft {
     ui_prefs: crate::i18n::UiPrefs,
     /// The ribbon's tab and context.
     ribbon: crate::ribbon::RibbonState,
+    /// The file [`After::OpenHeld`] opens.
+    held_open: Option<PathBuf>,
 }
 
 impl DiagCraft {
@@ -128,7 +132,7 @@ impl DiagCraft {
         if let Some(actions) = scripting.changed_actions() {
             startup_notes = palette.set_script_actions(actions);
         }
-        DiagCraft {
+        let mut app = DiagCraft {
             env: RootEnv::default(),
             states: Tracked::default(),
             editor,
@@ -170,8 +174,13 @@ impl DiagCraft {
             may_close: false,
             close_now: false,
             ribbon: crate::ribbon::RibbonState::new(crate::ribbon::TabId::from_key(&ui_prefs.ribbon_tab)),
+            held_open: None,
             ui_prefs,
+        };
+        if let Some(path) = app.files.path.clone() {
+            app.remember_recent(&path);
         }
+        app
     }
 
     fn modified(&self) -> bool {
@@ -204,6 +213,11 @@ impl DiagCraft {
                 self.status = Some(tr("New drawing").into());
             }
             After::Open => self.files.ask_open(),
+            After::OpenHeld => {
+                if let Some(path) = self.held_open.take() {
+                    self.open(path);
+                }
+            }
             After::Close => {
                 self.may_close = true;
                 self.close_now = true;
@@ -232,9 +246,59 @@ impl DiagCraft {
                 let warnings = crate::docfile::warnings_note(&opened.warnings);
                 let shown = path.display().to_string();
                 self.status = Some(trf("Opened {path}{warnings}", &[("path", &shown), ("warnings", &warnings)]));
+                self.remember_recent(&path);
                 self.replace(opened.document, Some(path));
             }
-            Err(error) => self.files.tell_error(tr("Open"), format!("{}: {error}", path.display())),
+            Err(error) => {
+                self.forget_recent(&path);
+                self.files.tell_error(tr("Open"), format!("{}: {error}", path.display()));
+            }
+        }
+    }
+
+    /// Opens `path` after asking about the unsaved changes.
+    fn open_guarded(&mut self, path: PathBuf) {
+        self.held_open = Some(path);
+        self.guard(After::OpenHeld);
+    }
+
+    /// Puts `path` first in the recent files.
+    fn remember_recent(&mut self, path: &Path) {
+        let shown = path.display().to_string();
+        self.ui_prefs.recent.retain(|p| *p != shown);
+        self.ui_prefs.recent.insert(0, shown);
+        self.ui_prefs.recent.truncate(RECENT_FILES);
+        self.save_prefs();
+    }
+
+    /// Takes `path` out of the recent files (it no longer opens).
+    fn forget_recent(&mut self, path: &Path) {
+        let shown = path.display().to_string();
+        if self.ui_prefs.recent.contains(&shown) {
+            self.ui_prefs.recent.retain(|p| *p != shown);
+            self.save_prefs();
+        }
+    }
+
+    /// Opens a drawing dropped on the window, or a stencil as a library.
+    fn take_dropped(&mut self, ctx: &Context) {
+        let dropped: Vec<PathBuf> = ctx.input(|i| {
+            i.raw.dropped_files.iter().map(|f| f.path().to_path_buf()).filter(|p| !p.as_os_str().is_empty()).collect()
+        });
+        let extension =
+            |p: &Path| p.extension().and_then(|e| e.to_str()).map(str::to_ascii_lowercase).unwrap_or_default();
+        for path in dropped {
+            match extension(&path).as_str() {
+                "vssx" | "vssm" => self.open_stencil(&path),
+                e if crate::docfile::OPEN_EXTENSIONS.contains(&e) => {
+                    self.open_guarded(path);
+                    return;
+                }
+                _ => {
+                    let shown = path.display().to_string();
+                    self.status = Some(trf("{path} is not a drawing DiagCraft opens", &[("path", &shown)]));
+                }
+            }
         }
     }
 
@@ -256,6 +320,7 @@ impl DiagCraft {
                 let shown = path.display().to_string();
                 self.status = Some(trf("Saved {path}{warnings}", &[("path", &shown), ("warnings", &warnings)]));
                 self.scripting.set_document_path(Some(path.clone()));
+                self.remember_recent(&path);
                 self.files.path = Some(path);
                 self.after(then);
             }
@@ -1032,6 +1097,7 @@ impl ShellApp for DiagCraft {
         if let Some(status) = self.agents.frame(ctx, &mut self.editor, busy) {
             self.status = Some(status);
         }
+        self.take_dropped(ctx);
         if std::mem::take(&mut self.close_now) {
             WindowHost::of(ctx).act(ViewportId::ROOT, WindowAction::Close);
         }
@@ -1044,10 +1110,10 @@ impl ShellApp for DiagCraft {
             .window_title(title)
             .title_bar(
                 |_| None,
-                |ui, _, app: &mut DiagCraft| {
-                    if let Some(choice) = title_bar(ui, app) {
-                        app.set_language(&choice);
-                    }
+                |ui, _, app: &mut DiagCraft| match title_bar(ui, app) {
+                    Some(MenuPick::Language(choice)) => app.set_language(&choice),
+                    Some(MenuPick::Recent(path)) => app.open_guarded(path),
+                    None => {}
                 },
             )
             .status(true, |_| None, |ui, _, app: &mut DiagCraft| status_bar(ui, app))
@@ -1170,8 +1236,16 @@ impl ShellApp for DiagCraft {
     }
 }
 
-/// The title bar with the menus; the language picked in the View menu, if one was.
-fn title_bar(ui: &mut Ui, app: &DiagCraft) -> Option<String> {
+/// A pick in the title bar's menus that no command carries.
+enum MenuPick {
+    /// A language in View > Language: [`crate::i18n::AUTO`] or a code.
+    Language(String),
+    /// A drawing in File > Open Recent.
+    Recent(PathBuf),
+}
+
+/// The title bar with the menus; what was picked in them that no command carries.
+fn title_bar(ui: &mut Ui, app: &DiagCraft) -> Option<MenuPick> {
     let picked = std::cell::RefCell::new(None);
     let name = app.files.display_name();
     let title = if app.modified() { Title::unsaved(name) } else { Title::new(name) };
@@ -1190,6 +1264,11 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) -> Option<String> {
                 MenuTitle::new(tr("&File"), |ui| {
                     for command in crate::ribbon::FILE_COMMANDS {
                         MenuItem::command(command).show(ui);
+                        if command == DiagCommand::Open
+                            && let Some(path) = recent_menu(ui, &app.ui_prefs.recent)
+                        {
+                            *picked.borrow_mut() = Some(MenuPick::Recent(path));
+                        }
                     }
                 }),
                 MenuTitle::new(tr("&Edit"), |ui| {
@@ -1299,7 +1378,7 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) -> Option<String> {
                     MenuItem::command(DiagCommand::ClassicToolbars).show(ui);
                     Divider::horizontal().show(ui);
                     if let Some(choice) = language_menu(ui, &app.ui_prefs.language) {
-                        *picked.borrow_mut() = Some(choice);
+                        *picked.borrow_mut() = Some(MenuPick::Language(choice));
                     }
                 }),
                 MenuTitle::new(tr("&Tools"), |ui| {
@@ -1378,6 +1457,26 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) -> Option<String> {
         |_, _| {},
     );
     picked.into_inner()
+}
+
+/// The Open Recent submenu: the recent drawings by name, numbered, with their folder.
+fn recent_menu(ui: &mut Ui, recent: &[String]) -> Option<PathBuf> {
+    let mut picked = None;
+    Menu::submenu_row(ui, tr("Open Recent"), |ui, _| {
+        if recent.is_empty() {
+            MenuItem::new(tr("No recent drawings")).enabled(false).show(ui);
+        }
+        for (n, shown) in recent.iter().enumerate() {
+            let path = Path::new(shown);
+            let name = path.file_name().map_or_else(|| shown.clone(), |n| n.to_string_lossy().into_owned());
+            let folder = path.parent().map(|p| p.display().to_string()).unwrap_or_default();
+            let label = format!("&{} {name}  —  {folder}", (n + 1) % 10);
+            if MenuItem::new(label).show(ui).ran {
+                picked = Some(path.to_path_buf());
+            }
+        }
+    });
+    picked
 }
 
 /// The Language submenu: Automatic (the system's language), then each language in its own name.

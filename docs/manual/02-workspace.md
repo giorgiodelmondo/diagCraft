@@ -88,12 +88,12 @@ The text commands are also in the **Format** menu.
 
 | Menu | Commands |
 |---|---|
-| File | New Drawing, Open…, Save, Save As…, Export…, Print…, Print Preview… |
+| File | New Drawing, Open…, Open Recent, Save, Save As…, Export…, Print…, Print Preview… |
 | Edit | Undo, Redo; Cut, Copy, Paste, Duplicate, Delete; Select All, Format Painter |
 | Arrange | Group, Ungroup; Bring to Front, Bring Forward, Send Backward, Send to Back; Align Left / Center / Right / Top / Middle / Bottom, Distribute Horizontally / Vertically; Rotate Right 90°, Rotate Left 90°, Flip Horizontal, Flip Vertical; Reset Route, Right-Angle Connector, Straight Connector |
 | Page | Insert Page, Duplicate Page, Delete Page; Move Page Left, Move Page Right; Previous Page, Next Page |
 | Format | Bold, Italic, Underline; Align Text Left, Center Text, Align Text Right, Justify Text; Align Text Top, Align Text Middle, Align Text Bottom; Bullets |
-| View | Fit on Screen, Zoom In, Zoom Out; Rulers, Grid, Snap to Grid, Glue, Auto Anchor Points, AutoConnect, Shapes, Inspector; Assistant, Command Palette…, Collapse the Ribbon, Classic Toolbars; Language |
+| View | Fit on Screen, Zoom In, Zoom Out, Actual Size, Page Width, Zoom to Selection; Rulers, Grid, Snap to Grid, Glue, Auto Anchor Points, AutoConnect, Shapes, Inspector; Assistant, Command Palette…, Collapse the Ribbon, Classic Toolbars; Language |
 | Tools | the twelve tools (Pointer, Rectangle, Ellipse, Diamond, Text, Connector, Line, Polyline, Arc, Freeform, Wire, Bus); Symbol Style: IEC 60617, Symbol Style: ANSI / IEEE 315, Import KiCad Symbol Library…, Open Stencil…, Reload Symbol Libraries; Script Console, Run Script…, Reload Startup Scripts; Let AI Agents Use DiagCraft |
 | Schematic | Wire, Bus; Place Net Label, Place Ground, Place VCC, Place No-Connect, Place Bus Entry, Place Junction; Annotate (Keep Existing), Annotate (Renumber All), Electrical Rules Check, Clean Up Junctions, Line Jumps, Schematic Panel; Insert Waveform, WaveJSON Source; Export Netlist (KiCad)…, Export Netlist (SPICE)…, Export Netlist (CSV)…, Export Bill of Materials… |
 | Help | User Manual, Command Palette… |
@@ -170,6 +170,9 @@ shape's values and a change applies to every selected shape.
 | Pan | hold <kbd>Space</kbd> and drag |
 | Zoom in / out | <kbd>Ctrl</kbd>+<kbd>=</kbd> / <kbd>Ctrl</kbd>+<kbd>-</kbd> (*View → Zoom In / Zoom Out*) |
 | Show the whole page | <kbd>Ctrl</kbd>+<kbd>0</kbd> (*View → Fit on Screen*) |
+| Show the page at its real size (100 %) | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>1</kbd> (*View → Actual Size*) |
+| Fit the page's width | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>2</kbd> (*View → Page Width*) |
+| Fit the selection | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>3</kbd> (*View → Zoom to Selection*) |
 | Previous / next page | <kbd>Ctrl</kbd>+<kbd>Page Up</kbd> / <kbd>Ctrl</kbd>+<kbd>Page Down</kbd> |
 
 A new or opened drawing is shown whole. The status bar shows the zoom as a percentage, where 100 %

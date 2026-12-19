@@ -75,6 +75,8 @@ pub struct UiPrefs {
     pub ribbon_minimised: bool,
     /// The toolbar and format bar in the ribbon's place.
     pub classic_toolbars: bool,
+    /// The drawings last opened or saved, the latest first.
+    pub recent: Vec<String>,
 }
 
 impl Default for UiPrefs {
@@ -85,6 +87,7 @@ impl Default for UiPrefs {
             ribbon_tab: String::new(),
             ribbon_minimised: false,
             classic_toolbars: false,
+            recent: Vec::new(),
         }
     }
 }

@@ -61,6 +61,9 @@ palette (<kbd>Ctrl</kbd>+<kbd>K</kbd>).
 | Zoom In | <kbd>Ctrl</kbd>+<kbd>=</kbd> or <kbd>Ctrl</kbd>+<kbd>+</kbd> |
 | Zoom Out | <kbd>Ctrl</kbd>+<kbd>-</kbd> |
 | Fit on Screen | <kbd>Ctrl</kbd>+<kbd>0</kbd> |
+| Actual Size (100 %) | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>1</kbd> |
+| Page Width | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>2</kbd> |
+| Zoom to Selection | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>3</kbd> |
 | Rulers | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> |
 | Shapes panel | <kbd>F2</kbd> |
 | Inspector | <kbd>F3</kbd> |
@@ -114,12 +117,12 @@ Wire tool keys are listed in [6.2](06-schematic.md#wire-tool), waveform editor k
 
 | Menu | Commands |
 |---|---|
-| **File** | New Drawing, Open…, Save, Save As…, Export…, Print…, Print Preview… |
+| **File** | New Drawing, Open…, Open Recent, Save, Save As…, Export…, Print…, Print Preview… |
 | **Edit** | Undo, Redo · Cut, Copy, Paste, Duplicate, Delete · Select All, Format Painter |
 | **Arrange** | Group, Ungroup · Bring to Front, Bring Forward, Send Backward, Send to Back · Align Left, Align Center, Align Right, Align Top, Align Middle, Align Bottom, Distribute Horizontally, Distribute Vertically · Rotate Right 90°, Rotate Left 90°, Flip Horizontal, Flip Vertical · Reset Route, Right-Angle Connector, Straight Connector |
 | **Page** | Insert Page, Duplicate Page, Delete Page · Move Page Left, Move Page Right · Previous Page, Next Page |
 | **Format** | Bold, Italic, Underline, Align Text Left, Center Text, Align Text Right, Justify Text, Align Text Top, Align Text Middle, Align Text Bottom, Bullets |
-| **View** | Fit on Screen, Zoom In, Zoom Out · Rulers, Grid, Snap to Grid, Glue, Auto Anchor Points, AutoConnect, Shapes, Inspector · Assistant, Command Palette… · Language |
+| **View** | Fit on Screen, Zoom In, Zoom Out, Actual Size, Page Width, Zoom to Selection · Rulers, Grid, Snap to Grid, Glue, Auto Anchor Points, AutoConnect, Shapes, Inspector · Assistant, Command Palette… · Language |
 | **Tools** | Pointer, Rectangle, Ellipse, Diamond, Text, Connector, Line, Polyline, Arc, Freeform, Wire, Bus · Symbol Style: IEC 60617, Symbol Style: ANSI / IEEE 315, Import KiCad Symbol Library…, Open Stencil…, Reload Symbol Libraries · Script Console, Run Script…, Reload Startup Scripts · Let AI Agents Use DiagCraft |
 | **Schematic** | Wire, Bus · Place Net Label, Place Ground, Place VCC, Place No-Connect, Place Bus Entry, Place Junction · Annotate (Keep Existing), Annotate (Renumber All), Electrical Rules Check, Clean Up Junctions, Line Jumps, Schematic Panel · Insert Waveform, WaveJSON Source · Export Netlist (KiCad)…, Export Netlist (SPICE)…, Export Netlist (CSV)…, Export Bill of Materials… |
 | **Help** | User Manual, Command Palette… |

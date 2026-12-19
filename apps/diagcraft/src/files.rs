@@ -16,6 +16,8 @@ pub enum After {
     Nothing,
     New,
     Open,
+    /// Open the file the app holds for it (a recent file, a file dropped on the window).
+    OpenHeld,
     Close,
 }
 

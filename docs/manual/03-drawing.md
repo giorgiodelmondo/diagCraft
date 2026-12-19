@@ -41,6 +41,7 @@ symbols, basic shapes, block arrows, containers and callouts.
 | Exact position, size and angle | Inspector → *Size & Position* (X and Y are the centre) |
 | Delete | <kbd>Delete</kbd> or <kbd>Backspace</kbd>; connectors glued to a deleted shape stay, with free ends |
 | Cancel | <kbd>Esc</kbd> cancels a drag, then leaves an entered group, then clears the selection |
+| Context menu | right-click a shape (it is selected first, unless it already is) for Cut, Copy, Paste, Duplicate, Delete, Format Painter, Group, Ungroup, stacking order, rotate and flip, Zoom to Selection; right-click the empty page for Paste, Select All, zoom, Grid and Snap to Grid. <kbd>Shift</kbd>+<kbd>F10</kbd> or the Menu key opens it for the selection |
 
 Every gesture and command is one undo step (<kbd>Ctrl</kbd>+<kbd>Z</kbd>, redo
 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>). The undo history lasts for the session and starts

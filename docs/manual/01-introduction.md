@@ -68,6 +68,10 @@ the program (on Linux, from `share/diagcraft` beside its `bin` folder).
 
 One window holds one drawing. A new drawing has one A4 landscape page (297 × 210 mm).
 
+You can also drag a drawing from the file manager onto the window to open it (a VSDX stencil dropped
+there is added to the Shapes panel). *File → Open Recent* lists the last ten drawings you opened or
+saved.
+
 ## 1.3 File formats
 
 | Extension | Open | Save | Notes |

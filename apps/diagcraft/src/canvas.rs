@@ -35,9 +35,9 @@ use craft::behavior::{CancelReason, CanvasView, Cursor, CursorIcon, EditEvent, M
 use craft::draw::ui::transform::{RotateZone, TransformBox};
 use craft::theme::variant::Tone;
 use craft::ui::canvas::{
-    Canvas, CanvasScrollbars, CanvasTool, ContextSource, Momentary, NavigationOptions, PageFrame, Pasteboard,
-    RulerText, Rulers, Snap, ToolAction, ToolClaims, ToolContext, ToolHost, ToolHostResponse, ToolKey, ToolPath,
-    ToolPointer, ViewTarget, canvas_space, tool_pass,
+    Canvas, CanvasScrollbars, CanvasTool, ContextRequest, ContextSource, Momentary, NavigationOptions, PageFrame,
+    Pasteboard, RulerText, Rulers, Snap, ToolAction, ToolClaims, ToolContext, ToolHost, ToolHostResponse, ToolKey,
+    ToolPath, ToolPointer, ViewTarget, canvas_space, tool_pass,
 };
 use craft::ui::canvas_controls::{SelectionOutline, line_run, path_runs};
 use craft::ui::contract::overlay::Anchor;
@@ -363,35 +363,10 @@ pub fn show(
         }
         let Some(space) = canvas_space(&body.env) else { return };
         shown_view = Some(space.view);
-        if let Some(request) = reported.as_ref().and_then(|r| r.context.as_ref()) {
-            if editing_wave {
-                crate::waveedit::open_menu(editor, &mut state.wave, request.at, &space.view);
-            } else if look.tool == Tool::Pointer && state.text_edit.is_none() {
-                // a right click on a shape outside the selection selects it, one on the page clears it
-                if request.source == ContextSource::Pointer {
-                    let at = space.view.to_doc(request.at);
-                    let picked =
-                        editor.pick_at(at, space.view.doc_len(VERTEX_PX)).or_else(|| editor.connector_label_at(at));
-                    match picked {
-                        Some(id) if !editor.selection().contains(&id) => editor.set_selection(&[id]),
-                        None => editor.clear_selection(),
-                        Some(_) => {}
-                    }
-                }
-                state.menu = Some(request.at);
-            }
-        }
-        if let Some(at) = state.menu {
-            let opener = ui.interact(body.rect, canvas_id.with("canvas menu"), egui::Sense::hover());
-            let mut open = true;
-            let shown = Menu::context(tr("Diagram"), &opener)
-                .open(Bind::bound(&mut open))
-                .anchor(Anchor::Point(at))
-                .show(ui, |ui, _| canvas_menu(ui, editor.selection().len()));
-            if shown.output.closed.is_some() || !open {
-                state.menu = None;
-            }
-        }
+        let context = reported.as_ref().and_then(|r| r.context);
+        let menu_tool = (!editing_wave && state.text_edit.is_none()).then_some(look.tool);
+        let target = (&space.view, canvas_id.with("canvas menu"), body.rect);
+        context_menu(ui, editor, (&mut state.wave, &mut state.menu), context, menu_tool, target);
         let zone = DropZone::new(ui.layer_id(), body.rect);
         if let Some((id, at)) = drag::zone_target(ui, canvas_id.with("symbol drop"), zone, &TakesSymbols(body.rect)) {
             state.dropped = Some((id, space.view.to_doc(at)));
@@ -470,6 +445,48 @@ pub fn show(
         }
     }
     to_pointer
+}
+
+/// Opens the canvas menu a right click or the Menu key asked for (the waveform's while one is
+/// edited), and shows it while it is open.
+/// `tool` is none while a waveform or a text is edited; `target` is the view, the menu's id and
+/// the canvas's rect.
+fn context_menu(
+    ui: &mut Ui,
+    editor: &mut Editor,
+    (wave, menu): (&mut Option<WaveEditing>, &mut Option<Pos2>),
+    request: Option<ContextRequest>,
+    tool: Option<Tool>,
+    (view, id, rect): (&CanvasView, egui::Id, egui::Rect),
+) {
+    if let Some(request) = request {
+        if wave.is_some() {
+            crate::waveedit::open_menu(editor, wave, request.at, view);
+        } else if tool == Some(Tool::Pointer) {
+            // a right click on a shape outside the selection selects it, one on the page clears it
+            if request.source == ContextSource::Pointer {
+                let at = view.to_doc(request.at);
+                let picked = editor.pick_at(at, view.doc_len(VERTEX_PX)).or_else(|| editor.connector_label_at(at));
+                match picked {
+                    Some(id) if !editor.selection().contains(&id) => editor.set_selection(&[id]),
+                    None => editor.clear_selection(),
+                    Some(_) => {}
+                }
+            }
+            *menu = Some(request.at);
+        }
+    }
+    if let Some(at) = *menu {
+        let opener = ui.interact(rect, id, egui::Sense::hover());
+        let mut open = true;
+        let shown = Menu::context(tr("Diagram"), &opener)
+            .open(Bind::bound(&mut open))
+            .anchor(Anchor::Point(at))
+            .show(ui, |ui, _| canvas_menu(ui, editor.selection().len()));
+        if shown.output.closed.is_some() || !open {
+            *menu = None;
+        }
+    }
 }
 
 /// The canvas menu's rows: what applies to the selection, else to the page.
