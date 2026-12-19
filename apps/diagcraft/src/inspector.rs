@@ -320,6 +320,25 @@ fn link_rows(ui: &mut Ui, s: &Shape, actions: &mut Vec<Action>) {
     });
 }
 
+/// The shape's comment, several lines: it shows as the shape's tip on the canvas, which marks
+/// the shapes that have one.
+fn comment_rows(ui: &mut Ui, s: &Shape, actions: &mut Vec<Action>) {
+    let comment = s.text_value(names::COMMENT);
+    let _ = Section::fixed(tr("Comment")).show(ui, |ui, _| {
+        let out = TextField::new(tr("Comment"), Bind::given(comment.clone()))
+            .placeholder(tr("Add a comment"))
+            .lines(3)
+            .show(ui);
+        if let Some(new) = out.events.committed().map(|n| n.trim_end().to_owned()).filter(|n| *n != comment) {
+            actions.push(if new.is_empty() {
+                Action::RemoveData { id: s.id, name: names::COMMENT.into() }
+            } else {
+                Action::Data { id: s.id, name: names::COMMENT.into(), value: CellValue::from(new) }
+            });
+        }
+    });
+}
+
 /// A typed field name as a cell name's key: letters, digits and underscores, spaces as underscores.
 fn field_key(typed: &str) -> String {
     typed
@@ -424,6 +443,7 @@ fn panel(ui: &mut Ui, editor: &mut Editor, catalog: &Catalog, rename: &mut bool)
                     }
                     data_rows(ui, s, &mut actions);
                     link_rows(ui, s, &mut actions);
+                    comment_rows(ui, s, &mut actions);
                     format_rows(ui, s, &mut actions);
                 })
         }

@@ -79,8 +79,8 @@ impl Writer<'_> {
             {
                 continue;
             }
-            let picture_lock = key == names::LOCK_ASPECT;
-            if !picture_lock && !listed.contains(key.as_str()) && !is_text_cell(s, key) {
+            let plain = key == names::LOCK_ASPECT || key == names::COMMENT;
+            if !plain && !listed.contains(key.as_str()) && !is_text_cell(s, key) {
                 self.warn(&format!("Cells without a Visio equivalent (e.g. \"{key}\") were not exported."));
                 continue;
             }

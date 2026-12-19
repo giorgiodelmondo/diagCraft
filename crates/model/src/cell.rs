@@ -169,6 +169,8 @@ pub mod names {
     pub const BEGIN_ARROW: &str = "BeginArrow";
     pub const END_ARROW: &str = "EndArrow";
     pub const ROUTE_STYLE: &str = "RouteStyle";
+    /// The shape's comment (a VSDX editor's screen tip).
+    pub const COMMENT: &str = "Comment";
     /// Mirrors the local geometry about the box centre.
     pub const FLIP_X: &str = "FlipX";
     pub const FLIP_Y: &str = "FlipY";

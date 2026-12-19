@@ -372,3 +372,25 @@ fn waveform_round_trip() {
     }
     assert!(!waves[0].connections.is_empty());
 }
+
+#[test]
+fn comments_hyperlinks_and_curved_connectors_round_trip() {
+    let mut doc = native_doc();
+    let page = &mut doc.pages[0];
+    let id = page.shapes.iter().find(|s| !s.is_connector()).unwrap().id;
+    let s = page.shape_mut(id).unwrap();
+    s.set_value(names::COMMENT, "Backup nightly");
+    s.set_value("Hyperlink.Row_1.Address", "https://example.com");
+    let c = page.shapes.iter_mut().find(|s| s.is_connector()).unwrap();
+    c.set_value(names::ROUTE_STYLE, "curved");
+    let cid = c.id;
+    let (bytes, warnings) = write(&doc).unwrap();
+    assert!(warnings.is_empty(), "{warnings:?}");
+    let back = read(&bytes).unwrap().document;
+    let page = &back.pages[0];
+    let s = page.shapes.iter().find(|s| s.text_value(names::COMMENT) == "Backup nightly");
+    let s = s.expect("the comment survives");
+    assert_eq!(s.text_value("Hyperlink.Row_1.Address"), "https://example.com");
+    let curved = page.shapes.iter().filter(|s| s.text_value(names::ROUTE_STYLE) == "curved").count();
+    assert_eq!(curved, 1, "connector {cid:?} stays curved");
+}

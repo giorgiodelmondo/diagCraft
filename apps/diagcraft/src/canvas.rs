@@ -54,7 +54,7 @@ use craft::ui::text::TextField;
 use diagcraft_engine::transform::grid_box;
 use diagcraft_engine::{Editor, PointerAt, VertexHandle};
 use diagcraft_model::text::{HAlign, PT_TO_MM, VAlign};
-use diagcraft_model::{Color, Page, Shape, ShapeId, drawing};
+use diagcraft_model::{Color, Page, Shape, ShapeId, drawing, names};
 use diagcraft_scene::{Options, Prim, Scene, Stroke, TextBlock};
 use egui::epaint::TextShape;
 use egui::text::{LayoutJob, TextFormat};
@@ -869,6 +869,16 @@ impl PointerTool<'_> {
     fn at(pointer: &ToolPointer, cx: &ToolContext<'_>) -> Option<PointerAt> {
         pointer_at(pointer, cx)
     }
+
+    /// The tip of the shape under the pointer: its comment, then its hyperlink.
+    fn shape_tip(&self, at: &PointerAt) -> Option<String> {
+        let id = self.editor.pick_at(at.point, at.tolerance)?;
+        let s = self.editor.page()?.shape(id)?;
+        let comment = s.text_value(names::COMMENT);
+        let link = crate::inspector::hyperlink(s).map(|(_, address, _)| address).unwrap_or_default();
+        let parts: Vec<&str> = [comment.trim(), link.trim()].into_iter().filter(|p| !p.is_empty()).collect();
+        (!parts.is_empty()).then(|| parts.join("\n"))
+    }
 }
 
 impl CanvasTool for PointerTool<'_> {
@@ -927,6 +937,9 @@ impl CanvasTool for PointerTool<'_> {
     fn hover(&mut self, pointer: &ToolPointer, cx: &mut ToolContext<'_>) {
         if let Some(at) = Self::at(pointer, cx) {
             self.editor.hover(at);
+            if let Some(tip) = self.shape_tip(&at) {
+                cx.tip(tip);
+            }
             let hot =
                 self.text_edit.is_none() && (self.editor.text_handle_at(&at) || self.editor.on_selected_text(&at));
             if hot != *self.text_hot {
@@ -987,6 +1000,7 @@ impl CanvasTool for PointerTool<'_> {
         }
         paint_feedback(draw, &space.view, self.editor);
         snap_guides(draw, &space.view, self.editor);
+        comment_marks(draw, &space.view, self.editor);
         paint_segment_handles(draw, cx, &space.view, self.editor);
         self.arrows.paint(draw, &space.view, self.editor);
     }
@@ -1011,6 +1025,24 @@ impl CanvasTool for PointerTool<'_> {
 
     fn command_form(&self) -> ToolPath {
         ToolPath::Command(tr("the Arrange and Edit menu commands"))
+    }
+}
+
+/// The side of the mark on shapes with a comment, px.
+const COMMENT_MARK_PX: f32 = 9.0;
+
+/// A small note at the top right corner of every shape with a comment.
+fn comment_marks(draw: &Draw<'_>, view: &CanvasView, editor: &Editor) {
+    let Some(page) = editor.page() else { return };
+    let edge = DataColor(color32(TEXT_HANDLE_EDGE));
+    for s in page.shapes.iter().filter(|s| !s.text_value(names::COMMENT).trim().is_empty()) {
+        let Some(b) = diagcraft_model::group::shapes_bounds(page, &[s.id]) else { continue };
+        let corner = view.to_screen(Point::new(b.x1, b.y0));
+        let at = corner + egui::vec2(2.0, -COMMENT_MARK_PX - 2.0);
+        let note = egui::Rect::from_min_size(at, egui::vec2(COMMENT_MARK_PX, COMMENT_MARK_PX));
+        let shape = PaintShape::Rect(note, egui::CornerRadius::same(2));
+        draw.data_fill(&shape, DataColor(color32(TEXT_HANDLE_FILL)));
+        draw.stroke(&shape, StrokeWidth::Thin, edge);
     }
 }
 
