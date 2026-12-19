@@ -217,6 +217,14 @@ impl Editor {
         self.arrange(label, 1, |p, ids| edit::set_cell(p, ids, name, value));
     }
 
+    /// Removes the shape data field `name` (a `Prop.*` cell) of shape `id`, one undo step.
+    pub fn remove_shape_data(&mut self, id: ShapeId, name: &str) -> bool {
+        if self.page().and_then(|p| p.shape(id)).is_none_or(|s| s.value(name).is_none()) {
+            return false;
+        }
+        self.edit_page("Remove Shape Data", |p| p.shape_mut(id).and_then(|s| s.remove_cell(name)).is_some()).is_some()
+    }
+
     /// Sets the shape data field `name` (a `Prop.*` cell) of shape `id` to `value`, one undo step.
     /// A symbol's label that showed its designator and value follows them.
     pub fn set_shape_data(&mut self, id: ShapeId, name: &str, value: CellValue) -> bool {

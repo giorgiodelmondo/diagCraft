@@ -7,6 +7,7 @@ use crate::i18n::{tr, trf};
 use craft::behavior::{EditEvent, IconId};
 use craft::color_ui::ui::{ColorPopover, PickedColor};
 use craft::theme::Srgba;
+use craft::ui::buttons::IconButton;
 use craft::ui::choice::Switch;
 use craft::ui::contract::{
     Bind, Entry, GlyphLabel, LabelKind, LabelScheme, Props as _, Show as _, ShowContainer as _, SideLabel,
@@ -39,6 +40,7 @@ enum Action {
     Cancel,
     RenamePage(String),
     Data { id: ShapeId, name: String, value: CellValue },
+    RemoveData { id: ShapeId, name: String },
 }
 
 fn millimetres() -> LengthUnits {
@@ -216,12 +218,10 @@ fn data_name(key: &str) -> String {
     }
 }
 
-/// The shape data of `s` (its `Prop.*` cells), designator and value first, each a text field.
+/// The shape data of `s` (its `Prop.*` cells), designator and value first, each a text field
+/// with a button that removes it, then a field that adds one by its name.
 fn data_rows(ui: &mut Ui, s: &Shape, actions: &mut Vec<Action>) {
     let mut keys: Vec<&str> = s.cells.keys().filter_map(|k| k.strip_prefix(DATA)).collect();
-    if keys.is_empty() {
-        return;
-    }
     let rank = |k: &str| match k {
         "RefDes" => 0,
         "Value" => 1,
@@ -235,19 +235,47 @@ fn data_rows(ui: &mut Ui, s: &Shape, actions: &mut Vec<Action>) {
                 let now = s.text_value(&name);
                 let label = data_name(key);
                 labelled(ui, &label, |ui| {
-                    let out = TextField::new(Label::from(label.clone()), Bind::given(now.clone())).submits().show(ui);
-                    if let Some(new) = out.events.committed().filter(|n| **n != now) {
-                        // a number stays a number when what is typed reads as one
-                        let value = match (s.value(&name), new.trim().parse::<f64>()) {
-                            (Some(CellValue::Number(_)), Ok(n)) => CellValue::from(n),
-                            _ => CellValue::from(new.clone()),
-                        };
-                        actions.push(Action::Data { id: s.id, name: name.clone(), value });
-                    }
+                    let _ = Row::new().show(ui, |ui, _| {
+                        let out =
+                            TextField::new(Label::from(label.clone()), Bind::given(now.clone())).submits().show(ui);
+                        if let Some(new) = out.events.committed().filter(|n| **n != now) {
+                            // a number stays a number when what is typed reads as one
+                            let value = match (s.value(&name), new.trim().parse::<f64>()) {
+                                (Some(CellValue::Number(_)), Ok(n)) => CellValue::from(n),
+                                _ => CellValue::from(new.clone()),
+                            };
+                            actions.push(Action::Data { id: s.id, name: name.clone(), value });
+                        }
+                        let remove = trf("Remove {field}", &[("field", &label)]);
+                        if IconButton::new(IconSpec::svg(IconId::new("trash"))).label(remove).show(ui).clicked() {
+                            actions.push(Action::RemoveData { id: s.id, name: name.clone() });
+                        }
+                    });
                 });
             }
+            labelled(ui, tr("New field"), |ui| {
+                let out = TextField::new(tr("New field"), Bind::given(String::new()))
+                    .placeholder(tr("Name, then Enter"))
+                    .submits()
+                    .show(ui);
+                if let Some(key) = out.events.committed().map(|n| field_key(n)).filter(|k| !k.is_empty()) {
+                    let name = format!("{DATA}{key}");
+                    if s.value(&name).is_none() {
+                        actions.push(Action::Data { id: s.id, name, value: CellValue::from(String::new()) });
+                    }
+                }
+            });
         });
     });
+}
+
+/// A typed field name as a cell name's key: letters, digits and underscores, spaces as underscores.
+fn field_key(typed: &str) -> String {
+    typed
+        .trim()
+        .chars()
+        .filter_map(|c| if c.is_whitespace() { Some('_') } else { (c.is_alphanumeric() || c == '_').then_some(c) })
+        .collect()
 }
 
 /// The shown name of a selected shape: its library symbol's name, else its kind's.
@@ -370,6 +398,9 @@ fn panel(ui: &mut Ui, editor: &mut Editor, catalog: &Catalog, rename: &mut bool)
             Action::Cancel => editor.cancel_preview(),
             Action::Data { id, name, value } => {
                 editor.set_shape_data(id, &name, value);
+            }
+            Action::RemoveData { id, name } => {
+                editor.remove_shape_data(id, &name);
             }
             Action::RenamePage(name) => {
                 let index = editor.page_index();

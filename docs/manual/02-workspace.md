@@ -152,6 +152,7 @@ puts the cursor there).
 | Section | Fields |
 |---|---|
 | Size & Position | **X**, **Y** (the centre, mm), **W**, **H** (mm) and **Angle** (degrees). Not shown for connectors |
+| Shape Data | the shape's data fields (`Prop.*` cells: *Reference*, *Value*, then the others by name), each editable; the bin beside a field removes it, and *New field* adds one: type its name and press <kbd>Enter</kbd> (spaces become underscores) |
 | Fill | **Show** (fill on or off) and **Colour**. Not shown for lines and connectors |
 | Line | **Pattern**, **Colour**, **Weight** (mm); for lines and connectors also the **Begin** and **End** arrows |
 | Text | **Colour** and **Size (pt)** |
