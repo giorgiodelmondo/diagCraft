@@ -204,6 +204,8 @@ pub enum DiagCommand {
     ExportBom,
     #[command(icon = "audio", label = "Insert Waveform")]
     InsertWaveform,
+    #[command(icon = "image", label = "Insert Picture…")]
+    InsertPicture,
     #[command(icon = "code", label = "WaveJSON Source", kind = "toggle")]
     WaveSource,
     /// Shows or hides the ribbon's command groups (the tabs stay).

@@ -432,7 +432,9 @@ fn connector_thumb(c: &diagcraft_model::Shape) -> (BezPath, BezPath) {
             match prim {
                 diagcraft_scene::Prim::Stroke { path, .. } => out.extend(path),
                 diagcraft_scene::Prim::Fill { path, color } if color == ink => fills.extend(path),
-                diagcraft_scene::Prim::Fill { .. } | diagcraft_scene::Prim::Text(_) => {}
+                diagcraft_scene::Prim::Fill { .. }
+                | diagcraft_scene::Prim::Text(_)
+                | diagcraft_scene::Prim::Image(_) => {}
             }
         }
     }

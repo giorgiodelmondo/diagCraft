@@ -15,9 +15,11 @@ use craft::pdf::cos::{Dict, Document, ObjRef, Object, PdfString, SaveOptions, St
 use craft::pdf::fonts::{Std14, win_ansi};
 use diagcraft_model::Color;
 use diagcraft_model::kurbo::{Affine, BezPath, PathEl, Point, Rect};
+use diagcraft_scene::picture::{ImageBlock, Picture};
 use diagcraft_scene::{Cap, Join, Prim, Stroke, TextBlock};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write as _;
+use std::sync::Arc;
 
 /// Points per millimetre.
 pub(crate) const PT_PER_MM: f64 = 72.0 / 25.4;
@@ -35,6 +37,8 @@ struct Page {
     ops: String,
     fonts: BTreeSet<u8>,
     alphas: BTreeSet<u8>,
+    /// The pictures drawn, by key (`/Im<key>`).
+    images: BTreeMap<u64, Arc<Picture>>,
 }
 
 /// A number as PDF writes it: at most four decimals, no trailing zeros.
@@ -117,6 +121,16 @@ impl Page {
                 }
             };
         }
+    }
+
+    /// A picture over the unit square `block.transform` maps onto the page. PDF images fill the
+    /// unit square bottom row first, so the square is flipped first.
+    fn image(&mut self, block: &ImageBlock) {
+        let m = block.transform * Affine::new([1.0, 0.0, 0.0, -1.0, 0.0, 1.0]);
+        let [a, b, c, d, e, f] = m.as_coeffs();
+        let key = block.picture.key;
+        self.images.entry(key).or_insert_with(|| block.picture.clone());
+        let _ = writeln!(self.ops, "q {} {} {} {} {} {} cm /Im{key} Do Q", n(a), n(b), n(c), n(d), n(e), n(f));
     }
 
     fn rect(&mut self, r: Rect) {
@@ -247,6 +261,7 @@ fn page_content(prepared: &Prepared, background: Option<Color>, min_stroke: f64)
                 Prim::Fill { path, color } => page.fill(path, *color),
                 Prim::Stroke { path, stroke } => page.stroke(path, stroke, min_stroke),
                 Prim::Text(block) => page.text(block),
+                Prim::Image(block) => page.image(block),
             }
         }
     }
@@ -271,8 +286,40 @@ fn font_object(face: Std14) -> Dict {
 }
 
 /// The resources of a page: its fonts (shared objects) and opacity states.
-fn resources(page: &Page, fonts: &BTreeMap<u8, ObjRef>) -> Dict {
+/// A picture as an image XObject: RGB samples, with a soft mask when any pixel is not opaque.
+fn image_object(doc: &mut Document, picture: &Picture) -> ObjRef {
+    let pixels = picture.rgba.as_chunks::<4>().0;
+    let rgb: Vec<u8> = pixels.iter().flat_map(|p| [p[0], p[1], p[2]]).collect();
+    let image_dict = |space: &str| {
+        let mut d = Dict::new();
+        d.set(key("Type"), name("XObject"));
+        d.set(key("Subtype"), name("Image"));
+        d.set(key("Width"), Object::Int(i64::from(picture.width)));
+        d.set(key("Height"), Object::Int(i64::from(picture.height)));
+        d.set(key("ColorSpace"), name(space));
+        d.set(key("BitsPerComponent"), Object::Int(8));
+        d
+    };
+    let mut dict = image_dict("DeviceRGB");
+    if pixels.iter().any(|p| p[3] < 255) {
+        let alpha: Vec<u8> = pixels.iter().map(|p| p[3]).collect();
+        let mask = doc.add(Object::Stream(Stream::flate(image_dict("DeviceGray"), &alpha)));
+        dict.set(key("SMask"), Object::Ref(mask));
+    }
+    doc.add(Object::Stream(Stream::flate(dict, &rgb)))
+}
+
+fn resources(page: &Page, fonts: &BTreeMap<u8, ObjRef>, images: &BTreeMap<u64, ObjRef>) -> Dict {
     let mut res = Dict::new();
+    if !page.images.is_empty() {
+        let mut x = Dict::new();
+        for k in page.images.keys() {
+            if let Some(r) = images.get(k) {
+                x.set(key(&format!("Im{k}")), Object::Ref(*r));
+            }
+        }
+        res.set(key("XObject"), Object::Dict(x));
+    }
     if !page.fonts.is_empty() {
         let mut f = Dict::new();
         for index in &page.fonts {
@@ -309,6 +356,12 @@ pub(crate) fn write(pages: &[Prepared], background: Option<Color>, info: &Info<'
     for face in FACES.into_iter().filter(|f| used.contains(&face_index(*f))) {
         fonts.insert(face_index(face), doc.add(Object::Dict(font_object(face))));
     }
+    let mut images = BTreeMap::new();
+    for (k, picture) in contents.iter().flat_map(|p| &p.images) {
+        if !images.contains_key(k) {
+            images.insert(*k, image_object(&mut doc, picture));
+        }
+    }
     let mut kids = Vec::new();
     for (prepared, content) in pages.iter().zip(&contents) {
         let stream = doc.add(Object::Stream(Stream::flate(Dict::new(), content.ops.as_bytes())));
@@ -325,7 +378,7 @@ pub(crate) fn write(pages: &[Prepared], background: Option<Color>, info: &Info<'
                 Object::Real(a.height() * PT_PER_MM),
             ]),
         );
-        page.set(key("Resources"), Object::Dict(resources(content, &fonts)));
+        page.set(key("Resources"), Object::Dict(resources(content, &fonts, &images)));
         page.set(key("Contents"), Object::Ref(stream));
         kids.push(Object::Ref(doc.add(Object::Dict(page))));
     }

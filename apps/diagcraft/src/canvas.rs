@@ -740,10 +740,31 @@ fn paint_scene(ui: &Ui, view: &CanvasView, scene: &Scene) -> Vec<egui::Shape> {
                 Prim::Fill { path, color } => fill(view, path, color32(*color), &mut out),
                 Prim::Stroke { path, stroke } => stroke_path(view, path, stroke, &mut out),
                 Prim::Text(block) => text(ui, view, block, &mut out),
+                Prim::Image(block) => image(ui, view, block, &mut out),
             }
         }
     }
     out
+}
+
+/// A picture: a textured quad over its box (turned and flipped with the shape). Each picture is
+/// uploaded once and kept while the app runs.
+fn image(ui: &Ui, view: &CanvasView, block: &diagcraft_scene::picture::ImageBlock, out: &mut Vec<egui::Shape>) {
+    let p = &block.picture;
+    let id = egui::Id::NULL.with(("diagcraft picture", p.key));
+    let texture = ui.ctx().data_mut(|d| d.get_temp::<egui::TextureHandle>(id)).unwrap_or_else(|| {
+        let pixels = egui::ColorImage::from_rgba_unmultiplied([p.width as usize, p.height as usize], &p.rgba);
+        let texture = ui.ctx().load_texture(format!("picture-{}", p.key), pixels, egui::TextureOptions::LINEAR);
+        ui.ctx().data_mut(|d| d.insert_temp(id, texture.clone()));
+        texture
+    });
+    let mut mesh = egui::Mesh::with_texture(texture.id());
+    for (x, y) in [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)] {
+        let at = view.to_screen(block.transform * Point::new(x, y));
+        mesh.vertices.push(egui::epaint::Vertex { pos: at, uv: egui::pos2(x as f32, y as f32), color: Color32::WHITE });
+    }
+    mesh.indices.extend([0, 1, 2, 0, 2, 3]);
+    out.push(egui::Shape::mesh(mesh));
 }
 
 fn fill(view: &CanvasView, path: &BezPath, color: Color32, out: &mut Vec<egui::Shape>) {

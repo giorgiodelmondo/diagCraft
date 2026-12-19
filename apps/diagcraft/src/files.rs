@@ -10,6 +10,9 @@ use raw_window_handle::{DisplayHandle, HandleError, HasDisplayHandle, HasWindowH
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, OnceLock};
 
+/// The picture files Insert Picture offers (and that dropping on the window inserts).
+pub const PICTURE_EXTENSIONS: [&str; 8] = ["png", "jpg", "jpeg", "gif", "bmp", "webp", "tif", "tiff"];
+
 /// What comes after the unsaved-changes question or a Save As.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum After {
@@ -28,6 +31,7 @@ pub enum Ask {
     SaveAs(After),
     Unsaved(After),
     ImportKicad,
+    InsertPicture,
     OpenStencil,
     Export(crate::export::Settings),
     SavePdf,
@@ -52,6 +56,8 @@ pub enum Step {
     Continue(After),
     /// Import this KiCad symbol library.
     ImportKicad(PathBuf),
+    /// Put this picture on the page.
+    InsertPicture(PathBuf),
     /// Export to this file with these settings.
     ExportTo(PathBuf, crate::export::Settings),
     /// Write the held print PDF here.
@@ -160,6 +166,11 @@ impl Files {
         self.dialogs.ask(dialog, Ask::ImportKicad);
     }
 
+    pub fn ask_insert_picture(&mut self) {
+        let dialog = FileDialog::open().title(tr("Insert Picture")).filter(tr("Pictures"), &PICTURE_EXTENSIONS);
+        self.dialogs.ask(dialog, Ask::InsertPicture);
+    }
+
     pub fn ask_export(&mut self, settings: crate::export::Settings) {
         let stem = self
             .path
@@ -266,6 +277,7 @@ impl Files {
                 (_, Answer::Unavailable(why)) => Some(Step::Failed(why)),
                 (Ask::Open, Answer::Paths(paths)) => paths.into_iter().next().map(Step::Open),
                 (Ask::ImportKicad, Answer::Paths(paths)) => paths.into_iter().next().map(Step::ImportKicad),
+                (Ask::InsertPicture, Answer::Paths(paths)) => paths.into_iter().next().map(Step::InsertPicture),
                 (Ask::Export(settings), Answer::Saved { path, .. }) => Some(Step::ExportTo(path, settings)),
                 (Ask::Export(settings), Answer::Paths(paths)) => {
                     paths.into_iter().next().map(|p| Step::ExportTo(p, settings))

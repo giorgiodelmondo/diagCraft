@@ -23,6 +23,14 @@ the Pointer.
 The **General Shapes** library in the Shapes panel has many more ready-made shapes: flowchart
 symbols, basic shapes, block arrows, containers and callouts.
 
+**Pictures.** *Tools → Insert Picture…* (or *Insert → Picture* in the ribbon) puts a PNG, JPEG, GIF,
+BMP, WebP or TIFF picture in the middle of the view, at 96 dots per inch but no larger than half the
+view; dropping a picture file on the window does the same. A picture is a shape like any other: move,
+resize, rotate, flip, group, put it on a layer or give it a line. Pictures are saved inside the
+drawing, in both the native file and VSDX files (where pictures from other editors open too), and
+they print and export to PDF, SVG and PNG. Pictures a file holds in a format DiagCraft cannot draw
+(EMF and WMF metafiles, SVG) show as a crossed grey box and are kept as they are.
+
 ## 3.2 Selecting, moving, resizing, rotating
 
 | Action | How |

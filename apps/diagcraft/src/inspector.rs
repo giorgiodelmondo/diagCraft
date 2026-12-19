@@ -414,6 +414,7 @@ fn shape_name(s: &Shape, catalog: &Catalog) -> String {
     let symbol = s.text_value(diagcraft_library::cells::SYMBOL);
     match catalog.find(&symbol) {
         Some(found) if !symbol.is_empty() => found.name.clone(),
+        _ if diagcraft_scene::picture::has_picture(s) => tr("Picture").to_owned(),
         _ => kind_name(s.kind).to_owned(),
     }
 }

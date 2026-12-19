@@ -19,6 +19,10 @@ path = "tests/it/main.rs"
 workspace = true
 
 [dependencies]
+# pictures inline in SVG (data URIs)
+base64 = "0.22"
+# resvg as craft's svg-draw pins it, with its raster image decoders: pictures in PNG exports
+resvg = { version = "=0.48.1", default-features = false, features = ["raster-images"] }
 diagcraft-model = { workspace = true }
 diagcraft-routing = { workspace = true }
 diagcraft-scene = { workspace = true }

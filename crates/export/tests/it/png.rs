@@ -130,3 +130,31 @@ fn rgba_pixels_match_the_png() {
     assert_eq!(at(1, 1), &[255, 255, 255, 255]);
     assert!(page_rgba(&doc, 3, &options).is_err());
 }
+
+/// A page with a 40 × 20 mm picture of red pixels at (50, 50).
+fn picture_doc() -> diagcraft_model::Document {
+    let mut red = Vec::new();
+    craft::png::write_8bit(&mut red, 2, 2, craft::png::Layout::Rgba, &[255, 0, 0, 255].repeat(4)).unwrap();
+    let mut p = page();
+    let mut s = diagcraft_scene::picture::picture_shape(&red, "png", Size::new(40.0, 20.0));
+    s.set_pin(diagcraft_model::kurbo::Point::new(50.0, 50.0));
+    p.insert(s, None);
+    doc_with(p)
+}
+
+#[test]
+fn pictures_are_drawn_in_every_format() {
+    let doc = picture_doc();
+    let dpi = 96.0;
+    let (w, h, rgba) = page_rgba(&doc, 0, &PngOptions { dpi, ..PngOptions::default() }).unwrap();
+    let img = Image { width: w, height: h, channels: 4, data: rgba };
+    let inside = img.at_mm(50.0, 50.0, dpi);
+    assert!(inside[0] > 200 && inside[1] < 60 && inside[2] < 60, "{inside:?}");
+    let outside = img.at_mm(20.0, 20.0, dpi);
+    assert!(outside[1] > 200, "{outside:?}");
+    let svg = diagcraft_export::page_svg(&doc, 0, &diagcraft_export::SvgOptions::default());
+    assert!(svg.contains("<image") && svg.contains("data:image/png;base64,"), "{svg}");
+    let pdf = diagcraft_export::pages_pdf(&doc, &[0], &diagcraft_export::PdfOptions::default()).unwrap();
+    let text = String::from_utf8_lossy(&pdf);
+    assert!(text.contains("/Subtype /Image") || text.contains("/Subtype/Image"), "no image XObject");
+}

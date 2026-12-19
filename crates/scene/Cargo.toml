@@ -19,6 +19,10 @@ path = "tests/it/main.rs"
 workspace = true
 
 [dependencies]
+# pictures: their encoded bytes (base64 in the pass-through data) and decoding
+base64 = "0.22"
+craft = { workspace = true, features = ["image-codecs"] }
+serde_json = { workspace = true }
 diagcraft-labels = { workspace = true }
 diagcraft-model = { workspace = true }
 diagcraft-routing = { workspace = true }

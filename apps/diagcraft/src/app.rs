@@ -34,7 +34,7 @@ use diagcraft_engine::edit::{Align, Axis, ZOrder};
 use diagcraft_engine::{Editor, Session};
 use diagcraft_io::clipboard;
 use diagcraft_library::{Catalog, LibraryKind, Style, create_instances, document_style, switch_style};
-use diagcraft_model::kurbo::Point;
+use diagcraft_model::kurbo::{Point, Size};
 use diagcraft_model::{Document, Shape, ShapeId};
 use egui::{Context, Ui, ViewportId};
 use std::path::{Path, PathBuf};
@@ -323,6 +323,7 @@ impl DiagCraft {
         for path in dropped {
             match extension(&path).as_str() {
                 "vssx" | "vssm" => self.open_stencil(&path),
+                e if crate::files::PICTURE_EXTENSIONS.contains(&e) => self.insert_picture(&path),
                 e if crate::docfile::OPEN_EXTENSIONS.contains(&e) => {
                     self.open_guarded(path);
                     return;
@@ -368,6 +369,7 @@ impl DiagCraft {
             Step::Save(then) => self.save(then),
             Step::Continue(then) => self.after(then),
             Step::ImportKicad(path) => self.import_kicad(&path),
+            Step::InsertPicture(path) => self.insert_picture(&path),
             Step::OpenStencil(path) => self.open_stencil(&path),
             Step::ExportTo(path, settings) => self.export_to(&path, settings),
             Step::SavePdf(path) => self.save_print_pdf(&path),
@@ -446,6 +448,40 @@ impl DiagCraft {
         self.editor.add_shapes("Insert Waveform", vec![diagcraft_wave::make_default_waveform_shape(center)]);
         self.set_tool(Tool::Pointer);
         self.status = Some(tr("Waveform inserted: double-click it to edit").into());
+    }
+
+    /// Puts the picture in `path` in the middle of the view, at 96 dots per inch but no larger than
+    /// half the view.
+    fn insert_picture(&mut self, path: &Path) {
+        const LARGEST: u64 = 64 << 20;
+        const MM_PER_PX: f64 = 25.4 / 96.0;
+        let read = std::fs::metadata(path)
+            .map_err(|e| e.to_string())
+            .and_then(|m| if m.len() > LARGEST { Err(tr("The picture is too large").to_owned()) } else { Ok(()) })
+            .and_then(|()| std::fs::read(path).map_err(|e| e.to_string()));
+        let shape = read.and_then(|bytes| {
+            let format = diagcraft_scene::picture::sniff_format(&bytes)
+                .ok_or_else(|| tr("Not a picture DiagCraft reads").to_owned())?;
+            let mut s = diagcraft_scene::picture::picture_shape(&bytes, format, Size::new(1.0, 1.0));
+            let picture = diagcraft_scene::picture::picture_of(&s)
+                .ok_or_else(|| tr("The picture could not be read").to_owned())?;
+            let natural = Size::new(f64::from(picture.width) * MM_PER_PX, f64::from(picture.height) * MM_PER_PX);
+            let room = self.canvas.view.visible().size() * 0.5;
+            let scale = (room.width / natural.width).min(room.height / natural.height).min(1.0);
+            let size = Size::new((natural.width * scale).max(1.0), (natural.height * scale).max(1.0));
+            s.set_size(size);
+            s.ref_size = size;
+            s.set_pin(self.canvas.view.visible().center());
+            Ok(s)
+        });
+        match shape {
+            Ok(s) => {
+                self.canvas.finish_wave(&mut self.editor);
+                self.editor.add_shapes("Insert Picture", vec![s]);
+                self.set_tool(Tool::Pointer);
+            }
+            Err(error) => self.files.tell_error(tr("Insert Picture"), error),
+        }
     }
 
     /// Reads a WaveJSON file into the waveform the source panel shows (or a new one).
@@ -717,6 +753,7 @@ impl DiagCraft {
             DiagCommand::NetlistCsv => self.files.ask_netlist(crate::schematic::NetFormat::Csv),
             DiagCommand::ExportBom => self.files.ask_netlist(crate::schematic::NetFormat::Bom),
             DiagCommand::InsertWaveform => self.insert_waveform(),
+            DiagCommand::InsertPicture => self.files.ask_insert_picture(),
             DiagCommand::WaveSource => self.show_wave_source = !self.show_wave_source,
             DiagCommand::ToggleRibbon => {
                 self.ui_prefs.ribbon_minimised = !self.ui_prefs.ribbon_minimised;
@@ -1460,6 +1497,7 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) -> Option<MenuPick> {
                     for tool in Tool::ALL {
                         MenuItem::command(tool).check(app.tool == tool).show(ui);
                     }
+                    MenuItem::command(DiagCommand::InsertPicture).show(ui);
                     Divider::horizontal().show(ui);
                     let style = document_style(editor.session.document());
                     MenuItem::command(DiagCommand::SymbolStyleIec).check(style == Style::Iec).show(ui);

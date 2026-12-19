@@ -8,6 +8,7 @@
 //! Connector routes come from a [`Routes`] provider (the editor's route cache; [`straight_route`]
 //! joins the ends through the manual waypoints) and their line jumps from [`Options::jumps`].
 
+pub mod picture;
 pub mod style;
 
 use diagcraft_model::geom::{distance_to_polyline, union};
@@ -71,6 +72,8 @@ pub enum Prim {
         stroke: Stroke,
     },
     Text(TextBlock),
+    /// A picture over its shape's box.
+    Image(picture::ImageBlock),
 }
 
 /// What one shape draws.
@@ -184,6 +187,7 @@ fn prim_bounds(prim: &Prim) -> Rect {
     match prim {
         Prim::Fill { path, .. } => path.bounding_box(),
         Prim::Stroke { path, stroke } => path.bounding_box().inflate(stroke.width / 2.0, stroke.width / 2.0),
+        Prim::Image(image) => image.transform.transform_rect_bbox(Rect::new(0.0, 0.0, 1.0, 1.0)),
         Prim::Text(t) => {
             let half = t.size.to_vec2() / 2.0;
             let r = Rect::from_points(t.center - half, t.center + half);
@@ -272,6 +276,9 @@ fn item(
         if fill_visible(s) && !paths.fill.elements().is_empty() {
             prims.push(Prim::Fill { path: paths.fill, color: s.fill_color() });
         }
+        if picture::has_picture(s) {
+            prims.extend(picture_prims(s));
+        }
         if line_visible(s) && !paths.stroke.elements().is_empty() {
             prims.push(Prim::Stroke { path: paths.stroke, stroke: shape_stroke(s, Join::Miter, Cap::Flat) });
             prims.extend(path_arrows(s, options.background));
@@ -292,6 +299,23 @@ fn item(
     }
     let bounds = prims.iter().map(prim_bounds).reduce(union)?;
     Some(Item { shape: s.id, prims, bounds })
+}
+
+/// A picture shape's picture; a crossed grey box when it cannot be decoded (metafiles, SVG).
+fn picture_prims(s: &Shape) -> Vec<Prim> {
+    let transform = picture::unit_square_to_page(s);
+    if let Some(picture) = picture::picture_of(s) {
+        return vec![Prim::Image(picture::ImageBlock { transform, picture })];
+    }
+    let corners = [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)].map(|(x, y)| transform * Point::new(x, y));
+    let mut path = polyline(&[corners[0], corners[1], corners[2], corners[3], corners[0], corners[2]]);
+    path.move_to(corners[1]);
+    path.line_to(corners[3]);
+    let grey = Color::rgb(160, 160, 160);
+    vec![Prim::Stroke {
+        path,
+        stroke: Stroke { color: grey, width: 0.25, dash: &[], join: Join::Miter, cap: Cap::Flat },
+    }]
 }
 
 /// A waveform's display list on the page: its paths as fills and round-joined strokes (dashed rails,

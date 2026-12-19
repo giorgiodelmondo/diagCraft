@@ -206,6 +206,7 @@ impl TabDef {
             title: "Insert",
             groups: &[
                 group("pages", "Pages", "square_plus", &[Item::Big(D(Dc::InsertPage))]),
+                group("illustrations", "Illustrations", "image", &[Item::Big(D(Dc::InsertPicture))]),
                 group("diagrams", "Diagrams", "audio", &[Item::Big(D(Dc::InsertWaveform))]),
                 group(
                     "symbols",

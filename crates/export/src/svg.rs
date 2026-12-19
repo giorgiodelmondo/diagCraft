@@ -2,9 +2,11 @@
 
 use crate::content::Prepared;
 use crate::text::{Anchor, Laid, lay_out};
+use craft::png::{Layout, write_8bit};
 use craft::svg::write::{SvgWriter, Tag, num, path_data_fixed};
 use diagcraft_model::Color;
 use diagcraft_model::kurbo::{BezPath, Rect};
+use diagcraft_scene::picture::ImageBlock;
 use diagcraft_scene::{Cap, Join, Prim, Stroke, TextBlock};
 
 /// Decimals of coordinates (mm): a micrometre.
@@ -95,6 +97,7 @@ pub(crate) fn write(prepared: &Prepared, style: &Style<'_>) -> String {
                 Prim::Fill { path, color } => fill(&mut w, path, *color),
                 Prim::Stroke { path, stroke } => stroke_path(&mut w, path, stroke, style.min_stroke),
                 Prim::Text(block) => text(&mut w, block),
+                Prim::Image(block) => image(&mut w, block),
             }
         }
         w.line(1);
@@ -134,6 +137,37 @@ fn stroke_path(w: &mut SvgWriter, path: &BezPath, stroke: &Stroke, min: f64) {
         tag = tag.attr("stroke-dasharray", dashes.join(" "));
     }
     tag.empty();
+}
+
+/// A picture as an `<image>` over the unit square mapped onto its box, its data inline: PNG, JPEG
+/// and GIF pictures as they are, others as PNG.
+fn image(w: &mut SvgWriter, block: &ImageBlock) {
+    let p = &block.picture;
+    let (mime, bytes) = match p.format.as_str() {
+        "png" | "jpeg" | "gif" => (format!("image/{}", p.format), p.bytes.clone()),
+        _ => {
+            let mut png = Vec::new();
+            if write_8bit(&mut png, p.width, p.height, Layout::Rgba, &p.rgba).is_err() {
+                return;
+            }
+            ("image/png".to_owned(), png)
+        }
+    };
+    let data = {
+        use base64::Engine;
+        base64::engine::general_purpose::STANDARD.encode(&bytes)
+    };
+    let c = block.transform.as_coeffs().map(|v| num(v, 6));
+    w.line(2);
+    w.tag("image")
+        .attr("x", "0")
+        .attr("y", "0")
+        .attr("width", "1")
+        .attr("height", "1")
+        .attr("preserveAspectRatio", "none")
+        .attr("transform", format!("matrix({} {} {} {} {} {})", c[0], c[1], c[2], c[3], c[4], c[5]))
+        .attr("href", format!("data:{mime};base64,{data}"))
+        .empty();
 }
 
 fn text(w: &mut SvgWriter, block: &TextBlock) {
