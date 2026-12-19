@@ -18,14 +18,15 @@ fn group_ref(id: ShapeId) -> String {
     id.to_string()
 }
 
-/// Moves shapes (groups with their members, free ends of selected connectors) by `delta`.
+/// Moves shapes (groups with their members, free ends of selected connectors, the shapes held by
+/// moved containers and the callouts of moved shapes) by `delta`.
 ///
 /// Manual waypoints follow so wires rubber-band sensibly: a moved wire, or one with both ends glued
 /// to moved shapes, keeps its shape; a wire with one moved end shifts its first or last waypoint
 /// across the adjacent leg when that leg was straight. Decided on positions before the move; moving
 /// back by `-delta` restores the waypoints.
 pub fn move_shapes(page: &mut Page, ids: &[ShapeId], delta: Vec2) {
-    let ids = with_descendants(page, ids);
+    let ids = with_descendants(page, &crate::containers::with_followers(page, ids));
     let moved: HashSet<ShapeId> = ids.iter().copied().collect();
     let mut waypoint_moves: Vec<(ShapeId, Vec<Point>)> = Vec::new();
     for c in page.shapes.iter().filter(|s| s.is_connector() && s.has_cell(names::WAYPOINTS)) {

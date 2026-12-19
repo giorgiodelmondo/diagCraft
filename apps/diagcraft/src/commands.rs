@@ -220,6 +220,10 @@ pub enum DiagCommand {
     InsertWaveform,
     #[command(icon = "image", label = "Insert Picture…")]
     InsertPicture,
+    #[command(icon = "frame_placeholder", label = "Container")]
+    InsertContainer,
+    #[command(icon = "chat", label = "Callout")]
+    InsertCallout,
     #[command(icon = "link", label = "Link Data to Shapes…")]
     LinkData,
     #[command(icon = "code", label = "WaveJSON Source", kind = "toggle")]

@@ -122,6 +122,20 @@ groups. Groups can be nested.
 * Connectors glue to the **members** of a group, never to the group's box.
 * In `.vsdx` files groups are written and read as VSDX groups.
 
+**Containers and callouts** (*Insert → Diagram Parts*, the *Tools* menu and the command palette):
+
+* *Container* puts a box with a heading (*Container*, edit it like any text) behind the selected
+  shapes, around them with a margin, or a 120 × 80 mm one in the middle of the view when nothing
+  is selected. Moving the container moves the shapes that lie inside it; a shape moved on its own
+  stays free, so dragging a shape out of the box takes it out of the container and dragging one
+  in puts it in. Resizing the container leaves its shapes where they are. Unlike a group, the
+  shapes inside stay ordinary shapes you click and edit directly.
+* *Callout* (one shape selected) adds a note above and to the right of the shape, joined to it by
+  a leader line glued at both ends. The note moves with its shape and can be moved on its own;
+  the leader follows both.
+* Containers and callouts are kept in `.diagcraft` files. In `.vsdx` files they are written as a
+  box, a note and a glued line; a callout read back from `.vsdx` no longer moves with its shape.
+
 ## 3.6 Arrange: align, distribute, stacking order {#arrange}
 
 | Command | Keys | Needs | Effect |

@@ -799,6 +799,15 @@ impl DiagCraft {
             DiagCommand::InsertWaveform => self.insert_waveform(),
             DiagCommand::InsertPicture => self.files.ask_insert_picture(),
             DiagCommand::LinkData => self.files.ask_link_data(),
+            DiagCommand::InsertContainer => {
+                let view = self.canvas.view.visible();
+                self.editor.insert_container(view.center(), Size::new(120.0, 80.0));
+            }
+            DiagCommand::InsertCallout => {
+                if self.editor.insert_callout().is_none() {
+                    self.status = Some(tr("Select one shape to add a callout to").into());
+                }
+            }
             DiagCommand::WaveSource => self.show_wave_source = !self.show_wave_source,
             DiagCommand::ToggleRibbon => {
                 self.ui_prefs.ribbon_minimised = !self.ui_prefs.ribbon_minimised;
@@ -907,6 +916,7 @@ impl DiagCraft {
             s.set(command, CommandState::new().enabled(selected > 0));
         }
         s.set(DiagCommand::Group, CommandState::new().enabled(selected > 1));
+        s.set(DiagCommand::InsertCallout, CommandState::new().enabled(selected == 1));
         let shape_ops = selected > 1 && editor.can_shape_op();
         for command in SHAPE_OPS.map(|(c, _)| c) {
             s.set(command, CommandState::new().enabled(shape_ops));
@@ -1572,6 +1582,8 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) -> Option<MenuPick> {
                     }
                     MenuItem::command(DiagCommand::InsertPicture).show(ui);
                     MenuItem::command(DiagCommand::LinkData).show(ui);
+                    MenuItem::command(DiagCommand::InsertContainer).show(ui);
+                    MenuItem::command(DiagCommand::InsertCallout).enabled(selected == 1).show(ui);
                     Divider::horizontal().show(ui);
                     let style = document_style(editor.session.document());
                     MenuItem::command(DiagCommand::SymbolStyleIec).check(style == Style::Iec).show(ui);

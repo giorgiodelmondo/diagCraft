@@ -190,6 +190,23 @@ impl Editor {
         self.edit_page("Link Data", |p| crate::datalink::link_rows(p, &scope, columns, rows)).unwrap_or(trial)
     }
 
+    /// Puts a container behind the selection (around it), or of `size` at `center` when nothing
+    /// is selected; the container becomes the selection.
+    pub fn insert_container(&mut self, center: Point, size: Size) -> Option<ShapeId> {
+        let ids = self.selection();
+        let id = self.edit_page("Insert Container", |p| crate::containers::insert_container(p, &ids, center, size))?;
+        self.selection = vec![id];
+        Some(id)
+    }
+
+    /// Adds a callout on the one selected shape; the callout becomes the selection.
+    pub fn insert_callout(&mut self) -> Option<ShapeId> {
+        let [target] = self.selection()[..] else { return None };
+        let id = self.edit_page("Insert Callout", |p| crate::containers::insert_callout(p, target)).flatten()?;
+        self.selection = vec![id];
+        Some(id)
+    }
+
     /// Whether a shape operation applies to the selection.
     pub fn can_shape_op(&self) -> bool {
         self.page().is_some_and(|p| crate::boolean::can_operate(p, &self.selection()))

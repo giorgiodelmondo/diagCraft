@@ -501,6 +501,8 @@ fn shape_name(s: &Shape, catalog: &Catalog) -> String {
     match catalog.find(&symbol) {
         Some(found) if !symbol.is_empty() => found.name.clone(),
         _ if diagcraft_scene::picture::has_picture(s) => tr("Picture").to_owned(),
+        _ if diagcraft_engine::containers::is_container(s) => tr("Container").to_owned(),
+        _ if s.has_cell(diagcraft_engine::containers::CALLOUT_OF) => tr("Callout").to_owned(),
         _ => kind_name(s.kind).to_owned(),
     }
 }

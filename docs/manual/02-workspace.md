@@ -23,7 +23,7 @@ the command palette (2.4).
 | Tab | Groups |
 |---|---|
 | Home | Clipboard (Paste, Cut, Copy, Format Painter); Tools (Pointer, Connector, Text, Rectangle, Ellipse, Diamond, Line, Polyline, Arc, Freeform); Font; Paragraph (text alignment and bullets); Shape Style (fill and line colour, line weight and pattern); Editing (Duplicate, Delete, Select All, Find…, Replace…) |
-| Insert | Pages (Insert Page); Illustrations (Insert Picture…); Data (Link Data to Shapes…); Diagrams (Insert Waveform); Symbols (Shapes panel, Open Stencil…, Import KiCad Symbol Library…, Reload Symbol Libraries) |
+| Insert | Pages (Insert Page); Illustrations (Insert Picture…); Diagram Parts (Container, Callout); Data (Link Data to Shapes…); Diagrams (Insert Waveform); Symbols (Shapes panel, Open Stencil…, Import KiCad Symbol Library…, Reload Symbol Libraries) |
 | Design | Pages (Page Setup…, duplicate, delete, move and go to pages); Symbol Style (IEC 60617, ANSI / IEEE 315) |
 | Arrange | Group (Group, Ungroup); Layout (Layout Top to Bottom, Layout Left to Right); Operations (Union, Combine, Fragment, Intersect, Subtract); Order (Bring to Front, Send to Back, and in their menus Bring Forward, Send Backward); Align; Distribute; Rotate and Flip |
 | Schematic | Wiring (Wire, Bus); Net Symbols; Check (Electrical Rules Check, Annotate, Clean Up Junctions, Line Jumps, Schematic Panel); Export (netlists, bill of materials) |

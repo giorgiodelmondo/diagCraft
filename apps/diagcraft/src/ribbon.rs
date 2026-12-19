@@ -207,6 +207,12 @@ impl TabDef {
             groups: &[
                 group("pages", "Pages", "square_plus", &[Item::Big(D(Dc::InsertPage))]),
                 group("illustrations", "Illustrations", "image", &[Item::Big(D(Dc::InsertPicture))]),
+                group(
+                    "diagram parts",
+                    "Diagram Parts",
+                    "frame_placeholder",
+                    &[Item::Big(D(Dc::InsertContainer)), Item::Big(D(Dc::InsertCallout))],
+                ),
                 group("data", "Data", "link", &[Item::Big(D(Dc::LinkData))]),
                 group("diagrams", "Diagrams", "audio", &[Item::Big(D(Dc::InsertWaveform))]),
                 group(
