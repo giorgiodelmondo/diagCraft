@@ -6,6 +6,7 @@ mod factory;
 mod geometry;
 mod golden;
 mod masters;
+mod my_shapes;
 mod parametric;
 mod search;
 mod stencil;

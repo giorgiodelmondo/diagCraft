@@ -92,6 +92,17 @@ the libraries are reloaded or DiagCraft is closed.
 *Tools → Reload Symbol Libraries* reads the built-in and user libraries again (useful while you
 edit your own library files).
 
+### My Shapes {#my-shapes}
+
+To keep shapes you drew for later, select them and choose *Add to My Shapes…* (in the shape's
+right-click menu, the *Tools* menu and the ribbon's *Insert* tab), then give them a name; one
+shape's text is offered. Copies of the shapes, with their format, shape data and the connectors
+glued between them, go to the **My Shapes** library at the top of the Shapes panel, and are placed
+like any symbol: dragged onto the page, double-clicked, or found by name in the search. Right-click
+an entry for *Rename…* and *Delete from My Shapes*; the library goes with its last entry. My Shapes
+is the `my_shapes` folder of the user library folder ([11.4](11-reference.md#file-locations)), so it
+is kept from one session to the next.
+
 ## 5.7 Writing your own library {#own-library}
 
 User libraries live in the **user library folder** ([11.4](11-reference.md#file-locations)), one

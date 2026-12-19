@@ -192,6 +192,9 @@ pub enum DiagCommand {
     ImportKicad,
     #[command(icon = "swatch_book", label = "Open Stencil…")]
     OpenStencil,
+    /// Saves copies of the selected shapes in My Shapes, under a name asked for.
+    #[command(icon = "star", label = "Add to My Shapes…")]
+    AddToMyShapes,
     #[command(icon = "refresh", label = "Reload Symbol Libraries")]
     ReloadLibraries,
     #[command(icon = "keyboard", label = "Script Console", kind = "toggle", default = "Cmd+Shift+J")]

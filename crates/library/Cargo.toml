@@ -19,7 +19,7 @@ path = "tests/it/main.rs"
 workspace = true
 
 [dependencies]
-craft = { workspace = true, features = ["settings"] }
+craft = { workspace = true, features = ["atomic", "settings"] }
 diagcraft-io = { workspace = true }
 diagcraft-labels = { workspace = true }
 diagcraft-model = { workspace = true }

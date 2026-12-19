@@ -825,6 +825,13 @@ impl DiagCraft {
             DiagCommand::Save => self.save(After::Nothing),
             DiagCommand::SaveAs => self.files.ask_save_as(After::Nothing),
             DiagCommand::SaveAsTemplate => self.files.ask_save_template(),
+            DiagCommand::AddToMyShapes => {
+                let shapes = editor.page().map(|p| diagcraft_engine::edit::copy_shapes(p, &editor.selection()));
+                if let Some(shapes) = shapes.filter(|s| !s.is_empty()) {
+                    self.show_shapes = true;
+                    self.shapes.ask_add(shapes);
+                }
+            }
             DiagCommand::Export => self.export.asking = true,
             DiagCommand::Find => self.find.open_find(),
             DiagCommand::Replace => self.find.open_replace(),
@@ -1087,6 +1094,7 @@ impl DiagCraft {
             s.set(command, CommandState::new().enabled(page + 1 < pages));
         }
         s.set(DiagCommand::ZoomToSelection, CommandState::new().enabled(selected > 0));
+        s.set(DiagCommand::AddToMyShapes, CommandState::new().enabled(selected > 0));
         s.set(DiagCommand::FormatPainter, CommandState::new().enabled(selected == 1).checked(self.painter.is_some()));
         let style = document_style(editor.session.document());
         s.set(DiagCommand::SymbolStyleIec, CommandState::new().checked(style == Style::Iec));
@@ -1444,8 +1452,17 @@ impl ShellApp for DiagCraft {
                 |ui, _, app: &mut DiagCraft| {
                     app.side(ui, "shapes", Edge::Start, false, |ui, app| {
                         app.shapes.style = document_style(app.editor.session.document());
-                        if let Some(ShapesAction::Place { id, params }) = app.shapes.show(ui) {
-                            app.place_symbol(&id, &params, None);
+                        match app.shapes.show(ui) {
+                            Some(ShapesAction::Place { id, params }) => app.place_symbol(&id, &params, None),
+                            Some(ShapesAction::MyShapesChanged { status, reveal }) => {
+                                app.reload_libraries();
+                                if let Some(id) = reveal {
+                                    app.shapes.reveal(&id);
+                                }
+                                app.status = Some(status);
+                            }
+                            Some(ShapesAction::Failed(why)) => app.files.tell_error(tr("My Shapes"), why),
+                            None => {}
                         }
                     });
                 },
@@ -1737,6 +1754,7 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) -> Option<MenuPick> {
                     MenuItem::command(DiagCommand::SymbolStyleAnsi).check(style == Style::Ansi).show(ui);
                     MenuItem::command(DiagCommand::ImportKicad).show(ui);
                     MenuItem::command(DiagCommand::OpenStencil).show(ui);
+                    MenuItem::command(DiagCommand::AddToMyShapes).enabled(selected > 0).show(ui);
                     MenuItem::command(DiagCommand::ReloadLibraries).show(ui);
                     Divider::horizontal().show(ui);
                     MenuItem::command(DiagCommand::ScriptConsole).check(app.show_console).show(ui);

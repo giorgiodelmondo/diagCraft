@@ -23,7 +23,7 @@ the command palette (2.4).
 | Tab | Groups |
 |---|---|
 | Home | Clipboard (Paste, Cut, Copy, Format Painter); Tools (Pointer, Connector, Text, Rectangle, Ellipse, Diamond, Line, Polyline, Arc, Freeform); Font; Paragraph (text alignment and bullets); Shape Style (fill and line colour, line weight and pattern); Editing (Duplicate, Delete, Select All, Find…, Replace…) |
-| Insert | Pages (Insert Page); Illustrations (Insert Picture…); Diagram Parts (Container, Callout); Data (Link Data to Shapes…); Diagrams (Insert Waveform); Symbols (Shapes panel, Open Stencil…, Import KiCad Symbol Library…, Reload Symbol Libraries) |
+| Insert | Pages (Insert Page); Illustrations (Insert Picture…); Diagram Parts (Container, Callout); Data (Link Data to Shapes…); Diagrams (Insert Waveform); Symbols (Shapes panel, Open Stencil…, Import KiCad Symbol Library…, Reload Symbol Libraries, Add to My Shapes…) |
 | Design | Pages (Page Setup…, duplicate, delete, move and go to pages); Themes; Quick Styles; Symbol Style (IEC 60617, ANSI / IEEE 315) |
 | Arrange | Group (Group, Ungroup); Layout (Layout Top to Bottom, Layout Left to Right); Operations (Union, Combine, Fragment, Intersect, Subtract); Order (Bring to Front, Send to Back, and in their menus Bring Forward, Send Backward); Align; Distribute; Rotate and Flip |
 | Schematic | Wiring (Wire, Bus); Net Symbols; Check (Electrical Rules Check, Annotate, Clean Up Junctions, Line Jumps, Schematic Panel); Export (netlists, bill of materials) |
@@ -94,7 +94,7 @@ The text commands are also in the **Format** menu.
 | Page | Insert Page, Page Setup…, Duplicate Page, Delete Page, Background Page, Background; Move Page Left, Move Page Right; Previous Page, Next Page |
 | Format | Bold, Italic, Underline; Align Text Left, Center Text, Align Text Right, Justify Text; Align Text Top, Align Text Middle, Align Text Bottom; Bullets |
 | View | Fit on Screen, Zoom In, Zoom Out, Actual Size, Page Width, Zoom to Selection; Rulers, Grid, Snap to Grid, Glue, Auto Anchor Points, AutoConnect, Shapes, Inspector; Assistant, Command Palette…, Collapse the Ribbon, Classic Toolbars; Language |
-| Tools | the twelve tools (Pointer, Rectangle, Ellipse, Diamond, Text, Connector, Line, Polyline, Arc, Freeform, Wire, Bus); Symbol Style: IEC 60617, Symbol Style: ANSI / IEEE 315, Import KiCad Symbol Library…, Open Stencil…, Reload Symbol Libraries; Script Console, Run Script…, Reload Startup Scripts; Let AI Agents Use DiagCraft |
+| Tools | the twelve tools (Pointer, Rectangle, Ellipse, Diamond, Text, Connector, Line, Polyline, Arc, Freeform, Wire, Bus); Symbol Style: IEC 60617, Symbol Style: ANSI / IEEE 315, Import KiCad Symbol Library…, Open Stencil…, Add to My Shapes…, Reload Symbol Libraries; Script Console, Run Script…, Reload Startup Scripts; Let AI Agents Use DiagCraft |
 | Schematic | Wire, Bus; Place Net Label, Place Ground, Place VCC, Place No-Connect, Place Bus Entry, Place Junction; Annotate (Keep Existing), Annotate (Renumber All), Electrical Rules Check, Clean Up Junctions, Line Jumps, Schematic Panel; Insert Waveform, WaveJSON Source; Export Netlist (KiCad)…, Export Netlist (SPICE)…, Export Netlist (CSV)…, Export Bill of Materials… |
 | Help | User Manual, Command Palette… |
 

@@ -14,6 +14,7 @@
 mod catalog;
 mod factory;
 mod geometry;
+pub mod my_shapes;
 mod qt_path;
 mod search;
 pub mod stroke_font;

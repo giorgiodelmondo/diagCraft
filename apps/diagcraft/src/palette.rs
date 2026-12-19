@@ -157,8 +157,8 @@ pub fn menu_of(command: DiagCommand) -> &'static str {
         | ZoomActualSize | ZoomPageWidth | ZoomToSelection => "View",
         ThemeClassic | ThemeSlate | ThemeForest | ThemeSunset | ThemeOcean | ThemeMono | QuickSubtle1
         | QuickModerate1 | QuickIntense1 | QuickSubtle2 | QuickModerate2 | QuickIntense2 => "Design",
-        SymbolStyleIec | SymbolStyleAnsi | ImportKicad | OpenStencil | ReloadLibraries | ScriptConsole
-        | AssistantPanel | RunScript | ReloadScripts | AgentAccess => "Tools",
+        SymbolStyleIec | SymbolStyleAnsi | ImportKicad | OpenStencil | AddToMyShapes | ReloadLibraries
+        | ScriptConsole | AssistantPanel | RunScript | ReloadScripts | AgentAccess => "Tools",
         UserManual | About => "Help",
         Annotate | AnnotateAll | Erc | SchematicPanel | CleanUpJunctions | LineJumps | PlaceNetLabel | PlaceGround
         | PlaceVcc | PlaceNoConnect | PlaceBusEntry | PlaceJunction | NetlistKicad | NetlistSpice | NetlistCsv

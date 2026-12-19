@@ -2,7 +2,8 @@
 //! and their symbols, or the ranked results of a search across them, each symbol with a thumbnail
 //! built the first time it shows. A symbol is placed by dragging its row onto the canvas, by a
 //! double click or Enter (in the middle of the view), or, when it is parametric, with Place with
-//! Parameters from its context menu.
+//! Parameters from its context menu. Shapes saved from drawings go to My Shapes, where their
+//! context menu renames and deletes them.
 
 use crate::i18n::{tr, trf};
 use craft::behavior::{DisplayOrder, ItemSource, SelectionChange};
@@ -15,6 +16,7 @@ use craft::ui::patterns::form_dialogs::{DialogFields, FieldValue, Param, ParamDi
 use craft::ui::runtime::env::Label;
 use craft::ui::sections::Panel;
 use craft::ui::text::TextField;
+use diagcraft_library::my_shapes::{self, MY_SHAPES};
 use diagcraft_library::{Catalog, Style, Symbol, instantiate};
 use diagcraft_model::kurbo::{Affine, BezPath, PathEl, Rect, Shape as _};
 use egui::{Color32, Pos2, Ui};
@@ -42,6 +44,16 @@ const THUMB_LINE_PX: f32 = 1.0;
 pub enum ShapesAction {
     /// Place the symbol `id` with `params` (empty: its defaults) in the middle of the view.
     Place { id: String, params: Map<String, Value> },
+    /// My Shapes changed on disk: reload the libraries, then show `reveal` and `status`.
+    MyShapesChanged { status: String, reveal: Option<String> },
+    /// Saving to My Shapes failed.
+    Failed(String),
+}
+
+/// A name asked for: for new shapes in My Shapes, or a new name for one of them.
+enum Naming {
+    Add(Vec<diagcraft_model::Shape>),
+    Rename(String),
 }
 
 /// A symbol's drawing for its tile, local mm: the stroked paths of an instance, the regions filled
@@ -124,6 +136,8 @@ pub struct Shapes {
     menu_for: Option<String>,
     /// Place with Parameters: the symbol and its parameter rows while the dialog is open.
     params: Option<(String, Vec<Param>)>,
+    /// The name dialog of My Shapes, while it is open.
+    naming: Option<(Naming, Vec<Param>)>,
     /// The document's symbol style: the thumbnails are drawn in it.
     pub style: Style,
 }
@@ -138,7 +152,29 @@ impl Shapes {
             selected: None,
             menu_for: None,
             params: None,
+            naming: None,
             style: Style::Iec,
+        }
+    }
+
+    /// Asks a name for `shapes`, then saves them in My Shapes.
+    pub fn ask_add(&mut self, shapes: Vec<diagcraft_model::Shape>) {
+        // the shape's text names it, else a plain name
+        let named = match shapes.iter().filter(|s| !s.is_connector() && s.parent_group_id().is_none()).count() {
+            1 => shapes.iter().find_map(|s| s.text.lines().next().map(str::trim).filter(|t| !t.is_empty())),
+            _ => None,
+        };
+        let name = named.map_or_else(|| tr("My shape").to_owned(), str::to_owned);
+        self.naming = Some((Naming::Add(shapes), name_rows(&name)));
+    }
+
+    /// Opens My Shapes and its category and selects symbol `id`.
+    pub fn reveal(&mut self, id: &str) {
+        self.query.clear();
+        if let Some(s) = self.catalog.find(id) {
+            self.open.set(&format!("{LIB}{}", s.library), true);
+            self.open.set(&format!("{CAT}{}/{}", s.library, s.category), true);
+            self.selected = Some(id.to_owned());
         }
     }
 
@@ -163,7 +199,9 @@ impl Shapes {
             let key = format!("{LIB}{}", lib.id);
             let open = self.open.is_open(&key);
             let count: usize = lib.categories.iter().map(|c| c.symbol_ids.len()).sum();
-            rows.push(Row { key, label: format!("{} ({count})", lib.name), depth: 0, group: Some(open) });
+            let mine = lib.id == MY_SHAPES;
+            let name = if mine { tr("My Shapes") } else { lib.name.as_str() };
+            rows.push(Row { key, label: format!("{name} ({count})"), depth: 0, group: Some(open) });
             if !open {
                 continue;
             }
@@ -171,7 +209,8 @@ impl Shapes {
                 let symbols = self.catalog.symbols_in(&lib.id, &cat.id);
                 let key = format!("{CAT}{}/{}", lib.id, cat.id);
                 let open = self.open.is_open(&key);
-                let label = format!("{} ({})", cat.name, symbols.len());
+                let name = if mine { tr("My Shapes") } else { cat.name.as_str() };
+                let label = format!("{name} ({})", symbols.len());
                 rows.push(Row { key, label, depth: 1, group: Some(open) });
                 if open {
                     rows.extend(symbols.into_iter().map(|s| Row::symbol(s, 2)));
@@ -260,7 +299,9 @@ impl Shapes {
             }
         }
         if let Some(id) = self.menu_for.clone() {
-            let parametric = self.catalog.find(&id).is_some_and(Symbol::is_parametric);
+            let symbol = self.catalog.find(&id);
+            let parametric = symbol.is_some_and(Symbol::is_parametric);
+            let mine = symbol.filter(|s| s.library == MY_SHAPES).map(|s| (s.local_id.clone(), s.name.clone()));
             Menu::context(tr("Symbol"), &out.response).show(ui, |ui, _| {
                 if MenuItem::new(tr("Place")).show(ui).ran {
                     action = Some(ShapesAction::Place { id: id.clone(), params: Map::new() });
@@ -268,10 +309,54 @@ impl Shapes {
                 if MenuItem::new(tr("Place with Parameters…")).enabled(parametric).show(ui).ran {
                     self.params = self.catalog.find(&id).map(|s| (id.clone(), param_rows(s)));
                 }
+                if let Some((local, name)) = &mine {
+                    craft::ui::display::Divider::horizontal().show(ui);
+                    if MenuItem::new(tr("Rename…")).show(ui).ran {
+                        self.naming = Some((Naming::Rename(local.clone()), name_rows(name)));
+                    }
+                    if MenuItem::new(tr("Delete from My Shapes")).show(ui).ran {
+                        let status = trf("Deleted {name} from My Shapes", &[("name", name)]);
+                        action = Some(on_disk(|root| my_shapes::remove(root, local).map(|()| None), status));
+                    }
+                }
             });
         }
         if let Some(placed) = self.show_params(ui) {
             action = Some(placed);
+        }
+        if let Some(named) = self.show_naming(ui) {
+            action = Some(named);
+        }
+        action
+    }
+
+    /// The name dialog of My Shapes, while it is open.
+    fn show_naming(&mut self, ui: &mut Ui) -> Option<ShapesAction> {
+        let (naming, rows) = self.naming.as_ref()?;
+        let title = match naming {
+            Naming::Add(_) => tr("Add to My Shapes"),
+            Naming::Rename(_) => tr("Rename"),
+        };
+        let out = ParamDialog::new("my_shapes_name", title.to_owned(), rows.as_slice()).show(ui);
+        let mut action = None;
+        if let Some(result) = &out.result {
+            let name = match result.fields.iter().find(|(key, _)| *key == "name") {
+                Some((_, FieldValue::Text(t))) => t.trim().to_owned(),
+                _ => String::new(),
+            };
+            action = Some(match naming {
+                Naming::Add(shapes) => on_disk(
+                    |root| my_shapes::add(root, &name, shapes).map(Some),
+                    trf("Added {name} to My Shapes", &[("name", &name)]),
+                ),
+                Naming::Rename(local) => on_disk(
+                    |root| my_shapes::rename(root, local, &name).map(|()| Some(format!("{MY_SHAPES}:{local}"))),
+                    trf("Renamed to {name}", &[("name", &name)]),
+                ),
+            });
+        }
+        if out.closed.is_some() {
+            self.naming = None;
         }
         action
     }
@@ -289,6 +374,26 @@ impl Shapes {
             self.params = None;
         }
         action
+    }
+}
+
+/// The name row of the My Shapes dialog, holding `name`.
+fn name_rows(name: &str) -> Vec<Param> {
+    vec![Param::new("name", Label::from(tr("Name")), ParamKind::text(name.to_owned()))]
+}
+
+/// Runs `change` on the user library folder (it gives the symbol to show after it); what the app
+/// is to do then, telling `status`.
+fn on_disk(
+    change: impl FnOnce(&std::path::Path) -> Result<Option<String>, diagcraft_library::Error>,
+    status: String,
+) -> ShapesAction {
+    let Some(root) = Catalog::user_library_root() else {
+        return ShapesAction::Failed(tr("No folder for user libraries").to_owned());
+    };
+    match change(&root) {
+        Ok(reveal) => ShapesAction::MyShapesChanged { status, reveal },
+        Err(error) => ShapesAction::Failed(error.to_string()),
     }
 }
 

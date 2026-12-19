@@ -222,6 +222,7 @@ impl TabDef {
                     &[
                         Item::Big(D(Dc::ShapesPanel)),
                         Item::Column(&[D(Dc::OpenStencil), D(Dc::ImportKicad), D(Dc::ReloadLibraries)]),
+                        Item::Column(&[D(Dc::AddToMyShapes)]),
                     ],
                 ),
             ],

@@ -48,7 +48,7 @@ pub struct Catalog {
     revision: u64,
 }
 
-fn read_json(path: &Path) -> Result<Map<String, Value>, Error> {
+pub(crate) fn read_json(path: &Path) -> Result<Map<String, Value>, Error> {
     let bytes = std::fs::read(path).map_err(|e| Error::Io(format!("{}: {e}", path.display())))?;
     match serde_json::from_slice::<Value>(&bytes) {
         Ok(Value::Object(o)) => Ok(o),

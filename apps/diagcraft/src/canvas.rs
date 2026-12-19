@@ -553,6 +553,7 @@ fn canvas_menu(ui: &mut Ui, selected: usize, link: Option<&str>) {
     MenuItem::command(EditCommands::Delete).show(ui);
     Divider::horizontal().show(ui);
     MenuItem::command(DiagCommand::FormatPainter).show(ui);
+    MenuItem::command(DiagCommand::AddToMyShapes).show(ui);
     Divider::horizontal().show(ui);
     for command in [DiagCommand::Group, DiagCommand::Ungroup] {
         MenuItem::command(command).show(ui);
