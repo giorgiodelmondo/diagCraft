@@ -6,6 +6,7 @@
 | Quick access bar | Save, Undo and Redo, next to the menus |
 | Ribbon | the commands in tabs of titled groups, with *Search commands…* (the command palette) at the right end; a Connector tab while connectors are selected and a Waveform tab while a waveform is edited (2.1) |
 | Shapes panel | left: the symbol libraries and the symbol search |
+| Drawing tabs | one tab per open drawing, above the canvas, while more than one drawing is open (2.11) |
 | Canvas | the current page on a grey pasteboard, the grid and the rulers; the page tabs below it |
 | Panels on the right | Inspector, Script Console, Assistant, WaveJSON Source and Schematic, each shown or hidden from the menus |
 | Status bar | page, tool, selection, net, zoom, the drawing-aid toggles and messages |
@@ -27,7 +28,7 @@ the command palette (2.4).
 | Design | Pages (Page Setup…, duplicate, delete, move and go to pages); Themes; Quick Styles; Symbol Style (IEC 60617, ANSI / IEEE 315) |
 | Arrange | Group (Group, Ungroup); Layout (Layout Top to Bottom, Layout Left to Right); Operations (Union, Combine, Fragment, Intersect, Subtract); Order (Bring to Front, Send to Back, and in their menus Bring Forward, Send Backward); Align; Distribute; Rotate and Flip |
 | Schematic | Wiring (Wire, Bus); Net Symbols; Check (Electrical Rules Check, Annotate, Clean Up Junctions, Line Jumps, Schematic Panel); Export (netlists, bill of materials) |
-| View | Zoom (Fit on Screen, Zoom In and Out, Actual Size, Page Width, Zoom to Selection); Show (Grid, Rulers); Drawing Aids; Panels; Window (Command Palette…, Collapse the Ribbon, Classic Toolbars); Help |
+| View | Zoom (Fit on Screen, Zoom In and Out, Actual Size, Page Width, Zoom to Selection); Show (Grid, Rulers); Drawing Aids; Panels; Drawings (Next Drawing, Previous Drawing, Close Drawing); Window (Command Palette…, Collapse the Ribbon, Classic Toolbars); Help |
 | Tools | Scripts (Script Console, Run Script…, Reload Startup Scripts); AI (Assistant, Let AI Agents Use DiagCraft) |
 
 Two tabs show only when they apply, in the accent colour:
@@ -88,7 +89,7 @@ The text commands are also in the **Format** menu.
 
 | Menu | Commands |
 |---|---|
-| File | New Drawing, New from Template, Open…, Open Recent, Save, Save As…, Save as Template…, Save as Stencil…, Export…, Print…, Print Preview… |
+| File | New Drawing, New from Template, Open…, Open Recent, Save, Save As…, Save as Template…, Save as Stencil…, Export…, Print…, Print Preview…, Close Drawing |
 | Edit | Undo, Redo; Cut, Copy, Paste, Duplicate, Delete; Select All, Find…, Replace…, Format Painter |
 | Arrange | Group, Ungroup; Layout Top to Bottom, Layout Left to Right; Union, Combine, Fragment, Intersect, Subtract; Bring to Front, Bring Forward, Send Backward, Send to Back; Align Left / Center / Right / Top / Middle / Bottom, Distribute Horizontally / Vertically; Rotate Right 90°, Rotate Left 90°, Flip Horizontal, Flip Vertical; Reset Route, Right-Angle Connector, Straight Connector, Curved Connector |
 | Page | Insert Page, Page Setup…, Duplicate Page, Delete Page, Background Page, Background; Move Page Left, Move Page Right; Previous Page, Next Page |
@@ -241,15 +242,34 @@ The page tabs under the canvas list the pages of the drawing. Click a tab to sho
 to reorder the pages, click **+** to add a page, double-click a tab to rename the page. See
 [3.7](03-drawing.md#pages).
 
-## 2.11 Autosave and crash recovery {#autosave}
+## 2.11 Drawing tabs {#drawing-tabs}
+
+A window holds several drawings. *New Drawing*, *New from Template*, *Open…*, *Open Recent* and
+drawings dropped on the window each open a drawing in a new tab after the shown one; the others
+stay open as they were, with their pages, zoom, selection and undo history. Only a new drawing
+nothing was done to yet is replaced by the next drawing you open, so the window does not fill
+with empty tabs.
+
+While more than one drawing is open, the **drawing tabs** above the canvas list them; a tab shows
+`*` after the name while its drawing has unsaved changes, and its full path as a tooltip. Click a
+tab to show its drawing, drag it to reorder, click its **×** (or middle-click it) to close the
+drawing, click **+** for a new drawing. <kbd>Ctrl</kbd>+<kbd>Tab</kbd> and
+<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd> show the next and the previous drawing (also in the ribbon's *View* tab, *Drawings* group).
+
+*File → Close Drawing* (<kbd>Ctrl</kbd>+<kbd>W</kbd>) closes the shown drawing, asking first
+whether to save its changes; closing the last drawing leaves a new, empty one. Closing the window
+asks in turn about every drawing with unsaved changes, showing each one as it asks; *Cancel*
+keeps the window open.
+
+## 2.12 Autosave and crash recovery {#autosave}
 
 While a drawing has unsaved changes, DiagCraft writes a **recovery copy** of it every minute, also
 for a new drawing that was never saved. Recovery copies are always in the native `.diagcraft`
 format, whatever the drawing's own format, and live in the `Recovery` folder of DiagCraft's
 settings folder ([11.4](11-reference.md#file-locations)).
 
-The copy is deleted when you save the drawing, when you start or open another drawing, and when you
-close the window normally. Only a crash or a killed process leaves it behind.
+Each open drawing has its own copy. A copy is deleted when you save or close its drawing, and when
+you close the window normally. Only a crash or a killed process leaves it behind.
 
 **Recovering.** At the next start, DiagCraft offers the copies that were left behind, newest first,
 in a *Recover Unsaved Work* dialog that names the drawing, how long ago it was saved and where the
@@ -257,6 +277,6 @@ original file is:
 
 | Choice | Effect |
 |---|---|
-| *Recover* | opens the copy as a drawing with unsaved changes; it keeps the name and location of its original file. Other copies wait for the next start. |
+| *Recover* | opens the copy as a drawing with unsaved changes, in a tab of its own; it keeps the name and location of its original file. The next copy is offered after it. |
 | *Discard* | deletes the copy; with several copies, you can apply the choice to all of them |
 | close the dialog | keeps the copies for the next start |

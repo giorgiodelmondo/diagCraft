@@ -80,7 +80,8 @@ rather than draw from nothing:
 | Floor Plan | two rooms with walls, doors, windows, furniture and dimension lines, on an A3 page at 1:50 (lengths in metres) |
 | Roadmap | a year in months with three phases, an event and two milestones |
 
-As with *New Drawing*, you are asked first whether to save changes to the open drawing.
+Like *New Drawing*, it opens the new drawing next to the ones already open
+([2.11](02-workspace.md#drawing-tabs)).
 
 **Your own templates.** *File → Save as Template…* saves a copy of the drawing in your templates
 folder (`templates` in the DiagCraft data folder: `%LOCALAPPDATA%\diagcraft\templates` on Windows,
@@ -88,11 +89,13 @@ folder (`templates` in the DiagCraft data folder: `%LOCALAPPDATA%\diagcraft\temp
 on macOS); the drawing you are working on keeps its own file. Every drawing in that folder, VSDX
 templates (`.vstx`) included, is listed under the built-in ones in *File → New from Template*, by
 file name. Picking one starts a new, untitled drawing that is a copy of it, so the template itself
-is never changed; to change a template, open it with *File → Open…* and save it. To remove one,
-delete its file from the folder.
+is never changed; to change a `.diagcraft` template, open it with *File → Open…* and save it (a
+`.vstx` template opens as a new drawing too: save it over the template with *Save As…*). To remove
+one, delete its file from the folder.
 
-You can also drag a drawing from the file manager onto the window to open it (a VSDX stencil dropped
-there is added to the Shapes panel). *File → Open Recent* lists the last ten drawings you opened or
+You can also drag drawings from the file manager onto the window to open them (a VSDX stencil
+dropped there is added to the Shapes panel). Each drawing opens in a tab of its own; opening a
+drawing that is already open shows its tab. *File → Open Recent* lists the last ten drawings you opened or
 saved.
 
 ## 1.3 File formats

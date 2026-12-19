@@ -10,6 +10,7 @@ mod canvas;
 mod commands;
 mod connectors;
 mod docfile;
+mod drawings;
 mod export;
 mod files;
 mod findreplace;

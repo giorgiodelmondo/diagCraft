@@ -17,6 +17,13 @@ pub enum DiagCommand {
     SaveAs,
     #[command(icon = "layer_template", label = "Save as Template…")]
     SaveAsTemplate,
+    /// Closes the shown drawing (asking about its unsaved changes).
+    #[command(icon = "close", label = "Close Drawing", default = "Cmd+W")]
+    CloseDrawing,
+    #[command(icon = "chevron_right", label = "Next Drawing", default = "Ctrl+Tab")]
+    NextDrawing,
+    #[command(icon = "chevron_left", label = "Previous Drawing", default = "Ctrl+Shift+Tab")]
+    PreviousDrawing,
     /// Writes the shapes of the shown page as the masters of a VSDX stencil.
     #[command(icon = "swatch_book", label = "Save as Stencil…")]
     SaveAsStencil,

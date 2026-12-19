@@ -3,6 +3,7 @@
 
 use crate::canvas::{self, CanvasState, Look, Zoom};
 use crate::commands::{DiagCommand, Tool};
+use crate::drawings::{Drawings, Parked};
 use crate::files::{After, Files, Step};
 use crate::i18n::{tr, trf};
 use crate::inspector;
@@ -158,18 +159,14 @@ pub struct DiagCraft {
     system_clip: Option<craft::platform::clipboard::Clipboard>,
     /// The library a Save as Stencil asked from the Shapes panel writes; `None`: the shown page.
     stencil_from: Option<String>,
-    /// The user agreed to close the window (saved or discarded the changes).
-    may_close: bool,
     /// Close the window on the next `logic`.
     close_now: bool,
     /// The interface preferences (`ui.json`): the language.
     ui_prefs: crate::i18n::UiPrefs,
     /// The ribbon's tab and context.
     ribbon: crate::ribbon::RibbonState,
-    /// The file [`After::OpenHeld`] opens.
-    held_open: Option<PathBuf>,
-    /// The template [`After::Template`] starts from.
-    held_template: Option<TemplatePick>,
+    /// The open drawings other than the shown one, and the tabs' order.
+    drawings: Drawings,
 }
 
 impl DiagCraft {
@@ -236,11 +233,9 @@ impl DiagCraft {
             clip: None,
             system_clip: None,
             stencil_from: None,
-            may_close: false,
             close_now: false,
             ribbon: crate::ribbon::RibbonState::new(crate::ribbon::TabId::from_key(&ui_prefs.ribbon_tab)),
-            held_open: None,
-            held_template: None,
+            drawings: Drawings::default(),
             ui_prefs,
         };
         if let Some(path) = app.files.path.clone() {
@@ -262,43 +257,125 @@ impl DiagCraft {
         self.editor.session.document().pages.len()
     }
 
-    /// Runs `then` now, or after asking about the unsaved changes.
-    fn guard(&mut self, then: After) {
-        if self.modified() {
-            self.files.ask_unsaved(then);
-        } else {
-            self.after(then);
-        }
-    }
-
     fn after(&mut self, then: After) {
         match then {
             After::Nothing => {}
-            After::New => {
-                self.replace(Document::default(), None);
-                self.status = Some(tr("New drawing").into());
-            }
-            After::Open => self.files.ask_open(),
-            After::OpenHeld => {
-                if let Some(path) = self.held_open.take() {
-                    self.open(path);
-                }
-            }
-            After::Template => match self.held_template.take() {
-                Some(TemplatePick::Builtin(id)) => self.new_from_template(id),
-                Some(TemplatePick::User(path)) => self.new_from_file(&path),
-                None => {}
-            },
-            After::Close => {
-                self.may_close = true;
+            After::CloseDrawing => self.close_drawing(),
+            After::CloseWindow => {
+                self.close_drawing();
+                // asks about the next drawing with unsaved changes, or closes
                 self.close_now = true;
             }
         }
     }
 
+    /// Whether the shown drawing is a new one nothing was done to: what opens next replaces it.
+    fn untouched(&self) -> bool {
+        self.files.path.is_none()
+            && !self.modified()
+            && self.editor.session.document().pages.iter().all(|p| p.shapes.is_empty())
+    }
+
+    /// Shows `document` in a drawing of its own, in a tab after the shown one (which stays open,
+    /// unless it is [untouched](Self::untouched)).
+    fn show_document(&mut self, document: Document, path: Option<PathBuf>) {
+        if self.untouched() {
+            self.replace(document, path);
+            return;
+        }
+        self.assistant.abort(&mut self.editor);
+        let shown = self.park();
+        self.drawings.push(shown);
+        self.load(document, path);
+    }
+
+    /// Puts `document` in the shown drawing's place, which goes.
     fn replace(&mut self, document: Document, path: Option<PathBuf>) {
         self.assistant.abort(&mut self.editor);
-        self.recovery.forget();
+        self.recovery.forget(self.drawings.active_id());
+        self.drawings.renew();
+        self.load(document, path);
+    }
+
+    /// Takes the shown drawing out of the app's fields, to park it.
+    fn park(&mut self) -> Box<Parked> {
+        let mut stand_in = editor_over(Document::default(), None);
+        stand_in.glue = self.editor.glue;
+        stand_in.auto_anchors = self.editor.auto_anchors;
+        Box::new(Parked {
+            id: self.drawings.active_id(),
+            editor: std::mem::replace(&mut self.editor, stand_in),
+            canvas: std::mem::take(&mut self.canvas),
+            path: self.files.path.take(),
+            wave_source: std::mem::take(&mut self.wave_source),
+            painter: self.painter.take(),
+        })
+    }
+
+    /// Shows a parked drawing, with the window's current preferences.
+    fn unpark(&mut self, drawing: Box<Parked>) {
+        let (glue, anchors) = (self.editor.glue, self.editor.auto_anchors);
+        let drawing = *drawing;
+        self.editor = drawing.editor;
+        self.editor.glue = glue;
+        self.editor.auto_anchors = anchors;
+        self.editor.grid = self.snap.then_some(self.ui_prefs.grid_step);
+        self.editor.snap_shapes = self.ui_prefs.snap_shapes;
+        self.canvas = drawing.canvas;
+        self.wave_source = drawing.wave_source;
+        self.painter = drawing.painter;
+        self.schematic.reset();
+        self.scripting.set_document_path(drawing.path.clone());
+        self.files.path = drawing.path;
+    }
+
+    /// Shows the drawing of tab `index` (not while a file dialog is open: its answer is for the
+    /// drawing shown now).
+    fn show_drawing(&mut self, index: usize) {
+        if index == self.drawings.active() || index >= self.drawings.count() || self.files.is_open() {
+            return;
+        }
+        self.assistant.abort(&mut self.editor);
+        let shown = self.park();
+        match self.drawings.switch(index, shown) {
+            Ok(next) | Err(next) => self.unpark(next),
+        }
+    }
+
+    /// Shows the drawing `step` tabs on (back when negative), round the ends.
+    fn cycle_drawing(&mut self, step: isize) {
+        let count = self.drawings.count() as isize;
+        if count > 1 {
+            let index = (self.drawings.active() as isize + step).rem_euclid(count);
+            self.show_drawing(index as usize);
+        }
+    }
+
+    /// Closes the shown drawing, asking about its unsaved changes first.
+    fn close_guarded(&mut self) {
+        if self.modified() {
+            self.files.ask_unsaved(After::CloseDrawing);
+        } else {
+            self.close_drawing();
+        }
+    }
+
+    /// Closes the shown drawing without asking; the next one shows, or a new, empty one when it
+    /// was the only drawing.
+    fn close_drawing(&mut self) {
+        self.assistant.abort(&mut self.editor);
+        self.recovery.forget(self.drawings.active_id());
+        match self.drawings.close() {
+            Some(next) => self.unpark(next),
+            None => {
+                self.drawings.renew();
+                self.load(Document::default(), None);
+            }
+        }
+    }
+
+    /// Puts `document` in the shown drawing's fields: a fresh editor, view and panels.
+    fn load(&mut self, document: Document, path: Option<PathBuf>) {
         let (glue, anchors) = (self.editor.glue, self.editor.auto_anchors);
         self.editor = editor_over(document, self.snap.then_some(self.ui_prefs.grid_step));
         self.editor.glue = glue;
@@ -313,6 +390,14 @@ impl DiagCraft {
     }
 
     fn open(&mut self, path: PathBuf) {
+        // a drawing already open shows
+        if let Some(index) = self.drawings.find(&path) {
+            self.show_drawing(index);
+            return;
+        }
+        if self.files.path.as_deref() == Some(path.as_path()) {
+            return;
+        }
         // a template opens as a new drawing made from it
         if crate::docfile::is_template(&path) {
             self.new_from_file(&path);
@@ -325,7 +410,7 @@ impl DiagCraft {
                 let shown = path.display().to_string();
                 self.status = Some(trf("Opened {path}{warnings}", &[("path", &shown), ("warnings", &warnings)]));
                 self.remember_recent(&path);
-                self.replace(opened.document, Some(path));
+                self.show_document(opened.document, Some(path));
             }
             Err(error) => {
                 self.forget_recent(&path);
@@ -355,11 +440,12 @@ impl DiagCraft {
         }
     }
 
-    /// Opens `path` after asking about the unsaved changes.
-    /// A new drawing from a template (after asking to save the current one).
-    fn template_guarded(&mut self, pick: TemplatePick) {
-        self.held_template = Some(pick);
-        self.guard(After::Template);
+    /// A new drawing from a template picked in File > New from Template.
+    fn new_from_pick(&mut self, pick: TemplatePick) {
+        match pick {
+            TemplatePick::Builtin(id) => self.new_from_template(id),
+            TemplatePick::User(path) => self.new_from_file(&path),
+        }
     }
 
     /// A new, untitled drawing that starts as a copy of the drawing at `path` (a user template).
@@ -367,7 +453,7 @@ impl DiagCraft {
         match crate::docfile::open(path) {
             Ok(opened) => {
                 let name = path.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
-                self.replace(opened.document, None);
+                self.show_document(opened.document, None);
                 self.status = Some(trf("New drawing from the {name} template", &[("name", &name)]));
             }
             Err(error) => self.files.tell_error(tr("New from Template"), format!("{}: {error}", path.display())),
@@ -407,18 +493,13 @@ impl DiagCraft {
         let Some(template) = diagcraft_ops::templates::TEMPLATES.iter().find(|t| t.id == id) else { return };
         match diagcraft_ops::templates::build(&self.shapes.catalog, id) {
             Ok(document) => {
-                self.replace(document, None);
+                self.show_document(document, None);
                 self.status = Some(trf("New drawing from the {name} template", &[("name", tr(template.name))]));
             }
             Err(message) => {
                 self.status = Some(trf("The template could not be made: {message}", &[("message", &message)]));
             }
         }
-    }
-
-    fn open_guarded(&mut self, path: PathBuf) {
-        self.held_open = Some(path);
-        self.guard(After::OpenHeld);
     }
 
     /// Puts `path` first in the recent files.
@@ -450,10 +531,7 @@ impl DiagCraft {
             match extension(&path).as_str() {
                 "vssx" | "vssm" => self.open_stencil(&path),
                 e if crate::files::PICTURE_EXTENSIONS.contains(&e) => self.insert_picture(&path),
-                e if crate::docfile::OPEN_EXTENSIONS.contains(&e) => {
-                    self.open_guarded(path);
-                    return;
-                }
+                e if crate::docfile::OPEN_EXTENSIONS.contains(&e) => self.open(path),
                 _ => {
                     let shown = path.display().to_string();
                     self.status = Some(trf("{path} is not a drawing DiagCraft opens", &[("path", &shown)]));
@@ -475,7 +553,7 @@ impl DiagCraft {
         match crate::docfile::save(self.editor.session.document(), &path) {
             Ok(warnings) => {
                 self.editor.session.mark_saved();
-                self.recovery.forget();
+                self.recovery.forget(self.drawings.active_id());
                 let warnings = crate::docfile::warnings_note(&warnings);
                 let shown = path.display().to_string();
                 self.status = Some(trf("Saved {path}{warnings}", &[("path", &shown), ("warnings", &warnings)]));
@@ -788,9 +866,9 @@ impl DiagCraft {
         match self.recovery.offer(ui) {
             Recovered::Nothing => {}
             Recovered::Open { document, entry } => {
-                self.replace(document, entry.meta.original.clone());
+                self.show_document(document, entry.meta.original.clone());
                 self.editor.session.mark_unsaved();
-                self.recovery.adopt(&entry, self.editor.session.generation());
+                self.recovery.adopt(self.drawings.active_id(), &entry, self.editor.session.generation());
                 self.status = Some(trf("Recovered {name}", &[("name", &entry.meta.name)]));
             }
             Recovered::Failed(why) => self.files.tell_error(tr("Recover"), why),
@@ -841,8 +919,14 @@ impl DiagCraft {
         }
         let editor = &mut self.editor;
         match command {
-            DiagCommand::New => self.guard(After::New),
-            DiagCommand::Open => self.guard(After::Open),
+            DiagCommand::New => {
+                self.show_document(Document::default(), None);
+                self.status = Some(tr("New drawing").into());
+            }
+            DiagCommand::Open => self.files.ask_open(),
+            DiagCommand::CloseDrawing => self.close_guarded(),
+            DiagCommand::NextDrawing => self.cycle_drawing(1),
+            DiagCommand::PreviousDrawing => self.cycle_drawing(-1),
             DiagCommand::Save => self.save(After::Nothing),
             DiagCommand::SaveAs => self.files.ask_save_as(After::Nothing),
             DiagCommand::SaveAsTemplate => self.files.ask_save_template(),
@@ -1194,6 +1278,9 @@ impl DiagCraft {
         for command in [DiagCommand::MovePageRight, DiagCommand::NextPage] {
             s.set(command, CommandState::new().enabled(page + 1 < pages));
         }
+        for command in [DiagCommand::NextDrawing, DiagCommand::PreviousDrawing] {
+            s.set(command, CommandState::new().enabled(self.drawings.count() > 1));
+        }
         s.set(DiagCommand::ZoomToSelection, CommandState::new().enabled(selected > 0));
         s.set(DiagCommand::AddToMyShapes, CommandState::new().enabled(selected > 0));
         s.set(DiagCommand::FormatPainter, CommandState::new().enabled(selected == 1).checked(self.painter.is_some()));
@@ -1465,14 +1552,24 @@ impl ShellApp for DiagCraft {
             self.answer(step);
         }
         if !self.editor.session.is_previewing() {
-            let drawing = Autosaved {
+            let shown = Autosaved {
+                id: self.drawings.active_id(),
                 document: self.editor.session.document(),
                 revision: self.editor.session.generation(),
                 dirty: self.modified(),
                 name: self.files.display_name(),
                 original: self.files.path.as_deref(),
             };
-            if let Some(failed) = self.recovery.tick(Instant::now(), drawing) {
+            let parked = self.drawings.others().map(|(_, p)| Autosaved {
+                id: p.id,
+                document: p.editor.session.document(),
+                revision: p.editor.session.generation(),
+                dirty: p.modified(),
+                name: crate::drawings::display_name(p.path.as_deref()),
+                original: p.path.as_deref(),
+            });
+            let drawings: Vec<Autosaved<'_>> = std::iter::once(shown).chain(parked).collect();
+            if let Some(failed) = self.recovery.tick(Instant::now(), &drawings) {
                 self.status = Some(failed);
             }
         }
@@ -1515,8 +1612,8 @@ impl ShellApp for DiagCraft {
                 |_| None,
                 |ui, _, app: &mut DiagCraft| match title_bar(ui, app) {
                     Some(MenuPick::Language(choice)) => app.set_language(&choice),
-                    Some(MenuPick::Recent(path)) => app.open_guarded(path),
-                    Some(MenuPick::Template(id)) => app.template_guarded(id),
+                    Some(MenuPick::Recent(path)) => app.open(path),
+                    Some(MenuPick::Template(pick)) => app.new_from_pick(pick),
                     Some(MenuPick::BackPage(back)) => app.editor.set_back_page(back),
                     None => {}
                 },
@@ -1545,6 +1642,11 @@ impl ShellApp for DiagCraft {
                     let fonts = app.fonts.get_or_insert_with(crate::formatbar::Fonts::default);
                     crate::formatbar::show(ui, &mut app.editor, fonts);
                 },
+            )
+            .top(
+                Slot::new("drawings").visible(self.drawings.count() > 1).size(SlotSize::Content),
+                |_| None,
+                |ui, _, app: &mut DiagCraft| drawing_tabs(ui, app),
             )
             .bottom(Slot::new("pages"), |_| None, |ui, _, app: &mut DiagCraft| page_tabs(ui, app))
             .start(
@@ -1641,16 +1743,26 @@ impl ShellApp for DiagCraft {
 
     fn close_requested(&mut self) -> CloseDecision {
         self.assistant.abort(&mut self.editor);
-        if self.may_close || !self.modified() {
-            self.recovery.forget();
-            self.assistant.close(&mut self.editor);
-            self.agents.close();
-            return CloseDecision::Close;
+        // each drawing with unsaved changes is shown and asked about in turn
+        if self.modified() || self.drawings.first_modified().is_some() {
+            if !self.files.is_open() {
+                if !self.modified()
+                    && let Some(index) = self.drawings.first_modified()
+                {
+                    self.show_drawing(index);
+                }
+                self.files.ask_unsaved(After::CloseWindow);
+            }
+            return CloseDecision::Hold;
         }
-        if !self.files.is_open() {
-            self.files.ask_unsaved(After::Close);
+        let ids: Vec<u64> =
+            std::iter::once(self.drawings.active_id()).chain(self.drawings.others().map(|(_, p)| p.id)).collect();
+        for id in ids {
+            self.recovery.forget(id);
         }
-        CloseDecision::Hold
+        self.assistant.close(&mut self.editor);
+        self.agents.close();
+        CloseDecision::Close
     }
 }
 
@@ -2011,6 +2123,50 @@ fn language_menu(ui: &mut Ui, current: &str) -> Option<String> {
 }
 
 /// The page tabs: a click shows the page, a drag reorders the pages, the + adds one.
+/// The tabs of the open drawings, shown while more than one is open.
+fn drawing_tabs(ui: &mut Ui, app: &mut DiagCraft) {
+    let tabs: Vec<DocumentTab<usize>> = (0..app.drawings.count())
+        .map(|i| {
+            let (name, modified, path) = match app.drawings.parked(i) {
+                Some(p) => (crate::drawings::display_name(p.path.as_deref()), p.modified(), p.path.clone()),
+                None => (app.files.display_name(), app.modified(), app.files.path.clone()),
+            };
+            let tab = DocumentTab::new(i, name).modified(modified).closable(true).movable(true);
+            match path {
+                Some(path) => tab.tooltip(path.display().to_string()),
+                None => tab,
+            }
+        })
+        .collect();
+    let out = DocumentTabs::new(tr("Drawings"), &tabs)
+        .selected(app.drawings.active())
+        .reorderable(true)
+        .tear_off(false)
+        .trailing(|ui| {
+            let _ = IconButton::command(IconId::new("plus"), DiagCommand::New).show(ui);
+        })
+        .show(ui);
+    for event in out.events {
+        match event {
+            DocumentTabsEvent::Selected(i) | DocumentTabsEvent::Picked(i) | DocumentTabsEvent::Activated(i) => {
+                app.show_drawing(i);
+            }
+            DocumentTabsEvent::CloseRequested(i) => {
+                app.show_drawing(i);
+                if app.drawings.active() == i {
+                    app.close_guarded();
+                }
+            }
+            DocumentTabsEvent::Reordered { documents, before, .. } => {
+                if let [from] = documents.as_slice() {
+                    app.drawings.reorder(*from, before);
+                }
+            }
+            _ => {}
+        }
+    }
+}
+
 fn page_tabs(ui: &mut Ui, app: &mut DiagCraft) {
     let editor = &app.editor;
     let tabs: Vec<DocumentTab<usize>> = editor

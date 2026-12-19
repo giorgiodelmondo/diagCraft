@@ -16,6 +16,9 @@ palette (<kbd>Ctrl</kbd>+<kbd>K</kbd>).
 | Save As… | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> |
 | Export… | <kbd>Ctrl</kbd>+<kbd>E</kbd> |
 | Print… | <kbd>Ctrl</kbd>+<kbd>P</kbd> |
+| Close Drawing | <kbd>Ctrl</kbd>+<kbd>W</kbd> |
+| Next Drawing | <kbd>Ctrl</kbd>+<kbd>Tab</kbd> |
+| Previous Drawing | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd> |
 
 ### Edit
 
@@ -118,7 +121,7 @@ Wire tool keys are listed in [6.2](06-schematic.md#wire-tool), waveform editor k
 
 | Menu | Commands |
 |---|---|
-| **File** | New Drawing, New from Template, Open…, Open Recent, Save, Save As…, Save as Template…, Save as Stencil…, Export…, Print…, Print Preview… |
+| **File** | New Drawing, New from Template, Open…, Open Recent, Save, Save As…, Save as Template…, Save as Stencil…, Export…, Print…, Print Preview…, Close Drawing |
 | **Edit** | Undo, Redo · Cut, Copy, Paste, Duplicate, Delete · Select All, Find…, Replace…, Format Painter |
 | **Arrange** | Group, Ungroup · Bring to Front, Bring Forward, Send Backward, Send to Back · Align Left, Align Center, Align Right, Align Top, Align Middle, Align Bottom, Distribute Horizontally, Distribute Vertically · Rotate Right 90°, Rotate Left 90°, Flip Horizontal, Flip Vertical · Reset Route, Right-Angle Connector, Straight Connector, Curved Connector |
 | **Page** | Insert Page, Page Setup…, Duplicate Page, Delete Page, Background Page, Background · Move Page Left, Move Page Right · Previous Page, Next Page |
@@ -173,7 +176,7 @@ for a second, separate configuration. The application looks for `diagcraft-cli` 
 
 | Problem | What to do |
 |---|---|
-| DiagCraft was closed without saving | Start it again: the *Recover Unsaved Work* dialog offers the copy saved within the last minute ([2.11](02-workspace.md#autosave)). |
+| DiagCraft was closed without saving | Start it again: the *Recover Unsaved Work* dialog offers the copy saved within the last minute ([2.12](02-workspace.md#autosave)). |
 | A VSDX drawing does not look exactly as expected | Read the warnings in the status bar after opening (8.1). Pictures are kept but not displayed. |
 | A symbol library of your own does not appear | Run `diagcraft-cli ldlib validate` on the libraries folder and fix the reported problems, then *Tools → Reload Symbol Libraries*. Folder names starting with `_` or `.` are skipped. |
 | A script stops with an error | The error is in the status bar and, in red, in the Script Console. A run that fails changes nothing. |

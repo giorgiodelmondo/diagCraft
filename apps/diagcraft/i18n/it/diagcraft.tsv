@@ -676,3 +676,6 @@
 	Save as Stencil…	Salva come stencil…
 	Saved {count} masters to {path}	Salvati {count} master in {path}
 	VSDX template	Modello VSDX
+	Close Drawing	Chiudi disegno
+	Next Drawing	Disegno successivo
+	Previous Drawing	Disegno precedente

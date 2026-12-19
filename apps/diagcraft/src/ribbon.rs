@@ -411,6 +411,12 @@ impl TabDef {
                     ],
                 ),
                 group(
+                    "drawings",
+                    "Drawings",
+                    "app_window",
+                    &[Item::Column(&[D(Dc::NextDrawing), D(Dc::PreviousDrawing), D(Dc::CloseDrawing)])],
+                ),
+                group(
                     "window",
                     "Window",
                     "app_window",
@@ -460,7 +466,7 @@ impl TabDef {
 }
 
 /// The File commands: in the File menu only (and Save in the quick access bar).
-pub const FILE_COMMANDS: [DiagCommand; 9] = [
+pub const FILE_COMMANDS: [DiagCommand; 10] = [
     Dc::New,
     Dc::Open,
     Dc::Save,
@@ -470,6 +476,7 @@ pub const FILE_COMMANDS: [DiagCommand; 9] = [
     Dc::Export,
     Dc::Print,
     Dc::PrintPreview,
+    Dc::CloseDrawing,
 ];
 
 /// What a command's surfaces need: its icon and whether it toggles.

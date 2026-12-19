@@ -17,13 +17,10 @@ pub const PICTURE_EXTENSIONS: [&str; 8] = ["png", "jpg", "jpeg", "gif", "bmp", "
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum After {
     Nothing,
-    New,
-    Open,
-    /// Open the file the app holds for it (a recent file, a file dropped on the window).
-    OpenHeld,
-    /// A new drawing from the template the app holds for it.
-    Template,
-    Close,
+    /// Close the shown drawing.
+    CloseDrawing,
+    /// Close the shown drawing, then the window (asking about the next unsaved drawing first).
+    CloseWindow,
 }
 
 /// What a dialog's answer continues.
@@ -125,10 +122,7 @@ impl Files {
 
     /// The name the window title shows.
     pub fn display_name(&self) -> String {
-        self.path
-            .as_deref()
-            .and_then(Path::file_name)
-            .map_or_else(|| tr("Untitled").to_owned(), |n| n.to_string_lossy().into_owned())
+        crate::drawings::display_name(self.path.as_deref())
     }
 
     /// Whether Save writes to [`Files::path`] without asking.

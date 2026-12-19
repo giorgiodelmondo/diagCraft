@@ -1,6 +1,6 @@
-//! Autosave and crash recovery: while the drawing has unsaved changes it is copied to the recovery
-//! folder every minute; the copy goes when the drawing is saved, replaced or the window closes, and
-//! the copies a run that ended otherwise left are offered at the next launch.
+//! Autosave and crash recovery: while a drawing has unsaved changes it is copied to the recovery
+//! folder every minute; the copy goes when the drawing is saved or closed, and the copies a run
+//! that ended otherwise left are offered at the next launch.
 
 use craft::platform::autosave::{Autosave, AutosaveDoc, RecoveryEntry, RecoveryMeta, RecoveryStore};
 use craft::ui::dialog::{RecoveredDocument, RecoveryAnswer, RecoveryDialog};
@@ -9,15 +9,15 @@ use egui::Ui;
 use std::path::Path;
 use std::time::{Duration, Instant, SystemTime};
 
-/// The id of the one drawing a window holds.
-const DOC: u64 = 1;
 /// How often a drawing with unsaved changes is copied.
 const INTERVAL: Duration = Duration::from_secs(60);
 /// The copies' extension.
 const EXTENSION: &str = "diagcraft";
 
-/// The drawing being autosaved, as [`Recovery::tick`] reads it.
+/// A drawing being autosaved, as [`Recovery::tick`] reads it.
 pub struct Autosaved<'a> {
+    /// The drawing's id while it is open.
+    pub id: u64,
     pub document: &'a Document,
     /// Bumped on every change.
     pub revision: u64,
@@ -63,17 +63,18 @@ impl Recovery {
         Recovery { timer: Autosave::new(store.as_ref().map(|_| INTERVAL)), store, offered }
     }
 
-    /// Writes or discards the copy when the timer says so; the status text of a failed write.
-    pub fn tick(&mut self, now: Instant, drawing: Autosaved<'_>) -> Option<String> {
+    /// Writes or discards the copies when the timer says so; the status text of a failed write.
+    pub fn tick(&mut self, now: Instant, drawings: &[Autosaved<'_>]) -> Option<String> {
         let store = self.store.as_ref()?;
-        let doc = AutosaveDoc { id: DOC, revision: drawing.revision, dirty: drawing.dirty };
-        let due = self.timer.due(now, [doc]);
+        let docs = drawings.iter().map(|d| AutosaveDoc { id: d.id, revision: d.revision, dirty: d.dirty });
+        let due = self.timer.due(now, docs);
         for id in due.discard {
             let result = store.discard(id).map_err(|e| e.to_string());
             self.timer.discarded(id, result);
         }
         let mut failed = None;
         for id in due.save {
+            let Some(drawing) = drawings.iter().find(|d| d.id == id) else { continue };
             let meta = RecoveryMeta {
                 name: drawing.name.clone(),
                 original: drawing.original.map(Path::to_path_buf),
@@ -94,21 +95,21 @@ impl Recovery {
         self.timer.deadline()
     }
 
-    /// The drawing was saved, replaced or closed: its copy goes.
-    pub fn forget(&mut self) {
-        self.timer.forget(DOC);
+    /// Drawing `id` was saved or closed: its copy goes.
+    pub fn forget(&mut self, id: u64) {
+        self.timer.forget(id);
         if let Some(store) = &self.store {
-            let result = store.discard(DOC).map_err(|e| e.to_string());
-            self.timer.discarded(DOC, result);
+            let result = store.discard(id).map_err(|e| e.to_string());
+            self.timer.discarded(id, result);
         }
     }
 
-    /// The drawing now open was recovered from `entry` at `revision`: its autosaves replace that
-    /// copy, which stays until the drawing is saved or closed.
-    pub fn adopt(&mut self, entry: &RecoveryEntry, revision: u64) {
+    /// Drawing `id` was recovered from `entry` at `revision`: its autosaves replace that copy,
+    /// which stays until the drawing is saved or closed.
+    pub fn adopt(&mut self, id: u64, entry: &RecoveryEntry, revision: u64) {
         if let Some(store) = &self.store {
-            store.adopt(DOC, entry);
-            self.timer.mark_autosaved(DOC, revision);
+            store.adopt(id, entry);
+            self.timer.mark_autosaved(id, revision);
         }
     }
 
@@ -117,8 +118,8 @@ impl Recovery {
         !self.offered.is_empty()
     }
 
-    /// Offers the next copy an earlier run left. A window holds one drawing, so after a Recover the
-    /// other copies wait for the next launch, as they do when the offer is dismissed.
+    /// Offers the next copy an earlier run left; each recovered copy opens as a drawing of its own.
+    /// Dismissing the offer leaves the remaining copies for the next launch.
     pub fn offer(&mut self, ui: &mut Ui) -> Recovered {
         let Some(entry) = self.offered.first() else { return Recovered::Nothing };
         let age = SystemTime::now().duration_since(entry.saved).unwrap_or_default();
@@ -148,7 +149,6 @@ impl Recovery {
             }
             RecoveryAnswer::Recover => {
                 let entry = self.offered.remove(0);
-                self.offered.clear();
                 match std::fs::read(&entry.path)
                     .map_err(|e| e.to_string())
                     .and_then(|bytes| diagcraft_io::diagcraft::read(&bytes).map_err(|e| e.to_string()))
