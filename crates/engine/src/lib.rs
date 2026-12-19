@@ -14,6 +14,7 @@ pub mod autoconnect;
 pub mod boolean;
 pub mod commands;
 mod connect;
+pub mod datalink;
 pub mod edit;
 mod editor;
 pub mod find;

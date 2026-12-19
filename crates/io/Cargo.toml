@@ -19,8 +19,11 @@ path = "tests/it/main.rs"
 workspace = true
 
 [dependencies]
-craft = { workspace = true, features = ["format", "atomic"] }
+craft = { workspace = true, features = ["format", "atomic", "csv", "xlsx"] }
 diagcraft-model = { workspace = true }
 serde_json = { workspace = true }
 thiserror = { workspace = true }
 uuid = { workspace = true }
+
+[dev-dependencies]
+craft = { workspace = true, features = ["xlsx-test-support"] }

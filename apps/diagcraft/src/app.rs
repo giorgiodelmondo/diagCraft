@@ -385,6 +385,7 @@ impl DiagCraft {
             Step::SavePdf(path) => self.save_print_pdf(&path),
             Step::Netlist(path, format) => self.export_netlist(&path, format),
             Step::ImportWave(path) => self.import_wave(&path),
+            Step::LinkData(path) => self.link_data(&path),
             Step::ExportWaveSvg(path) => self.export_wave_svg(&path),
             Step::RunScript(path) => {
                 self.status = Some(self.scripting.run_file(&mut self.editor, &path));
@@ -495,6 +496,39 @@ impl DiagCraft {
     }
 
     /// Reads a WaveJSON file into the waveform the source panel shows (or a new one).
+    /// Links the rows of a table file to the shapes they describe: the selected shapes, or every
+    /// shape of the page when none is selected.
+    fn link_data(&mut self, path: &std::path::Path) {
+        const LARGEST: u64 = 64 << 20;
+        let extension = path.extension().map(|e| e.to_string_lossy().to_lowercase()).unwrap_or_default();
+        let read = std::fs::metadata(path)
+            .map_err(|e| e.to_string())
+            .and_then(|m| if m.len() > LARGEST { Err(tr("The file is too large").to_owned()) } else { Ok(()) })
+            .and_then(|()| std::fs::read(path).map_err(|e| e.to_string()))
+            .and_then(|bytes| diagcraft_io::table::read_table(&bytes, &extension).map_err(|e| e.to_string()));
+        let table = match read {
+            Ok(table) => table,
+            Err(error) => {
+                self.files.tell_error(tr("Link Data to Shapes"), format!("{}: {error}", path.display()));
+                return;
+            }
+        };
+        let report = self.editor.link_data(&table.columns, &table.rows);
+        self.status = Some(if report.shapes == 0 {
+            trf("No row of {path} names a shape on this page", &[("path", &path.display().to_string())])
+        } else {
+            trf(
+                "Linked {rows} rows to {shapes} shapes by \"{key}\" ({unmatched} rows matched no shape)",
+                &[
+                    ("rows", &report.matched_rows.to_string()),
+                    ("shapes", &report.shapes.to_string()),
+                    ("key", &report.key),
+                    ("unmatched", &report.unmatched_rows.to_string()),
+                ],
+            )
+        });
+    }
+
     fn import_wave(&mut self, path: &std::path::Path) {
         let read = std::fs::read(path).map_err(|e| e.to_string()).and_then(|bytes| {
             diagcraft_wave::parse_wave_json(&String::from_utf8_lossy(&bytes)).map_err(|e| e.to_string())
@@ -764,6 +798,7 @@ impl DiagCraft {
             DiagCommand::ExportBom => self.files.ask_netlist(crate::schematic::NetFormat::Bom),
             DiagCommand::InsertWaveform => self.insert_waveform(),
             DiagCommand::InsertPicture => self.files.ask_insert_picture(),
+            DiagCommand::LinkData => self.files.ask_link_data(),
             DiagCommand::WaveSource => self.show_wave_source = !self.show_wave_source,
             DiagCommand::ToggleRibbon => {
                 self.ui_prefs.ribbon_minimised = !self.ui_prefs.ribbon_minimised;
@@ -1536,6 +1571,7 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) -> Option<MenuPick> {
                         MenuItem::command(tool).check(app.tool == tool).show(ui);
                     }
                     MenuItem::command(DiagCommand::InsertPicture).show(ui);
+                    MenuItem::command(DiagCommand::LinkData).show(ui);
                     Divider::horizontal().show(ui);
                     let style = document_style(editor.session.document());
                     MenuItem::command(DiagCommand::SymbolStyleIec).check(style == Style::Iec).show(ui);

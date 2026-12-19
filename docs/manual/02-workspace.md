@@ -23,7 +23,7 @@ the command palette (2.4).
 | Tab | Groups |
 |---|---|
 | Home | Clipboard (Paste, Cut, Copy, Format Painter); Tools (Pointer, Connector, Text, Rectangle, Ellipse, Diamond, Line, Polyline, Arc, Freeform); Font; Paragraph (text alignment and bullets); Shape Style (fill and line colour, line weight and pattern); Editing (Duplicate, Delete, Select All, Find…, Replace…) |
-| Insert | Pages (Insert Page); Diagrams (Insert Waveform); Symbols (Shapes panel, Open Stencil…, Import KiCad Symbol Library…, Reload Symbol Libraries) |
+| Insert | Pages (Insert Page); Illustrations (Insert Picture…); Data (Link Data to Shapes…); Diagrams (Insert Waveform); Symbols (Shapes panel, Open Stencil…, Import KiCad Symbol Library…, Reload Symbol Libraries) |
 | Design | Pages (Page Setup…, duplicate, delete, move and go to pages); Symbol Style (IEC 60617, ANSI / IEEE 315) |
 | Arrange | Group (Group, Ungroup); Layout (Layout Top to Bottom, Layout Left to Right); Operations (Union, Combine, Fragment, Intersect, Subtract); Order (Bring to Front, Send to Back, and in their menus Bring Forward, Send Backward); Align; Distribute; Rotate and Flip |
 | Schematic | Wiring (Wire, Bus); Net Symbols; Check (Electrical Rules Check, Annotate, Clean Up Junctions, Line Jumps, Schematic Panel); Export (netlists, bill of materials) |
@@ -174,6 +174,23 @@ You can drag a field's label sideways to change its value by scrubbing.
 
 **Several shapes:** the header reads *n shapes*; the Fill, Line and Text sections show the first
 shape's values and a change applies to every selected shape.
+
+### Linking data to shapes {#link-data}
+
+*Insert → Link Data to Shapes…* (also in the *Tools* menu and the command palette) reads a table
+and copies its rows into the shape data of the shapes they describe: an Excel workbook (`.xlsx`,
+`.xlsm`, `.xlsb`; its first sheet) or delimited text (`.csv`, `.tsv`, `.txt`; comma, semicolon or
+tab, found from the text). The first row names the columns.
+
+* A row describes a shape when its value in the **key column** equals the shape's text, its
+  *Reference*, or its data field named like that column (case and surrounding spaces ignored).
+  The key column is found for you: the one whose values describe the most shapes.
+* Every column becomes a data field named after it (spaces become underscores), the key column
+  included; numbers written plainly are stored as numbers. Empty cells leave a field as it is.
+* It acts on the selected shapes, or on the whole page when nothing is selected, in one step
+  *Undo* takes back. Run it again after the table changes to refresh the data.
+* The status bar says how many rows were linked, to how many shapes, by which column, and how
+  many rows matched no shape.
 
 ## 2.8 Canvas navigation {#canvas-navigation}
 

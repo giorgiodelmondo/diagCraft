@@ -177,6 +177,19 @@ impl Editor {
         self.edit_page("Layout", |p| crate::layout::layout(p, &ids, direction)).unwrap_or(false)
     }
 
+    /// Links table rows to the shapes they describe: the selected shapes, or every shape of the
+    /// page when none is selected (one undo step, none when nothing matched).
+    pub fn link_data(&mut self, columns: &[String], rows: &[Vec<String>]) -> crate::datalink::LinkReport {
+        let scope = self.selection();
+        let Some(page) = self.page() else { return crate::datalink::LinkReport::default() };
+        // a trial run on a copy says whether anything would change
+        let trial = crate::datalink::link_rows(&mut page.clone(), &scope, columns, rows);
+        if trial.shapes == 0 {
+            return trial;
+        }
+        self.edit_page("Link Data", |p| crate::datalink::link_rows(p, &scope, columns, rows)).unwrap_or(trial)
+    }
+
     /// Whether a shape operation applies to the selection.
     pub fn can_shape_op(&self) -> bool {
         self.page().is_some_and(|p| crate::boolean::can_operate(p, &self.selection()))

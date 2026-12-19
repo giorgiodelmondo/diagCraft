@@ -37,6 +37,7 @@ pub enum Ask {
     SavePdf,
     Netlist(crate::schematic::NetFormat),
     ImportWave,
+    LinkData,
     ExportWaveSvg,
     RunScript,
     /// An error box: its answer means nothing.
@@ -68,6 +69,8 @@ pub enum Step {
     Netlist(PathBuf, crate::schematic::NetFormat),
     /// Read this WaveJSON file into the waveform shown in the source panel (or a new one).
     ImportWave(PathBuf),
+    /// Link the rows of this table to the shapes they describe.
+    LinkData(PathBuf),
     /// Write the waveform shown in the source panel here as SVG.
     ExportWaveSvg(PathBuf),
     /// Run this script.
@@ -225,6 +228,13 @@ impl Files {
         self.dialogs.ask(self.in_folder(dialog), Ask::OpenStencil);
     }
 
+    pub fn ask_link_data(&mut self) {
+        let dialog = FileDialog::open()
+            .title(tr("Link Data to Shapes"))
+            .filter(tr("Tables"), &["xlsx", "xlsm", "xlsb", "csv", "tsv", "txt"]);
+        self.dialogs.ask(self.in_folder(dialog), Ask::LinkData);
+    }
+
     pub fn ask_import_wave(&mut self) {
         let dialog = FileDialog::open()
             .title(tr("Import WaveJSON"))
@@ -291,6 +301,7 @@ impl Files {
                 (Ask::RunScript, Answer::Paths(paths)) => paths.into_iter().next().map(Step::RunScript),
                 (Ask::OpenStencil, Answer::Paths(paths)) => paths.into_iter().next().map(Step::OpenStencil),
                 (Ask::ImportWave, Answer::Paths(paths)) => paths.into_iter().next().map(Step::ImportWave),
+                (Ask::LinkData, Answer::Paths(paths)) => paths.into_iter().next().map(Step::LinkData),
                 (Ask::ExportWaveSvg, Answer::Saved { path, .. }) => Some(Step::ExportWaveSvg(path)),
                 (Ask::ExportWaveSvg, Answer::Paths(paths)) => paths.into_iter().next().map(Step::ExportWaveSvg),
                 (Ask::SaveAs(then), Answer::Saved { path, .. }) => Some(Step::SaveTo(with_extension(path), then)),

@@ -935,6 +935,7 @@ dependencies = [
  "craft-browse",
  "craft-color-ui",
  "craft-control",
+ "craft-csv",
  "craft-dialogs",
  "craft-draw",
  "craft-font-manager",
@@ -968,6 +969,7 @@ dependencies = [
  "craft-ui",
  "craft-update",
  "craft-window",
+ "craft-xlsx",
  "craft-xml",
  "craft-zip",
  "egui",
@@ -1177,6 +1179,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "craft-csv"
+version = "0.1.0"
+source = "git+https://github.com/storytold/craft-libs?rev=8817e4234047604ed3db2234e12f2150462241e0#8817e4234047604ed3db2234e12f2150462241e0"
+dependencies = [
+ "memchr",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "craft-dds"
 version = "0.1.0"
 source = "git+https://github.com/storytold/craft-libs?rev=8817e4234047604ed3db2234e12f2150462241e0#8817e4234047604ed3db2234e12f2150462241e0"
@@ -1247,6 +1258,18 @@ dependencies = [
  "kurbo",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "craft-drawingml"
+version = "0.1.0"
+source = "git+https://github.com/storytold/craft-libs?rev=8817e4234047604ed3db2234e12f2150462241e0#8817e4234047604ed3db2234e12f2150462241e0"
+dependencies = [
+ "chrono",
+ "craft-xml",
+ "kurbo",
+ "log",
+ "serde",
 ]
 
 [[package]]
@@ -1744,6 +1767,11 @@ dependencies = [
 ]
 
 [[package]]
+name = "craft-sheet"
+version = "0.1.0"
+source = "git+https://github.com/storytold/craft-libs?rev=8817e4234047604ed3db2234e12f2150462241e0#8817e4234047604ed3db2234e12f2150462241e0"
+
+[[package]]
 name = "craft-stream-codecs"
 version = "0.1.0"
 source = "git+https://github.com/storytold/craft-libs?rev=8817e4234047604ed3db2234e12f2150462241e0#8817e4234047604ed3db2234e12f2150462241e0"
@@ -2121,6 +2149,18 @@ version = "0.1.0"
 source = "git+https://github.com/storytold/winprint.rs?rev=74f630be45b711594abf990c76f9c5fac0d61b00#74f630be45b711594abf990c76f9c5fac0d61b00"
 dependencies = [
  "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "craft-xlsx"
+version = "0.1.0"
+source = "git+https://github.com/storytold/craft-libs?rev=8817e4234047604ed3db2234e12f2150462241e0#8817e4234047604ed3db2234e12f2150462241e0"
+dependencies = [
+ "craft-drawingml",
+ "craft-opc",
+ "craft-sheet",
+ "craft-xml",
+ "thiserror 2.0.21",
 ]
 
 [[package]]

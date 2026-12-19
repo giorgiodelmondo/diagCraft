@@ -220,6 +220,8 @@ pub enum DiagCommand {
     InsertWaveform,
     #[command(icon = "image", label = "Insert Picture…")]
     InsertPicture,
+    #[command(icon = "link", label = "Link Data to Shapes…")]
+    LinkData,
     #[command(icon = "code", label = "WaveJSON Source", kind = "toggle")]
     WaveSource,
     /// Shows or hides the ribbon's command groups (the tabs stay).

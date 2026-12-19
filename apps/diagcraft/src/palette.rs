@@ -161,6 +161,6 @@ pub fn menu_of(command: DiagCommand) -> &'static str {
         Annotate | AnnotateAll | Erc | SchematicPanel | CleanUpJunctions | LineJumps | PlaceNetLabel | PlaceGround
         | PlaceVcc | PlaceNoConnect | PlaceBusEntry | PlaceJunction | NetlistKicad | NetlistSpice | NetlistCsv
         | ExportBom | InsertWaveform | WaveSource => "Schematic",
-        InsertPicture => "Insert",
+        InsertPicture | LinkData => "Insert",
     }
 }

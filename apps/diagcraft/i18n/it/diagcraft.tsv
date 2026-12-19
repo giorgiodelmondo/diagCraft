@@ -596,3 +596,10 @@
 	Layout Top to Bottom	Layout dall'alto in basso
 	Layout Left to Right	Layout da sinistra a destra
 	Layout	Layout
+	Link Data to Shapes…	Collega dati alle forme…
+	Link Data to Shapes	Collega dati alle forme
+	Tables	Tabelle
+	Data	Dati
+	The file is too large	Il file è troppo grande
+	No row of {path} names a shape on this page	Nessuna riga di {path} corrisponde a una forma di questa pagina
+	Linked {rows} rows to {shapes} shapes by "{key}" ({unmatched} rows matched no shape)	Collegate {rows} righe a {shapes} forme tramite "{key}" ({unmatched} righe senza forma)
