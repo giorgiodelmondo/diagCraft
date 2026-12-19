@@ -158,3 +158,31 @@ fn pictures_are_drawn_in_every_format() {
     let text = String::from_utf8_lossy(&pdf);
     assert!(text.contains("/Subtype /Image") || text.contains("/Subtype/Image"), "no image XObject");
 }
+
+#[test]
+fn gradient_fills_are_drawn_in_every_format() {
+    use diagcraft_model::{ShapeKind, names};
+    let mut p = page();
+    let mut s = diagcraft_model::Shape::create(
+        ShapeKind::Rectangle,
+        diagcraft_model::kurbo::Point::new(50.0, 50.0),
+        Size::new(40.0, 20.0),
+    );
+    s.set_value(names::FILL_FOREGND, "#ff0000");
+    s.set_value(names::FILL_BKGND, "#0000ff");
+    s.set_value(names::FILL_GRADIENT, 1.0);
+    s.set_value(names::FILL_GRADIENT_ANGLE, 0.0);
+    p.insert(s, None);
+    let doc = doc_with(p);
+    let dpi = 96.0;
+    let (w, h, rgba) = page_rgba(&doc, 0, &PngOptions { dpi, ..PngOptions::default() }).unwrap();
+    let img = Image { width: w, height: h, channels: 4, data: rgba };
+    let left = img.at_mm(32.0, 50.0, dpi);
+    let right = img.at_mm(68.0, 50.0, dpi);
+    assert!(left[0] > 200 && left[2] < 60, "{left:?}");
+    assert!(right[2] > 200 && right[0] < 60, "{right:?}");
+    let svg = diagcraft_export::page_svg(&doc, 0, &diagcraft_export::SvgOptions::default());
+    assert!(svg.contains("<linearGradient") && svg.contains("url(#gradient-1)"), "{svg}");
+    // (the PDF shading is checked by the writer's own test: its objects are compressed)
+    assert!(diagcraft_export::pages_pdf(&doc, &[0], &diagcraft_export::PdfOptions::default()).is_ok());
+}

@@ -71,6 +71,26 @@ fn symbol_text_block(s: &Shape, cells: &mut Cells) {
     put(cells, "TxtLocPinY", th / 2.0, "TxtHeight*0.5");
 }
 
+/// A gradient fill: its angle (radians), its end colour and a FillGradient section with the two
+/// stops, replacing any imported one.
+fn gradient_cells(s: &Shape, cells: &mut Cells, secs: &mut SectionSet) {
+    let Some(g) = s.fill_gradient() else { return };
+    put(cells, "FillGradientAngle", g.angle_deg.to_radians(), "");
+    let end = s.color_or(names::FILL_BKGND, diagcraft_model::Color::WHITE);
+    cells.insert("FillBkgnd".into(), RawCell::new(color_name(end), formula_of(s, names::FILL_BKGND), ""));
+    let trans = s.number_or(names::FILL_TRANS, 0.0);
+    let mut sec = RawSection::new("FillGradient", -1);
+    for (ix, color) in [(0, s.fill_color()), (1, end)] {
+        let mut r = RawRow::indexed(ix);
+        r.cells.insert("GradientStopColor".into(), RawCell::value(color_name(color)));
+        r.cells.insert("GradientStopColorTrans".into(), RawCell::value(num(trans)));
+        r.cells.insert("GradientStopPosition".into(), RawCell::value(num(ix as f64)));
+        sec.rows.push(r);
+    }
+    secs.sections.retain(|x| x.n != "FillGradient");
+    secs.sections.push(sec);
+}
+
 fn connection_row(
     ix: i64,
     name: Option<&str>,
@@ -146,6 +166,7 @@ impl Writer<'_> {
             RawCell::new(color_name(s.fill_color()), formula_of(s, names::FILL_FOREGND), ""),
         );
         put(cells, "FillPattern", s.number_or(names::FILL_PATTERN, 1.0), &formula_of(s, names::FILL_PATTERN));
+        gradient_cells(s, cells, secs);
         if let Some((_, offset)) = s.shadow() {
             let color = s.text_value(names::SHADOW_COLOR);
             let color = diagcraft_model::Color::parse(&color).unwrap_or(diagcraft_model::Color::rgb(128, 128, 128));

@@ -8,6 +8,7 @@
 //! Connector routes come from a [`Routes`] provider (the editor's route cache; [`straight_route`]
 //! joins the ends through the manual waypoints) and their line jumps from [`Options::jumps`].
 
+pub mod gradient;
 pub mod picture;
 pub mod style;
 
@@ -70,6 +71,11 @@ pub enum Prim {
     Stroke {
         path: BezPath,
         stroke: Stroke,
+    },
+    /// Fill with the even-odd rule, painted with a gradient.
+    GradientFill {
+        path: BezPath,
+        gradient: gradient::Gradient,
     },
     Text(TextBlock),
     /// A picture over its shape's box.
@@ -185,7 +191,7 @@ fn polyline(points: &[Point]) -> BezPath {
 
 fn prim_bounds(prim: &Prim) -> Rect {
     match prim {
-        Prim::Fill { path, .. } => path.bounding_box(),
+        Prim::Fill { path, .. } | Prim::GradientFill { path, .. } => path.bounding_box(),
         Prim::Stroke { path, stroke } => path.bounding_box().inflate(stroke.width / 2.0, stroke.width / 2.0),
         Prim::Image(image) => image.transform.transform_rect_bbox(Rect::new(0.0, 0.0, 1.0, 1.0)),
         Prim::Text(t) => {
@@ -283,7 +289,10 @@ fn item(
             }
         }
         if fill_visible(s) && !paths.fill.elements().is_empty() {
-            prims.push(Prim::Fill { path: paths.fill, color: s.fill_paint() });
+            prims.push(match gradient::Gradient::of(s) {
+                Some(gradient) => Prim::GradientFill { path: paths.fill, gradient },
+                None => Prim::Fill { path: paths.fill, color: s.fill_paint() },
+            });
         }
         if picture::has_picture(s) {
             prims.extend(picture_prims(s));

@@ -180,6 +180,15 @@ pub mod names {
     /// How far the shadow lies from the shape, mm (y down).
     pub const SHADOW_OFFSET_X: &str = "ShapeShdwOffsetX";
     pub const SHADOW_OFFSET_Y: &str = "ShapeShdwOffsetY";
+    /// Gradient fill: on when not 0; it runs from the fill colour to `FILL_BKGND`.
+    pub const FILL_GRADIENT: &str = "FillGradientEnabled";
+    /// The gradient's end colour.
+    pub const FILL_BKGND: &str = "FillBkgnd";
+    /// 0 = linear, otherwise radial from the centre.
+    pub const FILL_GRADIENT_DIR: &str = "FillGradientDir";
+    /// Direction of a linear gradient, degrees clockwise on screen from left-to-right (90 = top
+    /// to bottom), turning with the shape.
+    pub const FILL_GRADIENT_ANGLE: &str = "FillGradientAngle";
     /// The indexes of the page layers the shape belongs to, `;`-separated.
     pub const LAYER_MEMBER: &str = "LayerMember";
     /// The shape's comment (a VSDX editor's screen tip).

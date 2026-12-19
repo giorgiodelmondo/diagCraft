@@ -46,7 +46,7 @@ const OWN_CELLS: [&str; 20] = [
 ];
 
 /// Model cells written as ShapeSheet cells of the same name, as they are.
-const PLAIN_CELLS: [&str; 8] = [
+const PLAIN_CELLS: [&str; 10] = [
     names::LOCK_ASPECT,
     names::COMMENT,
     names::LAYER_MEMBER,
@@ -55,11 +55,15 @@ const PLAIN_CELLS: [&str; 8] = [
     names::SHADOW_PATTERN,
     names::SHADOW_TRANS,
     "ShapeShdwType",
+    names::FILL_GRADIENT,
+    names::FILL_GRADIENT_DIR,
 ];
 
 /// Model cells written elsewhere (Character / Paragraph rows, glue, groups) or not at all.
-const SKIPPED_CELLS: [&str; 12] = [
+const SKIPPED_CELLS: [&str; 14] = [
     names::GROUP_ID,
+    names::FILL_BKGND,
+    names::FILL_GRADIENT_ANGLE,
     names::SHADOW_COLOR,
     names::SHADOW_OFFSET_X,
     names::SHADOW_OFFSET_Y,

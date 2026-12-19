@@ -5,6 +5,20 @@ use kurbo::{Affine, BezPath, Point, Rect, Size, Vec2};
 
 /// How far a drop shadow lies right and down from its shape unless set, mm.
 pub const DEFAULT_SHADOW_MM: f64 = 2.0;
+/// The angle of a linear gradient unless set: top to bottom.
+pub const DEFAULT_GRADIENT_ANGLE: f64 = 90.0;
+
+/// A two-colour gradient fill.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct FillGradient {
+    /// The colour at the start (linear) or the centre (radial).
+    pub from: Color,
+    /// The colour at the end (linear) or the rim (radial).
+    pub to: Color,
+    /// See [`names::FILL_GRADIENT_ANGLE`].
+    pub angle_deg: f64,
+    pub radial: bool,
+}
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use std::f64::consts::PI;
@@ -535,6 +549,21 @@ impl Shape {
         self.fill_color().with_transparency(self.number_or(names::FILL_TRANS, 0.0))
     }
 
+    /// The gradient fill, when the shape has one: its colours (through the fill transparency),
+    /// its angle and whether it is radial.
+    pub fn fill_gradient(&self) -> Option<FillGradient> {
+        if self.number_or(names::FILL_GRADIENT, 0.0) == 0.0 {
+            return None;
+        }
+        let trans = self.number_or(names::FILL_TRANS, 0.0);
+        Some(FillGradient {
+            from: self.fill_paint(),
+            to: self.color_or(names::FILL_BKGND, Color::WHITE).with_transparency(trans),
+            angle_deg: self.number_or(names::FILL_GRADIENT_ANGLE, DEFAULT_GRADIENT_ANGLE),
+            radial: self.number_or(names::FILL_GRADIENT_DIR, 0.0) != 0.0,
+        })
+    }
+
     /// The line colour as drawn: [`line_color`](Self::line_color) through its transparency.
     pub fn line_paint(&self) -> Color {
         self.line_color().with_transparency(self.number_or(names::LINE_TRANS, 0.0))
@@ -568,7 +597,8 @@ impl Shape {
         self.number_or(names::CHAR_SIZE, 10.0)
     }
 
-    fn color_or(&self, name: &str, fallback: Color) -> Color {
+    /// The colour in cell `name`, or `fallback` when it is missing or no colour.
+    pub fn color_or(&self, name: &str, fallback: Color) -> Color {
         self.value(name).and_then(|v| Color::parse(&v.to_text())).unwrap_or(fallback)
     }
 

@@ -15,6 +15,7 @@ use craft::pdf::cos::{Dict, Document, ObjRef, Object, PdfString, SaveOptions, St
 use craft::pdf::fonts::{Std14, win_ansi};
 use diagcraft_model::Color;
 use diagcraft_model::kurbo::{Affine, BezPath, PathEl, Point, Rect};
+use diagcraft_scene::gradient::{Gradient, GradientKind};
 use diagcraft_scene::picture::{ImageBlock, Picture};
 use diagcraft_scene::{Cap, Join, Prim, Stroke, TextBlock};
 use std::collections::{BTreeMap, BTreeSet};
@@ -39,6 +40,8 @@ struct Page {
     alphas: BTreeSet<u8>,
     /// The pictures drawn, by key (`/Im<key>`).
     images: BTreeMap<u64, Arc<Picture>>,
+    /// The gradients painted, by index (`/Sh<index>`).
+    shadings: Vec<Gradient>,
 }
 
 /// A number as PDF writes it: at most four decimals, no trailing zeros.
@@ -145,6 +148,19 @@ impl Page {
         self.color(c, false);
         self.path(path);
         self.op("f*\nQ");
+    }
+
+    /// A path painted with a gradient: clipped to the path, then shaded. The opacity is the
+    /// gradient's middle one (PDF shadings carry no alpha ramp without a soft mask).
+    fn gradient_fill(&mut self, path: &BezPath, g: &Gradient) {
+        if path.elements().is_empty() {
+            return;
+        }
+        self.begin(g.middle());
+        self.path(path);
+        self.op("W* n");
+        let _ = writeln!(self.ops, "/Sh{} sh\nQ", self.shadings.len());
+        self.shadings.push(*g);
     }
 
     fn stroke(&mut self, path: &BezPath, s: &Stroke, min: f64) {
@@ -259,6 +275,7 @@ fn page_content(prepared: &Prepared, background: Option<Color>, min_stroke: f64)
         for prim in &item.prims {
             match prim {
                 Prim::Fill { path, color } => page.fill(path, *color),
+                Prim::GradientFill { path, gradient } => page.gradient_fill(path, gradient),
                 Prim::Stroke { path, stroke } => page.stroke(path, stroke, min_stroke),
                 Prim::Text(block) => page.text(block),
                 Prim::Image(block) => page.image(block),
@@ -286,6 +303,28 @@ fn font_object(face: Std14) -> Dict {
 }
 
 /// The resources of a page: its fonts (shared objects) and opacity states.
+/// An axial or radial shading between the gradient's two colours, extended past both ends.
+fn shading(g: &Gradient) -> Dict {
+    let rgb = |c: Color| Object::Array([c.r, c.g, c.b].map(|v| Object::Real(f64::from(v) / 255.0)).to_vec());
+    let mut f = Dict::new();
+    f.set(key("FunctionType"), Object::Int(2));
+    f.set(key("Domain"), Object::Array(vec![Object::Int(0), Object::Int(1)]));
+    f.set(key("C0"), rgb(g.from));
+    f.set(key("C1"), rgb(g.to));
+    f.set(key("N"), Object::Int(1));
+    let (kind, coords) = match g.kind {
+        GradientKind::Linear { start, end } => (2, vec![start.x, start.y, end.x, end.y]),
+        GradientKind::Radial { center, radius } => (3, vec![center.x, center.y, 0.0, center.x, center.y, radius]),
+    };
+    let mut d = Dict::new();
+    d.set(key("ShadingType"), Object::Int(kind));
+    d.set(key("ColorSpace"), name("DeviceRGB"));
+    d.set(key("Coords"), Object::Array(coords.into_iter().map(Object::Real).collect()));
+    d.set(key("Function"), Object::Dict(f));
+    d.set(key("Extend"), Object::Array(vec![Object::Bool(true), Object::Bool(true)]));
+    d
+}
+
 /// A picture as an image XObject: RGB samples, with a soft mask when any pixel is not opaque.
 fn image_object(doc: &mut Document, picture: &Picture) -> ObjRef {
     let pixels = picture.rgba.as_chunks::<4>().0;
@@ -328,6 +367,13 @@ fn resources(page: &Page, fonts: &BTreeMap<u8, ObjRef>, images: &BTreeMap<u64, O
             }
         }
         res.set(key("Font"), Object::Dict(f));
+    }
+    if !page.shadings.is_empty() {
+        let mut sh = Dict::new();
+        for (i, g) in page.shadings.iter().enumerate() {
+            sh.set(key(&format!("Sh{i}")), Object::Dict(shading(g)));
+        }
+        res.set(key("Shading"), Object::Dict(sh));
     }
     if !page.alphas.is_empty() {
         let mut gs = Dict::new();
@@ -397,4 +443,23 @@ pub(crate) fn write(pages: &[Prepared], background: Option<Color>, info: &Info<'
     let meta = doc.add(Object::Dict(meta));
     doc.trailer_mut().set(key("Info"), Object::Ref(meta));
     write_full(&doc, &SaveOptions::default()).map_err(|e| Error::Pdf(e.to_string()))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use diagcraft_scene::gradient::{Gradient, GradientKind};
+
+    #[test]
+    fn gradients_are_shaded_inside_their_path() {
+        let mut page = Page::default();
+        let path = diagcraft_model::kurbo::Shape::to_path(&Rect::new(0.0, 0.0, 10.0, 10.0), 0.1);
+        let kind = GradientKind::Linear { start: Point::new(0.0, 0.0), end: Point::new(10.0, 0.0) };
+        page.gradient_fill(&path, &Gradient { kind, from: Color::rgb(255, 0, 0), to: Color::rgb(0, 0, 255) });
+        assert!(page.ops.contains("W* n") && page.ops.contains("/Sh0 sh"), "{}", page.ops);
+        let res = resources(&page, &BTreeMap::new(), &BTreeMap::new());
+        let Some(Object::Dict(shadings)) = res.get(b"Shading") else { panic!("no shading resources") };
+        let Some(Object::Dict(sh)) = shadings.get(b"Sh0") else { panic!("no Sh0") };
+        assert!(matches!(sh.get(b"ShadingType"), Some(Object::Int(2))));
+    }
 }

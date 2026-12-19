@@ -55,6 +55,7 @@ use diagcraft_engine::transform::grid_box;
 use diagcraft_engine::{Editor, PointerAt, VertexHandle};
 use diagcraft_model::text::{HAlign, PT_TO_MM, VAlign};
 use diagcraft_model::{Color, Page, Shape, ShapeId, Unit, drawing, names};
+use diagcraft_scene::gradient::{Gradient, GradientKind};
 use diagcraft_scene::{Options, Prim, Scene, Stroke, TextBlock};
 use egui::epaint::TextShape;
 use egui::text::{LayoutJob, TextFormat};
@@ -747,6 +748,7 @@ fn paint_scene(ui: &Ui, view: &CanvasView, scene: &Scene) -> Vec<egui::Shape> {
         for prim in &item.prims {
             match prim {
                 Prim::Fill { path, color } => fill(view, path, color32(*color), &mut out),
+                Prim::GradientFill { path, gradient } => gradient_fill(view, path, gradient, &mut out),
                 Prim::Stroke { path, stroke } => stroke_path(view, path, stroke, &mut out),
                 Prim::Text(block) => text(ui, view, block, &mut out),
                 Prim::Image(block) => image(ui, view, block, &mut out),
@@ -783,6 +785,66 @@ fn fill(view: &CanvasView, path: &BezPath, color: Color32, out: &mut Vec<egui::S
             out.push(egui::Shape::mesh(fill_polygon(&points, color, 1.0)));
         }
     }
+}
+
+/// A fill painted with a gradient: the fill's mesh coloured per vertex. A linear ramp is exact on
+/// any triangles; a radial one is sampled on triangles cut down to a few pixels.
+fn gradient_fill(view: &CanvasView, path: &BezPath, g: &Gradient, out: &mut Vec<egui::Shape>) {
+    for (points, closed) in path_runs(view, path) {
+        if !closed || points.len() < 3 {
+            continue;
+        }
+        let mut mesh = fill_polygon(&points, Color32::WHITE, 1.0);
+        if matches!(g.kind, GradientKind::Radial { .. }) {
+            mesh = subdivided(mesh, GRADIENT_STEP_PX);
+        }
+        for v in &mut mesh.vertices {
+            let coverage = f32::from(v.color.a()) / 255.0;
+            v.color = color32(g.at(view.to_doc(v.pos))).gamma_multiply(coverage);
+        }
+        out.push(egui::Shape::mesh(mesh));
+    }
+}
+
+/// The longest triangle side (px) a radial gradient is sampled over.
+const GRADIENT_STEP_PX: f32 = 12.0;
+
+/// `mesh` with every triangle cut into four, as many times as it takes to bring the longest side
+/// near `step` (at most four times); shared sides are cut once, so no cracks open.
+fn subdivided(mut mesh: egui::Mesh, step: f32) -> egui::Mesh {
+    let longest = mesh
+        .indices
+        .as_chunks::<3>()
+        .0
+        .iter()
+        .flat_map(|&[a, b, c]| [(a, b), (b, c), (c, a)])
+        .map(|(a, b)| mesh.vertices[a as usize].pos.distance(mesh.vertices[b as usize].pos))
+        .fold(0.0_f32, f32::max);
+    let levels = (longest / step).log2().ceil().clamp(0.0, 4.0) as u32;
+    for _ in 0..levels {
+        let mut mids: std::collections::HashMap<(u32, u32), u32> = std::collections::HashMap::new();
+        let mut indices = Vec::with_capacity(mesh.indices.len() * 4);
+        let triangles: Vec<[u32; 3]> = mesh.indices.as_chunks::<3>().0.to_vec();
+        for [a, b, c] in triangles {
+            let mut mid = |p: u32, q: u32| {
+                *mids.entry((p.min(q), p.max(q))).or_insert_with(|| {
+                    let (u, v) = (mesh.vertices[p as usize], mesh.vertices[q as usize]);
+                    // only the coverage (alpha) counts: the gradient colours the vertex later
+                    let color = u.color.lerp_to_gamma(v.color, 0.5);
+                    mesh.vertices.push(egui::epaint::Vertex {
+                        pos: u.pos.lerp(v.pos, 0.5),
+                        uv: u.uv.lerp(v.uv, 0.5),
+                        color,
+                    });
+                    (mesh.vertices.len() - 1) as u32
+                })
+            };
+            let (ab, bc, ca) = (mid(a, b), mid(b, c), mid(c, a));
+            indices.extend([a, ab, ca, ab, b, bc, ca, bc, c, ab, bc, ca]);
+        }
+        mesh.indices = indices;
+    }
+    mesh
 }
 
 fn stroke_path(view: &CanvasView, path: &BezPath, stroke: &Stroke, out: &mut Vec<egui::Shape>) {

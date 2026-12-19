@@ -6,6 +6,7 @@ use craft::png::{Layout, write_8bit};
 use craft::svg::write::{SvgWriter, Tag, num, path_data_fixed};
 use diagcraft_model::Color;
 use diagcraft_model::kurbo::{BezPath, Rect};
+use diagcraft_scene::gradient::{Gradient, GradientKind};
 use diagcraft_scene::picture::ImageBlock;
 use diagcraft_scene::{Cap, Join, Prim, Stroke, TextBlock};
 
@@ -89,12 +90,17 @@ pub(crate) fn write(prepared: &Prepared, style: &Style<'_>) -> String {
             .attr("height", num(area.height(), DECIMALS));
         paint(tag, "fill", "fill-opacity", bg).empty();
     }
+    let mut gradients = 0;
     for item in &prepared.scene.items {
         w.line(1);
         w.tag("g").attr("id", format!("shape-{}", item.shape)).open();
         for prim in &item.prims {
             match prim {
                 Prim::Fill { path, color } => fill(&mut w, path, *color),
+                Prim::GradientFill { path, gradient } => {
+                    gradients += 1;
+                    gradient_fill(&mut w, path, gradient, &format!("gradient-{gradients}"));
+                }
                 Prim::Stroke { path, stroke } => stroke_path(&mut w, path, stroke, style.min_stroke),
                 Prim::Text(block) => text(&mut w, block),
                 Prim::Image(block) => image(&mut w, block),
@@ -117,6 +123,40 @@ fn fill(w: &mut SvgWriter, path: &BezPath, color: Color) {
     w.line(2);
     let tag = w.tag("path").attr("d", path_data_fixed(path, DECIMALS)).attr("fill-rule", "evenodd");
     paint(tag, "fill", "fill-opacity", color).empty();
+}
+
+/// A gradient (user-space coordinates) followed by the path it paints.
+fn gradient_fill(w: &mut SvgWriter, path: &BezPath, g: &Gradient, id: &str) {
+    if path.elements().is_empty() {
+        return;
+    }
+    let d = |v: f64| num(v, DECIMALS);
+    w.line(2);
+    let tag = match g.kind {
+        GradientKind::Linear { start, end } => w
+            .tag("linearGradient")
+            .attr("x1", d(start.x))
+            .attr("y1", d(start.y))
+            .attr("x2", d(end.x))
+            .attr("y2", d(end.y)),
+        GradientKind::Radial { center, radius } => {
+            w.tag("radialGradient").attr("cx", d(center.x)).attr("cy", d(center.y)).attr("r", d(radius))
+        }
+    };
+    tag.attr("id", id).attr("gradientUnits", "userSpaceOnUse").open();
+    for (offset, c) in [("0", g.from), ("1", g.to)] {
+        w.line(3);
+        let stop = w.tag("stop").attr("offset", offset);
+        paint(stop, "stop-color", "stop-opacity", c).empty();
+    }
+    w.line(2);
+    w.close();
+    w.line(2);
+    w.tag("path")
+        .attr("d", path_data_fixed(path, DECIMALS))
+        .attr("fill-rule", "evenodd")
+        .attr("fill", format!("url(#{id})"))
+        .empty();
 }
 
 fn stroke_path(w: &mut SvgWriter, path: &BezPath, stroke: &Stroke, min: f64) {

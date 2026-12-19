@@ -465,3 +465,35 @@ fn drawing_scale_round_trips_in_drawing_units() {
         assert!((*p0 - *p1).hypot() < 1e-6 && (s0.width - s1.width).abs() < 1e-6, "{p0:?} {s0:?} -> {p1:?} {s1:?}");
     }
 }
+
+#[test]
+fn gradient_fills_round_trip() {
+    let mut doc = native_doc();
+    let page = &mut doc.pages[0];
+    let ids: Vec<_> = page.shapes.iter().filter(|s| !s.is_connector() && !s.is_group()).map(|s| s.id).take(2).collect();
+    for (i, id) in ids.iter().enumerate() {
+        let s = page.shape_mut(*id).unwrap();
+        s.set_value(names::FILL_FOREGND, "#ff0000");
+        s.set_value(names::FILL_BKGND, "#0000ff");
+        s.set_value(names::FILL_GRADIENT, 1.0);
+        if i == 0 {
+            s.set_value(names::FILL_GRADIENT_ANGLE, 45.0);
+        } else {
+            s.set_value(names::FILL_GRADIENT_DIR, 1.0);
+        }
+    }
+    let (bytes, warnings) = write(&doc).unwrap();
+    assert!(warnings.is_empty(), "{warnings:?}");
+    let gradients = |d: &Document| -> Vec<_> { d.pages[0].shapes.iter().filter_map(Shape::fill_gradient).collect() };
+    let back = read(&bytes).unwrap().document;
+    let (before, after) = (gradients(&doc), gradients(&back));
+    assert_eq!(before.len(), 2);
+    assert_eq!(after.len(), 2, "{after:?}");
+    for (a, b) in before.iter().zip(&after) {
+        assert_eq!((a.from, a.to, a.radial), (b.from, b.to, b.radial));
+        assert!((a.angle_deg - b.angle_deg).abs() < 1e-6, "{a:?} {b:?}");
+    }
+    // a second generation reads back the same
+    let (again, _) = write(&back).unwrap();
+    assert_eq!(gradients(&read(&again).unwrap().document), after);
+}

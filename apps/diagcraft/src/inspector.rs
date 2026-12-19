@@ -193,6 +193,7 @@ fn format_rows(ui: &mut Ui, first: &diagcraft_model::Shape, actions: &mut Vec<Ac
                     color(ui, (tr("Fill Color"), "Fill Color"), names::FILL_FOREGND, fill, actions)
                 });
                 transparency(ui, first, ("Fill Transparency", names::FILL_TRANS), actions);
+                gradient_rows(ui, first, actions);
             });
         });
         shadow_rows(ui, first, actions);
@@ -248,6 +249,33 @@ fn transparency(ui: &mut Ui, first: &Shape, (label, name): (&'static str, &'stat
 }
 
 /// The drop shadow: on or off, its colour and transparency.
+/// The gradient of the fill: on or off, then its end colour, its style and (linear) its angle.
+fn gradient_rows(ui: &mut Ui, first: &Shape, actions: &mut Vec<Action>) {
+    let gradient = first.fill_gradient();
+    labelled(ui, tr("Gradient"), |ui| {
+        let out = Switch::new(Bind::given(gradient.is_some())).show(ui);
+        if let Some(on) = out.events.committed() {
+            let value = CellValue::from(if *on { 1.0 } else { 0.0 });
+            actions.push(Action::Cell { label: "Gradient", name: names::FILL_GRADIENT, value });
+        }
+    });
+    let Some(g) = gradient else { return };
+    let end = first.color_or(names::FILL_BKGND, Color::WHITE);
+    labelled(ui, tr("End Colour"), |ui| {
+        color(ui, (tr("Gradient End Color"), "Gradient End Color"), names::FILL_BKGND, end, actions)
+    });
+    let styles = [Entry::new(0, tr("Linear").to_owned()), Entry::new(1, tr("Radial").to_owned())];
+    if let Some(style) = pick(ui, tr("Style"), i32::from(g.radial), &styles) {
+        actions.push(Action::Cell { label: "Gradient Style", name: names::FILL_GRADIENT_DIR, value: style.into() });
+    }
+    if !g.radial
+        && let Some(angle) = number(ui, tr("Angle (°)"), g.angle_deg)
+    {
+        let angle = angle.rem_euclid(360.0);
+        actions.push(Action::Cell { label: "Gradient Angle", name: names::FILL_GRADIENT_ANGLE, value: angle.into() });
+    }
+}
+
 fn shadow_rows(ui: &mut Ui, first: &Shape, actions: &mut Vec<Action>) {
     let shadow = first.shadow();
     let _ = Section::fixed(tr("Shadow")).show(ui, |ui, _| {

@@ -4,7 +4,7 @@
 use super::geometry::{convert_connections, is_ellipse, is_rectangle, only_straight};
 use super::style::{StyleKind, num_of};
 use super::{MasterDef, Reader};
-use crate::sheet::{RawCell, RawSection, RawShape, merge_shape, sections_to_xml};
+use crate::sheet::{RawCell, RawRow, RawSection, RawShape, merge_shape, sections_to_xml};
 use crate::tags;
 use crate::units::{MM_PER_INCH, binary_value, clean, parse_number};
 use diagcraft_model::kurbo::{Affine, Point, Size, Vec2};
@@ -44,7 +44,7 @@ impl<'p> PageCtx<'p> {
 }
 
 /// Cells consumed by the transform and the formatting cells (not passed through).
-const CONSUMED: [&str; 27] = [
+const CONSUMED: [&str; 31] = [
     "PinX",
     "PinY",
     "Width",
@@ -72,6 +72,10 @@ const CONSUMED: [&str; 27] = [
     "ShdwForegndTrans",
     "ShapeShdwOffsetX",
     "ShapeShdwOffsetY",
+    "FillGradientEnabled",
+    "FillGradientDir",
+    "FillGradientAngle",
+    "FillBkgnd",
 ];
 
 /// A raw value as a cell value: a finite number, else the text.
@@ -428,6 +432,7 @@ impl Reader {
                 shape.set_cell(model, styled(v, c.as_ref()));
             }
         }
+        self.gradient(shape, eff);
         if shape.number_or(names::SHADOW_PATTERN, 0.0) == 0.0 {
             return;
         }
@@ -438,6 +443,41 @@ impl Reader {
         if x_in != 0.0 || y_in != 0.0 {
             shape.set_value(names::SHADOW_OFFSET_X, clean(x_in * MM_PER_INCH));
             shape.set_value(names::SHADOW_OFFSET_Y, clean(-y_in * MM_PER_INCH));
+        }
+    }
+
+    /// A gradient fill the shape (or its master) turns on itself: its colours from the first and
+    /// last FillGradient stops, else from FillForegnd and FillBkgnd; its angle in degrees.
+    /// Gradients that come only from styles or the theme are left out.
+    fn gradient(&self, shape: &mut Shape, eff: &RawShape) {
+        let on = eff.cell("FillGradientEnabled").filter(|c| !c.is_themed()).and_then(RawCell::number);
+        if on.unwrap_or(0.0) == 0.0 {
+            return;
+        }
+        shape.set_value(names::FILL_GRADIENT, 1.0);
+        let dir = eff.cell("FillGradientDir").and_then(RawCell::number).unwrap_or(0.0);
+        if dir != 0.0 {
+            shape.set_value(names::FILL_GRADIENT_DIR, dir);
+        }
+        if let Some(rad) = eff.cell("FillGradientAngle").and_then(RawCell::number) {
+            shape.set_value(names::FILL_GRADIENT_ANGLE, clean(rad.to_degrees()));
+        }
+        let stops: Vec<&RawRow> = eff
+            .sections
+            .iter()
+            .filter(|s| s.n == "FillGradient" && !s.del)
+            .flat_map(|s| s.rows.iter().filter(|r| !r.del))
+            .collect();
+        let stop = |r: &RawRow| self.color(r.cells.get("GradientStopColor"), "#ffffff");
+        match (stops.first(), stops.last()) {
+            (Some(first), Some(last)) if stops.len() >= 2 => {
+                shape.set_value(names::FILL_FOREGND, stop(first));
+                shape.set_value(names::FILL_BKGND, stop(last));
+            }
+            _ => {
+                let c = self.lookup(eff, "FillBkgnd", StyleKind::Fill);
+                shape.set_value(names::FILL_BKGND, self.color(c.as_ref(), "#ffffff"));
+            }
         }
     }
 
