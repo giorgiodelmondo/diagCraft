@@ -156,6 +156,8 @@ pub struct DiagCraft {
     /// and pictures, picture files and text from other applications paste from it. (The shell's
     /// `run` installs egui's clipboard, which cannot read.)
     system_clip: Option<craft::platform::clipboard::Clipboard>,
+    /// The library a Save as Stencil asked from the Shapes panel writes; `None`: the shown page.
+    stencil_from: Option<String>,
     /// The user agreed to close the window (saved or discarded the changes).
     may_close: bool,
     /// Close the window on the next `logic`.
@@ -233,6 +235,7 @@ impl DiagCraft {
             },
             clip: None,
             system_clip: None,
+            stencil_from: None,
             may_close: false,
             close_now: false,
             ribbon: crate::ribbon::RibbonState::new(crate::ribbon::TabId::from_key(&ui_prefs.ribbon_tab)),
@@ -310,6 +313,12 @@ impl DiagCraft {
     }
 
     fn open(&mut self, path: PathBuf) {
+        // a template opens as a new drawing made from it
+        if crate::docfile::is_template(&path) {
+            self.new_from_file(&path);
+            self.remember_recent(&path);
+            return;
+        }
         match crate::docfile::open(&path) {
             Ok(opened) => {
                 let warnings = crate::docfile::warnings_note(&opened.warnings);
@@ -362,6 +371,23 @@ impl DiagCraft {
                 self.status = Some(trf("New drawing from the {name} template", &[("name", &name)]));
             }
             Err(error) => self.files.tell_error(tr("New from Template"), format!("{}: {error}", path.display())),
+        }
+    }
+
+    /// Writes a VSDX stencil to `path`: the masters of the library asked for, else of the shown
+    /// page's shapes.
+    fn save_stencil(&mut self, path: &Path) {
+        use diagcraft_ops::stencil::{library_masters, page_masters, save_stencil};
+        let masters = match self.stencil_from.take() {
+            Some(library) => library_masters(&self.shapes.catalog, &library),
+            None => self.editor.page().map(page_masters).unwrap_or_default(),
+        };
+        match save_stencil(&masters, path) {
+            Ok(()) => {
+                let args = [("count", masters.len().to_string()), ("path", path.display().to_string())];
+                self.status = Some(trf("Saved {count} masters to {path}", &args_of(&args)));
+            }
+            Err(error) => self.files.tell_error(tr("Save as Stencil"), error),
         }
     }
 
@@ -467,6 +493,7 @@ impl DiagCraft {
             Step::Open(path) => self.open(path),
             Step::SaveTo(path, then) => self.save_to(path, then),
             Step::SaveTemplate(path) => self.save_template(&path),
+            Step::SaveStencil(path) => self.save_stencil(&path),
             Step::Save(then) => self.save(then),
             Step::Continue(then) => self.after(then),
             Step::ImportKicad(path) => self.import_kicad(&path),
@@ -819,6 +846,11 @@ impl DiagCraft {
             DiagCommand::Save => self.save(After::Nothing),
             DiagCommand::SaveAs => self.files.ask_save_as(After::Nothing),
             DiagCommand::SaveAsTemplate => self.files.ask_save_template(),
+            DiagCommand::SaveAsStencil => {
+                self.stencil_from = None;
+                let name = editor.page().map_or_else(String::new, |p| p.name.clone());
+                self.files.ask_save_stencil(&name);
+            }
             DiagCommand::AddToMyShapes => {
                 let shapes = editor.page().map(|p| diagcraft_engine::edit::copy_shapes(p, &editor.selection()));
                 if let Some(shapes) = shapes.filter(|s| !s.is_empty()) {
@@ -1531,6 +1563,10 @@ impl ShellApp for DiagCraft {
                                 app.status = Some(status);
                             }
                             Some(ShapesAction::Failed(why)) => app.files.tell_error(tr("My Shapes"), why),
+                            Some(ShapesAction::SaveStencil { library, name }) => {
+                                app.stencil_from = Some(library);
+                                app.files.ask_save_stencil(&name);
+                            }
                             None => {}
                         }
                     });

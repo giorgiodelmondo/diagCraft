@@ -32,6 +32,7 @@ pub enum Ask {
     Open,
     SaveAs(After),
     SaveTemplate,
+    SaveStencil,
     Unsaved(After),
     ImportKicad,
     InsertPicture,
@@ -56,6 +57,8 @@ pub enum Step {
     SaveTo(PathBuf, After),
     /// Save a copy of the drawing here as a template.
     SaveTemplate(PathBuf),
+    /// Write a VSDX stencil here (of the page's shapes, or of the library asked for).
+    SaveStencil(PathBuf),
     /// Save to the document's path (asks for one first when it has none), then continue.
     Save(After),
     /// Go on without saving.
@@ -163,8 +166,18 @@ impl Files {
             .title(tr("Save Drawing As"))
             .filter(tr("DiagCraft drawing"), &[diagcraft_io::diagcraft::EXTENSION])
             .filter(tr("VSDX drawing"), &[crate::docfile::VSDX])
+            .filter(tr("VSDX template"), &[crate::docfile::VSTX])
             .file_name(format!("{stem}.{}", diagcraft_io::diagcraft::EXTENSION));
         self.dialogs.ask(self.in_folder(dialog), Ask::SaveAs(then));
+    }
+
+    /// Asks where to write a VSDX stencil named after `name`.
+    pub fn ask_save_stencil(&mut self, name: &str) {
+        let dialog = FileDialog::save()
+            .title(tr("Save as Stencil"))
+            .filter(tr("VSDX stencil"), &["vssx"])
+            .file_name(format!("{name}.vssx"));
+        self.dialogs.ask(self.in_folder(dialog), Ask::SaveStencil);
     }
 
     pub fn ask_import_kicad(&mut self) {
@@ -332,6 +345,10 @@ impl Files {
                 (Ask::SaveTemplate, Answer::Paths(paths)) => {
                     paths.into_iter().next().map(|p| Step::SaveTemplate(with_extension(p)))
                 }
+                (Ask::SaveStencil, Answer::Saved { path, .. }) => Some(Step::SaveStencil(stencil_extension(path))),
+                (Ask::SaveStencil, Answer::Paths(paths)) => {
+                    paths.into_iter().next().map(|p| Step::SaveStencil(stencil_extension(p)))
+                }
                 (Ask::SaveAs(then), Answer::Saved { path, .. }) => Some(Step::SaveTo(with_extension(path), then)),
                 (Ask::SaveAs(then), Answer::Paths(paths)) => {
                     paths.into_iter().next().map(|p| Step::SaveTo(with_extension(p), then))
@@ -370,6 +387,10 @@ pub fn user_templates() -> Vec<(String, PathBuf)> {
 }
 
 /// `path` with the `.diagcraft` extension when it has none.
+fn stencil_extension(path: PathBuf) -> PathBuf {
+    if path.extension().is_some() { path } else { path.with_extension("vssx") }
+}
+
 fn with_extension(path: PathBuf) -> PathBuf {
     if path.extension().is_some() { path } else { path.with_extension(diagcraft_io::diagcraft::EXTENSION) }
 }

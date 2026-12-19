@@ -48,6 +48,8 @@ pub enum ShapesAction {
     MyShapesChanged { status: String, reveal: Option<String> },
     /// Saving to My Shapes failed.
     Failed(String),
+    /// Save the masters of library `library` (shown as `name`) as a VSDX stencil.
+    SaveStencil { library: String, name: String },
 }
 
 /// A name asked for: for new shapes in My Shapes, or a new name for one of them.
@@ -134,6 +136,8 @@ pub struct Shapes {
     selected: Option<String>,
     /// The symbol whose context menu is offered.
     menu_for: Option<String>,
+    /// The library whose context menu is offered (one of shapes, as My Shapes and stencils).
+    lib_menu_for: Option<String>,
     /// Place with Parameters: the symbol and its parameter rows while the dialog is open.
     params: Option<(String, Vec<Param>)>,
     /// The name dialog of My Shapes, while it is open.
@@ -151,6 +155,7 @@ impl Shapes {
             thumbs: HashMap::new(),
             selected: None,
             menu_for: None,
+            lib_menu_for: None,
             params: None,
             naming: None,
             style: Style::Iec,
@@ -183,6 +188,7 @@ impl Shapes {
         self.thumbs.clear();
         self.selected = None;
         self.menu_for = None;
+        self.lib_menu_for = None;
     }
 
     /// The rows shown this pass: the libraries, their open categories and the symbols of the open
@@ -294,6 +300,11 @@ impl Shapes {
                 }
                 CollectionEvent::ContextMenu(request) => {
                     self.menu_for = request.key.strip_prefix(SYM).map(str::to_owned);
+                    self.lib_menu_for = request
+                        .key
+                        .strip_prefix(LIB)
+                        .map(str::to_owned)
+                        .filter(|id| self.catalog.symbols().iter().any(|s| s.library == *id && s.master.is_some()));
                 }
                 _ => {}
             }
@@ -318,6 +329,18 @@ impl Shapes {
                         let status = trf("Deleted {name} from My Shapes", &[("name", name)]);
                         action = Some(on_disk(|root| my_shapes::remove(root, local).map(|()| None), status));
                     }
+                }
+            });
+        }
+        if let Some(library) = self.lib_menu_for.clone() {
+            let name = if library == MY_SHAPES {
+                tr("My Shapes").to_owned()
+            } else {
+                self.catalog.library(&library).map_or_else(String::new, |l| l.name.clone())
+            };
+            Menu::context(tr("Library"), &out.response).show(ui, |ui, _| {
+                if MenuItem::new(tr("Save as Stencil…")).show(ui).ran {
+                    action = Some(ShapesAction::SaveStencil { library: library.clone(), name: name.clone() });
                 }
             });
         }

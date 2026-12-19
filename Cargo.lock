@@ -2571,6 +2571,7 @@ dependencies = [
 name = "diagcraft-ops"
 version = "0.2.0"
 dependencies = [
+ "craft",
  "diagcraft-export",
  "diagcraft-io",
  "diagcraft-library",

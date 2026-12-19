@@ -17,6 +17,9 @@ pub enum DiagCommand {
     SaveAs,
     #[command(icon = "layer_template", label = "Save as Template…")]
     SaveAsTemplate,
+    /// Writes the shapes of the shown page as the masters of a VSDX stencil.
+    #[command(icon = "swatch_book", label = "Save as Stencil…")]
+    SaveAsStencil,
     #[command(icon = "export", label = "Export…", default = "Cmd+E")]
     Export,
     #[command(icon = "file", label = "Print…", default = "Cmd+P")]

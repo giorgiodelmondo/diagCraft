@@ -48,6 +48,7 @@ const REL_WINDOWS: &str = "http://schemas.microsoft.com/visio/2010/relationships
 const REL_CORE: &str = "http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties";
 const REL_APP: &str = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties";
 const CT_DRAWING: &str = "application/vnd.ms-visio.drawing.main+xml";
+const CT_TEMPLATE: &str = "application/vnd.ms-visio.template.main+xml";
 const CT_PAGES: &str = "application/vnd.ms-visio.pages+xml";
 const CT_PAGE: &str = "application/vnd.ms-visio.page+xml";
 const CT_WINDOWS: &str = "application/vnd.ms-visio.windows+xml";
@@ -58,21 +59,27 @@ const PAGES_PART: &str = "visio/pages/pages.xml";
 
 /// `doc` as a `.vsdx` drawing, with the features that could not be represented.
 pub fn write(doc: &Document) -> Result<(Vec<u8>, Vec<String>)> {
-    write_titled(doc, "")
+    write_titled(doc, "", CT_DRAWING)
+}
+
+/// `doc` as a `.vstx` template: the drawing a VSDX editor opens as a new, untitled one.
+pub fn write_template(doc: &Document) -> Result<(Vec<u8>, Vec<String>)> {
+    write_titled(doc, "", CT_TEMPLATE)
 }
 
 /// Writes `doc` as a `.vsdx` drawing at `path`, atomically (a failed write leaves the file as it
 /// was). Returns the features that could not be represented.
 pub fn write_file(doc: &Document, path: &Path) -> Result<Vec<String>> {
     let title = path.file_stem().and_then(|s| s.to_str()).unwrap_or_default();
-    let (bytes, warnings) = write_titled(doc, title)?;
+    let template = path.extension().is_some_and(|e| e.eq_ignore_ascii_case("vstx"));
+    let (bytes, warnings) = write_titled(doc, title, if template { CT_TEMPLATE } else { CT_DRAWING })?;
     craft::atomic::atomic_write(path, &bytes)?;
     Ok(warnings)
 }
 
-fn write_titled(doc: &Document, title: &str) -> Result<(Vec<u8>, Vec<String>)> {
+fn write_titled(doc: &Document, title: &str, main: &'static str) -> Result<(Vec<u8>, Vec<String>)> {
     let mut w = Writer::new(doc);
-    w.write_drawing(title);
+    w.write_drawing(title, main);
     let bytes = w.finish()?;
     Ok((bytes, w.warnings))
 }
@@ -178,7 +185,8 @@ impl<'d> Writer<'d> {
         (rels, skipped)
     }
 
-    fn write_drawing(&mut self, title: &str) {
+    /// The drawing's parts, its document part of content type `main` (a drawing or a template).
+    fn write_drawing(&mut self, title: &str, main: &'static str) {
         let doc = self.doc;
         let kept = self.kept_parts();
         let kept_names: HashSet<String> = kept.iter().map(|k| k.0.clone()).collect();
@@ -187,7 +195,7 @@ impl<'d> Writer<'d> {
         let windows = self.windows_xml(doc.pages.first());
         self.add_part("visio/windows.xml", windows, CT_WINDOWS);
         let document = self.document_xml();
-        self.add_part(DOC_PART, document, CT_DRAWING);
+        self.add_part(DOC_PART, document, main);
         self.add_part("visio/_rels/document.xml.rels", rels_xml(&doc_rels), "");
 
         // VSDX stores a scaled page in drawing units.

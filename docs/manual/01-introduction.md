@@ -30,7 +30,7 @@ diagrams easier to keep in order:
 * A **timing diagram** object compatible with WaveDrom's WaveJSON, edited directly on the page
   ([chapter 7](07-waveforms.md)).
 * **VSDX files**: DiagCraft opens `.vsdx` drawings, templates and stencils and saves `.vsdx`
-  drawings ([chapter 8](08-vsdx-files.md)).
+  drawings, `.vstx` templates and `.vssx` stencils ([chapter 8](08-vsdx-files.md)).
 * **Scripting** in Rhai, with a console in the app and a command-line runner
   ([chapter 9](09-scripting.md)).
 * **AI agents**: the Assistant panel lets a coding agent you already use (Claude Code, Codex and
@@ -102,15 +102,16 @@ saved.
 | `.diagcraft` | ✓ | ✓ | **Native format.** A JSON text file with pages, shapes and their cells, geometry, glue, shape data and waveforms. Saves are atomic: a failed save never leaves a truncated file. |
 | `.vsdx` | ✓ | ✓ | VSDX drawing. DiagCraft data that the VSDX format has no place for is kept in extra cells, so a re-opened file stays fully editable ([chapter 8](08-vsdx-files.md)). |
 | `.vsdm` | ✓ | — | Macro-enabled VSDX drawing: opened like `.vsdx`; macros are not run. |
-| `.vstx`, `.vstm` | ✓ | — | VSDX templates: opened as a drawing. |
-| `.vssx`, `.vssm` | ✓ | — | VSDX stencils. A stencil has no pages, so *File → Open…* gives an empty drawing; use *Tools → Open Stencil…* to add its masters to the Shapes panel. |
+| `.vstx`, `.vstm` | ✓ | `.vstx` | VSDX templates: opening one starts a new, untitled drawing made from it. *Save As…* writes `.vstx`. |
+| `.vssx`, `.vssm` | ✓ | `.vssx` | VSDX stencils. A stencil has no pages, so *File → Open…* gives an empty drawing; use *Tools → Open Stencil…* to add its masters to the Shapes panel. *File → Save as Stencil…* writes one ([8.4](08-vsdx-files.md#saving-stencils)). |
 | `.kicad_sym` | import | — | KiCad symbol libraries become user libraries (*Tools → Import KiCad Symbol Library…*). |
 | WaveJSON (`.json`, `.json5`, `.js`, `.txt`) | import | — | Timing diagrams ([chapter 7](07-waveforms.md)). A waveform can also be exported as SVG. |
 | `.pdf`, `.svg`, `.png`, `.jpg`, `.html` | — | export | *File → Export…* (current page or all pages, [3.10](03-drawing.md#print-export)). |
 | `.net`, `.cir`, `.csv` | — | export | KiCad and SPICE netlists, CSV netlist and bill of materials ([chapter 6](06-schematic.md)). |
 
 !!! note "Which files Save writes in place"
-    *File → Save* writes back to `.diagcraft` and `.vsdx` files. Any other file you opened
-    (`.vsdm`, templates, stencils) is an import: the first *Save* opens *Save As*, which
-    offers *DiagCraft drawing* (`.diagcraft`) and *VSDX drawing* (`.vsdx`). A name typed without
-    an extension gets `.diagcraft`.
+    *File → Save* writes back to `.diagcraft`, `.vsdx` and `.vstx` files. Any other file you
+    opened (`.vsdm`, stencils) is an import: the first *Save* opens *Save As*, which offers
+    *DiagCraft drawing* (`.diagcraft`), *VSDX drawing* (`.vsdx`) and *VSDX template* (`.vstx`).
+    A name typed without an extension gets `.diagcraft`. A template you open starts an untitled
+    drawing, so its first *Save* asks for a name too.

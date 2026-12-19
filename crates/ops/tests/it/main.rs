@@ -9,6 +9,7 @@ mod export;
 mod lookup;
 mod pins;
 mod shapes;
+mod stencil;
 mod symbols;
 mod templates;
 

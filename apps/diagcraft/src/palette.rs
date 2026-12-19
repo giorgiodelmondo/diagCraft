@@ -117,7 +117,7 @@ fn add<C: CommandSet>(out: &mut Vec<HelpEntry>, menu: impl Fn(C) -> Option<&'sta
 pub fn menu_of(command: DiagCommand) -> &'static str {
     use DiagCommand::*;
     match command {
-        New | Open | Save | SaveAs | SaveAsTemplate | Export | Print | PrintPreview => "File",
+        New | Open | Save | SaveAs | SaveAsTemplate | SaveAsStencil | Export | Print | PrintPreview => "File",
         Duplicate | FormatPainter | Find | Replace => "Edit",
         Bold | Italic | Underline | TextLeft | TextCenter | TextRight | TextJustify | TextTop | TextMiddle
         | TextBottom | Bullets => "Format",

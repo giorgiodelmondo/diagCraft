@@ -89,6 +89,10 @@ skipped with a warning.
 master becomes a tile and is copied onto the page when placed. The stencil stays in the panel until
 the libraries are reloaded or DiagCraft is closed.
 
+Shapes go the other way with *File → Save as Stencil…* (the shapes of the shown page) or *Save as
+Stencil…* in the right-click menu of a library heading (My Shapes and opened stencils): see
+[8.4](08-vsdx-files.md#saving-stencils).
+
 *Tools → Reload Symbol Libraries* reads the built-in and user libraries again (useful while you
 edit your own library files).
 

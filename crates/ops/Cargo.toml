@@ -25,6 +25,7 @@ diagcraft-io = { workspace = true }
 diagcraft-vsdx = { workspace = true }
 diagcraft-export = { workspace = true }
 diagcraft-wave = { workspace = true }
+craft = { workspace = true, features = ["atomic"] }
 serde_json = { workspace = true }
 # CSS / SVG colour names for the friendly colour options (already in the tree through usvg).
 svgtypes = "0.16"

@@ -27,6 +27,7 @@ pub mod export;
 pub mod lookup;
 pub mod pins;
 pub mod shapes;
+pub mod stencil;
 pub mod symbols;
 pub mod templates;
 pub mod values;

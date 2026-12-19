@@ -5,8 +5,9 @@ use crate::i18n::trf;
 use diagcraft_model::Document;
 use std::path::Path;
 
-/// The VSDX extensions Save As writes.
+/// The VSDX extensions Save As writes: a drawing and a template.
 pub const VSDX: &str = "vsdx";
+pub const VSTX: &str = "vstx";
 
 /// The extensions Open accepts, the native ones first.
 pub const OPEN_EXTENSIONS: [&str; 8] =
@@ -28,13 +29,22 @@ pub fn is_visio(path: &Path) -> bool {
     diagcraft_vsdx::is_visio_file(path)
 }
 
-/// Whether Save writes `path` in place: `.diagcraft` and `.vsdx` (the others are imports).
+/// Whether Save writes `path` in place: `.diagcraft`, `.vsdx` and `.vstx` (the others are imports).
 pub fn writable(path: &Path) -> bool {
     diagcraft_io::file::Kind::of(path).is_some_and(diagcraft_io::file::Kind::writable) || is_vsdx(path)
 }
 
 fn is_vsdx(path: &Path) -> bool {
-    path.extension().and_then(|e| e.to_str()).is_some_and(|e| e.eq_ignore_ascii_case(VSDX))
+    path.extension()
+        .and_then(|e| e.to_str())
+        .is_some_and(|e| e.eq_ignore_ascii_case(VSDX) || e.eq_ignore_ascii_case(VSTX))
+}
+
+/// Whether `path` is a VSDX template, which opens as a new drawing (by extension).
+pub fn is_template(path: &Path) -> bool {
+    path.extension()
+        .and_then(|e| e.to_str())
+        .is_some_and(|e| e.eq_ignore_ascii_case(VSTX) || e.eq_ignore_ascii_case("vstm"))
 }
 
 /// Reads the drawing at `path`. The waveforms' connection points are synced with their payloads
@@ -59,7 +69,12 @@ fn read(path: &Path) -> Result<Opened, String> {
 /// the VSDX writer could not keep.
 pub fn save(doc: &Document, path: &Path) -> Result<Vec<String>, String> {
     if is_vsdx(path) {
-        let (bytes, warnings) = diagcraft_vsdx::write::write(doc).map_err(|e| e.to_string())?;
+        let written = if is_template(path) {
+            diagcraft_vsdx::write::write_template(doc)
+        } else {
+            diagcraft_vsdx::write::write(doc)
+        };
+        let (bytes, warnings) = written.map_err(|e| e.to_string())?;
         craft::atomic::atomic_write(path, &bytes).map_err(|e| e.to_string())?;
         return Ok(warnings);
     }

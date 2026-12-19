@@ -1,7 +1,8 @@
 # 8. VSDX files
 
-DiagCraft opens and saves VSDX drawings (`.vsdx`), opens macro-enabled drawings (`.vsdm`) and
-templates (`.vstx`, `.vstm`), and uses VSDX stencils (`.vssx`, `.vssm`) as symbol libraries. No
+DiagCraft opens and saves VSDX drawings (`.vsdx`) and templates (`.vstx`), opens macro-enabled
+drawings (`.vsdm`) and templates (`.vstm`), uses VSDX stencils (`.vssx`, `.vssm`) as symbol
+libraries and saves shapes as stencils (`.vssx`). No
 other program needs to be installed for this.
 
 ## 8.1 Opening a VSDX drawing
@@ -39,8 +40,10 @@ Macros in `.vsdm` files are never run.
 
 ## 8.2 Saving as a VSDX drawing
 
-*File → Save As…* offers **VSDX drawing** (`.vsdx`) next to **DiagCraft drawing** (`.diagcraft`).
-After that, *File → Save* keeps writing the `.vsdx` file. The command line converts as well:
+*File → Save As…* offers **VSDX drawing** (`.vsdx`) and **VSDX template** (`.vstx`) next to
+**DiagCraft drawing** (`.diagcraft`). After that, *File → Save* keeps writing the same file. A
+template holds the same content as a drawing; opening it (with *File → Open…* or by dropping it on
+the window) starts a new, untitled drawing made from it, and the template stays unchanged. The command line converts as well:
 
 ```text
 diagcraft-cli convert drawing.diagcraft drawing.vsdx
@@ -67,3 +70,17 @@ remembered: they disappear when the libraries are reloaded or DiagCraft is close
 ([5.6](05-libraries.md#vsdx-stencils)).
 
 Opening a stencil with *File → Open…* gives an empty drawing, because a stencil has no pages.
+
+## 8.4 Saving stencils {#saving-stencils}
+
+*File → Save as Stencil…* writes the shapes of the shown page to a `.vssx` stencil, one master per
+shape: a group becomes one master with its members, connectors are left out. A master is named
+after the first line of the shape's text, else after the symbol it was placed from, else after
+its kind.
+
+To save a whole library instead, right-click its heading in the Shapes panel and choose *Save as
+Stencil…*. This is offered for libraries made of shapes: **My Shapes**
+([5.6](05-libraries.md#my-shapes)) and opened stencils. Each symbol becomes a master with its name.
+
+A saved stencil opens in DiagCraft with *Tools → Open Stencil…* and in other programs that read
+VSDX stencils.

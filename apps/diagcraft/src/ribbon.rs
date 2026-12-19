@@ -460,8 +460,17 @@ impl TabDef {
 }
 
 /// The File commands: in the File menu only (and Save in the quick access bar).
-pub const FILE_COMMANDS: [DiagCommand; 8] =
-    [Dc::New, Dc::Open, Dc::Save, Dc::SaveAs, Dc::SaveAsTemplate, Dc::Export, Dc::Print, Dc::PrintPreview];
+pub const FILE_COMMANDS: [DiagCommand; 9] = [
+    Dc::New,
+    Dc::Open,
+    Dc::Save,
+    Dc::SaveAs,
+    Dc::SaveAsTemplate,
+    Dc::SaveAsStencil,
+    Dc::Export,
+    Dc::Print,
+    Dc::PrintPreview,
+];
 
 /// What a command's surfaces need: its icon and whether it toggles.
 struct Def {

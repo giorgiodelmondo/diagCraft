@@ -564,3 +564,15 @@ fn fill_patterns_round_trip_with_their_background() {
     assert_eq!(h.background, diagcraft_model::Color::rgb(0xff, 0xee, 0xcc));
     assert!(s.number_or(names::FILL_GRADIENT, 0.0) == 0.0);
 }
+
+#[test]
+fn templates_are_drawings_of_their_own_type() {
+    let doc = native_doc();
+    let (bytes, _) = diagcraft_vsdx::write::write_template(&doc).unwrap();
+    let types = crate::write::part(&crate::write::open(&bytes), "[Content_Types].xml");
+    assert!(types.contains("application/vnd.ms-visio.template.main+xml"), "{types}");
+    assert!(!types.contains("drawing.main+xml"));
+    let back = read(&bytes).unwrap().document;
+    assert_eq!(back.pages.len(), doc.pages.len());
+    assert_eq!(back.pages[0].shapes.len(), doc.pages[0].shapes.len());
+}
