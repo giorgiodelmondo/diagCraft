@@ -1,7 +1,7 @@
 //! The SVG writer: a page scene as a standalone SVG in millimetres.
 
 use crate::content::Prepared;
-use crate::text::{Anchor, Laid, lay_out};
+use crate::text::{Anchor, Laid, Span, lay_out};
 use craft::png::{Layout, write_8bit};
 use craft::svg::write::{SvgWriter, Tag, num, path_data_fixed};
 use diagcraft_model::Color;
@@ -265,7 +265,37 @@ fn text_element(w: &mut SvgWriter, block: &TextBlock, laid: &Laid) {
     };
     tag.open();
     for line in laid.lines.iter().filter(|l| !l.text.trim().is_empty()) {
-        w.tag("tspan").attr("x", num(line.x, DECIMALS)).attr("y", num(line.baseline, DECIMALS)).text(&line.text);
+        let tag = w.tag("tspan").attr("x", num(line.x, DECIMALS)).attr("y", num(line.baseline, DECIMALS));
+        if line.spans.is_empty() {
+            tag.text(&line.text);
+            continue;
+        }
+        tag.open();
+        for span in &line.spans {
+            span_element(w, f, laid, span);
+        }
+        w.close();
     }
     w.close();
+}
+
+/// A part of a line in its own format: only what differs from the block's format is written.
+fn span_element(w: &mut SvgWriter, f: &diagcraft_model::text::Format, laid: &Laid, span: &Span) {
+    let mut tag = w.tag("tspan");
+    if span.bold != f.bold {
+        tag = tag.attr("font-weight", if span.bold { "bold" } else { "normal" });
+    }
+    if span.italic != f.italic {
+        tag = tag.attr("font-style", if span.italic { "italic" } else { "normal" });
+    }
+    if span.underline != f.underline {
+        tag = tag.attr("text-decoration", if span.underline { "underline" } else { "none" });
+    }
+    if (span.size - laid.size).abs() > 1e-9 {
+        tag = tag.attr("font-size", num(span.size, DECIMALS));
+    }
+    if let Some(c) = span.color {
+        tag = paint(tag, "fill", "fill-opacity", c);
+    }
+    tag.text(&span.text);
 }

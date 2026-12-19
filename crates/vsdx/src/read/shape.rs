@@ -8,7 +8,8 @@ use crate::sheet::{RawCell, RawRow, RawSection, RawShape, merge_shape, sections_
 use crate::tags;
 use crate::units::{MM_PER_INCH, binary_value, clean, parse_number};
 use diagcraft_model::kurbo::{Affine, Point, Size, Vec2};
-use diagcraft_model::{Cell, CellValue, Page, Shape, ShapeId, ShapeKind, names};
+use diagcraft_model::runs::{self, CharFormat};
+use diagcraft_model::{Cell, CellValue, Color, Page, Shape, ShapeId, ShapeKind, names};
 use regex::Regex;
 use serde_json::Value;
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -555,15 +556,58 @@ impl Reader {
             shape.pass_through.insert("vsdx.text".into(), Value::String(eff.text.clone()));
             shape.pass_through.insert("vsdx.textXml".into(), Value::String(eff.text_xml.clone()));
         }
-        if eff.section("Character").is_some_and(|c| c.rows.len() > 1) {
-            self.warn("Rich text formatting (multiple character runs) is imported as plain text.");
-        }
+        self.read_runs(shape, eff);
         if eff.cell("TxtAngle").and_then(RawCell::number).is_some_and(|a| a != 0.0) {
             self.warn("Rotated text blocks are drawn with the shape's rotation.");
         }
         if self.num(eff, "FillPattern", 1.0, StyleKind::Fill) > 1.0 {
             self.warn("Fill patterns and gradients are drawn as solid fills.");
         }
+    }
+}
+
+impl Reader {
+    /// The text's character runs: the `<cp IX>` markers of the text and the Character rows they
+    /// name (only what differs from the shape's own format: row 0).
+    fn read_runs(&self, shape: &mut Shape, eff: &RawShape) {
+        shape.remove_cell(runs::RUNS);
+        let Some(section) = eff.section("Character").filter(|c| c.rows.len() > 1) else { return };
+        if !eff.has_text {
+            return;
+        }
+        let marks = crate::sheet::char_marks(&eff.text_xml);
+        if marks.iter().all(|(_, ix)| *ix == 0) {
+            return;
+        }
+        let base = runs::base_format(shape);
+        let (base_color, base_size) = (shape.text_color(), shape.char_size());
+        let format = |ix: i32| -> CharFormat {
+            let Some(row) = section.row(ix).filter(|_| ix > 0) else { return base };
+            let style = row.cells.get("Style").and_then(RawCell::number).map_or(base.style, |v| (v as i64 & 7) as u8);
+            let color = row
+                .cells
+                .get("Color")
+                .and_then(|c| Color::parse(&self.color(Some(c), "")))
+                .filter(|c| *c != base_color);
+            let size_pt = row
+                .cells
+                .get("Size")
+                .and_then(RawCell::number)
+                .map(|inches| clean(inches * 72.0))
+                .filter(|pt| *pt > 0.0 && (pt - base_size).abs() > 1e-6);
+            CharFormat { style, color, size_pt }
+        };
+        let len = shape.text.chars().count();
+        let mut formats = vec![base; len];
+        for (i, &(start, ix)) in marks.iter().enumerate() {
+            let end = marks.get(i + 1).map_or(len, |m| m.0).min(len);
+            let f = format(ix);
+            for slot in formats.iter_mut().take(end).skip(start) {
+                *slot = f;
+            }
+        }
+        runs::set_char_formats(shape, &formats);
+        shape.pass_through.insert("vsdx.runs".into(), Value::String(shape.text_value(runs::RUNS).to_owned()));
     }
 }
 

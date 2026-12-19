@@ -88,7 +88,17 @@ the format controls of the ribbon's *Home* tab, the Format menu or the command p
 
 Text is laid out inside the shape's text block (by default the shape's box), centred unless
 formatted otherwise, and wraps at the block's width. The canvas, printing and export use the same
-layout. A shape holds one format for all its text.
+layout.
+
+**Several formats in one shape.** While a shape's text is open for typing, Bold, Italic and
+Underline (<kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>I</kbd> / <kbd>U</kbd>, or the Home tab) apply to the
+selected characters only: select a word and press <kbd>Ctrl</kbd>+<kbd>B</kbd> to make just that
+word bold; pressed again over all-bold characters, it turns bold off. The rest of the text keeps the
+shape's format, and the formatted parts keep theirs as you type around them (new characters take the
+format of the one before them). Formatting the whole shape afterwards (with the shape selected, not
+its text open) applies to the formatted parts too. Parts formatted apart are drawn on the canvas and
+exported to PDF, SVG and PNG; they are read from and written to VSDX files, together with their own
+colour and size.
 
 ## 3.4 Clipboard and duplicate {#clipboard}
 

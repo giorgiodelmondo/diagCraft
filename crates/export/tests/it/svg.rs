@@ -282,3 +282,27 @@ fn only_some_shapes() {
     assert!(root.descendants().all(|e| e.attr("id") != Some(&format!("shape-{a}"))));
     let _ = by_id(&root, &format!("shape-{b}"));
 }
+
+#[test]
+fn character_runs_are_nested_tspans() {
+    use diagcraft_model::runs;
+    let mut p = page();
+    let a = rect(&mut p, (60.0, 60.0), (120.0, 40.0));
+    text(&mut p, a, "Plain bold red\nnext");
+    let s = p.shape_mut(a).unwrap();
+    runs::toggle_style(s, 6, 10, runs::BOLD);
+    runs::set_range_color(s, 11, 14, Color::parse("#ff0000"));
+    runs::set_range_size(s, 15, 19, Some(24.0));
+    let (_, root) = svg_of(&doc_with(p));
+    let t = group_of(&root, a).find("text").unwrap();
+    assert_eq!(t.attr("font-weight"), None);
+    let lines: Vec<&El> = t.children("tspan").collect();
+    assert_eq!(lines.len(), 2);
+    let parts = children(lines[0], "tspan");
+    let texts: Vec<String> = parts.iter().map(|s| s.text().into_owned()).collect();
+    assert_eq!(texts, vec!["Plain ", "bold", " ", "red"]);
+    assert_eq!(parts[0].attr("font-weight"), None);
+    assert_eq!(parts[1].attr("font-weight"), Some("bold"));
+    assert_eq!(parts[3].attr("fill"), Some("#ff0000"));
+    assert_eq!(children(lines[1], "tspan")[0].attr("font-size"), Some("8.467"));
+}

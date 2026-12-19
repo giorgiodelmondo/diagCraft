@@ -85,10 +85,23 @@ impl Editor {
         self.edit_page("Edit Text", |p| {
             if let Some(s) = p.shape_mut(id) {
                 edit_symbol_label(s, text);
-                s.text = text.to_owned();
+                diagcraft_model::runs::set_text_keeping_runs(s, text);
             }
         });
         true
+    }
+
+    /// Turns style `bit` (bold 1, italic 2, underline 4) on or off for characters `start..end`
+    /// of shape `id`'s text: off when all of them have it.
+    pub fn toggle_text_style(&mut self, id: ShapeId, start: usize, end: usize, bit: u8) {
+        if start >= end {
+            return;
+        }
+        self.edit_page("Character Format", |p| {
+            if let Some(s) = p.shape_mut(id) {
+                diagcraft_model::runs::toggle_style(s, start, end, bit);
+            }
+        });
     }
 
     // --- clipboard ---------------------------------------------------------------------------

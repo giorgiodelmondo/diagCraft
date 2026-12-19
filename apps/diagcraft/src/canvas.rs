@@ -117,13 +117,17 @@ pub struct TextEdit {
     text: String,
     /// The field has not been shown yet: it takes the focus in its first pass.
     fresh: bool,
+    /// The egui id of the field, once it had the focus.
+    field: Option<egui::Id>,
+    /// A style bit (bold 1, italic 2, underline 4) to toggle on the selected characters.
+    pub style: Option<u8>,
 }
 
 impl TextEdit {
     /// An edit of `id`'s text (a connector's label), or `None` for a group, which has no text.
     pub fn open(editor: &Editor, id: ShapeId) -> Option<TextEdit> {
         let s = editor.page()?.shape(id)?;
-        (!s.is_group()).then(|| TextEdit { id, text: s.text.clone(), fresh: true })
+        (!s.is_group()).then(|| TextEdit { id, text: s.text.clone(), fresh: true, field: None, style: None })
     }
 }
 
@@ -641,7 +645,25 @@ fn text_field(ui: &mut Ui, view: &CanvasView, editor: &mut Editor, edit: &mut Op
     if std::mem::take(&mut t.fresh) {
         field = field.request_focus(FocusRequest::Take).select_all(true);
     }
+    // the app ran Ctrl+B / I / U as Bold, Italic and Underline (the field would read Ctrl+U as
+    // "delete to the start of the line")
+    ui.input_mut(|i| {
+        for key in [egui::Key::B, egui::Key::I, egui::Key::U] {
+            i.consume_key(egui::Modifiers::COMMAND, key);
+        }
+    });
     let out = field.show_at(ui, rect);
+    // the field takes the focus in its first pass
+    if t.field.is_none() {
+        t.field = ui.ctx().memory(|m| m.focused());
+    }
+    // Bold, Italic and Underline while the field is open format its selected characters
+    if let Some(bit) = t.style.take()
+        && let Some((start, end)) = t.field.and_then(|id| field_selection(ui.ctx(), id))
+    {
+        editor.set_text(t.id, &t.text);
+        editor.toggle_text_style(t.id, start, end, bit);
+    }
     if out.escaped {
         *edit = None;
     } else if out.submitted || out.text_lost_focus {
@@ -650,6 +672,13 @@ fn text_field(ui: &mut Ui, view: &CanvasView, editor: &mut Editor, edit: &mut Op
         // the Enter that ended the edit leaves no empty last line
         editor.set_text(id, text.trim_end_matches(['\n', '\r']));
     }
+}
+
+/// The selected characters of text field `id`, `start..end`, when some are.
+fn field_selection(ctx: &egui::Context, id: egui::Id) -> Option<(usize, usize)> {
+    let range = egui::text_edit::TextEditState::load(ctx, id)?.cursor.char_range()?;
+    let (a, b) = (range.primary.index.0, range.secondary.index.0);
+    (a != b).then_some((a.min(b), a.max(b)))
 }
 
 /// The selection's resize and rotate handles. A press inside the box is the Pointer tool's (moves,
@@ -897,7 +926,11 @@ fn text(ui: &Ui, view: &CanvasView, block: &TextBlock, out: &mut Vec<egui::Shape
         format.underline = egui::Stroke::new((size / 14.0).max(1.0), color);
     }
     format.line_height = Some(size * 1.2 * block.format.line_spacing as f32);
-    let mut job = LayoutJob::single_section(block.text.clone(), format);
+    let mut job = if block.runs.is_empty() {
+        LayoutJob::single_section(block.text.clone(), format)
+    } else {
+        run_sections(ui, block, &format, zoom)
+    };
     job.halign = match block.format.h_align {
         HAlign::Left | HAlign::Justify | HAlign::Distributed => egui::Align::LEFT,
         HAlign::Center => egui::Align::Center,
@@ -937,6 +970,50 @@ fn text(ui: &Ui, view: &CanvasView, block: &TextBlock, out: &mut Vec<egui::Shape
         out.push(egui::Shape::Text(TextShape::new(pos + nudge, galley.clone(), color).with_angle(angle)));
     }
     out.push(egui::Shape::Text(TextShape::new(pos, galley, color).with_angle(angle)));
+}
+
+/// A layout job with the block's runs in their own sections.
+fn run_sections(ui: &Ui, block: &TextBlock, base: &TextFormat, zoom: f32) -> LayoutJob {
+    use diagcraft_model::runs::{BOLD, ITALIC, UNDERLINE};
+    let semibold = egui::FontFamily::Name(craft::ui::fonts::SEMIBOLD.into());
+    let has_semibold = ui.ctx().fonts(|f| f.families().contains(&semibold));
+    let line_height = base.line_height;
+    let section = |run: Option<&diagcraft_model::runs::Run>| -> TextFormat {
+        let Some(run) = run else { return base.clone() };
+        let f = run.format;
+        let size = f.size_pt.map_or(base.font_id.size, |pt| (pt * PT_TO_MM) as f32 * zoom);
+        let family =
+            if f.style & BOLD != 0 && has_semibold { semibold.clone() } else { egui::FontFamily::Proportional };
+        let color = f.color.map_or(base.color, color32);
+        let mut format = TextFormat::simple(FontId::new(size, family), color);
+        format.italics = f.style & ITALIC != 0;
+        if f.style & UNDERLINE != 0 {
+            format.underline = egui::Stroke::new((size / 14.0).max(1.0), color);
+        }
+        format.line_height = line_height;
+        format
+    };
+    // character index -> byte offset
+    let bytes: Vec<usize> = block.text.char_indices().map(|(b, _)| b).chain([block.text.len()]).collect();
+    let chars = bytes.len() - 1;
+    let byte = |c: usize| bytes[c.min(chars)];
+    let mut job = LayoutJob::default();
+    let mut at = 0;
+    for run in &block.runs {
+        let (start, end) = (run.start.min(chars), run.end.min(chars));
+        if start < at || start >= end {
+            continue;
+        }
+        if at < start {
+            job.append(&block.text[byte(at)..byte(start)], 0.0, section(None));
+        }
+        job.append(&block.text[byte(start)..byte(end)], 0.0, section(Some(run)));
+        at = end;
+    }
+    if at < chars {
+        job.append(&block.text[byte(at)..], 0.0, section(None));
+    }
+    job
 }
 
 fn rotate(v: Vec2, degrees: f64) -> Vec2 {

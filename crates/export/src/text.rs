@@ -7,7 +7,9 @@
 //! Arial, Times New Roman and Courier New, so the PDF (which names those fonts) and the SVG agree.
 
 use craft::pdf::fonts::{Std14, win_ansi_byte};
+use diagcraft_model::Color;
 use diagcraft_model::kurbo::{Point, Rect};
+use diagcraft_model::runs::{BOLD, CharFormat, ITALIC, UNDERLINE};
 use diagcraft_model::text::{BULLET_PREFIX, HAlign, PT_TO_MM, VAlign};
 use diagcraft_scene::TextBlock;
 
@@ -44,6 +46,23 @@ pub(crate) struct Line {
     pub text: String,
     pub x: f64,
     pub baseline: f64,
+    pub width: f64,
+    /// The line in parts formatted apart (empty when the block has no runs: all in its format).
+    pub spans: Vec<Span>,
+}
+
+/// Part of a line in one character format.
+#[derive(Clone, Debug, PartialEq)]
+pub(crate) struct Span {
+    pub text: String,
+    pub face: Std14,
+    /// Font size, mm.
+    pub size: f64,
+    pub bold: bool,
+    pub italic: bool,
+    pub underline: bool,
+    /// `None`: the block's colour.
+    pub color: Option<Color>,
     pub width: f64,
 }
 
@@ -196,18 +215,38 @@ pub(crate) fn lay_out(block: &TextBlock) -> Option<Laid> {
     };
     let indent = if f.bullet { width(face, BULLET_PREFIX, size) } else { 0.0 };
     let wrap_width = content.width().max(1.0);
-    // (text, x offset of the hanging indent)
-    let mut rows: Vec<(String, f64)> = Vec::new();
+    let base = CharFormat {
+        style: [(f.bold, BOLD), (f.italic, ITALIC), (f.underline, UNDERLINE)]
+            .iter()
+            .filter(|(on, _)| *on)
+            .fold(0, |s, (_, bit)| s | bit),
+        color: None,
+        size_pt: None,
+    };
+    let formats = (!block.runs.is_empty()).then(|| char_formats(block, base));
+    // (text, x offset of the hanging indent, spans)
+    let mut rows: Vec<(String, f64, Vec<Span>)> = Vec::new();
+    let mut para_start = 0;
     for para in block.text.split('\n') {
+        let para_chars = para.chars().count();
         let para = para.strip_suffix('\r').unwrap_or(para);
         let bulleted = f.bullet && !para.trim().is_empty();
         let text = if bulleted { format!("{BULLET_PREFIX}{para}") } else { para.to_owned() };
         let hang = if bulleted { indent } else { 0.0 };
         let widths = bounded.then_some((wrap_width, (wrap_width - hang).max(1.0)));
+        let mut cursor = 0;
         for (i, line) in wrap(face, &text, size, widths).into_iter().enumerate() {
             let dx = if i > 0 && anchor == Anchor::Start { hang } else { 0.0 };
-            rows.push((line, dx));
+            let spans = match &formats {
+                Some(formats) => {
+                    let ctx = SpanContext { family: &f.family, size, base, formats };
+                    line_spans(&ctx, &line, para, para_start, &mut cursor, bulleted && i == 0)
+                }
+                None => Vec::new(),
+            };
+            rows.push((line, dx, spans));
         }
+        para_start += para_chars + 1;
     }
     let line_h = LINE_HEIGHT * size;
     let step = line_h * f.line_spacing;
@@ -221,9 +260,9 @@ pub(crate) fn lay_out(block: &TextBlock) -> Option<Laid> {
     let lines: Vec<Line> = rows
         .into_iter()
         .enumerate()
-        .map(|(i, (text, dx))| {
-            let w = width(face, &text, size);
-            Line { text, x: x + dx, baseline: top + i as f64 * step + BASELINE * size, width: w }
+        .map(|(i, (text, dx, spans))| {
+            let w = if spans.is_empty() { width(face, &text, size) } else { spans.iter().map(|s| s.width).sum() };
+            Line { text, x: x + dx, baseline: top + i as f64 * step + BASELINE * size, width: w, spans }
         })
         .collect();
     let knockout = block.knockout.map(|_| {
@@ -232,4 +271,77 @@ pub(crate) fn lay_out(block: &TextBlock) -> Option<Laid> {
         Rect::new(left, top, left + widest, top + height).inflate(KNOCKOUT_PAD, KNOCKOUT_PAD)
     });
     Some(Laid { origin: block.center, angle: block.angle_deg, size, face, anchor, lines, knockout })
+}
+
+/// The format of each character of a block's text.
+fn char_formats(block: &TextBlock, base: CharFormat) -> Vec<CharFormat> {
+    let mut out = vec![base; block.text.chars().count()];
+    for r in &block.runs {
+        for f in out.iter_mut().take(r.end).skip(r.start) {
+            *f = r.format;
+        }
+    }
+    out
+}
+
+/// What [`line_spans`] formats with.
+struct SpanContext<'a> {
+    family: &'a str,
+    /// The block's font size, mm.
+    size: f64,
+    base: CharFormat,
+    formats: &'a [CharFormat],
+}
+
+impl SpanContext<'_> {
+    fn span(&self, text: String, f: CharFormat) -> Span {
+        let (bold, italic) = (f.style & BOLD != 0, f.style & ITALIC != 0);
+        let face = face(self.family, bold, italic);
+        let size = f.size_pt.map_or(self.size, |pt| pt * PT_TO_MM);
+        let width = width(face, &text, size);
+        Span { text, face, size, bold, italic, underline: f.style & UNDERLINE != 0, color: f.color, width }
+    }
+}
+
+/// `line` (a wrapped line of paragraph `para`, whose first character is character `para_start` of
+/// the text) in parts of one format each; `cursor` is where the search for the line in `para`
+/// starts (bytes), moved past it.
+fn line_spans(
+    ctx: &SpanContext,
+    line: &str,
+    para: &str,
+    para_start: usize,
+    cursor: &mut usize,
+    bulleted: bool,
+) -> Vec<Span> {
+    let mut spans = Vec::new();
+    let mut rest = line;
+    if bulleted && let Some(after) = line.strip_prefix(BULLET_PREFIX) {
+        spans.push(ctx.span(BULLET_PREFIX.to_owned(), ctx.base));
+        rest = after;
+    }
+    let Some(found) = para.get(*cursor..).and_then(|p| p.find(rest)) else {
+        spans.push(ctx.span(rest.to_owned(), ctx.base));
+        return spans;
+    };
+    let byte = *cursor + found;
+    *cursor = byte + rest.len();
+    let first = para_start + para[..byte].chars().count();
+    let mut current: Option<(String, CharFormat)> = None;
+    for (k, c) in rest.chars().enumerate() {
+        let f = ctx.formats.get(first + k).copied().unwrap_or(ctx.base);
+        match &mut current {
+            Some((text, cf)) if *cf == f => text.push(c),
+            _ => {
+                if let Some((text, cf)) = current.take() {
+                    spans.push(ctx.span(text, cf));
+                }
+                current = Some((c.to_string(), f));
+            }
+        }
+    }
+    if let Some((text, cf)) = current {
+        spans.push(ctx.span(text, cf));
+    }
+    spans
 }

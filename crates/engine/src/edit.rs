@@ -580,6 +580,7 @@ pub fn set_char_style(page: &mut Page, ids: &[ShapeId], bit: i64, on: bool) {
         let style = s.number(names::CHAR_STYLE) as i64;
         let style = if on { style | bit } else { style & !bit };
         s.set_value(names::CHAR_STYLE, style as f64);
+        diagcraft_model::runs::set_style_everywhere(s, bit as u8, on);
     }
 }
 

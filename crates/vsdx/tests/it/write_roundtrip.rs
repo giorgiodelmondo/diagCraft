@@ -497,3 +497,33 @@ fn gradient_fills_round_trip() {
     let (again, _) = write(&back).unwrap();
     assert_eq!(gradients(&read(&again).unwrap().document), after);
 }
+
+#[test]
+fn character_runs_round_trip() {
+    use diagcraft_model::runs::{self, BOLD, ITALIC};
+    let mut doc = native_doc();
+    let page = &mut doc.pages[0];
+    let id = page.shapes.iter().find(|s| !s.is_connector() && !s.is_group()).map(|s| s.id).unwrap();
+    let s = page.shape_mut(id).unwrap();
+    s.text = "Plain bold red big".to_owned();
+    runs::toggle_style(s, 6, 10, BOLD);
+    runs::toggle_style(s, 11, 14, ITALIC);
+    runs::set_range_color(s, 11, 14, diagcraft_model::Color::parse("#ff0000"));
+    runs::set_range_size(s, 15, 18, Some(20.0));
+    let (bytes, warnings) = write(&doc).unwrap();
+    assert!(warnings.is_empty(), "{warnings:?}");
+    let first = |d: &Document| d.pages[0].shapes.iter().find(|s| s.text.starts_with("Plain bold")).cloned().unwrap();
+    let back = read(&bytes).unwrap().document;
+    let (before, after) = (runs::runs(&first(&doc)), runs::runs(&first(&back)));
+    assert_eq!(before.len(), 3);
+    assert_eq!(after, before);
+    // a second generation, with the markup read, reads back the same
+    let (again, _) = write(&back).unwrap();
+    assert_eq!(runs::runs(&first(&read(&again).unwrap().document)), before);
+    // edited after reading: written afresh
+    let mut edited = back.clone();
+    let id = first(&edited).id;
+    runs::set_text_keeping_runs(edited.pages[0].shape_mut(id).unwrap(), "Plain bold red big!");
+    let (third, _) = write(&edited).unwrap();
+    assert_eq!(runs::runs(&first(&read(&third).unwrap().document)).len(), 3);
+}

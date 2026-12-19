@@ -752,6 +752,17 @@ impl DiagCraft {
     }
 
     fn command(&mut self, command: DiagCommand) {
+        // with a shape's text open, Bold, Italic and Underline format the selected characters
+        let bit = match command {
+            DiagCommand::Bold => Some(1),
+            DiagCommand::Italic => Some(2),
+            DiagCommand::Underline => Some(4),
+            _ => None,
+        };
+        if let (Some(bit), Some(edit)) = (bit, self.canvas.text_edit.as_mut()) {
+            edit.style = Some(bit);
+            return;
+        }
         if editor_command(&mut self.editor, command) {
             return;
         }

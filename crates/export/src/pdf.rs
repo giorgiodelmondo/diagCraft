@@ -10,7 +10,7 @@ use crate::Error;
 use crate::content::Prepared;
 use crate::fonts::{LineStyle, outline};
 use crate::svg::font_family;
-use crate::text::{Laid, encodable, family_kind, lay_out};
+use crate::text::{Laid, Span, encodable, family_kind, lay_out};
 use craft::pdf::cos::{Dict, Document, ObjRef, Object, PdfString, SaveOptions, Stream, write_full};
 use craft::pdf::fonts::{Std14, win_ansi};
 use diagcraft_model::Color;
@@ -204,6 +204,10 @@ impl Page {
         self.color(block.color, false);
         for line in laid.lines.iter().filter(|l| !l.text.trim().is_empty()) {
             let left = laid.anchor.left(line.x, line.width);
+            if !line.spans.is_empty() {
+                self.spans(block, &line.spans, left, line.baseline);
+                continue;
+            }
             if encodable(&line.text) {
                 self.text_line(&laid, &line.text, left, line.baseline);
             } else {
@@ -223,8 +227,44 @@ impl Page {
         self.op("Q\nQ");
     }
 
+    /// A line in parts formatted apart, from `left`.
+    fn spans(&mut self, block: &TextBlock, spans: &[Span], left: f64, baseline: f64) {
+        let mut x = left;
+        for span in spans {
+            let color = span.color.unwrap_or(block.color);
+            if span.color.is_some() {
+                self.begin(color);
+                self.color(color, false);
+            }
+            if encodable(&span.text) {
+                self.text_run(span.face, span.size, &span.text, x, baseline);
+            } else {
+                let (serif, mono) = family_kind(span.face);
+                let family = font_family(&block.format.family, serif, mono);
+                let style = LineStyle { family: &family, size: span.size, bold: span.bold, italic: span.italic };
+                if let Some(glyphs) = outline(&span.text, &style) {
+                    self.path(&(Affine::translate((x, baseline)) * glyphs));
+                    self.op("f");
+                }
+            }
+            if span.underline {
+                let (dy, h) = UNDERLINE;
+                self.rect(Rect::new(x, baseline + dy * span.size, x + span.width, baseline + (dy + h) * span.size));
+                self.op("f");
+            }
+            if span.color.is_some() {
+                self.op("Q");
+            }
+            x += span.width;
+        }
+    }
+
     fn text_line(&mut self, laid: &Laid, text: &str, left: f64, baseline: f64) {
-        let index = face_index(laid.face);
+        self.text_run(laid.face, laid.size, text, left, baseline);
+    }
+
+    fn text_run(&mut self, face: Std14, size: f64, text: &str, left: f64, baseline: f64) {
+        let index = face_index(face);
         self.fonts.insert(index);
         let mut s = String::with_capacity(text.len() + 2);
         s.push('(');
@@ -241,7 +281,7 @@ impl Page {
             }
         }
         s.push(')');
-        let size = n(laid.size);
+        let size = n(size);
         let _ = writeln!(self.ops, "BT /F{index} 1 Tf {size} 0 0 -{size} {} {} Tm {s} Tj ET", n(left), n(baseline));
     }
 
@@ -461,5 +501,33 @@ mod tests {
         let Some(Object::Dict(shadings)) = res.get(b"Shading") else { panic!("no shading resources") };
         let Some(Object::Dict(sh)) = shadings.get(b"Sh0") else { panic!("no Sh0") };
         assert!(matches!(sh.get(b"ShadingType"), Some(Object::Int(2))));
+    }
+
+    #[test]
+    fn character_runs_take_their_own_face_and_colour() {
+        use diagcraft_model::runs::{BOLD, CharFormat, Run};
+        let mut s = diagcraft_model::Shape::create(
+            diagcraft_model::ShapeKind::Rectangle,
+            Point::ZERO,
+            diagcraft_model::kurbo::Size::new(80.0, 20.0),
+        );
+        s.set_value(diagcraft_model::names::CHAR_SIZE, 12.0);
+        let format = diagcraft_model::text::format(&s);
+        let run = |start, end, style, color| Run { start, end, format: CharFormat { style, color, size_pt: None } };
+        let block = TextBlock {
+            center: Point::new(50.0, 50.0),
+            angle_deg: 0.0,
+            size: diagcraft_model::kurbo::Size::new(80.0, 20.0),
+            text: "plain bold red".into(),
+            format,
+            color: Color::BLACK,
+            knockout: None,
+            runs: vec![run(6, 10, BOLD, None), run(11, 14, 0, Some(Color::rgb(255, 0, 0)))],
+        };
+        let mut page = Page::default();
+        page.text(&block);
+        assert!(page.ops.contains("(plain ) Tj") && page.ops.contains("(bold) Tj"), "{}", page.ops);
+        assert_eq!(page.fonts.len(), 2, "regular and bold faces");
+        assert!(page.ops.contains("1 0 0 rg"), "{}", page.ops);
     }
 }

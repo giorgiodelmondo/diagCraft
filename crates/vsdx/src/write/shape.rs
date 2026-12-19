@@ -4,7 +4,8 @@
 use super::Writer;
 use super::page::PageCtx;
 use super::sections::{
-    apply_section_cells, apply_text_format, is_section_cell, set_user_string, write_chunked_user_rows,
+    apply_section_cells, apply_text_format, is_section_cell, keeps_text_markup, run_formats, set_user_string,
+    write_chunked_user_rows,
 };
 use super::sheet::{
     Cells, RawCell, RawSection, SectionSet, fragment_nodes, sections_from_xml, write_cell, write_section,
@@ -283,7 +284,7 @@ fn picture_cells(s: &Shape, cells: &mut Cells) {
 /// else the plain text.
 fn write_text(w: &mut Xml, s: &Shape) {
     let raw = pt_str(&s.pass_through, "vsdx.textXml");
-    let unchanged = !raw.is_empty() && pt_str(&s.pass_through, "vsdx.text") == s.text;
+    let unchanged = keeps_text_markup(s);
     let nodes = if unchanged { fragment_nodes(raw) } else { None };
     if s.text.is_empty() && nodes.is_none() {
         return;
@@ -301,8 +302,29 @@ fn write_text(w: &mut Xml, s: &Shape) {
         }
         None => {
             // characters XML 1.0 cannot carry
-            let text: String = s.text.chars().filter(|&c| c >= ' ' || c == '\n' || c == '\t').collect();
-            w.text(&text);
+            let writable = |c: &char| *c >= ' ' || *c == '\n' || *c == '\t';
+            let runs = diagcraft_model::runs::runs(s);
+            if runs.is_empty() {
+                w.text(&s.text.chars().filter(writable).collect::<String>());
+            } else {
+                // each part after its <cp IX>: 0 for the shape's format, else its Character row
+                let formats = run_formats(s);
+                let chars: Vec<char> = s.text.chars().collect();
+                let mut at = 0;
+                let part = |w: &mut Xml, ix: usize, from: usize, to: usize| {
+                    if from < to {
+                        w.empty("cp", &[("IX", &ix.to_string())]);
+                        w.text(&chars[from..to].iter().filter(|c| writable(c)).collect::<String>());
+                    }
+                };
+                for r in &runs {
+                    part(w, 0, at, r.start);
+                    let ix = formats.iter().position(|f| *f == r.format).map_or(0, |i| i + 1);
+                    part(w, ix, r.start, r.end);
+                    at = r.end;
+                }
+                part(w, 0, at, chars.len());
+            }
         }
     }
     w.close();

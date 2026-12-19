@@ -58,6 +58,8 @@ pub struct TextBlock {
     pub color: Color,
     /// Painted behind the text so lines do not run through it (connector labels).
     pub knockout: Option<Color>,
+    /// Characters formatted apart from `format` (empty: all in it).
+    pub runs: Vec<diagcraft_model::runs::Run>,
 }
 
 /// A drawing primitive in page millimetres.
@@ -272,6 +274,7 @@ fn item(
                     format: text::format(s),
                     color: s.text_color(),
                     knockout: Some(options.background),
+                    runs: diagcraft_model::runs::runs(s),
                 }));
             }
         }
@@ -312,6 +315,7 @@ fn item(
                 format: text::format(s),
                 color: s.text_color(),
                 knockout: None,
+                runs: diagcraft_model::runs::runs(s),
             }));
         }
     }
@@ -404,6 +408,7 @@ fn waveform_text(s: &Shape, t: Affine, pr: &diagcraft_wave::WavePrim, family: &s
         },
         color: pr.color,
         knockout: None,
+        runs: Vec::new(),
     }
 }
 

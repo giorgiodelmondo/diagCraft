@@ -617,3 +617,25 @@ pub(crate) fn sheet_from_xml(xml: &str) -> RawShape {
         Err(_) => RawShape::default(),
     }
 }
+
+/// The `<cp IX>` markers of a `<Text>` element's inner XML: (character index in the plain text,
+/// IX), in order.
+pub(crate) fn char_marks(text_xml: &str) -> Vec<(usize, i32)> {
+    fn walk(nodes: &[Node], at: &mut usize, out: &mut Vec<(usize, i32)>, depth: usize) {
+        for node in nodes {
+            match node {
+                Node::Text(t) | Node::CData(t) => *at += t.chars().filter(|c| *c != '\r').count(),
+                Node::El(el) if el.name == "cp" => {
+                    out.push((*at, el.attr("IX").and_then(|v| v.trim().parse().ok()).unwrap_or(0)));
+                }
+                Node::El(el) if depth < 64 => walk(&el.children, at, out, depth + 1),
+                _ => {}
+            }
+        }
+    }
+    let wrapped = format!("<r>{text_xml}</r>");
+    let Ok(root) = craft::xml::parse(wrapped.as_bytes()) else { return Vec::new() };
+    let mut out = Vec::new();
+    walk(&root.children, &mut 0, &mut out, 0);
+    out
+}

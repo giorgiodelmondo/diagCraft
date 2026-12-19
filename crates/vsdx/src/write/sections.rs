@@ -2,8 +2,9 @@
 //! `Hyperlink|Actions|Control|Scratch.<row>.<cell>`, the Character / Paragraph rows of the text
 //! format, and long `User.ld*` payloads split into chunks.
 
-use super::sheet::{Cells, RawCell, RawRow, SectionSet, row, row0};
+use super::sheet::{Cells, RawCell, RawRow, RawSection, SectionSet, row, row0};
 use super::util::{is_numeric, num, quoted, value_text, writable_formula};
+use diagcraft_model::runs::{self, CharFormat};
 use diagcraft_model::text::{BULLET, CHAR_FONT, HORZ_ALIGN, LINE_SPACING};
 use diagcraft_model::{Cell, Shape, names};
 use std::collections::{HashMap, HashSet};
@@ -150,6 +151,9 @@ pub(super) fn apply_text_format(s: &Shape, secs: &mut SectionSet) {
     if !font.is_empty() {
         set_kept(r0, "Font", font);
     }
+    if !keeps_text_markup(s) {
+        write_run_rows(s, secs.section("Character"));
+    }
     if !(s.has_cell(HORZ_ALIGN) || s.has_cell(LINE_SPACING) || s.has_cell(BULLET)) {
         return;
     }
@@ -164,6 +168,43 @@ pub(super) fn apply_text_format(s: &Shape, secs: &mut SectionSet) {
     }
     if s.has_cell(BULLET) {
         set_kept(p0, "Bullet", (s.number(BULLET) as i64).max(0).to_string());
+    }
+}
+
+/// Whether the imported text markup (character and paragraph runs, fields) is written back: the
+/// text and its character runs are the ones read. Else the text, its `<cp>` markers and Character
+/// rows 1.. are written afresh.
+pub(super) fn keeps_text_markup(s: &Shape) -> bool {
+    let pt = |k| super::util::pt_str(&s.pass_through, k);
+    !pt("vsdx.textXml").is_empty() && pt("vsdx.text") == s.text && s.text_value(runs::RUNS) == pt("vsdx.runs")
+}
+
+/// The distinct formats of the shape's runs, in order: Character rows 1, 2...
+pub(super) fn run_formats(s: &Shape) -> Vec<CharFormat> {
+    let mut out: Vec<CharFormat> = Vec::new();
+    for r in runs::runs(s) {
+        if !out.contains(&r.format) {
+            out.push(r.format);
+        }
+    }
+    out
+}
+
+/// Character rows 1.. for the shape's runs (the cells row 0 has stand for the rest).
+fn write_run_rows(s: &Shape, sec: &mut RawSection) {
+    sec.rows.retain(|r| r.ix == 0);
+    let r0 = sec.rows.first().cloned().unwrap_or_else(|| RawRow::indexed(0));
+    for (i, f) in run_formats(s).into_iter().enumerate() {
+        let mut row = RawRow::indexed(i as i64 + 1);
+        if let Some(font) = r0.cells.get("Font") {
+            row.cells.insert("Font".into(), font.clone());
+        }
+        let size = f.size_pt.unwrap_or_else(|| s.char_size());
+        row.cells.insert("Size".into(), RawCell::new(num(size / 72.0), String::new(), "PT"));
+        let color = f.color.unwrap_or_else(|| s.text_color());
+        row.cells.insert("Color".into(), RawCell::new(super::util::color_name(color), String::new(), ""));
+        row.cells.insert("Style".into(), RawCell::value(f.style.to_string()));
+        sec.rows.push(row);
     }
 }
 
