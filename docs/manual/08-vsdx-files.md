@@ -1,12 +1,12 @@
-# 8. Visio files
+# 8. VSDX files
 
-DiagCraft opens and saves Visio drawings (`.vsdx`), opens macro-enabled drawings (`.vsdm`) and
-templates (`.vstx`, `.vstm`), and uses Visio stencils (`.vssx`, `.vssm`) as symbol libraries. No
+DiagCraft opens and saves VSDX drawings (`.vsdx`), opens macro-enabled drawings (`.vsdm`) and
+templates (`.vstx`, `.vstm`), and uses VSDX stencils (`.vssx`, `.vssm`) as symbol libraries. No
 other program needs to be installed for this.
 
-## 8.1 Opening a Visio drawing
+## 8.1 Opening a VSDX drawing
 
-Use *File → Open…* (the file dialog has a *Visio drawing* filter) or pass the file on the command
+Use *File → Open…* (the file dialog has a *VSDX drawing* filter) or pass the file on the command
 line. DiagCraft reads:
 
 * **Pages**, including their size. Background pages become ordinary pages.
@@ -40,9 +40,9 @@ warnings:
 
 Macros in `.vsdm` files are never run.
 
-## 8.2 Saving as a Visio drawing
+## 8.2 Saving as a VSDX drawing
 
-*File → Save As…* offers **Visio drawing** (`.vsdx`) next to **DiagCraft drawing** (`.diagcraft`).
+*File → Save As…* offers **VSDX drawing** (`.vsdx`) next to **DiagCraft drawing** (`.diagcraft`).
 After that, *File → Save* keeps writing the `.vsdx` file. The command line converts as well:
 
 ```text
@@ -52,21 +52,21 @@ diagcraft-cli convert drawing.diagcraft drawing.vsdx
 The written file contains:
 
 * every page, shape, group, connector and its glue, and the text and formatting;
-* shapes DiagCraft draws that have no direct equivalent in Visio files (for example diamonds and
+* shapes DiagCraft draws that have no direct equivalent in VSDX files (for example diamonds and
   text shapes) as ordinary geometry, tagged so that DiagCraft restores them exactly;
 * DiagCraft's glue details (perimeter positions, pin glue) in extra user cells, so a re-opened file
   connects exactly as before;
 * waveforms as drawn shapes plus their WaveJSON ([7.5](07-waveforms.md#waveforms-in-files));
-* everything that was kept from an imported Visio file.
+* everything that was kept from an imported VSDX file.
 
 The same drawing always produces the same file, byte for byte. If something could not be saved
 (for example the macros of a `.vsdm` file), the status bar shows a warning after saving.
 
-## 8.3 Visio stencils
+## 8.3 VSDX stencils
 
 *Tools → Open Stencil…* adds the masters of a `.vssx` or `.vssm` stencil to the Shapes panel as a
 library of its own. Placing a master copies its shapes onto the page. Opened stencils are not
 remembered: they disappear when the libraries are reloaded or DiagCraft is closed
-([5.6](05-libraries.md#visio-stencils)).
+([5.6](05-libraries.md#vsdx-stencils)).
 
 Opening a stencil with *File → Open…* gives an empty drawing, because a stencil has no pages.

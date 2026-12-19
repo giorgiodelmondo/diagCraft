@@ -57,7 +57,7 @@ connector under the shape is highlighted; on release, *A → B* becomes *A → s
 
 | Mode | Behaviour | Created by |
 |---|---|---|
-| **Pinned** | attached to a connection point (a symbol pin, a Visio connection point); the route leaves in the pin's direction | dropping an end on a connection point |
+| **Pinned** | attached to a connection point (a symbol pin, a VSDX connection point); the route leaves in the pin's direction | dropping an end on a connection point |
 | **Perimeter** | a fixed point **anywhere on the outline**, also on rotated and curved shapes; it keeps its relative position when the shape is resized | dropping an end on a shape's outline (the default); anchor points |
 | **Dynamic** | glued to the shape as a whole; the router chooses the side and the point each time | <kbd>Shift</kbd> while gluing; AutoConnect |
 | **Free** | not attached | dropping an end on empty canvas |
@@ -75,7 +75,7 @@ the file.
 
 ## 4.4 Connection points
 
-Library symbols and Visio masters carry explicit connection points. Symbol pins have a number, a
+Library symbols and VSDX masters carry explicit connection points. Symbol pins have a number, a
 name, an electrical type (passive, input, output, bidirectional, tri-state, power in, power out,
 open collector, open emitter, no-connect, unspecified) and the direction in which a wire leaves
 them.
@@ -120,7 +120,7 @@ A connector's text is drawn on its route:
 * placed again whenever the route changes, on the canvas, in printouts and in exports.
 
 Connector text is set from scripts (`c.text = "…"`, [chapter 9](09-scripting.md)), by AI agents,
-or comes with an imported Visio drawing.
+or comes with an imported VSDX drawing.
 
 ## 4.7 Connectors in scripts
 

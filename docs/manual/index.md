@@ -13,10 +13,10 @@ electrical and electronic schematics.
 | [2 The workspace](02-workspace.md) | find your way around: toolbars, menus, panels, command palette, status bar, recovery |
 | [3 Drawing](03-drawing.md) | place and edit shapes, text, groups and pages; print and export |
 | [4 Connectors and routing](04-connectors.md) | connect shapes: glue, AutoConnect, the orthogonal router, moving segments |
-| [5 Symbol libraries](05-libraries.md) | use the built-in libraries, KiCad libraries and Visio stencils, write your own |
+| [5 Symbol libraries](05-libraries.md) | use the built-in libraries, KiCad libraries and VSDX stencils, write your own |
 | [6 Schematics](06-schematic.md) | draw net-aware schematics, run the electrical rules check, export netlists and BOMs |
 | [7 Timing diagrams](07-waveforms.md) | draw waveforms (WaveDrom / WaveJSON compatible) |
-| [8 Visio files](08-visio-files.md) | open and save `.vsdx` drawings and use Visio stencils |
+| [8 VSDX files](08-vsdx-files.md) | open and save `.vsdx` drawings and use VSDX stencils |
 | [9 Scripting](09-scripting.md) | automate drawings with Rhai scripts, in the app or from the command line |
 | [10 AI agents](10-ai-agents.md) | let your own coding agent draw and edit, from the Assistant panel or over MCP |
 | [11 Reference](11-reference.md) | look up keyboard shortcuts, menus, the command line, file locations, troubleshooting |

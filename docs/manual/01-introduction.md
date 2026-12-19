@@ -22,14 +22,14 @@ diagrams easier to keep in order:
 * **761 built-in symbols** in eight libraries: General Shapes (flowchart, basic shapes, block
   arrows, containers and callouts), UML, State Machine, Electronics, Electrical & Power, RF &
   Microwave, Network Equipment and Test & Measurement. Electronic symbols come in IEC 60617 and
-  ANSI / IEEE 315 styles; KiCad symbol libraries and Visio stencils can be added
+  ANSI / IEEE 315 styles; KiCad symbol libraries and VSDX stencils can be added
   ([chapter 5](05-libraries.md)).
 * A **net-aware schematic mode** with an electrical rules check and KiCad, SPICE and CSV netlist
   and bill-of-materials export ([chapter 6](06-schematic.md)).
 * A **timing diagram** object compatible with WaveDrom's WaveJSON, edited directly on the page
   ([chapter 7](07-waveforms.md)).
-* **Visio files**: DiagCraft opens `.vsdx` drawings, templates and stencils and saves `.vsdx`
-  drawings ([chapter 8](08-visio-files.md)).
+* **VSDX files**: DiagCraft opens `.vsdx` drawings, templates and stencils and saves `.vsdx`
+  drawings ([chapter 8](08-vsdx-files.md)).
 * **Scripting** in Rhai, with a console in the app and a command-line runner
   ([chapter 9](09-scripting.md)).
 * **AI agents**: the Assistant panel lets a coding agent you already use (Claude Code, Codex and
@@ -60,7 +60,7 @@ Start the editor from its icon, or from a terminal with an optional drawing to o
 ```sh
 diagcraft                      # a new, empty drawing
 diagcraft plan.diagcraft       # open a drawing
-diagcraft office.vsdx          # open a Visio drawing
+diagcraft office.vsdx          # open a VSDX drawing
 ```
 
 The built-in symbol libraries and scripts are read from the `libs` and `scripts` folders next to
@@ -73,10 +73,10 @@ One window holds one drawing. A new drawing has one A4 landscape page (297 × 21
 | Extension | Open | Save | Notes |
 |---|:-:|:-:|---|
 | `.diagcraft` | ✓ | ✓ | **Native format.** A JSON text file with pages, shapes and their cells, geometry, glue, shape data and waveforms. Saves are atomic: a failed save never leaves a truncated file. |
-| `.vsdx` | ✓ | ✓ | Visio drawing. DiagCraft data that the Visio format has no place for is kept in extra cells, so a re-opened file stays fully editable ([chapter 8](08-visio-files.md)). |
-| `.vsdm` | ✓ | — | Macro-enabled Visio drawing: opened like `.vsdx`; macros are not run. |
-| `.vstx`, `.vstm` | ✓ | — | Visio templates: opened as a drawing. |
-| `.vssx`, `.vssm` | ✓ | — | Visio stencils. A stencil has no pages, so *File → Open…* gives an empty drawing; use *Tools → Open Stencil…* to add its masters to the Shapes panel. |
+| `.vsdx` | ✓ | ✓ | VSDX drawing. DiagCraft data that the VSDX format has no place for is kept in extra cells, so a re-opened file stays fully editable ([chapter 8](08-vsdx-files.md)). |
+| `.vsdm` | ✓ | — | Macro-enabled VSDX drawing: opened like `.vsdx`; macros are not run. |
+| `.vstx`, `.vstm` | ✓ | — | VSDX templates: opened as a drawing. |
+| `.vssx`, `.vssm` | ✓ | — | VSDX stencils. A stencil has no pages, so *File → Open…* gives an empty drawing; use *Tools → Open Stencil…* to add its masters to the Shapes panel. |
 | `.kicad_sym` | import | — | KiCad symbol libraries become user libraries (*Tools → Import KiCad Symbol Library…*). |
 | WaveJSON (`.json`, `.json5`, `.js`, `.txt`) | import | — | Timing diagrams ([chapter 7](07-waveforms.md)). A waveform can also be exported as SVG. |
 | `.pdf`, `.svg`, `.png` | — | export | *File → Export…* (current page or all pages, [3.10](03-drawing.md#print-export)). |
@@ -85,5 +85,5 @@ One window holds one drawing. A new drawing has one A4 landscape page (297 × 21
 !!! note "Which files Save writes in place"
     *File → Save* writes back to `.diagcraft` and `.vsdx` files. Any other file you opened
     (`.vsdm`, templates, stencils) is an import: the first *Save* opens *Save As*, which
-    offers *DiagCraft drawing* (`.diagcraft`) and *Visio drawing* (`.vsdx`). A name typed without
+    offers *DiagCraft drawing* (`.diagcraft`) and *VSDX drawing* (`.vsdx`). A name typed without
     an extension gets `.diagcraft`.

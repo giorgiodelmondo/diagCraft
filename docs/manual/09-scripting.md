@@ -270,7 +270,7 @@ limit cannot be caught.
 diagcraft-cli script build.rhai [--open drawing.diagcraft] [--save out.vsdx] [--trusted] [--timeout 60000] [args...]
 ```
 
-* `--open` loads a drawing first (`.diagcraft` or a Visio file); otherwise the script
+* `--open` loads a drawing first (`.diagcraft` or a VSDX file); otherwise the script
   starts with a new one-page drawing.
 * `--save` saves the result; the extension chooses the format (`.diagcraft`, `.vsdx`, `.svg`,
   `.png`, `.pdf`).

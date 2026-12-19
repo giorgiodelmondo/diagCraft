@@ -75,7 +75,7 @@ the shared unit with the first body style are imported. Coordinates are converte
 with the symbol box snapped to the 1.27 mm grid, so that pins stay on the grid. Other elements are
 skipped with a warning.
 
-## 5.6 Visio stencils {#visio-stencils}
+## 5.6 VSDX stencils {#vsdx-stencils}
 
 *Tools → Open Stencil…* adds a `.vssx` or `.vssm` stencil as a library of the Shapes panel: each
 master becomes a tile and is copied onto the page when placed. The stencil stays in the panel until

@@ -137,7 +137,7 @@ ways:
 ## 7.5 Waveforms in files {#waveforms-in-files}
 
 The WaveJSON is stored in the shape's `User.ldWaveJSON` cell. In `.diagcraft` files it is kept as
-it is. When you save as a Visio drawing (`.vsdx`), the waveform is written as ordinary drawn shapes
+it is. When you save as a VSDX drawing (`.vsdx`), the waveform is written as ordinary drawn shapes
 together with its WaveJSON, so it shows in other programs and stays editable when DiagCraft opens
 the file again. Waveforms are included in PDF, SVG and PNG export and in print.
 

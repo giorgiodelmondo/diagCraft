@@ -133,7 +133,7 @@ impl Files {
             .filter(tr("Drawings"), &crate::docfile::OPEN_EXTENSIONS)
             .filter(tr("DiagCraft drawing"), &[diagcraft_io::diagcraft::EXTENSION])
             .filter(tr("Legacy drawing"), &[diagcraft_io::ldgt::EXTENSION])
-            .filter(tr("Visio drawing"), &crate::docfile::OPEN_EXTENSIONS[2..]);
+            .filter(tr("VSDX drawing"), &crate::docfile::OPEN_EXTENSIONS[2..]);
         self.dialogs.ask(self.in_folder(dialog), Ask::Open);
     }
 
@@ -146,7 +146,7 @@ impl Files {
         let dialog = FileDialog::save()
             .title(tr("Save Drawing As"))
             .filter(tr("DiagCraft drawing"), &[diagcraft_io::diagcraft::EXTENSION])
-            .filter(tr("Visio drawing"), &[crate::docfile::VSDX])
+            .filter(tr("VSDX drawing"), &[crate::docfile::VSDX])
             .file_name(format!("{stem}.{}", diagcraft_io::diagcraft::EXTENSION));
         self.dialogs.ask(self.in_folder(dialog), Ask::SaveAs(then));
     }
@@ -208,7 +208,7 @@ impl Files {
     }
 
     pub fn ask_open_stencil(&mut self) {
-        let dialog = FileDialog::open().title(tr("Open Stencil")).filter(tr("Visio stencil"), &["vssx", "vssm"]);
+        let dialog = FileDialog::open().title(tr("Open Stencil")).filter(tr("VSDX stencil"), &["vssx", "vssm"]);
         self.dialogs.ask(self.in_folder(dialog), Ask::OpenStencil);
     }
 

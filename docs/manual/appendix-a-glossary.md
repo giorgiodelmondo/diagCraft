@@ -11,7 +11,7 @@
 | **Cell** | a value (with an optional formula) of a shape, for example `PinX`, `LineColor`, `Prop.Value` or `User.ldWaveJSON` |
 | **Channel separation** | the spacing of parallel connector segments that share a channel |
 | **Command palette** | the search over all commands (<kbd>Ctrl</kbd>+<kbd>K</kbd>) |
-| **Connection point** | a named point on a shape (a symbol pin, a Visio connection point) |
+| **Connection point** | a named point on a shape (a symbol pin, a VSDX connection point) |
 | **Connector** | a line whose ends glue to shapes; routed automatically |
 | **Dynamic glue** | glue to a shape as a whole; the router chooses the side and the point |
 | **Entered group** | a group opened with a second click or a double-click so that its members can be edited (<kbd>Esc</kbd> leaves it) |
@@ -29,10 +29,10 @@
 | **Parametric symbol** | a symbol generated from parameters (pin count, number of ways …) by a Rhai function |
 | **Perimeter glue** | glue to a fixed point on a shape's outline |
 | **Pinned glue** | glue to a specific connection point (pin) |
-| **`Prop.*`** | shape data fields (the *Shape Data* of Visio files) |
+| **`Prop.*`** | shape data fields (the *Shape Data* of VSDX files) |
 | **RefDes** | reference designator (`R1`, `U3`), stored in `Prop.RefDes` |
 | **Rhai** | the scripting language of DiagCraft ([chapter 9](09-scripting.md)) |
-| **Stencil** | a Visio library file (`.vssx`, `.vssm`) |
+| **Stencil** | a symbol library file in VSDX stencil format (`.vssx`, `.vssm`) |
 | **Symbol style** | the IEC 60617 or ANSI / IEEE 315 drawing of symbols, set per drawing |
 | **Tile** | the base page size by which an auto-sized page grows |
 | **Transaction** | a group of changes that forms one undo step (`ld.transaction` in scripts) |

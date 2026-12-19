@@ -104,7 +104,7 @@ groups. Groups can be nested.
   the member under the pointer, which you can then edit on its own; the group's box follows the
   member edits. <kbd>Esc</kbd> leaves the group and selects it again.
 * Connectors glue to the **members** of a group, never to the group's box.
-* In `.vsdx` files groups are written and read as Visio groups.
+* In `.vsdx` files groups are written and read as VSDX groups.
 
 ## 3.6 Arrange: align, distribute, stacking order {#arrange}
 
@@ -138,7 +138,7 @@ shrinks again. Content above or left of the page grows it upwards or to the left
 themselves never move.
 
 The tile size of a page can be changed from a script (`page.set_size(w, h)`,
-[chapter 9](09-scripting.md)). Pages imported from Visio keep the size and resize behaviour they had
+[chapter 9](09-scripting.md)). Pages imported from VSDX files keep the size and resize behaviour they had
 there.
 
 ## 3.9 Grid and snapping {#grid-and-snapping}
