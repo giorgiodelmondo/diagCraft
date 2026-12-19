@@ -33,6 +33,10 @@ pub enum DiagCommand {
     Group,
     #[command(icon = "unlink", label = "Ungroup", default = "Cmd+Shift+G")]
     Ungroup,
+    #[command(icon = "network", label = "Layout Top to Bottom")]
+    LayoutTopToBottom,
+    #[command(icon = "layout_grid", label = "Layout Left to Right")]
+    LayoutLeftToRight,
     #[command(icon = "square_plus", label = "Union")]
     Union,
     #[command(icon = "blend", label = "Combine")]

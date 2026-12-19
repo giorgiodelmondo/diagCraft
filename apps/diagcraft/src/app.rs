@@ -1085,6 +1085,12 @@ pub fn editor_command(editor: &mut Editor, command: DiagCommand) -> bool {
         DiagCommand::Ungroup => {
             editor.ungroup_selection();
         }
+        DiagCommand::LayoutTopToBottom => {
+            editor.layout_selection(diagcraft_engine::layout::Direction::TopToBottom);
+        }
+        DiagCommand::LayoutLeftToRight => {
+            editor.layout_selection(diagcraft_engine::layout::Direction::LeftToRight);
+        }
         DiagCommand::Union
         | DiagCommand::Combine
         | DiagCommand::Fragment
@@ -1415,6 +1421,10 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) -> Option<MenuPick> {
                 MenuTitle::new(tr("&Arrange"), |ui| {
                     MenuItem::command(DiagCommand::Group).enabled(selected > 1).show(ui);
                     MenuItem::command(DiagCommand::Ungroup).enabled(selected > 0).show(ui);
+                    Divider::horizontal().show(ui);
+                    for command in [DiagCommand::LayoutTopToBottom, DiagCommand::LayoutLeftToRight] {
+                        MenuItem::command(command).show(ui);
+                    }
                     Divider::horizontal().show(ui);
                     let shape_ops = selected > 1 && app.editor.can_shape_op();
                     for (command, _) in SHAPE_OPS {

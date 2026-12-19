@@ -248,6 +248,12 @@ impl TabDef {
             groups: &[
                 group("group", "Group", "link_layers", &[Item::Big(D(Dc::Group)), Item::Big(D(Dc::Ungroup))]),
                 group(
+                    "layout",
+                    "Layout",
+                    "network",
+                    &[Item::Column(&[D(Dc::LayoutTopToBottom), D(Dc::LayoutLeftToRight)])],
+                ),
+                group(
                     "operations",
                     "Operations",
                     "square_plus",

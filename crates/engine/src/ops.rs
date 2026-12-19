@@ -170,6 +170,13 @@ impl Editor {
         made
     }
 
+    /// Lays out the selected shapes (two or more), else the whole page; the shapes laid out stay
+    /// selected. Returns whether anything moved.
+    pub fn layout_selection(&mut self, direction: crate::layout::Direction) -> bool {
+        let ids = self.selection();
+        self.edit_page("Layout", |p| crate::layout::layout(p, &ids, direction)).unwrap_or(false)
+    }
+
     /// Whether a shape operation applies to the selection.
     pub fn can_shape_op(&self) -> bool {
         self.page().is_some_and(|p| crate::boolean::can_operate(p, &self.selection()))

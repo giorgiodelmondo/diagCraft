@@ -21,6 +21,7 @@ mod formulas;
 pub mod glue;
 pub mod guides;
 mod layers;
+pub mod layout;
 pub mod ops;
 pub mod pages;
 mod router;

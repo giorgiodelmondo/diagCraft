@@ -143,6 +143,8 @@ pub fn menu_of(command: DiagCommand) -> &'static str {
         | RightAngleConnector
         | StraightConnector
         | CurvedConnector
+        | LayoutTopToBottom
+        | LayoutLeftToRight
         | Union
         | Combine
         | Fragment

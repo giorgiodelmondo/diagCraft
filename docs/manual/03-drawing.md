@@ -132,6 +132,15 @@ groups. Groups can be nested.
 | Bring to Front / Send to Back | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> | 1+ | top / bottom of the stacking order |
 | Bring Forward / Send Backward | — | 1+ | one step up / down |
 
+**Automatic layout** (*Arrange → Layout* on the ribbon, the *Arrange* menu and the command
+palette): *Layout Top to Bottom* and *Layout Left to Right* arrange the shapes linked by glued
+connectors in layers, each connector running from one layer to a later one where it can (loops are
+turned around), with the order in each layer chosen to cut crossings and every layer centred on
+one axis. It acts on the selected shapes, or on the whole page when fewer than two are selected;
+the laid-out shapes keep the top-left corner of their bounds. Shapes no connector links (titles,
+notes) are left where they are, so move them afterwards if they overlap. The connectors involved
+lose their manual routes and route afresh. *Undo* restores the previous arrangement.
+
 **Shape operations** (*Arrange → Operations* on the ribbon, the *Arrange* menu and the command
 palette) combine the **areas** of two or more selected shapes into new drawn shapes (*Path*),
 which replace them and become the selection. Connectors, lines and shapes inside groups do not
