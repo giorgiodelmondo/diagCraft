@@ -597,6 +597,15 @@ impl Shape {
         self.line_color().with_transparency(self.number_or(names::LINE_TRANS, 0.0))
     }
 
+    /// The address of the shape's first hyperlink that has one (`Hyperlink.<row>.Address`).
+    pub fn hyperlink_address(&self) -> Option<String> {
+        self.cells
+            .keys()
+            .filter(|k| k.starts_with("Hyperlink.") && k.ends_with(".Address"))
+            .map(|k| self.text_value(k).trim().to_owned())
+            .find(|a| !a.is_empty())
+    }
+
     /// The drop shadow, when the shape has one: its colour (through its transparency) and how far
     /// it lies from the shape (mm, y down; 2 mm right and down unless set).
     pub fn shadow(&self) -> Option<(Color, Vec2)> {

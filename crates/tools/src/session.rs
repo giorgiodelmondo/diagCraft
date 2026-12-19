@@ -97,7 +97,7 @@ pub(crate) fn redo_tool(call: &mut Call<'_>, _: &Value) -> Result<Value, ToolErr
 }
 
 /// The formats export writes.
-const FORMATS: &[&str] = &["diagcraft", "vsdx", "svg", "png", "pdf"];
+const FORMATS: &[&str] = &["diagcraft", "vsdx", "svg", "png", "jpg", "jpeg", "pdf", "html", "htm"];
 
 pub(crate) fn export_tool(call: &mut Call<'_>, args: &Value) -> Result<Value, ToolError> {
     let given = Path::new(str_arg(args, "path").unwrap_or_default());
@@ -108,7 +108,8 @@ pub(crate) fn export_tool(call: &mut Call<'_>, args: &Value) -> Result<Value, To
         return Err(ToolError::invalid(message));
     }
     let path = call.set.options().files.check(given, Access::Write)?;
-    let single_page = args.get("page").is_some() && matches!(ext.as_str(), "svg" | "png" | "pdf");
+    let single_page =
+        args.get("page").is_some() && matches!(ext.as_str(), "svg" | "png" | "jpg" | "jpeg" | "pdf" | "html" | "htm");
     let warnings = if single_page {
         let page = page_arg(call.doc(), args, call.editor.page_index())?;
         export_file(call.doc(), &[page], &path, &ExportOptions::default())

@@ -92,6 +92,11 @@ pub(crate) fn write(prepared: &Prepared, style: &Style<'_>) -> String {
     }
     let mut gradients = 0;
     for item in &prepared.scene.items {
+        let link = prepared.links.get(&item.shape);
+        if let Some(address) = link {
+            w.line(1);
+            w.tag("a").attr("href", address).open();
+        }
         w.line(1);
         w.tag("g").attr("id", format!("shape-{}", item.shape)).open();
         for prim in &item.prims {
@@ -108,6 +113,10 @@ pub(crate) fn write(prepared: &Prepared, style: &Style<'_>) -> String {
         }
         w.line(1);
         w.close();
+        if link.is_some() {
+            w.line(1);
+            w.close();
+        }
     }
     w.line(0);
     w.close();

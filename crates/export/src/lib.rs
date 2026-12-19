@@ -44,7 +44,9 @@ pub enum Error {
     Render(String),
     #[error("PNG encoding failed: {0}")]
     Png(String),
-    #[error("unsupported export format '{0}' (supported: .svg, .png, .pdf)")]
+    #[error("JPEG encoding failed: {0}")]
+    Encode(String),
+    #[error("unsupported export format '{0}' (supported: .svg, .png, .jpg, .pdf, .html)")]
     Format(String),
     #[error("cannot write {path}: {source}")]
     Io { path: PathBuf, source: std::io::Error },
@@ -113,8 +115,10 @@ impl Default for PdfOptions<'_> {
 /// [`export_file`] options.
 #[derive(Clone, Debug)]
 pub struct ExportOptions<'a> {
-    /// PNG resolution, pixels per inch.
+    /// PNG and JPEG resolution, pixels per inch.
     pub dpi: f64,
+    /// JPEG quality, 1 to 100.
+    pub quality: u8,
     pub background: Color,
     pub transparent: bool,
     /// PDF title; SVGs carry their page names.
@@ -126,6 +130,7 @@ impl Default for ExportOptions<'_> {
     fn default() -> Self {
         ExportOptions {
             dpi: 200.0,
+            quality: JPEG_QUALITY,
             background: Color::WHITE,
             transparent: false,
             title: None,
@@ -207,7 +212,7 @@ pub fn tiled_pdf(
             let area = area + whole.area.origin().to_vec2();
             let mut scene = whole.scene.clone();
             scene.items.retain(|item| item.bounds.overlaps(area) || area.contains_rect(item.bounds));
-            prepared.push(content::Prepared { area, scene });
+            prepared.push(content::Prepared { area, scene, links: Default::default() });
         }
     }
     let background = (!options.transparent).then_some(options.background);
@@ -219,6 +224,83 @@ pub fn tiled_pdf(
 pub fn page_png(doc: &Document, page_index: usize, options: &PngOptions<'_>) -> Result<Vec<u8>> {
     let (svg, px) = raster_svg(doc, page_index, options)?;
     png::render(&svg, px, !options.transparent && options.background.a == 255)
+}
+
+/// The JPEG quality unless asked for another.
+pub const JPEG_QUALITY: u8 = 90;
+
+/// The JPEG of page `page_index` at `quality` (1 to 100): as [`page_png`] draws it, on the
+/// background colour (a JPEG has no transparency), its resolution stored in the file.
+pub fn page_jpeg(doc: &Document, page_index: usize, options: &PngOptions<'_>, quality: u8) -> Result<Vec<u8>> {
+    let opaque = PngOptions { transparent: false, background: Color { a: 255, ..options.background }, ..*options };
+    let (width, height, rgba) = page_rgba(doc, page_index, &opaque)?;
+    let dpi = if options.dpi.is_finite() && options.dpi > 0.0 { options.dpi.round().min(65535.0) as u16 } else { 200 };
+    // JFIF 1.02, density in dots per inch
+    let [hi, lo] = dpi.to_be_bytes();
+    let app0 = vec![b'J', b'F', b'I', b'F', 0, 1, 2, 1, hi, lo, hi, lo, 0, 0];
+    craft::jpeg::encode_baseline(
+        &rgba,
+        width as usize,
+        height as usize,
+        4,
+        quality.clamp(1, 100),
+        craft::jpeg::ChromaSubsampling::S444,
+        &[(0xE0, app0)],
+    )
+    .map_err(|e| Error::Encode(e.to_string()))
+}
+
+/// One HTML file showing `pages`: the document title, links to the pages, and each page as an
+/// inline SVG scaled to the window, its shapes' hyperlinks clickable.
+pub fn pages_html(doc: &Document, pages: &[usize], options: &SvgOptions<'_>, title: &str) -> Result<String> {
+    let mut sections = String::new();
+    let mut nav = String::new();
+    for (n, &index) in pages.iter().enumerate() {
+        let name = &page(doc, index)?.name;
+        let svg = svg_of(doc, index, &SvgOptions { title: false, ..*options }, MIN_STROKE_MM);
+        // the SVG goes inline: without its XML declaration
+        let svg = svg
+            .trim_start()
+            .strip_prefix("<?xml")
+            .and_then(|rest| rest.split_once("?>"))
+            .map_or(svg.as_str(), |(_, s)| s);
+        nav.push_str(&format!("<li><a href=\"#page-{}\">{}</a></li>", n + 1, html_text(name)));
+        sections.push_str(&format!(
+            "<section id=\"page-{}\">\n<h2>{}</h2>\n<div class=\"page\">{}</div>\n</section>\n",
+            n + 1,
+            html_text(name),
+            svg.trim()
+        ));
+    }
+    let nav = if pages.len() > 1 { format!("<nav><ol>{nav}</ol></nav>\n") } else { String::new() };
+    Ok(format!(
+        "<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"generator\" content=\"DiagCraft\">\n<title>{title}</title>\n<style>\n{HTML_STYLE}</style>\n</head>\n<body>\n<h1>{title}</h1>\n{nav}{sections}</body>\n</html>\n",
+        title = html_text(title),
+    ))
+}
+
+const HTML_STYLE: &str =
+    "body { font-family: system-ui, sans-serif; margin: 2rem; background: #f4f4f5; color: #1f2329; }
+nav ol { padding-left: 1.5rem; }
+section { margin: 2rem 0; }
+.page { background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2); display: inline-block; max-width: 100%; }
+.page svg { display: block; max-width: 100%; height: auto; }
+";
+
+/// `text` escaped for HTML text and attribute values.
+fn html_text(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    for c in text.chars() {
+        match c {
+            '&' => out.push_str("&amp;"),
+            '<' => out.push_str("&lt;"),
+            '>' => out.push_str("&gt;"),
+            '"' => out.push_str("&quot;"),
+            '\'' => out.push_str("&#39;"),
+            c => out.push(c),
+        }
+    }
+    out
 }
 
 /// Page `page_index` drawn as [`page_png`] draws it, as straight RGBA pixels: `(width, height,
@@ -264,8 +346,9 @@ pub fn page_file_name(path: &Path, index: usize, count: usize) -> PathBuf {
     path.with_file_name(name)
 }
 
-/// Exports `pages` to `path` by its extension (`.svg`, `.png`, `.pdf`, any case): a PDF holds all
-/// the pages; SVG and PNG write one file per page ([`page_file_name`]). Returns the files written.
+/// Exports `pages` to `path` by its extension (`.svg`, `.png`, `.jpg` or `.jpeg`, `.pdf`, `.html`
+/// or `.htm`, any case): a PDF or an HTML file holds all the pages; SVG, PNG and JPEG write one file
+/// per page ([`page_file_name`]). Returns the files written.
 pub fn export_file(doc: &Document, pages: &[usize], path: &Path, options: &ExportOptions<'_>) -> Result<Vec<PathBuf>> {
     if pages.is_empty() {
         return Err(Error::NoPages);
@@ -281,7 +364,20 @@ pub fn export_file(doc: &Document, pages: &[usize], path: &Path, options: &Expor
         write_file(path, &pages_pdf(doc, pages, &pdf_options)?)?;
         return Ok(vec![path.to_path_buf()]);
     }
-    if ext != "svg" && ext != "png" {
+    if ext == "html" || ext == "htm" {
+        let svg_options = SvgOptions {
+            background: options.background,
+            transparent: options.transparent,
+            title: false,
+            content: options.content,
+        };
+        let stem = path.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
+        let title = options.title.clone().unwrap_or(stem);
+        write_file(path, pages_html(doc, pages, &svg_options, &title)?.as_bytes())?;
+        return Ok(vec![path.to_path_buf()]);
+    }
+    let jpeg = ext == "jpg" || ext == "jpeg";
+    if ext != "svg" && ext != "png" && !jpeg {
         return Err(Error::Format(ext));
     }
     let mut written = Vec::with_capacity(pages.len());
@@ -306,7 +402,11 @@ pub fn export_file(doc: &Document, pages: &[usize], path: &Path, options: &Expor
                 transparent: options.transparent,
                 content: options.content,
             };
-            page_png(doc, index, &png_options)?
+            if jpeg {
+                page_jpeg(doc, index, &png_options, options.quality)?
+            } else {
+                page_png(doc, index, &png_options)?
+            }
         };
         write_file(&file, &bytes)?;
         written.push(file);

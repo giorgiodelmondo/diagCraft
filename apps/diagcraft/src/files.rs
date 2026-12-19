@@ -190,6 +190,8 @@ impl Files {
             .filter(tr("PDF document"), &["pdf"])
             .filter(tr("SVG image"), &["svg"])
             .filter(tr("PNG image"), &["png"])
+            .filter(tr("JPEG image"), &["jpg", "jpeg"])
+            .filter(tr("Web page"), &["html", "htm"])
             .file_name(format!("{stem}.pdf"));
         self.dialogs.ask(self.in_folder(dialog), Ask::Export(settings));
     }

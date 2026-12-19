@@ -26,6 +26,15 @@ pub(crate) struct Prepared {
     /// The exported rectangle, page mm.
     pub area: Rect,
     pub scene: Scene,
+    /// The hyperlinks of the shapes drawn that have one, safe to write as links.
+    pub links: std::collections::HashMap<ShapeId, String>,
+}
+
+/// Whether `address` may be written as a link: no script or data addresses.
+pub(crate) fn safe_link(address: &str) -> bool {
+    let scheme: String = address.chars().take_while(|c| *c != ':').collect::<String>().to_ascii_lowercase();
+    let has_scheme = address.contains(':') && scheme.chars().all(|c| c.is_ascii_alphanumeric() || "+-.".contains(c));
+    !has_scheme || !matches!(scheme.trim(), "javascript" | "vbscript" | "data")
 }
 
 /// The scene of page `index` of `doc` as `content` asks, behind it the shapes of its background
@@ -64,5 +73,15 @@ pub(crate) fn prepare(doc: &Document, index: usize, content: &Content<'_>, backg
     if content.region.is_some() {
         scene.items.retain(|item| item.bounds.overlaps(area) || area.contains_rect(item.bounds));
     }
-    Prepared { area, scene }
+    let shapes = std::iter::once(index).chain(doc.background_chain(index)).filter_map(|i| doc.pages.get(i));
+    let mut links = std::collections::HashMap::new();
+    for page in shapes {
+        for s in &page.shapes {
+            if let Some(address) = s.hyperlink_address().filter(|a| safe_link(a)) {
+                links.entry(s.id).or_insert(address);
+            }
+        }
+    }
+    links.retain(|id, _| scene.items.iter().any(|item| item.shape == *id));
+    Prepared { area, scene, links }
 }

@@ -106,7 +106,7 @@ saved.
 | `.vssx`, `.vssm` | ✓ | — | VSDX stencils. A stencil has no pages, so *File → Open…* gives an empty drawing; use *Tools → Open Stencil…* to add its masters to the Shapes panel. |
 | `.kicad_sym` | import | — | KiCad symbol libraries become user libraries (*Tools → Import KiCad Symbol Library…*). |
 | WaveJSON (`.json`, `.json5`, `.js`, `.txt`) | import | — | Timing diagrams ([chapter 7](07-waveforms.md)). A waveform can also be exported as SVG. |
-| `.pdf`, `.svg`, `.png` | — | export | *File → Export…* (current page or all pages, [3.10](03-drawing.md#print-export)). |
+| `.pdf`, `.svg`, `.png`, `.jpg`, `.html` | — | export | *File → Export…* (current page or all pages, [3.10](03-drawing.md#print-export)). |
 | `.net`, `.cir`, `.csv` | — | export | KiCad and SPICE netlists, CSV netlist and bill of materials ([chapter 6](06-schematic.md)). |
 
 !!! note "Which files Save writes in place"

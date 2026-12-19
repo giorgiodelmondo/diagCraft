@@ -41,7 +41,7 @@
 	Align Text Top	Allinea testo in alto
 	Align Top	Allinea in alto
 	All pages	Tutte le pagine
-	All pages (PDF: one file; SVG, PNG: one file per page)	Tutte le pagine (PDF: un file; SVG, PNG: un file per pagina)
+	All pages (PDF, web page: one file; SVG, PNG, JPEG: one file per page)	Tutte le pagine (PDF, pagina web: un file; SVG, PNG, JPEG: un file per pagina)
 	Allow	Consenti una volta
 	Allow Edits	Consenti modifiche
 	Allow Everything	Consenti tutto
@@ -301,7 +301,7 @@
 	Plan	Piano
 	Plan to Approve	Piano da approvare
 	PNG image	Immagine PNG
-	PNG resolution (dpi)	Risoluzione PNG (dpi)
+	PNG and JPEG resolution (dpi)	Risoluzione PNG e JPEG (dpi)
 	Pointer	Puntatore
 	Polyline	Polilinea
 	Previous	Precedente
@@ -669,3 +669,5 @@
 	Rename	Rinomina
 	Renamed to {name}	Rinominata in {name}
 	Rename…	Rinomina…
+	JPEG image	Immagine JPEG
+	Web page	Pagina web

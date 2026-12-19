@@ -4,7 +4,7 @@
 //! The script works on the drawing `--open` names (`.diagcraft`, `.ldgt`, VSDX), else on a new
 //! one-page drawing; `ARGS` holds the arguments after the file. `print` goes to stdout, the
 //! script's value too; errors go to stderr and end with exit code 1. `--save` writes the result by
-//! extension (`.diagcraft`, `.vsdx`, `.svg`, `.png`, `.pdf`). Modules are imported from the
+//! extension (`.diagcraft`, `.vsdx`, `.svg`, `.png`, `.jpg`, `.pdf`, `.html`). Modules are imported from the
 //! `lib/` folders of the default script folders and of the script's folder and its parent.
 
 use diagcraft_engine::{Editor, Session};

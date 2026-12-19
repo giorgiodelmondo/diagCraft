@@ -80,7 +80,7 @@ All lengths are millimetres, angles are degrees, and *y* grows downwards.
 | `add_page([name])` | adds a page |
 | `undo()`, `redo()` | undo and redo |
 | `save([path])` | saves as `.diagcraft` |
-| `export_file(path)` | writes `.diagcraft`, `.vsdx`, `.svg`, `.png` or `.pdf`, chosen by the extension |
+| `export_file(path)` | writes `.diagcraft`, `.vsdx`, `.svg`, `.png`, `.jpg`, `.pdf` or `.html`, chosen by the extension |
 
 ### Pages
 

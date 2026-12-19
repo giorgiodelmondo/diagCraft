@@ -945,6 +945,7 @@ dependencies = [
  "craft-i18n",
  "craft-image-codecs",
  "craft-imaging",
+ "craft-jpeg",
  "craft-keymap",
  "craft-mcp",
  "craft-mcp-server",

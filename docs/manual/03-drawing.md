@@ -248,7 +248,7 @@ wires snap to a 1 mm grid of their own ([6.2](06-schematic.md#wire-tool)).
 |---|---|---|
 | File → Print… | <kbd>Ctrl</kbd>+<kbd>P</kbd> | the print dialog |
 | File → Print Preview… | — | the same dialog, opened for previewing the pages |
-| File → Export… | <kbd>Ctrl</kbd>+<kbd>E</kbd> | PDF, SVG or PNG files |
+| File → Export… | <kbd>Ctrl</kbd>+<kbd>E</kbd> | PDF, SVG, PNG, JPEG or web page (HTML) files |
 
 **Print.** The print dialog shows a preview of each page, one page per sheet, at the page's own
 size; step through the pages with its pager. Choose the printer (or *Save as PDF*), copies,
@@ -270,10 +270,15 @@ chooses the format:
 
 | Option | Effect |
 |---|---|
-| All pages | PDF: one file with every page; SVG and PNG: one file per page |
+| All pages | PDF and web page: one file with every page; SVG, PNG and JPEG: one file per page |
 | Selected shapes only | only the selection (with group members) of the current page |
-| PNG resolution (dpi) | 36 to 1200 dpi, 200 by default |
-| Transparent background | no white page behind the drawing |
+| PNG and JPEG resolution (dpi) | 36 to 1200 dpi, 200 by default; the JPEG file records it |
+| Transparent background | no white page behind the drawing (not in JPEG, which has no transparency) |
+
+A **web page** (`.html`) is one file to open in any browser or put on a website: the drawing's
+name as its title, a list of the pages when there are several, and each page as a vector picture
+that fits the window. Shapes with a hyperlink ([2.7](02-workspace.md#inspector)) are links you can click, in the
+web page and in SVG files.
 
 The grid, the selection and other on-screen aids never appear in printouts or exports.
 

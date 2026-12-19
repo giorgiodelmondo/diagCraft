@@ -255,8 +255,9 @@ fn session_tools() -> Vec<Tool> {
         tool(
             "export",
             "Export",
-            "Saves a copy of the drawing to an absolute path: .diagcraft (native), .vsdx (Visio), or the pages as \
-             .svg / .png (one file per page) / .pdf; with page, only that page. Only when the user asks for a file.",
+            "Saves a copy of the drawing to an absolute path: .diagcraft (native), .vsdx, or the pages as \
+             .svg / .png / .jpg (one file per page) / .pdf / .html (one file); with page, only that page. Only \
+             when the user asks for a file.",
             object(
                 json!({
                     "path": prop("string", "Absolute output path; the extension selects the format."),

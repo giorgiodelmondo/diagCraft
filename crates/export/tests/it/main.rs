@@ -5,6 +5,7 @@
 mod pdf;
 mod png;
 mod svg;
+mod web;
 
 use craft::xml::El;
 use diagcraft_model::kurbo::{Point, Size};

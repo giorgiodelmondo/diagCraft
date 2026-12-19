@@ -29,8 +29,8 @@ diagcraft-scene = { workspace = true }
 thiserror = { workspace = true }
 # svg: the SVG writer; svg-tree-system-fonts + svg-draw: usvg with text (system fonts) and resvg,
 # for PNG and for the outlines of PDF text the standard fonts cannot encode; pdf-cos + pdf-fonts:
-# the PDF object writer and the standard-14 metrics; png: the PNG encoder.
-craft = { workspace = true, features = ["svg", "svg-tree-system-fonts", "svg-draw", "pdf-cos", "pdf-fonts", "png"] }
+# the PDF object writer and the standard-14 metrics; png: the PNG encoder; jpeg: the JPEG encoder.
+craft = { workspace = true, features = ["svg", "svg-tree-system-fonts", "svg-draw", "pdf-cos", "pdf-fonts", "png", "jpeg"] }
 # The fonts egui ships (already resolved by the workspace): a sans-serif fallback for PNG and PDF
 # outlines when the system has no fonts (headless servers, CI).
 epaint_default_fonts = "0.37"

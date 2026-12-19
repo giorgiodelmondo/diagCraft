@@ -5,14 +5,14 @@ use diagcraft_model::Document;
 use std::path::Path;
 
 /// The formats [`export_document`] writes, for messages.
-const SUPPORTED: &str = ".diagcraft, .vsdx, .svg, .png, .pdf";
+const SUPPORTED: &str = ".diagcraft, .vsdx, .svg, .png, .jpg, .pdf, .html";
 
 /// Saves a copy of `doc` at `path` by its extension (any case):
 ///
 /// - `.diagcraft`: the native document;
 /// - `.vsdx`: a VSDX drawing (warnings: the features the format cannot represent);
-/// - `.pdf`: every page in one PDF;
-/// - `.svg`, `.png`: one file per page, `<stem>-<n>.<ext>` when there are several (a warning lists
+/// - `.pdf`, `.html`: every page in one PDF or web page;
+/// - `.svg`, `.png`, `.jpg`: one file per page, `<stem>-<n>.<ext>` when there are several (a warning lists
 ///   the files).
 ///
 /// `.ldgt` is refused: DiagCraft reads lDiagrams files but does not write them. Returns the
@@ -29,8 +29,8 @@ pub fn export_document(doc: &Document, path: &Path) -> Result<Vec<String>, Strin
              (supported: {SUPPORTED})"
         )),
         "vsdx" => diagcraft_vsdx::write::write_file(doc, path).map_err(|e| e.to_string()),
-        "svg" | "png" | "pdf" => {
-            let pages: Vec<usize> = (0..doc.pages.len()).collect();
+        "svg" | "png" | "jpg" | "jpeg" | "pdf" | "html" | "htm" => {
+            let pages = doc.foreground_pages();
             let written = export_file(doc, &pages, path, &ExportOptions::default()).map_err(|e| e.to_string())?;
             if written.len() > 1 {
                 let names: Vec<String> = written

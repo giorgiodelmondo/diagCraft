@@ -8,7 +8,7 @@
 //!   under `<out>` and validates it.
 //!
 //! `diagcraft-cli convert <in> <out>` reads a `.diagcraft`, `.ldgt` or VSDX drawing and writes it
-//! as `.diagcraft` or `.vsdx`; `diagcraft-cli export <in> <out.svg|png|pdf> [all]` exports the first
+//! as `.diagcraft` or `.vsdx`; `diagcraft-cli export <in> <out.svg|png|jpg|pdf|html> [all]` exports the first
 //! page (or all pages).
 //!
 //! `diagcraft-cli mcp [--open <drawing>] [--automation-read-root <dir>...] [--automation-write-root
@@ -29,7 +29,7 @@ const USAGE: &str = "usage:
   diagcraft-cli ldlib validate <libs dir> [grid mm]
   diagcraft-cli ldlib import-kicad <file.kicad_sym> <out dir>
   diagcraft-cli convert <in> <out.diagcraft|out.vsdx>
-  diagcraft-cli export <in> <out.svg|png|pdf> [all]
+  diagcraft-cli export <in> <out.svg|png|jpg|pdf|html> [all]
   diagcraft-cli mcp [--open <drawing>] [--automation-read-root <dir>...] [--automation-write-root <dir>...]
                     [--when-closed launch|headless|error] [--headless]
   diagcraft-cli script <file.rhai> [--open <drawing>] [--save <path>] [--trusted] [--timeout <ms>] [args...]
@@ -119,7 +119,7 @@ fn convert(input: &Path, output: &Path) -> ExitCode {
 
 fn export(input: &Path, output: &Path, all: bool) -> ExitCode {
     let Some(doc) = read_drawing(input) else { return ExitCode::FAILURE };
-    let pages: Vec<usize> = if all { (0..doc.pages.len()).collect() } else { vec![0] };
+    let pages: Vec<usize> = if all { doc.foreground_pages() } else { vec![0] };
     let options = diagcraft_export::ExportOptions::default();
     match diagcraft_export::export_file(&doc, &pages, output, &options) {
         Ok(files) => {
