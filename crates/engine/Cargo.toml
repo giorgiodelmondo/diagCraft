@@ -19,6 +19,7 @@ path = "tests/it/main.rs"
 workspace = true
 
 [dependencies]
+craft = { workspace = true, features = ["geom", "pathops"] }
 diagcraft-formula = { workspace = true }
 diagcraft-labels = { workspace = true }
 diagcraft-model = { workspace = true }

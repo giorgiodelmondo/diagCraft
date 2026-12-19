@@ -11,6 +11,7 @@
 //! No UI: the canvas, scripts, the MCP server and the assistant all drive the same functions.
 
 pub mod autoconnect;
+pub mod boolean;
 pub mod commands;
 mod connect;
 pub mod edit;

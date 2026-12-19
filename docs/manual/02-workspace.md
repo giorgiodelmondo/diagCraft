@@ -25,7 +25,7 @@ the command palette (2.4).
 | Home | Clipboard (Paste, Cut, Copy, Format Painter); Tools (Pointer, Connector, Text, Rectangle, Ellipse, Diamond, Line, Polyline, Arc, Freeform); Font; Paragraph (text alignment and bullets); Shape Style (fill and line colour, line weight and pattern); Editing (Duplicate, Delete, Select All, Find…, Replace…) |
 | Insert | Pages (Insert Page); Diagrams (Insert Waveform); Symbols (Shapes panel, Open Stencil…, Import KiCad Symbol Library…, Reload Symbol Libraries) |
 | Design | Pages (Page Setup…, duplicate, delete, move and go to pages); Symbol Style (IEC 60617, ANSI / IEEE 315) |
-| Arrange | Group (Group, Ungroup); Order (Bring to Front, Send to Back, and in their menus Bring Forward, Send Backward); Align; Distribute; Rotate and Flip |
+| Arrange | Group (Group, Ungroup); Operations (Union, Combine, Fragment, Intersect, Subtract); Order (Bring to Front, Send to Back, and in their menus Bring Forward, Send Backward); Align; Distribute; Rotate and Flip |
 | Schematic | Wiring (Wire, Bus); Net Symbols; Check (Electrical Rules Check, Annotate, Clean Up Junctions, Line Jumps, Schematic Panel); Export (netlists, bill of materials) |
 | View | Zoom (Fit on Screen, Zoom In and Out, Actual Size, Page Width, Zoom to Selection); Show (Grid, Rulers); Drawing Aids; Panels; Window (Command Palette…, Collapse the Ribbon, Classic Toolbars); Help |
 | Tools | Scripts (Script Console, Run Script…, Reload Startup Scripts); AI (Assistant, Let AI Agents Use DiagCraft) |
@@ -90,7 +90,7 @@ The text commands are also in the **Format** menu.
 |---|---|
 | File | New Drawing, Open…, Open Recent, Save, Save As…, Export…, Print…, Print Preview… |
 | Edit | Undo, Redo; Cut, Copy, Paste, Duplicate, Delete; Select All, Find…, Replace…, Format Painter |
-| Arrange | Group, Ungroup; Bring to Front, Bring Forward, Send Backward, Send to Back; Align Left / Center / Right / Top / Middle / Bottom, Distribute Horizontally / Vertically; Rotate Right 90°, Rotate Left 90°, Flip Horizontal, Flip Vertical; Reset Route, Right-Angle Connector, Straight Connector, Curved Connector |
+| Arrange | Group, Ungroup; Union, Combine, Fragment, Intersect, Subtract; Bring to Front, Bring Forward, Send Backward, Send to Back; Align Left / Center / Right / Top / Middle / Bottom, Distribute Horizontally / Vertically; Rotate Right 90°, Rotate Left 90°, Flip Horizontal, Flip Vertical; Reset Route, Right-Angle Connector, Straight Connector, Curved Connector |
 | Page | Insert Page, Page Setup…, Duplicate Page, Delete Page; Move Page Left, Move Page Right; Previous Page, Next Page |
 | Format | Bold, Italic, Underline; Align Text Left, Center Text, Align Text Right, Justify Text; Align Text Top, Align Text Middle, Align Text Bottom; Bullets |
 | View | Fit on Screen, Zoom In, Zoom Out, Actual Size, Page Width, Zoom to Selection; Rulers, Grid, Snap to Grid, Glue, Auto Anchor Points, AutoConnect, Shapes, Inspector; Assistant, Command Palette…, Collapse the Ribbon, Classic Toolbars; Language |

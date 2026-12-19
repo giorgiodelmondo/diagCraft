@@ -159,6 +159,22 @@ impl Editor {
         Some(g)
     }
 
+    /// Runs a shape operation on the selection; the new shapes become the selection.
+    pub fn shape_op_selection(&mut self, op: crate::boolean::ShapeOp) -> Vec<ShapeId> {
+        let ids = self.selection();
+        if !self.page().is_some_and(|p| crate::boolean::can_operate(p, &ids)) {
+            return Vec::new();
+        }
+        let made = self.edit_page(op.label(), |p| crate::boolean::shape_op(p, &ids, op)).unwrap_or_default();
+        self.selection = made.clone();
+        made
+    }
+
+    /// Whether a shape operation applies to the selection.
+    pub fn can_shape_op(&self) -> bool {
+        self.page().is_some_and(|p| crate::boolean::can_operate(p, &self.selection()))
+    }
+
     /// Ungroups the selected groups; their members become the selection.
     pub fn ungroup_selection(&mut self) -> Vec<ShapeId> {
         let Some(page) = self.page() else { return Vec::new() };

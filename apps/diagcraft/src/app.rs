@@ -30,6 +30,7 @@ use craft::ui::shell::app::ShellApp;
 use craft::ui::shell::embed::CloseDecision;
 use craft::ui::shell::{AppShell, Slot, SlotSize, Title, TitleBar};
 use craft::ui::tabs::{DocumentTab, DocumentTabs, DocumentTabsEvent};
+use diagcraft_engine::boolean::ShapeOp;
 use diagcraft_engine::edit::{Align, Axis, ZOrder};
 use diagcraft_engine::{Editor, Session};
 use diagcraft_io::clipboard;
@@ -39,6 +40,15 @@ use diagcraft_model::{Document, Shape, ShapeId};
 use egui::{Context, Ui, ViewportId};
 use std::path::{Path, PathBuf};
 use std::time::Instant;
+
+/// The shape operations, as commands.
+pub const SHAPE_OPS: [(DiagCommand, ShapeOp); 5] = [
+    (DiagCommand::Union, ShapeOp::Union),
+    (DiagCommand::Combine, ShapeOp::Combine),
+    (DiagCommand::Fragment, ShapeOp::Fragment),
+    (DiagCommand::Intersect, ShapeOp::Intersect),
+    (DiagCommand::Subtract, ShapeOp::Subtract),
+];
 
 /// The grid step, mm.
 /// The grid spacings offered, mm, with their commands.
@@ -862,6 +872,10 @@ impl DiagCraft {
             s.set(command, CommandState::new().enabled(selected > 0));
         }
         s.set(DiagCommand::Group, CommandState::new().enabled(selected > 1));
+        let shape_ops = selected > 1 && editor.can_shape_op();
+        for command in SHAPE_OPS.map(|(c, _)| c) {
+            s.set(command, CommandState::new().enabled(shape_ops));
+        }
         let first = editor.selection().first().and_then(|id| editor.page().and_then(|p| p.shape(*id)));
         let checks = crate::formatbar::checks(first);
         if checks.is_empty() {
@@ -1070,6 +1084,15 @@ pub fn editor_command(editor: &mut Editor, command: DiagCommand) -> bool {
         }
         DiagCommand::Ungroup => {
             editor.ungroup_selection();
+        }
+        DiagCommand::Union
+        | DiagCommand::Combine
+        | DiagCommand::Fragment
+        | DiagCommand::Intersect
+        | DiagCommand::Subtract => {
+            if let Some((_, op)) = SHAPE_OPS.into_iter().find(|(c, _)| *c == command) {
+                editor.shape_op_selection(op);
+            }
         }
         DiagCommand::BringToFront => editor.order_selection(ZOrder::BringToFront),
         DiagCommand::SendToBack => editor.order_selection(ZOrder::SendToBack),
@@ -1392,6 +1415,11 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) -> Option<MenuPick> {
                 MenuTitle::new(tr("&Arrange"), |ui| {
                     MenuItem::command(DiagCommand::Group).enabled(selected > 1).show(ui);
                     MenuItem::command(DiagCommand::Ungroup).enabled(selected > 0).show(ui);
+                    Divider::horizontal().show(ui);
+                    let shape_ops = selected > 1 && app.editor.can_shape_op();
+                    for (command, _) in SHAPE_OPS {
+                        MenuItem::command(command).enabled(shape_ops).show(ui);
+                    }
                     Divider::horizontal().show(ui);
                     for command in [
                         DiagCommand::BringToFront,

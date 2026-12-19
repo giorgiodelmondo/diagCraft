@@ -142,7 +142,12 @@ pub fn menu_of(command: DiagCommand) -> &'static str {
         | ResetRoute
         | RightAngleConnector
         | StraightConnector
-        | CurvedConnector => "Arrange",
+        | CurvedConnector
+        | Union
+        | Combine
+        | Fragment
+        | Intersect
+        | Subtract => "Arrange",
         InsertPage | PageSetup | DuplicatePage | DeletePage | MovePageLeft | MovePageRight | PreviousPage
         | NextPage => "Page",
         Grid | Rulers | SnapToGrid | SnapToShapes | GridSpacing1 | GridSpacing2 | GridSpacing5 | GridSpacing10

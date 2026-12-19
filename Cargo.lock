@@ -939,6 +939,7 @@ dependencies = [
  "craft-draw",
  "craft-font-manager",
  "craft-format",
+ "craft-geom",
  "craft-host",
  "craft-i18n",
  "craft-image-codecs",
@@ -950,6 +951,7 @@ dependencies = [
  "craft-metafile",
  "craft-opc",
  "craft-pages",
+ "craft-pathops",
  "craft-pdf",
  "craft-platform",
  "craft-png",
@@ -2393,6 +2395,7 @@ dependencies = [
 name = "diagcraft-engine"
 version = "0.2.0"
 dependencies = [
+ "craft",
  "diagcraft-formula",
  "diagcraft-labels",
  "diagcraft-model",

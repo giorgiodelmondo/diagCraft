@@ -33,6 +33,16 @@ pub enum DiagCommand {
     Group,
     #[command(icon = "unlink", label = "Ungroup", default = "Cmd+Shift+G")]
     Ungroup,
+    #[command(icon = "square_plus", label = "Union")]
+    Union,
+    #[command(icon = "blend", label = "Combine")]
+    Combine,
+    #[command(icon = "scissors", label = "Fragment")]
+    Fragment,
+    #[command(icon = "squares_subtract", label = "Intersect")]
+    Intersect,
+    #[command(icon = "minus", label = "Subtract")]
+    Subtract,
     #[command(icon = "arrow_up", label = "Bring to Front", default = "Cmd+Shift+F")]
     BringToFront,
     #[command(icon = "arrow_down", label = "Send to Back", default = "Cmd+Shift+B")]

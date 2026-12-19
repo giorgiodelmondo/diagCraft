@@ -132,6 +132,22 @@ groups. Groups can be nested.
 | Bring to Front / Send to Back | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> | 1+ | top / bottom of the stacking order |
 | Bring Forward / Send Backward | — | 1+ | one step up / down |
 
+**Shape operations** (*Arrange → Operations* on the ribbon, the *Arrange* menu and the command
+palette) combine the **areas** of two or more selected shapes into new drawn shapes (*Path*),
+which replace them and become the selection. Connectors, lines and shapes inside groups do not
+take part; connectors glued to the sources are unglued. Each result takes the line, fill, text
+format, transparency, shadow and layer of the shape it comes from.
+
+| Command | Result |
+|---|---|
+| Union | one shape covering every source, with the format of the front-most |
+| Combine | one shape covering what an odd number of sources cover: overlaps become holes |
+| Fragment | every non-overlapping piece as a shape of its own, each with the format of the front-most source covering it |
+| Intersect | one shape covering only what every source covers |
+| Subtract | the back-most source minus every source in front of it |
+
+Curved outlines stay curves. In `.vsdx` files the results are written as ordinary geometry.
+
 ## 3.7 Pages {#pages}
 
 | Task | How |
