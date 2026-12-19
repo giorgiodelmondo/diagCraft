@@ -16,6 +16,7 @@ mod formatbar;
 mod i18n;
 mod inspector;
 mod manual;
+mod pagesetup;
 mod palette;
 mod print;
 mod recovery;

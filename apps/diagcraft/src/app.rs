@@ -70,6 +70,7 @@ pub struct DiagCraft {
     /// The About dialog, while it is open.
     about: Option<crate::about::About>,
     export: crate::export::Export,
+    page_setup: crate::pagesetup::PageSetupDialog,
     printing: crate::print::Printing,
     /// The font families of the format bar, read when it first shows.
     fonts: Option<crate::formatbar::Fonts>,
@@ -148,6 +149,7 @@ impl DiagCraft {
             show_shapes: true,
             about: None,
             export: crate::export::Export::default(),
+            page_setup: crate::pagesetup::PageSetupDialog::default(),
             printing: crate::print::Printing::default(),
             fonts: None,
             print_pdf: None,
@@ -615,6 +617,11 @@ impl DiagCraft {
             DiagCommand::Save => self.save(After::Nothing),
             DiagCommand::SaveAs => self.files.ask_save_as(After::Nothing),
             DiagCommand::Export => self.export.asking = true,
+            DiagCommand::PageSetup => {
+                if let Some(page) = self.editor.page() {
+                    self.page_setup.open(page);
+                }
+            }
             DiagCommand::Print => self.printing.open(&self.editor, false),
             DiagCommand::PrintPreview => self.printing.open(&self.editor, true),
             DiagCommand::FormatPainter => match editor.selection().as_slice() {
@@ -1331,6 +1338,7 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) -> Option<MenuPick> {
                 }),
                 MenuTitle::new(tr("&Page"), |ui| {
                     MenuItem::command(DiagCommand::InsertPage).show(ui);
+                    MenuItem::command(DiagCommand::PageSetup).show(ui);
                     MenuItem::command(DiagCommand::DuplicatePage).show(ui);
                     MenuItem::command(DiagCommand::DeletePage).enabled(pages > 1).show(ui);
                     Divider::horizontal().show(ui);
@@ -1607,6 +1615,14 @@ fn body(ui: &mut Ui, cx: &mut BodyCx<'_>, app: &mut DiagCraft) {
     let has_selection = !app.editor.selection().is_empty();
     if let Some(settings) = app.export.show(ui, has_selection) {
         app.files.ask_export(settings);
+    }
+    if let Some(chosen) = app.page_setup.show(ui) {
+        if chosen.all_pages {
+            app.editor.page_setup_all(chosen.setup);
+        } else {
+            app.editor.page_setup(chosen.setup);
+        }
+        app.canvas.fit_next();
     }
     if let Some(action) = app.printing.poll(ui.ctx()) {
         app.print_action(action);

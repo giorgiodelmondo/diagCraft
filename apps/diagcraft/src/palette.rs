@@ -142,7 +142,8 @@ pub fn menu_of(command: DiagCommand) -> &'static str {
         | ResetRoute
         | RightAngleConnector
         | StraightConnector => "Arrange",
-        InsertPage | DuplicatePage | DeletePage | MovePageLeft | MovePageRight | PreviousPage | NextPage => "Page",
+        InsertPage | PageSetup | DuplicatePage | DeletePage | MovePageLeft | MovePageRight | PreviousPage
+        | NextPage => "Page",
         Grid | Rulers | SnapToGrid | Glue | AutoAnchors | AutoConnect | Inspector | ShapesPanel | Palette
         | ToggleRibbon | ClassicToolbars | ZoomActualSize | ZoomPageWidth | ZoomToSelection => "View",
         SymbolStyleIec | SymbolStyleAnsi | ImportKicad | OpenStencil | ReloadLibraries | ScriptConsole

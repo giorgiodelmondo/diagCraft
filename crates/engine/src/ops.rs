@@ -315,6 +315,18 @@ impl Editor {
         self.cancel();
         self.session.edit("Page Setup", |d| pages::page_setup(d, at, setup));
     }
+
+    /// Page Setup of every page, as one undo step.
+    pub fn page_setup_all(&mut self, setup: pages::PageSetup) {
+        self.cancel();
+        self.session.edit("Page Setup", |d| {
+            let mut changed = false;
+            for i in 0..d.pages.len() {
+                changed |= pages::page_setup(d, i, setup);
+            }
+            changed
+        });
+    }
 }
 
 impl Editor {

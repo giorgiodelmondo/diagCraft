@@ -97,6 +97,9 @@ pub enum DiagCommand {
     FormatPainter,
     #[command(icon = "square_plus", label = "Insert Page")]
     InsertPage,
+    /// The page's size, orientation and Auto Size.
+    #[command(icon = "orientation_landscape", label = "Page Setup…")]
+    PageSetup,
     #[command(icon = "copy", label = "Duplicate Page")]
     DuplicatePage,
     #[command(icon = "trash", label = "Delete Page")]

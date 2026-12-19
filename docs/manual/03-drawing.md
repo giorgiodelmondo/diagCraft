@@ -122,6 +122,7 @@ groups. Groups can be nested.
 | Task | How |
 |---|---|
 | Add a page | the **+** button right of the page tabs, or *Page → Insert Page*. New pages are A4 landscape (297 × 210 mm) and named *Page-n* |
+| Size and orientation | *Page → Page Setup…* (also on the ribbon's Design tab): a paper size (A5 to A0, Letter, Legal, Tabloid) or a custom width and height, portrait or landscape, Auto Size on or off, for the shown page or for all pages. With Auto Size the size you choose is the tile the page grows by ([3.8](#auto-size-pages)) |
 | Duplicate | *Page → Duplicate Page* |
 | Delete | *Page → Delete Page* (a drawing keeps at least one page) |
 | Rename | double-click the tab and type in the Inspector's *Name* field |
@@ -138,8 +139,8 @@ beyond the right edge and the page grows by one tile to the right; move the cont
 shrinks again. Content above or left of the page grows it upwards or to the left; the shapes
 themselves never move.
 
-The tile size of a page can be changed from a script (`page.set_size(w, h)`,
-[chapter 9](09-scripting.md)). Pages imported from VSDX files keep the size and resize behaviour they had
+The tile size of a page is set in *Page → Page Setup…*, where Auto Size can also be turned off
+for a page of fixed size; scripts use `page.set_size(w, h)` ([chapter 9](09-scripting.md)). Pages imported from VSDX files keep the size and resize behaviour they had
 there.
 
 ## 3.9 Grid and snapping {#grid-and-snapping}

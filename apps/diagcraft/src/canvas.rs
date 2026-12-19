@@ -218,6 +218,11 @@ impl CanvasState {
         self.scene = None;
     }
 
+    /// Shows the whole page again on the next pass (its size changed).
+    pub fn fit_next(&mut self) {
+        self.view = CanvasView::new(egui::Rect::NOTHING, self.view.center, self.view.zoom);
+    }
+
     /// Zooms the view to `zoom`: `actual` is the zoom (screen points per millimetre) of 100 %.
     pub fn zoom(&mut self, editor: &Editor, zoom: Zoom, actual: f64) {
         let rect = self.view.rect;
