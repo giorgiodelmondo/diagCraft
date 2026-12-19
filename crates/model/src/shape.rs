@@ -8,6 +8,15 @@ pub const DEFAULT_SHADOW_MM: f64 = 2.0;
 /// The angle of a linear gradient unless set: top to bottom.
 pub const DEFAULT_GRADIENT_ANGLE: f64 = 90.0;
 
+/// A hatched fill: a [`FillPattern`](crate::patterns::FillPattern) in the fill colour over the
+/// background colour (both through the fill transparency).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct FillHatch {
+    pub pattern: crate::patterns::FillPattern,
+    pub color: Color,
+    pub background: Color,
+}
+
 /// A two-colour gradient fill.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct FillGradient {
@@ -551,17 +560,36 @@ impl Shape {
 
     /// The gradient fill, when the shape has one: its colours (through the fill transparency),
     /// its angle and whether it is radial.
+    /// Patterns 25 to 40 of older drawings are gradients too.
     pub fn fill_gradient(&self) -> Option<FillGradient> {
-        if self.number_or(names::FILL_GRADIENT, 0.0) == 0.0 {
-            return None;
-        }
         let trans = self.number_or(names::FILL_TRANS, 0.0);
+        let to = self.color_or(names::FILL_BKGND, Color::WHITE).with_transparency(trans);
+        if self.number_or(names::FILL_GRADIENT, 0.0) == 0.0 {
+            let (angle_deg, radial) = crate::patterns::legacy_gradient(self.fill_pattern())?;
+            return Some(FillGradient { from: self.fill_paint(), to, angle_deg, radial });
+        }
         Some(FillGradient {
             from: self.fill_paint(),
-            to: self.color_or(names::FILL_BKGND, Color::WHITE).with_transparency(trans),
+            to,
             angle_deg: self.number_or(names::FILL_GRADIENT_ANGLE, DEFAULT_GRADIENT_ANGLE),
             radial: self.number_or(names::FILL_GRADIENT_DIR, 0.0) != 0.0,
         })
+    }
+
+    /// The `FillPattern` number: 0 no fill, 1 solid (the default), see [`crate::patterns`].
+    pub fn fill_pattern(&self) -> i32 {
+        self.number_or(names::FILL_PATTERN, 1.0).round() as i32
+    }
+
+    /// The hatched fill, when the shape has one and no gradient.
+    pub fn fill_hatch(&self) -> Option<FillHatch> {
+        if self.number_or(names::FILL_GRADIENT, 0.0) != 0.0 {
+            return None;
+        }
+        let pattern = *crate::patterns::fill_pattern(self.fill_pattern())?;
+        let trans = self.number_or(names::FILL_TRANS, 0.0);
+        let background = self.color_or(names::FILL_BKGND, Color::WHITE).with_transparency(trans);
+        Some(FillHatch { pattern, color: self.fill_paint(), background })
     }
 
     /// The line colour as drawn: [`line_color`](Self::line_color) through its transparency.

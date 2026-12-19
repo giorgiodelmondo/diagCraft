@@ -272,7 +272,13 @@ pub(crate) fn add_style_props(p: &mut Value) {
         ("line_weight", prop("number", "Line weight in mm (typical 0.25-0.5).")),
         ("text_size", prop("number", "Text size in points (typical 7-12).")),
         ("line_pattern", prop("integer", "0 none, 1 solid, 2 dash, 3 dot, 4 dash-dot.")),
-        ("fill_pattern", prop("integer", "0 no fill, 1 solid fill.")),
+        (
+            "fill_pattern",
+            prop(
+                "integer",
+                "0 no fill, 1 solid fill, 2 to 24 lines, grids and dots in the fill colour over FillBkgnd.",
+            ),
+        ),
     ];
     if let Some(o) = p.as_object_mut() {
         for (k, v) in style {

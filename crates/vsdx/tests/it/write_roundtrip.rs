@@ -546,3 +546,21 @@ fn background_pages_round_trip() {
     assert_eq!(d.pages[0].back_page, Some(d.pages[last].id));
     assert_eq!(d.background_chain(0), vec![last]);
 }
+
+#[test]
+fn fill_patterns_round_trip_with_their_background() {
+    let mut doc = native_doc();
+    let id = doc.pages[0].shapes[0].id;
+    let s = doc.pages[0].shape_mut(id).unwrap();
+    s.set_value(names::FILL_PATTERN, 13);
+    s.set_value(names::FILL_FOREGND, "#112233");
+    s.set_value(names::FILL_BKGND, "#ffeecc");
+    let (bytes, _) = write(&doc).unwrap();
+    let read_back = read(&bytes).unwrap();
+    assert!(read_back.warnings.iter().all(|w| !w.contains("pattern")), "{:?}", read_back.warnings);
+    let s = read_back.document.pages[0].shapes.iter().find(|s| s.text == "Rect").unwrap();
+    let h = s.fill_hatch().expect("the pattern");
+    assert_eq!(h.pattern.index, 13);
+    assert_eq!(h.background, diagcraft_model::Color::rgb(0xff, 0xee, 0xcc));
+    assert!(s.number_or(names::FILL_GRADIENT, 0.0) == 0.0);
+}

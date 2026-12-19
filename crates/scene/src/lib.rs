@@ -9,6 +9,7 @@
 //! joins the ends through the manual waypoints) and their line jumps from [`Options::jumps`].
 
 pub mod gradient;
+pub mod hatch;
 pub mod picture;
 pub mod style;
 
@@ -322,10 +323,11 @@ fn item(
             }
         }
         if fill_visible(s) && !paths.fill.elements().is_empty() {
-            prims.push(match gradient::Gradient::of(s) {
-                Some(gradient) => Prim::GradientFill { path: paths.fill, gradient },
-                None => Prim::Fill { path: paths.fill, color: s.fill_paint() },
-            });
+            match (gradient::Gradient::of(s), s.fill_hatch()) {
+                (Some(gradient), _) => prims.push(Prim::GradientFill { path: paths.fill, gradient }),
+                (None, Some(h)) => prims.extend(hatch::prims(&paths.fill, &h)),
+                (None, None) => prims.push(Prim::Fill { path: paths.fill, color: s.fill_paint() }),
+            }
         }
         if picture::has_picture(s) {
             prims.extend(picture_prims(s));

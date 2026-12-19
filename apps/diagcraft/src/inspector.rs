@@ -189,9 +189,24 @@ fn format_rows(ui: &mut Ui, first: &diagcraft_model::Shape, actions: &mut Vec<Ac
                         actions.push(Action::Cell { label: "Fill", name: names::FILL_PATTERN, value });
                     }
                 });
+                if first.fills() {
+                    pattern_rows(ui, first, actions);
+                }
                 labelled(ui, tr("Colour"), |ui| {
                     color(ui, (tr("Fill Color"), "Fill Color"), names::FILL_FOREGND, fill, actions)
                 });
+                if first.fill_hatch().is_some() {
+                    let back = first.color_or(names::FILL_BKGND, Color::WHITE);
+                    labelled(ui, tr("Background"), |ui| {
+                        color(
+                            ui,
+                            (tr("Pattern Background Color"), "Pattern Background Color"),
+                            names::FILL_BKGND,
+                            back,
+                            actions,
+                        )
+                    });
+                }
                 transparency(ui, first, ("Fill Transparency", names::FILL_TRANS), actions);
                 gradient_rows(ui, first, actions);
             });
@@ -248,7 +263,19 @@ fn transparency(ui: &mut Ui, first: &Shape, (label, name): (&'static str, &'stat
     }
 }
 
-/// The drop shadow: on or off, its colour and transparency.
+/// The fill's pattern: solid, or lines, grids and dots over a background colour.
+fn pattern_rows(ui: &mut Ui, first: &Shape, actions: &mut Vec<Action>) {
+    let now = first.fill_pattern();
+    let mut entries = vec![Entry::new(1, tr("Solid").to_owned())];
+    entries.extend(diagcraft_model::patterns::FILL_PATTERNS.iter().map(|p| Entry::new(p.index, tr(p.name).to_owned())));
+    if diagcraft_model::patterns::legacy_gradient(now).is_some() {
+        entries.push(Entry::new(now, tr("Imported Gradient").to_owned()));
+    }
+    if let Some(index) = pick(ui, tr("Pattern"), now, &entries) {
+        actions.push(Action::Cell { label: "Fill Pattern", name: names::FILL_PATTERN, value: index.into() });
+    }
+}
+
 /// The gradient of the fill: on or off, then its end colour, its style and (linear) its angle.
 fn gradient_rows(ui: &mut Ui, first: &Shape, actions: &mut Vec<Action>) {
     let gradient = first.fill_gradient();
@@ -276,6 +303,7 @@ fn gradient_rows(ui: &mut Ui, first: &Shape, actions: &mut Vec<Action>) {
     }
 }
 
+/// The drop shadow: on or off, its colour and transparency.
 fn shadow_rows(ui: &mut Ui, first: &Shape, actions: &mut Vec<Action>) {
     let shadow = first.shadow();
     let _ = Section::fixed(tr("Shadow")).show(ui, |ui, _| {

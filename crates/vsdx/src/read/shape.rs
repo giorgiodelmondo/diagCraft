@@ -453,6 +453,11 @@ impl Reader {
     fn gradient(&self, shape: &mut Shape, eff: &RawShape) {
         let on = eff.cell("FillGradientEnabled").filter(|c| !c.is_themed()).and_then(RawCell::number);
         if on.unwrap_or(0.0) == 0.0 {
+            // a fill pattern draws over the background colour
+            if shape.fill_pattern() >= 2 {
+                let c = self.lookup(eff, "FillBkgnd", StyleKind::Fill);
+                shape.set_value(names::FILL_BKGND, self.color(c.as_ref(), "#ffffff"));
+            }
             return;
         }
         shape.set_value(names::FILL_GRADIENT, 1.0);
@@ -560,8 +565,8 @@ impl Reader {
         if eff.cell("TxtAngle").and_then(RawCell::number).is_some_and(|a| a != 0.0) {
             self.warn("Rotated text blocks are drawn with the shape's rotation.");
         }
-        if self.num(eff, "FillPattern", 1.0, StyleKind::Fill) > 1.0 {
-            self.warn("Fill patterns and gradients are drawn as solid fills.");
+        if self.num(eff, "FillPattern", 1.0, StyleKind::Fill) > 40.0 {
+            self.warn("Unknown fill patterns are drawn as solid fills.");
         }
     }
 }

@@ -71,13 +71,16 @@ fn symbol_text_block(s: &Shape, cells: &mut Cells) {
     put(cells, "TxtLocPinY", th / 2.0, "TxtHeight*0.5");
 }
 
-/// A gradient fill: its angle (radians), its end colour and a FillGradient section with the two
-/// stops, replacing any imported one.
+/// The background colour of a fill pattern or a gradient; for a gradient turned on with
+/// FillGradientEnabled, its angle (radians) and a FillGradient section with the two stops,
+/// replacing any imported one.
 fn gradient_cells(s: &Shape, cells: &mut Cells, secs: &mut SectionSet) {
-    let Some(g) = s.fill_gradient() else { return };
-    put(cells, "FillGradientAngle", g.angle_deg.to_radians(), "");
     let end = s.color_or(names::FILL_BKGND, diagcraft_model::Color::WHITE);
-    cells.insert("FillBkgnd".into(), RawCell::new(color_name(end), formula_of(s, names::FILL_BKGND), ""));
+    if s.fill_pattern() >= 2 || s.fill_gradient().is_some() {
+        cells.insert("FillBkgnd".into(), RawCell::new(color_name(end), formula_of(s, names::FILL_BKGND), ""));
+    }
+    let Some(g) = s.fill_gradient().filter(|_| s.number_or(names::FILL_GRADIENT, 0.0) != 0.0) else { return };
+    put(cells, "FillGradientAngle", g.angle_deg.to_radians(), "");
     let trans = s.number_or(names::FILL_TRANS, 0.0);
     let mut sec = RawSection::new("FillGradient", -1);
     for (ix, color) in [(0, s.fill_color()), (1, end)] {
