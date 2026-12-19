@@ -41,6 +41,40 @@ use egui::{Context, Ui, ViewportId};
 use std::path::{Path, PathBuf};
 use std::time::Instant;
 
+/// The themes, as commands, by theme name.
+const THEMES: [(DiagCommand, &str); 6] = [
+    (DiagCommand::ThemeClassic, "Classic"),
+    (DiagCommand::ThemeSlate, "Slate"),
+    (DiagCommand::ThemeForest, "Forest"),
+    (DiagCommand::ThemeSunset, "Sunset"),
+    (DiagCommand::ThemeOcean, "Ocean"),
+    (DiagCommand::ThemeMono, "Mono"),
+];
+
+/// The quick styles, as commands: strength and accent.
+const QUICK_STYLES: [(DiagCommand, (diagcraft_engine::themes::Strength, usize)); 6] = {
+    use diagcraft_engine::themes::Strength::{Intense, Moderate, Subtle};
+    [
+        (DiagCommand::QuickSubtle1, (Subtle, 0)),
+        (DiagCommand::QuickModerate1, (Moderate, 0)),
+        (DiagCommand::QuickIntense1, (Intense, 0)),
+        (DiagCommand::QuickSubtle2, (Subtle, 1)),
+        (DiagCommand::QuickModerate2, (Moderate, 1)),
+        (DiagCommand::QuickIntense2, (Intense, 1)),
+    ]
+};
+
+fn theme_of(command: DiagCommand) -> Option<diagcraft_engine::themes::Theme> {
+    THEMES.iter().find(|(c, _)| *c == command).and_then(|(_, name)| diagcraft_engine::themes::Theme::named(name))
+}
+
+fn quick_style_of(command: DiagCommand) -> Option<diagcraft_engine::themes::QuickStyle> {
+    QUICK_STYLES
+        .iter()
+        .find(|(c, _)| *c == command)
+        .map(|(_, (strength, accent))| diagcraft_engine::themes::QuickStyle { strength: *strength, accent: *accent })
+}
+
 /// The shape operations, as commands.
 pub const SHAPE_OPS: [(DiagCommand, ShapeOp); 5] = [
     (DiagCommand::Union, ShapeOp::Union),
@@ -750,6 +784,16 @@ impl DiagCraft {
             DiagCommand::Inspector => self.show_inspector = !self.show_inspector,
             DiagCommand::ShapesPanel => self.show_shapes = !self.show_shapes,
             DiagCommand::SymbolStyleIec => self.switch_symbol_style(Style::Iec),
+            command if theme_of(command).is_some() => {
+                if let Some(theme) = theme_of(command) {
+                    self.editor.apply_theme(&theme);
+                }
+            }
+            command if quick_style_of(command).is_some() => {
+                if let Some(style) = quick_style_of(command) {
+                    self.editor.apply_quick_style(style);
+                }
+            }
             DiagCommand::SymbolStyleAnsi => self.switch_symbol_style(Style::Ansi),
             DiagCommand::ImportKicad => self.files.ask_import_kicad(),
             DiagCommand::OpenStencil => self.files.ask_open_stencil(),
@@ -981,6 +1025,13 @@ impl DiagCraft {
         s.set(DiagCommand::FormatPainter, CommandState::new().enabled(selected == 1).checked(self.painter.is_some()));
         let style = document_style(editor.session.document());
         s.set(DiagCommand::SymbolStyleIec, CommandState::new().checked(style == Style::Iec));
+        let theme = diagcraft_engine::themes::document_theme(editor.session.document());
+        for (command, t) in THEMES {
+            s.set(command, CommandState::new().checked(t == theme.name));
+        }
+        for (command, _) in QUICK_STYLES {
+            s.set(command, CommandState::new().enabled(selected > 0));
+        }
         s.set(DiagCommand::SymbolStyleAnsi, CommandState::new().checked(style == Style::Ansi));
         s.set(DiagCommand::ToggleRibbon, CommandState::new().checked(self.ui_prefs.ribbon_minimised));
         s.set(DiagCommand::ClassicToolbars, CommandState::new().checked(self.ui_prefs.classic_toolbars));

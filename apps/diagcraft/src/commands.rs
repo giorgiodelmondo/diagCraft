@@ -155,6 +155,30 @@ pub enum DiagCommand {
     Inspector,
     #[command(icon = "panel_left", label = "Shapes", kind = "toggle", default = "F2")]
     ShapesPanel,
+    #[command(icon = "swatch_book", label = "Classic Theme", kind = "toggle")]
+    ThemeClassic,
+    #[command(icon = "swatch_book", label = "Slate Theme", kind = "toggle")]
+    ThemeSlate,
+    #[command(icon = "swatch_book", label = "Forest Theme", kind = "toggle")]
+    ThemeForest,
+    #[command(icon = "swatch_book", label = "Sunset Theme", kind = "toggle")]
+    ThemeSunset,
+    #[command(icon = "swatch_book", label = "Ocean Theme", kind = "toggle")]
+    ThemeOcean,
+    #[command(icon = "swatch_book", label = "Mono Theme", kind = "toggle")]
+    ThemeMono,
+    #[command(icon = "paint_bucket", label = "Subtle, Accent 1")]
+    QuickSubtle1,
+    #[command(icon = "paint_bucket", label = "Moderate, Accent 1")]
+    QuickModerate1,
+    #[command(icon = "paint_bucket", label = "Intense, Accent 1")]
+    QuickIntense1,
+    #[command(icon = "paint_bucket", label = "Subtle, Accent 2")]
+    QuickSubtle2,
+    #[command(icon = "paint_bucket", label = "Moderate, Accent 2")]
+    QuickModerate2,
+    #[command(icon = "paint_bucket", label = "Intense, Accent 2")]
+    QuickIntense2,
     #[command(icon = "square", label = "Symbol Style: IEC 60617", kind = "toggle")]
     SymbolStyleIec,
     #[command(icon = "triangle", label = "Symbol Style: ANSI / IEEE 315", kind = "toggle")]

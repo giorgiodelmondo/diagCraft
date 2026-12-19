@@ -242,6 +242,24 @@ impl TabDef {
                     ],
                 ),
                 group(
+                    "themes",
+                    "Themes",
+                    "swatch_book",
+                    &[
+                        Item::Column(&[D(Dc::ThemeClassic), D(Dc::ThemeSlate), D(Dc::ThemeForest)]),
+                        Item::Column(&[D(Dc::ThemeSunset), D(Dc::ThemeOcean), D(Dc::ThemeMono)]),
+                    ],
+                ),
+                group(
+                    "quickstyles",
+                    "Quick Styles",
+                    "paint_bucket",
+                    &[
+                        Item::Column(&[D(Dc::QuickSubtle1), D(Dc::QuickModerate1), D(Dc::QuickIntense1)]),
+                        Item::Column(&[D(Dc::QuickSubtle2), D(Dc::QuickModerate2), D(Dc::QuickIntense2)]),
+                    ],
+                ),
+                group(
                     "symbolstyle",
                     "Symbol Style",
                     "square",

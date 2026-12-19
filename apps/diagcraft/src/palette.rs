@@ -155,6 +155,8 @@ pub fn menu_of(command: DiagCommand) -> &'static str {
         Grid | Rulers | SnapToGrid | SnapToShapes | GridSpacing1 | GridSpacing2 | GridSpacing5 | GridSpacing10
         | Glue | AutoAnchors | AutoConnect | Inspector | ShapesPanel | Palette | ToggleRibbon | ClassicToolbars
         | ZoomActualSize | ZoomPageWidth | ZoomToSelection => "View",
+        ThemeClassic | ThemeSlate | ThemeForest | ThemeSunset | ThemeOcean | ThemeMono | QuickSubtle1
+        | QuickModerate1 | QuickIntense1 | QuickSubtle2 | QuickModerate2 | QuickIntense2 => "Design",
         SymbolStyleIec | SymbolStyleAnsi | ImportKicad | OpenStencil | ReloadLibraries | ScriptConsole
         | AssistantPanel | RunScript | ReloadScripts | AgentAccess => "Tools",
         UserManual | About => "Help",

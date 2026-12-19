@@ -391,6 +391,22 @@ impl Editor {
         self.session.edit("Page Setup", |d| pages::page_setup(d, at, setup));
     }
 
+    /// Makes `theme` the document's and recolours it, as one undo step.
+    pub fn apply_theme(&mut self, theme: &crate::themes::Theme) {
+        self.cancel();
+        self.session.edit("Apply Theme", |d| crate::themes::apply_theme(d, theme));
+    }
+
+    /// Formats the selection with a quick style of the document's theme.
+    pub fn apply_quick_style(&mut self, style: crate::themes::QuickStyle) {
+        let ids = self.selection();
+        if ids.is_empty() {
+            return;
+        }
+        let theme = crate::themes::document_theme(self.session.document());
+        self.edit_page("Quick Style", |p| crate::themes::apply_quick_style(&theme, p, &ids, style));
+    }
+
     /// Page Setup of every page, as one undo step.
     pub fn page_setup_all(&mut self, setup: pages::PageSetup) {
         self.cancel();

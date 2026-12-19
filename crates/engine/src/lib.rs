@@ -30,6 +30,7 @@ mod router;
 mod segments;
 mod session;
 mod textblock;
+pub mod themes;
 pub mod transform;
 mod vertex;
 pub mod wave;

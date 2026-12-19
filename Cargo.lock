@@ -2442,6 +2442,7 @@ dependencies = [
  "diagcraft-routing",
  "diagcraft-scene",
  "diagcraft-wave",
+ "serde_json",
 ]
 
 [[package]]

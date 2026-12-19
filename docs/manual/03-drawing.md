@@ -136,6 +136,18 @@ groups. Groups can be nested.
 * Containers and callouts are kept in `.diagcraft` files. In `.vsdx` files they are written as a
   box, a note and a glued line; a callout read back from `.vsdx` no longer moves with its shape.
 
+**Themes and quick styles** (ribbon *Design* tab, and the command palette):
+
+* A **theme** (*Classic*, *Slate*, *Forest*, *Sunset*, *Ocean*, *Mono*) is a pair of accent colours
+  with a text and a connector colour. Choosing one recolours the whole drawing, every page: boxes,
+  drawn shapes, containers and callouts take a pale fill and the line of the first accent, text
+  the theme's text colour, connectors its connector colour. Library symbols, pictures and
+  waveforms keep their own colours. The theme is kept with the drawing (its button shows checked)
+  and *Undo* takes it back. New shapes are not themed until you apply a theme or a quick style.
+* A **quick style** formats the selected shapes in the drawing's theme: *Subtle* (pale fill),
+  *Moderate* (mid fill) or *Intense* (the accent itself, white text), on *Accent 1* or *Accent 2*.
+  A quick style removes a gradient fill; shapes with no fill keep none.
+
 ## 3.6 Arrange: align, distribute, stacking order {#arrange}
 
 | Command | Keys | Needs | Effect |
