@@ -82,6 +82,15 @@ rather than draw from nothing:
 
 As with *New Drawing*, you are asked first whether to save changes to the open drawing.
 
+**Your own templates.** *File → Save as Template…* saves a copy of the drawing in your templates
+folder (`templates` in the DiagCraft data folder: `%LOCALAPPDATA%\diagcraft\templates` on Windows,
+`~/.local/share/diagcraft/templates` on Linux, `~/Library/Application Support/diagcraft/templates`
+on macOS); the drawing you are working on keeps its own file. Every drawing in that folder, VSDX
+templates (`.vstx`) included, is listed under the built-in ones in *File → New from Template*, by
+file name. Picking one starts a new, untitled drawing that is a copy of it, so the template itself
+is never changed; to change a template, open it with *File → Open…* and save it. To remove one,
+delete its file from the folder.
+
 You can also drag a drawing from the file manager onto the window to open it (a VSDX stencil dropped
 there is added to the Shapes panel). *File → Open Recent* lists the last ten drawings you opened or
 saved.

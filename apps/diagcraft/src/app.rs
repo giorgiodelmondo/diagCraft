@@ -163,7 +163,7 @@ pub struct DiagCraft {
     /// The file [`After::OpenHeld`] opens.
     held_open: Option<PathBuf>,
     /// The template [`After::Template`] starts from.
-    held_template: Option<&'static str>,
+    held_template: Option<TemplatePick>,
 }
 
 impl DiagCraft {
@@ -276,11 +276,11 @@ impl DiagCraft {
                     self.open(path);
                 }
             }
-            After::Template => {
-                if let Some(id) = self.held_template.take() {
-                    self.new_from_template(id);
-                }
-            }
+            After::Template => match self.held_template.take() {
+                Some(TemplatePick::Builtin(id)) => self.new_from_template(id),
+                Some(TemplatePick::User(path)) => self.new_from_file(&path),
+                None => {}
+            },
             After::Close => {
                 self.may_close = true;
                 self.close_now = true;
@@ -342,10 +342,34 @@ impl DiagCraft {
     }
 
     /// Opens `path` after asking about the unsaved changes.
-    /// A new drawing from built-in template `id` (after asking to save the current one).
-    fn template_guarded(&mut self, id: &'static str) {
-        self.held_template = Some(id);
+    /// A new drawing from a template (after asking to save the current one).
+    fn template_guarded(&mut self, pick: TemplatePick) {
+        self.held_template = Some(pick);
         self.guard(After::Template);
+    }
+
+    /// A new, untitled drawing that starts as a copy of the drawing at `path` (a user template).
+    fn new_from_file(&mut self, path: &Path) {
+        match crate::docfile::open(path) {
+            Ok(opened) => {
+                let name = path.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
+                self.replace(opened.document, None);
+                self.status = Some(trf("New drawing from the {name} template", &[("name", &name)]));
+            }
+            Err(error) => self.files.tell_error(tr("New from Template"), format!("{}: {error}", path.display())),
+        }
+    }
+
+    /// Writes a copy of the drawing to `path` as a template; the drawing keeps its own file.
+    fn save_template(&mut self, path: &Path) {
+        match crate::docfile::save(self.editor.session.document(), path) {
+            Ok(_) => {
+                let name = path.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
+                self.status =
+                    Some(trf("Saved the template {name}: File > New from Template starts from it", &[("name", &name)]));
+            }
+            Err(error) => self.files.tell_error(tr("Save as Template"), format!("{}: {error}", path.display())),
+        }
     }
 
     fn new_from_template(&mut self, id: &str) {
@@ -437,6 +461,7 @@ impl DiagCraft {
         match step {
             Step::Open(path) => self.open(path),
             Step::SaveTo(path, then) => self.save_to(path, then),
+            Step::SaveTemplate(path) => self.save_template(&path),
             Step::Save(then) => self.save(then),
             Step::Continue(then) => self.after(then),
             Step::ImportKicad(path) => self.import_kicad(&path),
@@ -799,6 +824,7 @@ impl DiagCraft {
             DiagCommand::Open => self.guard(After::Open),
             DiagCommand::Save => self.save(After::Nothing),
             DiagCommand::SaveAs => self.files.ask_save_as(After::Nothing),
+            DiagCommand::SaveAsTemplate => self.files.ask_save_template(),
             DiagCommand::Export => self.export.asking = true,
             DiagCommand::Find => self.find.open_find(),
             DiagCommand::Replace => self.find.open_replace(),
@@ -1507,7 +1533,16 @@ enum MenuPick {
     /// A drawing in File > Open Recent.
     Recent(PathBuf),
     /// A template in File > New from Template.
-    Template(&'static str),
+    Template(TemplatePick),
+}
+
+/// A template picked in File > New from Template.
+#[derive(Clone, Debug, PartialEq)]
+enum TemplatePick {
+    /// A built-in template by id.
+    Builtin(&'static str),
+    /// A drawing in the templates folder.
+    User(PathBuf),
 }
 
 /// The title bar with the menus; what was picked in them that no command carries.
@@ -1531,9 +1566,9 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) -> Option<MenuPick> {
                     for command in crate::ribbon::FILE_COMMANDS {
                         MenuItem::command(command).show(ui);
                         if command == DiagCommand::New
-                            && let Some(id) = template_menu(ui)
+                            && let Some(pick) = template_menu(ui)
                         {
-                            *picked.borrow_mut() = Some(MenuPick::Template(id));
+                            *picked.borrow_mut() = Some(MenuPick::Template(pick));
                         }
                         if command == DiagCommand::Open
                             && let Some(path) = recent_menu(ui, &app.ui_prefs.recent)
@@ -1756,13 +1791,23 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) -> Option<MenuPick> {
 }
 
 /// The Open Recent submenu: the recent drawings by name, numbered, with their folder.
-/// The File > New from Template submenu: the built-in templates; the one picked.
-fn template_menu(ui: &mut Ui) -> Option<&'static str> {
+/// The File > New from Template submenu: the built-in templates, then the user's (the drawings in
+/// the templates folder); the one picked.
+fn template_menu(ui: &mut Ui) -> Option<TemplatePick> {
     let mut picked = None;
     Menu::submenu_row(ui, tr("New from Template"), |ui, _| {
         for t in diagcraft_ops::templates::TEMPLATES {
             if MenuItem::new(tr(t.name)).show(ui).ran {
-                picked = Some(t.id);
+                picked = Some(TemplatePick::Builtin(t.id));
+            }
+        }
+        let mine = crate::files::user_templates();
+        if !mine.is_empty() {
+            Divider::horizontal().show(ui);
+        }
+        for (name, path) in mine {
+            if MenuItem::new(name).show(ui).ran {
+                picked = Some(TemplatePick::User(path));
             }
         }
     });

@@ -31,6 +31,7 @@ pub enum After {
 pub enum Ask {
     Open,
     SaveAs(After),
+    SaveTemplate,
     Unsaved(After),
     ImportKicad,
     InsertPicture,
@@ -53,6 +54,8 @@ pub enum Step {
     Open(PathBuf),
     /// Save to this path, then continue.
     SaveTo(PathBuf, After),
+    /// Save a copy of the drawing here as a template.
+    SaveTemplate(PathBuf),
     /// Save to the document's path (asks for one first when it has none), then continue.
     Save(After),
     /// Go on without saving.
@@ -225,6 +228,23 @@ impl Files {
         self.dialogs.ask(dialog, Ask::RunScript);
     }
 
+    /// Asks where to save the drawing as a template (in the templates folder).
+    pub fn ask_save_template(&mut self) {
+        let stem = self
+            .path
+            .as_deref()
+            .and_then(Path::file_stem)
+            .map_or_else(|| tr("Template").into(), |s| s.to_string_lossy());
+        let mut dialog = FileDialog::save()
+            .title(tr("Save as Template"))
+            .filter(tr("DiagCraft drawing"), &[diagcraft_io::diagcraft::EXTENSION])
+            .file_name(format!("{stem}.{}", diagcraft_io::diagcraft::EXTENSION));
+        if let Some(dir) = templates_dir().filter(|d| std::fs::create_dir_all(d).is_ok()) {
+            dialog = dialog.directory(&dir);
+        }
+        self.dialogs.ask(dialog, Ask::SaveTemplate);
+    }
+
     pub fn ask_open_stencil(&mut self) {
         let dialog = FileDialog::open().title(tr("Open Stencil")).filter(tr("VSDX stencil"), &["vssx", "vssm"]);
         self.dialogs.ask(self.in_folder(dialog), Ask::OpenStencil);
@@ -306,6 +326,10 @@ impl Files {
                 (Ask::LinkData, Answer::Paths(paths)) => paths.into_iter().next().map(Step::LinkData),
                 (Ask::ExportWaveSvg, Answer::Saved { path, .. }) => Some(Step::ExportWaveSvg(path)),
                 (Ask::ExportWaveSvg, Answer::Paths(paths)) => paths.into_iter().next().map(Step::ExportWaveSvg),
+                (Ask::SaveTemplate, Answer::Saved { path, .. }) => Some(Step::SaveTemplate(with_extension(path))),
+                (Ask::SaveTemplate, Answer::Paths(paths)) => {
+                    paths.into_iter().next().map(|p| Step::SaveTemplate(with_extension(p)))
+                }
                 (Ask::SaveAs(then), Answer::Saved { path, .. }) => Some(Step::SaveTo(with_extension(path), then)),
                 (Ask::SaveAs(then), Answer::Paths(paths)) => {
                     paths.into_iter().next().map(|p| Step::SaveTo(with_extension(p), then))
@@ -321,6 +345,26 @@ impl Files {
             })
             .collect()
     }
+}
+
+/// The user's templates: `templates` in the platform data folder.
+pub fn templates_dir() -> Option<PathBuf> {
+    craft::settings::paths::data_dir("diagcraft").map(|d| d.join("templates"))
+}
+
+/// The drawings in the templates folder, by name: (name, path).
+pub fn user_templates() -> Vec<(String, PathBuf)> {
+    let Some(dir) = templates_dir() else { return Vec::new() };
+    let mut out: Vec<(String, PathBuf)> = std::fs::read_dir(dir)
+        .into_iter()
+        .flatten()
+        .flatten()
+        .map(|e| e.path())
+        .filter(|p| crate::docfile::is_drawing(p))
+        .filter_map(|p| Some((p.file_stem()?.to_string_lossy().into_owned(), p)))
+        .collect();
+    out.sort_by_key(|(name, _)| name.to_lowercase());
+    out
 }
 
 /// `path` with the `.diagcraft` extension when it has none.

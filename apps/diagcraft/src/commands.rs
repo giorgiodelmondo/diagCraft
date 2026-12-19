@@ -15,6 +15,8 @@ pub enum DiagCommand {
     Save,
     #[command(icon = "save", label = "Save As…", default = "Cmd+Shift+S")]
     SaveAs,
+    #[command(icon = "layer_template", label = "Save as Template…")]
+    SaveAsTemplate,
     #[command(icon = "export", label = "Export…", default = "Cmd+E")]
     Export,
     #[command(icon = "file", label = "Print…", default = "Cmd+P")]

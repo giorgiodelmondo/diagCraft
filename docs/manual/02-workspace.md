@@ -88,7 +88,7 @@ The text commands are also in the **Format** menu.
 
 | Menu | Commands |
 |---|---|
-| File | New Drawing, New from Template, Open…, Open Recent, Save, Save As…, Export…, Print…, Print Preview… |
+| File | New Drawing, New from Template, Open…, Open Recent, Save, Save As…, Save as Template…, Export…, Print…, Print Preview… |
 | Edit | Undo, Redo; Cut, Copy, Paste, Duplicate, Delete; Select All, Find…, Replace…, Format Painter |
 | Arrange | Group, Ungroup; Layout Top to Bottom, Layout Left to Right; Union, Combine, Fragment, Intersect, Subtract; Bring to Front, Bring Forward, Send Backward, Send to Back; Align Left / Center / Right / Top / Middle / Bottom, Distribute Horizontally / Vertically; Rotate Right 90°, Rotate Left 90°, Flip Horizontal, Flip Vertical; Reset Route, Right-Angle Connector, Straight Connector, Curved Connector |
 | Page | Insert Page, Page Setup…, Duplicate Page, Delete Page; Move Page Left, Move Page Right; Previous Page, Next Page |

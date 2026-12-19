@@ -18,6 +18,11 @@ pub struct Opened {
     pub warnings: Vec<String>,
 }
 
+/// Whether Open reads `path` (by extension).
+pub fn is_drawing(path: &Path) -> bool {
+    path.extension().is_some_and(|e| OPEN_EXTENSIONS.iter().any(|x| e.eq_ignore_ascii_case(x)))
+}
+
 /// Whether `path` is a VSDX package (by extension).
 pub fn is_visio(path: &Path) -> bool {
     diagcraft_vsdx::is_visio_file(path)
