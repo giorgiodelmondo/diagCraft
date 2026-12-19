@@ -17,11 +17,11 @@ can grow to fit their content.
 DiagCraft is written in Rust. The project is under active development and many features are not
 there yet.
 
-![A network diagram in DiagCraft, with the symbol tree on the left and the Inspector on the right](docs/images/network.png)
+![A network diagram in DiagCraft: the ribbon's Home tab above, the symbol tree on the left and the Inspector showing the selected switch's shape data on the right](docs/images/network.png)
 
 | Electronic schematic | Timing diagrams |
 |---|---|
-| ![An op-amp schematic with net labels, power symbols and a bus](docs/images/schematic.png) | ![SPI and I²C timing diagrams drawn from WaveJSON](docs/images/waveforms.png) |
+| ![An op-amp schematic with net labels, power symbols and a bus, with the Schematic tab of the ribbon open](docs/images/schematic.png) | ![SPI and I²C timing diagrams drawn from WaveJSON, one being edited with the contextual Waveform tab](docs/images/waveforms.png) |
 
 ## Independence
 
