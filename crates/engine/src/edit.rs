@@ -8,6 +8,7 @@ use diagcraft_model::group::{
     transform_shape, transform_shapes, with_descendants,
 };
 use diagcraft_model::kurbo::{Affine, Point, Rect, Vec2};
+use diagcraft_model::protection::{Lock, has_lock, is_format_cell, is_locked};
 use diagcraft_model::{
     CellValue, Endpoint, GlueMode, Page, Shape, ShapeId, ShapeKind, connector_waypoints, format_waypoints, names,
     resolve_endpoint, text,
@@ -86,6 +87,75 @@ pub fn move_shapes(page: &mut Page, ids: &[ShapeId], delta: Vec2) {
             s.set_pin(pin);
         }
     }
+}
+
+/// Moves shapes as [`move_shapes`] does, except that a shape whose position is locked keeps it:
+/// `LockMoveX` keeps its x, `LockMoveY` its y (the shape's own locks or those of a group it is in).
+pub fn move_unlocked(page: &mut Page, ids: &[ShapeId], delta: Vec2) {
+    // by which coordinates are locked: none, x, y, both (which stays)
+    let mut classes: [Vec<ShapeId>; 4] = Default::default();
+    for &id in ids {
+        let x = usize::from(is_locked(page, id, Lock::MoveX));
+        let y = usize::from(is_locked(page, id, Lock::MoveY));
+        classes[x | (y << 1)].push(id);
+    }
+    for (k, class) in classes.iter().enumerate().take(3).filter(|(_, c)| !c.is_empty()) {
+        let d = Vec2::new(if k & 1 == 0 { delta.x } else { 0.0 }, if k & 2 == 0 { delta.y } else { 0.0 });
+        move_shapes(page, class, d);
+    }
+}
+
+/// The shapes of `ids` that may be deleted: neither they nor a member of theirs has `LockDelete`.
+pub fn deletable(page: &Page, ids: &[ShapeId]) -> Vec<ShapeId> {
+    ids.iter()
+        .copied()
+        .filter(|id| {
+            !with_descendants(page, &[*id]).iter().any(|m| page.shape(*m).is_some_and(|s| has_lock(s, Lock::Delete)))
+        })
+        .collect()
+}
+
+/// Whether going from `before` to `after` changes something the protection of the shapes `ids`
+/// (2-D shapes; their own locks or those of a group they are in) forbids: the width, the height,
+/// the ratio of the two, the angle or a flip, or the place of a shape whose size stays (a move).
+pub fn breaks_protection(before: &Page, after: &Page, ids: &[ShapeId]) -> bool {
+    const EPS: f64 = 1e-6;
+    let differs = |a: f64, b: f64| (a - b).abs() > EPS;
+    ids.iter().any(|&id| {
+        let (Some(a), Some(b)) = (before.shape(id), after.shape(id)) else { return false };
+        if a.is_connector() {
+            return false;
+        }
+        let locked = |lock| is_locked(before, id, lock);
+        let (sa, sb) = (a.size(), b.size());
+        let resized = differs(sa.width, sb.width) || differs(sa.height, sb.height);
+        let turn = (a.angle() - b.angle()).rem_euclid(360.0);
+        let turned = (turn > EPS && 360.0 - turn > EPS) || a.flip_x() != b.flip_x() || a.flip_y() != b.flip_y();
+        let ratio = |s: diagcraft_model::kurbo::Size| s.width / s.height.max(EPS);
+        (differs(sa.width, sb.width) && locked(Lock::Width))
+            || (differs(sa.height, sb.height) && locked(Lock::Height))
+            || (resized && locked(Lock::Aspect) && (ratio(sa) - ratio(sb)).abs() > EPS * ratio(sa).max(1.0))
+            || (turned && locked(Lock::Rotate))
+            || (!resized && differs(a.pin().x, b.pin().x) && locked(Lock::MoveX))
+            || (!resized && differs(a.pin().y, b.pin().y) && locked(Lock::MoveY))
+    })
+}
+
+/// Runs `f` on `page` unless what it does breaks the protection of `ids`
+/// ([`breaks_protection`]); then the page stays as it was. Whether `f` was kept.
+pub fn unless_protected(page: &mut Page, ids: &[ShapeId], f: impl FnOnce(&mut Page)) -> bool {
+    let before = page.clone();
+    f(page);
+    if breaks_protection(&before, page, ids) {
+        *page = before;
+        return false;
+    }
+    true
+}
+
+/// Whether shape `id` keeps its format (`LockFormat` on it or on a group it is in).
+fn format_locked(page: &Page, id: ShapeId) -> bool {
+    is_locked(page, id, Lock::Format)
 }
 
 /// Removes shapes. Surviving connectors glued to removed shapes are unglued, free at their current
@@ -398,7 +468,7 @@ pub fn align(page: &mut Page, ids: &[ShapeId], how: Align, anchor: Option<ShapeI
             Align::Bottom => Vec2::new(0.0, reference.y1 - b.y1),
         };
         if d.x.abs() > 1e-9 || d.y.abs() > 1e-9 {
-            move_shapes(page, &[id], d);
+            move_unlocked(page, &[id], d);
         }
     }
     fit_parent_groups(page, &items);
@@ -424,7 +494,7 @@ pub fn distribute(page: &mut Page, ids: &[ShapeId], axis: Axis) {
     for (id, r) in boxes {
         let d = pos - lo(&r);
         if d.abs() > 1e-9 {
-            move_shapes(page, &[id], if h { Vec2::new(d, 0.0) } else { Vec2::new(0.0, d) });
+            move_unlocked(page, &[id], if h { Vec2::new(d, 0.0) } else { Vec2::new(0.0, d) });
         }
         pos += len(&r) + gap;
     }
@@ -551,9 +621,14 @@ fn shape_only(name: &str) -> bool {
 }
 
 /// Sets a cell on the shapes and the members of groups; `None` removes it. Picking a fill or line
-/// colour makes a hidden fill or line visible, as VSDX editors do.
+/// colour makes a hidden fill or line visible, as VSDX editors do. A format cell leaves the shapes
+/// whose format is locked as they are.
 pub fn set_cell(page: &mut Page, ids: &[ShapeId], name: &str, value: Option<CellValue>) {
+    let format = is_format_cell(name);
     for id in with_descendants(page, ids) {
+        if format && format_locked(page, id) {
+            continue;
+        }
         let Some(s) = page.shape_mut(id).filter(|s| !s.is_group()) else { continue };
         if (arrow_cell(name) && !s.takes_arrows()) || (shape_only(name) && s.is_connector()) {
             continue;
@@ -573,9 +648,12 @@ pub fn set_cell(page: &mut Page, ids: &[ShapeId], name: &str, value: Option<Cell
 }
 
 /// Sets (`on`) or clears the `CharStyle` bit `bit` (1 bold, 2 italic, 4 underline) on the shapes and
-/// the members of groups, keeping each shape's other bits.
+/// the members of groups, keeping each shape's other bits. Shapes whose format is locked stay.
 pub fn set_char_style(page: &mut Page, ids: &[ShapeId], bit: i64, on: bool) {
     for id in with_descendants(page, ids) {
+        if format_locked(page, id) {
+            continue;
+        }
         let Some(s) = page.shape_mut(id).filter(|s| !s.is_group()) else { continue };
         let style = s.number(names::CHAR_STYLE) as i64;
         let style = if on { style | bit } else { style & !bit };
@@ -603,10 +681,13 @@ pub fn format_cells() -> impl Iterator<Item = &'static str> {
 }
 
 /// Copies the format cells of `source` onto the shapes (arrows only between shapes that take
-/// them, fill cells only between 2-D shapes).
+/// them, fill cells only between 2-D shapes). Shapes whose format is locked stay.
 pub fn apply_format(page: &mut Page, source: &Shape, ids: &[ShapeId]) {
     let src = source.clone(); // the source may be among the targets
     for id in with_descendants(page, ids) {
+        if format_locked(page, id) {
+            continue;
+        }
         let Some(s) = page.shape_mut(id).filter(|s| !s.is_group() && s.id != src.id) else { continue };
         for name in format_cells() {
             if arrow_cell(name) && (!s.takes_arrows() || !src.takes_arrows()) {

@@ -215,7 +215,7 @@ pub fn layout(page: &mut Page, ids: &[ShapeId], direction: Direction) -> bool {
         let centre = if vertical { origin.origin() + Vec2::new(a, d) } else { origin.origin() + Vec2::new(d, a) };
         let delta = centre - bounds[v].center();
         if delta.hypot() > 1e-9 {
-            edit::move_shapes(page, &[nodes[v]], delta);
+            edit::move_unlocked(page, &[nodes[v]], delta);
             moved = true;
         }
     }

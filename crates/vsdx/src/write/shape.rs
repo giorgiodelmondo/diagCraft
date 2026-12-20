@@ -47,8 +47,17 @@ const OWN_CELLS: [&str; 20] = [
 ];
 
 /// Model cells written as ShapeSheet cells of the same name, as they are.
-const PLAIN_CELLS: [&str; 10] = [
+const PLAIN_CELLS: [&str; 19] = [
     names::LOCK_ASPECT,
+    names::LOCK_MOVE_X,
+    names::LOCK_MOVE_Y,
+    names::LOCK_WIDTH,
+    names::LOCK_HEIGHT,
+    names::LOCK_ROTATE,
+    names::LOCK_DELETE,
+    names::LOCK_SELECT,
+    names::LOCK_TEXT_EDIT,
+    names::LOCK_FORMAT,
     names::COMMENT,
     names::LAYER_MEMBER,
     names::FILL_TRANS,
@@ -86,7 +95,7 @@ fn is_text_cell(s: &Shape, key: &str) -> bool {
 
 impl Writer<'_> {
     /// The model's cells that are plain ShapeSheet cells: those the importer listed (`vsdx.cells`), the
-    /// text block cells and `LockAspect`. Others are reported.
+    /// text block cells and the Protection cells (`LockAspect`, `LockMoveX`, ...). Others are reported.
     fn plain_cells(&mut self, s: &Shape) -> Cells {
         let listed: HashSet<&str> =
             pt_str(&s.pass_through, "vsdx.cells").split(',').filter(|c| !c.is_empty()).collect();

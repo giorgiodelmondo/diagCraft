@@ -20,6 +20,10 @@ line. DiagCraft reads:
 * **Connections**: glued connector ends stay glued.
 * **Shape data and formulas**: formulas are kept in their original syntax and evaluated when the
   file is opened.
+* **Protection**: the `LockWidth`, `LockHeight`, `LockAspect`, `LockMoveX`, `LockMoveY`,
+  `LockRotate`, `LockTextEdit`, `LockFormat`, `LockSelect` and `LockDelete` cells of a shape (or of
+  its master) protect it in DiagCraft as they do in VSDX editors ([3.13](03-drawing.md#protection)),
+  and are written back when you save.
 
 What DiagCraft cannot show is not thrown away: it is kept with the drawing and written back when
 you save as `.vsdx` again. This includes the parts of the file DiagCraft does not use, the cells and

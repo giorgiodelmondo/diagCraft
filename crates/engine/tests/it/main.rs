@@ -8,6 +8,7 @@ mod connect;
 mod edit;
 mod editor;
 mod ops;
+mod protection;
 mod session;
 mod transform;
 mod vertex;

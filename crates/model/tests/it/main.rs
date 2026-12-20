@@ -5,6 +5,7 @@
 mod core;
 mod drawing;
 mod group;
+mod protection;
 
 use diagcraft_model::kurbo::{Point, Vec2};
 

@@ -204,6 +204,21 @@ pub mod names {
     pub const WAYPOINTS: &str = "User.ldWaypoints";
     /// Schematic role: `junction`, `label`, `power`, `noconnect`, `busentry`.
     pub const NET_ROLE: &str = "User.ldNetRole";
-    /// ShapeSheet Protection cell, honoured by resize handles.
+    /// ShapeSheet Protection cells (see [`crate::protection`]): on when not 0.
+    /// Resizes keep the width-to-height ratio.
     pub const LOCK_ASPECT: &str = "LockAspect";
+    /// The pin keeps its x (moves keep the shape's horizontal place).
+    pub const LOCK_MOVE_X: &str = "LockMoveX";
+    /// The pin keeps its y.
+    pub const LOCK_MOVE_Y: &str = "LockMoveY";
+    pub const LOCK_WIDTH: &str = "LockWidth";
+    pub const LOCK_HEIGHT: &str = "LockHeight";
+    /// No rotating or flipping.
+    pub const LOCK_ROTATE: &str = "LockRotate";
+    pub const LOCK_DELETE: &str = "LockDelete";
+    /// Clicks, marquees and Select All pass the shape by.
+    pub const LOCK_SELECT: &str = "LockSelect";
+    pub const LOCK_TEXT_EDIT: &str = "LockTextEdit";
+    /// Fill, line, text format, the Format Painter, quick styles and themes leave the shape as it is.
+    pub const LOCK_FORMAT: &str = "LockFormat";
 }

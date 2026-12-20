@@ -4,11 +4,11 @@
 
 use crate::formatbar::style_name;
 use crate::i18n::{tr, trf};
-use craft::behavior::{EditEvent, IconId};
+use craft::behavior::{EditEvent, IconId, Mixed};
 use craft::color_ui::ui::{ColorPopover, PickedColor};
 use craft::theme::Srgba;
 use craft::ui::buttons::{IconButton, ToggleButton};
-use craft::ui::choice::Switch;
+use craft::ui::choice::{Checkbox, Switch};
 use craft::ui::contract::{
     Bind, Entry, GlyphLabel, LabelKind, LabelScheme, Props as _, Show as _, ShowContainer as _, SideLabel,
 };
@@ -25,6 +25,7 @@ use diagcraft_engine::Editor;
 use diagcraft_library::Catalog;
 use diagcraft_model::kurbo::{Point, Size};
 use diagcraft_model::layer::layer_members;
+use diagcraft_model::protection::Lock;
 use diagcraft_model::{CellValue, Color, Layer, Page, Shape, ShapeId, Unit, names};
 use diagcraft_scene::style::{ARROW_STYLES, LINE_PATTERNS};
 use egui::Ui;
@@ -48,6 +49,7 @@ enum Action {
     SetLayer(usize, Layer),
     RemoveLayer(usize),
     AssignLayer(Option<usize>),
+    Protect(Lock, bool),
 }
 
 fn millimetres() -> LengthUnits {
@@ -495,6 +497,38 @@ fn layer_pick(ui: &mut Ui, layers: &[Layer], shapes: &[&Shape], actions: &mut Ve
     });
 }
 
+/// The shown name of a protection lock.
+fn lock_name(lock: Lock) -> &'static str {
+    match lock {
+        Lock::Width => tr("Width"),
+        Lock::Height => tr("Height"),
+        Lock::Aspect => tr("Aspect ratio"),
+        Lock::MoveX => tr("X position"),
+        Lock::MoveY => tr("Y position"),
+        Lock::Rotate => tr("Rotation and flips"),
+        Lock::TextEdit => tr("Text"),
+        Lock::Format => tr("Format"),
+        Lock::Select => tr("Selection"),
+        Lock::Delete => tr("Deletion"),
+    }
+}
+
+/// The protection of the selected shapes: a check box per lock, a dash where they differ. Each
+/// change is one undo step.
+fn protection_rows(ui: &mut Ui, editor: &Editor, actions: &mut Vec<Action>) {
+    let _ = Section::fixed(tr("Protection")).show(ui, |ui, _| {
+        group(ui, tr("Protect from changes to"), |ui| {
+            for lock in Lock::ALL {
+                let now = editor.selection_lock(lock).map_or(Mixed::Mixed, Mixed::Same);
+                let out = Checkbox::new(Bind::given(now)).label(lock_name(lock)).show(ui);
+                if let Some(on) = out.events.committed() {
+                    actions.push(Action::Protect(lock, *on));
+                }
+            }
+        });
+    });
+}
+
 /// The shape's comment, several lines: it shows as the shape's tip on the canvas, which marks
 /// the shapes that have one.
 fn comment_rows(ui: &mut Ui, s: &Shape, actions: &mut Vec<Action>) {
@@ -630,6 +664,7 @@ fn panel(ui: &mut Ui, editor: &mut Editor, catalog: &Catalog, rename: &mut bool)
                     link_rows(ui, s, &mut actions);
                     comment_rows(ui, s, &mut actions);
                     format_rows(ui, s, &mut actions);
+                    protection_rows(ui, editor, &mut actions);
                 })
         }
         [first, ..] => {
@@ -639,6 +674,7 @@ fn panel(ui: &mut Ui, editor: &mut Editor, catalog: &Catalog, rename: &mut bool)
                 |ui, _| {
                     layer_pick(ui, &page.layers, &shapes, &mut actions);
                     format_rows(ui, first, &mut actions);
+                    protection_rows(ui, editor, &mut actions);
                 },
             )
         }
@@ -679,6 +715,9 @@ fn panel(ui: &mut Ui, editor: &mut Editor, catalog: &Catalog, rename: &mut bool)
             }
             Action::AssignLayer(layer) => {
                 editor.assign_layer(&selection, layer);
+            }
+            Action::Protect(lock, on) => {
+                editor.set_selection_lock(lock, on);
             }
             Action::RenamePage(name) => {
                 let index = editor.page_index();

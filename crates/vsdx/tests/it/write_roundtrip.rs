@@ -300,6 +300,35 @@ fn pictures_round_trip() {
 }
 
 #[test]
+fn protection_round_trip() {
+    use diagcraft_model::protection::{Lock, has_lock};
+    let mut doc = Document::default();
+    let mut locked = crate::write::shape(ShapeKind::Rectangle, (50.0, 50.0), (40.0, 20.0));
+    for lock in Lock::ALL {
+        locked.set_value(lock.cell(), 1);
+    }
+    let mut some = crate::write::shape(ShapeKind::Ellipse, (120.0, 50.0), (20.0, 20.0));
+    some.set_value(names::LOCK_MOVE_X, 1);
+    some.set_value(names::LOCK_DELETE, 0);
+    doc.pages[0].shapes.push(locked);
+    doc.pages[0].shapes.push(some);
+    let (bytes, warnings) = write(&doc).unwrap();
+    assert!(warnings.is_empty(), "{warnings:?}");
+    let page_xml = part(&open(&bytes), "visio/pages/page1.xml");
+    for name in ["LockMoveX", "LockMoveY", "LockWidth", "LockHeight", "LockRotate", "LockSelect", "LockFormat"] {
+        assert!(page_xml.contains(&format!(r#"N="{name}" V="1""#)), "{name} not written");
+    }
+    let back = read(&bytes).unwrap().document;
+    let (a, b) = (&back.pages[0].shapes[0], &back.pages[0].shapes[1]);
+    for lock in Lock::ALL {
+        assert!(has_lock(a, lock), "{lock:?} lost");
+    }
+    assert!(has_lock(b, Lock::MoveX));
+    assert!(!has_lock(b, Lock::MoveY));
+    assert!(!has_lock(b, Lock::Delete));
+}
+
+#[test]
 fn groups_round_trip() {
     let doc = group_doc();
     let back = round_trip(&doc);

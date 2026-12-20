@@ -93,14 +93,15 @@ impl Editor {
     }
 
     /// Shows the selection transformed as its box goes from `from` to `to` (a live preview from the
-    /// document at the gesture's start).
+    /// document at the gesture's start). A transform the protection of a selected shape forbids
+    /// (a locked width, height, aspect, angle or place) shows the selection as it was.
     pub fn preview_transform(&mut self, from: &Quad, to: &Quad) {
         let Some(t) = quad_transform(from, to) else { return };
         let ids = self.selection.clone();
         let index = self.page;
         self.session.preview(|doc| {
             if let Some(page) = doc.pages.get_mut(index) {
-                edit::transform(page, &ids, t);
+                edit::unless_protected(page, &ids, |page| edit::transform(page, &ids, t));
             }
         });
     }

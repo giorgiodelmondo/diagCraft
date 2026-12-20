@@ -51,6 +51,9 @@ they print and export to PDF, SVG and PNG. Pictures a file holds in a format Dia
 | Cancel | <kbd>Esc</kbd> cancels a drag, then leaves an entered group, then clears the selection |
 | Context menu | right-click a shape (it is selected first, unless it already is) for Cut, Copy, Paste, Duplicate, Delete, Format Painter, Group, Ungroup, stacking order, rotate and flip, Zoom to Selection; right-click the empty page for Paste, Select All, zoom, Grid and Snap to Grid. <kbd>Shift</kbd>+<kbd>F10</kbd> or the Menu key opens it for the selection |
 
+Shapes can be protected from these changes one by one ([3.13](#protection)); a whole layer can
+be locked against selection ([2.7](02-workspace.md#inspector)).
+
 Every gesture and command is one undo step (<kbd>Ctrl</kbd>+<kbd>Z</kbd>, redo
 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>). The undo history lasts for the session and starts
 over when another drawing is opened.
@@ -320,3 +323,27 @@ one undo step.
 
 Open shapes (lines, polylines, arcs) show only their vertex handles; closed polygons also show the
 resize handles. Every vertex gesture is one undo step.
+
+## 3.13 Protecting shapes {#protection}
+
+The *Protection* section of the Inspector ([2.7](02-workspace.md#inspector)) locks the selected
+shapes against kinds of change. The locks are the shape's Protection cells (`LockWidth`,
+`LockMoveX`, `LockDelete`, ...): they are kept in the native file and read from and written to VSDX
+files, so shapes protected in a VSDX file arrive protected.
+
+| Lock | What the shape refuses |
+|---|---|
+| Width, Height | resizes that change that side, by the handles, the Inspector or a multi-shape resize. With the height locked only the left and right handles are offered |
+| Aspect ratio | resizes that change the proportions: only the corner handles are offered, and they keep the proportions |
+| X position, Y position | moving along that axis, by dragging, nudging with the arrow keys, aligning, distributing or *Layout*: a shape locked in X still moves up and down. Resizing is not moving |
+| Rotation and flips | the rotation handle (not shown), *Rotate*, *Flip* and a typed angle |
+| Text | editing its text: a double click does not open the text field |
+| Format | fill, line, shadow and text formatting, *Bold*, *Italic* and *Underline*, the Format Painter, quick styles and themes. Its place, size, text and locks can still change |
+| Selection | clicks, rectangles and *Select All* pass it by. *Undo* takes back a lock just set; later, a script clears it with `set_cell("LockSelect", 0)` ([chapter 9](09-scripting.md)) |
+| Deletion | *Delete* and *Cut* (a cut takes only the shapes that may be deleted) and shape operations that replace it. A group with a member that may not be deleted is not deleted either |
+
+When several shapes are selected, the others still move, take the format or are deleted; a resize,
+rotation or flip that would change a protected shape is refused for the whole selection. A lock on
+a group protects the group as a whole and every member of it: a group locked in place does not
+move, and neither do its members inside it. Copies made with *Duplicate*, <kbd>Ctrl</kbd>+drag or
+the clipboard carry the locks with them.

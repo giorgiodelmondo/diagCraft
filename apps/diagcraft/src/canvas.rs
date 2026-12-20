@@ -28,7 +28,7 @@ use crate::i18n::tr;
 use crate::shapes::SymbolDrag;
 use crate::waveedit::{WaveEditing, WaveTool};
 use craft::behavior::DropOperation;
-use craft::behavior::geometry::quad::{BoxAllow, BoxRules, BoxState, ScaleRule};
+use craft::behavior::geometry::quad::{BoxAllow, BoxHandles, BoxRules, BoxState, ScaleRule};
 use craft::behavior::geometry::snap::{SnapOptions, SnapSuspend, SnapTargets};
 use craft::behavior::kurbo::{Affine, BezPath, Ellipse, Line, Point, Rect, Shape as _, Vec2};
 use craft::behavior::{CancelReason, CanvasView, Cursor, CursorIcon, EditEvent, Mixed, RulerUnits, Ticks};
@@ -53,6 +53,7 @@ use craft::ui::style::{DataColor, Flags, State, StateMix, StateSet};
 use craft::ui::text::TextField;
 use diagcraft_engine::transform::grid_box;
 use diagcraft_engine::{Editor, PointerAt, VertexHandle};
+use diagcraft_model::protection::Lock;
 use diagcraft_model::text::{HAlign, PT_TO_MM, VAlign};
 use diagcraft_model::{Color, Page, Shape, ShapeId, Unit, drawing, names};
 use diagcraft_scene::gradient::{Gradient, GradientKind};
@@ -124,10 +125,17 @@ pub struct TextEdit {
 }
 
 impl TextEdit {
-    /// An edit of `id`'s text (a connector's label), or `None` for a group, which has no text.
+    /// An edit of `id`'s text (a connector's label), or `None` for a group, which has no text, and
+    /// for a shape whose text is locked.
     pub fn open(editor: &Editor, id: ShapeId) -> Option<TextEdit> {
         let s = editor.page()?.shape(id)?;
-        (!s.is_group()).then(|| TextEdit { id, text: s.text.clone(), fresh: true, field: None, style: None })
+        (!s.is_group() && editor.can_edit_text(id)).then(|| TextEdit {
+            id,
+            text: s.text.clone(),
+            fresh: true,
+            field: None,
+            style: None,
+        })
     }
 }
 
@@ -692,9 +700,34 @@ fn field_selection(ctx: &egui::Context, id: egui::Id) -> Option<(usize, usize)> 
     (a != b).then_some((a.min(b), a.max(b)))
 }
 
+/// The handles the selection's protection leaves: no rotate handle when a shape may not turn,
+/// corners keeping the proportions when its aspect is locked, only the left and right sides when its
+/// height is locked; `None` when nothing may be resized or turned. (A locked width leaves the
+/// handles, and the engine refuses what would change it.)
+fn box_rules(editor: &Editor) -> Option<BoxRules> {
+    let locked = |lock| editor.selection_locked(lock);
+    let rotate = !locked(Lock::Rotate);
+    let (width, height) = (!locked(Lock::Width), !locked(Lock::Height));
+    if !rotate && !width && !height {
+        return None;
+    }
+    let mut rules = BoxRules::default()
+        .with_scale(ScaleRule::Free)
+        .with_aspect_linked(false)
+        .with_allow(BoxAllow::new(rotate, false, false).with_warp(false))
+        .with_min_side(1.0);
+    if locked(Lock::Aspect) {
+        rules = rules.with_scale(ScaleRule::Proportional).with_aspect_linked(true).with_handles(BoxHandles::Corners);
+    } else if !height {
+        rules = rules.with_handles(BoxHandles::Sides);
+    }
+    Some(rules)
+}
+
 /// The selection's resize and rotate handles. A press inside the box is the Pointer tool's (moves,
 /// copies, group clicks), a press on a handle the box's.
 fn transform_box(ui: &mut Ui, rect: egui::Rect, editor: &mut Editor, held: &mut Option<(BoxState, BoxState)>) {
+    let Some(rules) = box_rules(editor) else { return };
     let mut now = match *held {
         Some((_, now)) => now,
         None => {
@@ -707,11 +740,6 @@ fn transform_box(ui: &mut Ui, rect: egui::Rect, editor: &mut Editor, held: &mut 
     };
     let shown = now;
     let start = Rect::from_points(now.quad[0], now.quad[2]).union_pt(now.quad[1]).union_pt(now.quad[3]);
-    let rules = BoxRules::default()
-        .with_scale(ScaleRule::Free)
-        .with_aspect_linked(false)
-        .with_allow(BoxAllow::new(true, false, false).with_warp(false))
-        .with_min_side(1.0);
     let out = TransformBox::new(tr("Selection"), Bind::bound(&mut now), start, 0.0)
         .rules(rules)
         .reference_point(false)

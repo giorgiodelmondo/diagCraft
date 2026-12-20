@@ -13,6 +13,7 @@ use crate::glue::GlueHit;
 use diagcraft_model::group::{is_descendant_of, selectable_ancestor, shapes_bounds};
 use diagcraft_model::kurbo::{Line, Point, Rect, Vec2};
 use diagcraft_model::layer::{layer_locked, layer_visible};
+use diagcraft_model::protection::{Lock, has_lock};
 use diagcraft_model::{Endpoint, Page, Shape, ShapeId};
 use diagcraft_scene::{hit_test, shapes_inside};
 use std::collections::HashMap;
@@ -232,12 +233,12 @@ impl Editor {
     }
 
     /// Whether `s` can be selected by a click or a marquee now: a top-level item, or a direct item
-    /// of the entered group.
+    /// of the entered group, on no hidden or locked layer and without `LockSelect`.
     pub fn is_selectable(&self, page: &Page, id: ShapeId) -> bool {
         if selectable_ancestor(page, id, self.entered_group) != id {
             return false;
         }
-        if page.shape(id).is_some_and(|s| !layer_visible(page, s) || layer_locked(page, s)) {
+        if page.shape(id).is_some_and(|s| !layer_visible(page, s) || layer_locked(page, s) || select_locked(s)) {
             return false;
         }
         match self.entered_group {
@@ -267,7 +268,10 @@ impl Editor {
         if self.entered_group == Some(raw) {
             return (Some(raw), None); // the empty area of the entered group
         }
-        let hit = self.page().map(|page| selectable_ancestor(page, raw, self.entered_group));
+        let hit = self.page().and_then(|page| {
+            let hit = selectable_ancestor(page, raw, self.entered_group);
+            (!page.shape(hit).is_some_and(select_locked)).then_some(hit)
+        });
         (Some(raw), hit)
     }
 
@@ -276,7 +280,8 @@ impl Editor {
         let page = self.page()?;
         let raw = hit_test(page, p, tolerance, &self.routes())?;
         let entered = self.entered_group.filter(|g| is_descendant_of(page, raw, *g));
-        (entered != Some(raw)).then(|| selectable_ancestor(page, raw, entered))
+        let hit = (entered != Some(raw)).then(|| selectable_ancestor(page, raw, entered))?;
+        (!page.shape(hit).is_some_and(select_locked)).then_some(hit)
     }
 
     // --- pointer gestures --------------------------------------------------------------------
@@ -322,7 +327,8 @@ impl Editor {
                 if !additive
                     && self.selection == [hit]
                     && page.shape(hit).is_some_and(Shape::is_group)
-                    && selectable_ancestor(page, raw, Some(hit)) != hit =>
+                    && selectable_ancestor(page, raw, Some(hit)) != hit
+                    && !page.shape(selectable_ancestor(page, raw, Some(hit))).is_some_and(select_locked) =>
             {
                 Some((hit, selectable_ancestor(page, raw, Some(hit))))
             }
@@ -416,7 +422,7 @@ impl Editor {
             if copy {
                 edit::duplicate_shapes(page, &ids, delta, entered)
             } else {
-                edit::move_shapes(page, &ids, delta);
+                edit::move_unlocked(page, &ids, delta);
                 edit::fit_parent_groups(page, &ids); // members moved inside an entered group
                 Vec::new()
             }
@@ -522,7 +528,7 @@ impl Editor {
             return false;
         }
         let member = selectable_ancestor(page, raw, Some(hit));
-        if member == hit {
+        if member == hit || page.shape(member).is_some_and(select_locked) {
             return false;
         }
         self.entered_group = Some(hit);
@@ -548,7 +554,8 @@ impl Editor {
 
     // --- keyboard edits ----------------------------------------------------------------------
 
-    /// Moves the selection by `delta` mm (arrow keys), as one undo step per key press.
+    /// Moves the selection by `delta` mm (arrow keys), as one undo step per key press. Shapes
+    /// whose position is locked stay (along the locked axis).
     pub fn nudge(&mut self, delta: Vec2) {
         let ids = self.selection();
         if ids.is_empty() {
@@ -556,13 +563,13 @@ impl Editor {
         }
         let page = self.page_index();
         self.session.edit_page("Nudge", page, |p| {
-            edit::move_shapes(p, &ids, delta);
+            edit::move_unlocked(p, &ids, delta);
             edit::fit_parent_groups(p, &ids);
         });
     }
 
     /// Deletes the selection (groups with their members); connectors glued to deleted shapes
-    /// become free.
+    /// become free. Shapes with `LockDelete` (or a member with it) stay, and stay selected.
     pub fn delete_selection(&mut self) {
         self.delete_selection_then(|_| {});
     }
@@ -570,7 +577,8 @@ impl Editor {
     /// Deletes the selection as [`delete_selection`](Self::delete_selection) does, then runs `then`
     /// on the page in the same undo step (e.g. removing the junctions no wire uses any more).
     pub fn delete_selection_then(&mut self, then: impl FnOnce(&mut Page)) {
-        let ids = self.selection();
+        let selected = self.selection();
+        let Some(ids) = self.page().map(|p| edit::deletable(p, &selected)) else { return };
         if ids.is_empty() {
             return;
         }
@@ -585,7 +593,7 @@ impl Editor {
             }
             then(p);
         });
-        self.selection.clear();
+        self.selection.retain(|id| !ids.contains(id));
     }
 
     /// The lines the move under way is lined up on (snap to shapes), page millimetres.
@@ -614,4 +622,9 @@ impl Editor {
         self.cancel();
         self.session.redo()
     }
+}
+
+/// Whether `s` has `LockSelect`: clicks, marquees and Select All pass it by.
+fn select_locked(s: &Shape) -> bool {
+    has_lock(s, Lock::Select)
 }

@@ -217,6 +217,10 @@ impl Editor {
             !s.is_group()
                 && is_auto_connectable(s)
                 && self.page().is_some_and(|p| p.connectors_glued_to(s.id).next().is_none())
+                && self.page().is_some_and(|p| {
+                    use diagcraft_model::protection::{Lock, is_locked};
+                    !is_locked(p, s.id, Lock::MoveX) && !is_locked(p, s.id, Lock::MoveY)
+                })
         });
         let Some((id, pin, size)) = shape.map(|s| (s.id, s.pin(), s.size())) else {
             if let Gesture::Move { split, .. } = &mut self.gesture {

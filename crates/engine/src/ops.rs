@@ -5,6 +5,7 @@
 use crate::edit::{self, Align, Axis, ZOrder};
 use crate::{Editor, pages};
 use diagcraft_model::kurbo::{Point, Rect, Size, Vec2};
+use diagcraft_model::protection::{Lock, is_locked};
 use diagcraft_model::{CellValue, Shape, ShapeId, ShapeKind, names};
 
 /// The offset of repeated pastes and duplicates, mm.
@@ -98,10 +99,11 @@ impl Editor {
         self.add_shapes(&format!("Add {}", kind.name()), vec![s]).first().copied()
     }
 
-    /// Sets a shape's text as one step "Edit Text"; no step when it is unchanged.
+    /// Sets a shape's text as one step "Edit Text"; no step when it is unchanged or the shape's
+    /// text is locked.
     pub fn set_text(&mut self, id: ShapeId, text: &str) -> bool {
         let unchanged = self.page().and_then(|p| p.shape(id)).is_none_or(|s| s.text == text);
-        if unchanged {
+        if unchanged || !self.can_edit_text(id) {
             return false;
         }
         self.edit_page("Edit Text", |p| {
@@ -114,9 +116,9 @@ impl Editor {
     }
 
     /// Turns style `bit` (bold 1, italic 2, underline 4) on or off for characters `start..end`
-    /// of shape `id`'s text: off when all of them have it.
+    /// of shape `id`'s text: off when all of them have it. Not when the shape's format is locked.
     pub fn toggle_text_style(&mut self, id: ShapeId, start: usize, end: usize, bit: u8) {
-        if start >= end {
+        if start >= end || self.page().is_none_or(|p| is_locked(p, id, Lock::Format)) {
             return;
         }
         self.edit_page("Character Format", |p| {
@@ -130,16 +132,17 @@ impl Editor {
 
     /// Detached copies of the selection for the clipboard (connectors between selected shapes come
     /// along). Resets the paste offset for `signature` (the serialized payload): the first paste lands
-    /// 5 mm away, a cut's first paste in place.
+    /// 5 mm away, a cut's first paste in place. A cut takes the shapes that may be deleted only.
     pub fn copy_selection(&mut self, cut: bool, signature: impl FnOnce(&[Shape]) -> String) -> Vec<Shape> {
-        let ids = self.selection();
         let Some(page) = self.page() else { return Vec::new() };
+        let ids = if cut { edit::deletable(page, &self.selection()) } else { self.selection() };
         if ids.is_empty() {
             return Vec::new();
         }
         let shapes = edit::copy_shapes(page, &ids);
         self.paste = (signature(&shapes), if cut { -1 } else { 0 });
         if cut {
+            self.selection = ids;
             self.delete_selection();
         }
         shapes
@@ -197,7 +200,7 @@ impl Editor {
     /// Runs a shape operation on the selection; the new shapes become the selection.
     pub fn shape_op_selection(&mut self, op: crate::boolean::ShapeOp) -> Vec<ShapeId> {
         let ids = self.selection();
-        if !self.page().is_some_and(|p| crate::boolean::can_operate(p, &ids)) {
+        if !self.can_shape_op() {
             return Vec::new();
         }
         let made = self.edit_page(op.label(), |p| crate::boolean::shape_op(p, &ids, op)).unwrap_or_default();
@@ -242,9 +245,11 @@ impl Editor {
         Some(id)
     }
 
-    /// Whether a shape operation applies to the selection.
+    /// Whether a shape operation applies to the selection (it replaces the shapes, so none may
+    /// have `LockDelete`).
     pub fn can_shape_op(&self) -> bool {
-        self.page().is_some_and(|p| crate::boolean::can_operate(p, &self.selection()))
+        let ids = self.selection();
+        self.page().is_some_and(|p| crate::boolean::can_operate(p, &ids) && edit::deletable(p, &ids).len() == ids.len())
     }
 
     /// Ungroups the selected groups; their members become the selection.
@@ -290,14 +295,20 @@ impl Editor {
         self.arrange(label, 1, |p, ids| edit::zorder(p, ids, op));
     }
 
-    /// Rotates the selection by `degrees` clockwise about its centre.
+    /// Rotates the selection by `degrees` clockwise about its centre; nothing turns when a shape of
+    /// it may not (protection).
     pub fn rotate_selection(&mut self, degrees: f64) {
-        self.arrange("Rotate", 1, |p, ids| edit::rotate(p, ids, degrees, None));
+        self.arrange("Rotate", 1, |p, ids| {
+            edit::unless_protected(p, ids, |p| edit::rotate(p, ids, degrees, None));
+        });
     }
 
+    /// Flips the selection; nothing flips when a shape of it may not turn (protection).
     pub fn flip_selection(&mut self, axis: Axis) {
         let label = if axis == Axis::Horizontal { "Flip Horizontal" } else { "Flip Vertical" };
-        self.arrange(label, 1, |p, ids| edit::flip(p, ids, axis));
+        self.arrange(label, 1, |p, ids| {
+            edit::unless_protected(p, ids, |p| edit::flip(p, ids, axis));
+        });
     }
 
     /// Sets a cell on the selection (and the members of selected groups); `None` removes it.

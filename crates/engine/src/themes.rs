@@ -6,6 +6,7 @@
 //! the document, and the six quick styles (subtle, moderate and intense, on either accent) format
 //! the selection in its colours.
 
+use diagcraft_model::protection::{Lock, is_locked};
 use diagcraft_model::{Color, Document, Page, Shape, ShapeId, ShapeKind, names};
 use serde_json::Value;
 
@@ -145,10 +146,14 @@ fn restyle(s: &mut Shape, theme: &Theme, style: QuickStyle) {
     set_color(s, names::CHAR_COLOR, text);
 }
 
-/// Applies a quick style of the document's theme to `ids`; returns how many shapes changed.
+/// Applies a quick style of the document's theme to `ids` (not to shapes whose format is locked);
+/// returns how many shapes changed.
 pub fn apply_quick_style(doc_theme: &Theme, page: &mut Page, ids: &[ShapeId], style: QuickStyle) -> usize {
     let mut changed = 0;
     for id in diagcraft_model::group::with_descendants(page, ids) {
+        if is_locked(page, id, Lock::Format) {
+            continue;
+        }
         if let Some(s) = page.shape_mut(id).filter(|s| themed(s)) {
             restyle(s, doc_theme, style);
             changed += 1;
@@ -158,14 +163,16 @@ pub fn apply_quick_style(doc_theme: &Theme, page: &mut Page, ids: &[ShapeId], st
 }
 
 /// Makes `theme` the document's and recolours every page: shapes in the subtle style of the first
-/// accent, connectors in the theme's connector colour, text in its text colour. Returns how many
-/// shapes changed.
+/// accent, connectors in the theme's connector colour, text in its text colour; shapes whose format
+/// is locked keep it. Returns how many shapes changed.
 pub fn apply_theme(doc: &mut Document, theme: &Theme) -> usize {
     doc.pass_through.insert(THEME_KEY.into(), Value::String(theme.name.into()));
     let subtle = QuickStyle { strength: Strength::Subtle, accent: 0 };
     let mut changed = 0;
     for page in &mut doc.pages {
-        for s in page.shapes.iter_mut().filter(|s| themed(s)) {
+        let kept: Vec<ShapeId> =
+            page.shapes.iter().filter(|s| is_locked(page, s.id, Lock::Format)).map(|s| s.id).collect();
+        for s in page.shapes.iter_mut().filter(|s| themed(s) && !kept.contains(&s.id)) {
             if s.is_connector() {
                 set_color(s, names::LINE_COLOR, theme.connector);
             } else {

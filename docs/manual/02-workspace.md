@@ -170,11 +170,13 @@ and each shape's `LayerMember` cell).
 | Shadow | **Show** a drop shadow 2 mm right and down of the shape, its **Colour** and **Transparency (%)**. Not shown for lines and connectors |
 | Line | **Pattern**, **Colour**, **Weight** (mm), **Transparency (%)**; for lines and connectors also the **Begin** and **End** arrows |
 | Text | **Colour** and **Size (pt)** |
+| Protection | check boxes that protect the shape from changes, the Protection cells of a VSDX file: **Width**, **Height**, **Aspect ratio**, **X position**, **Y position**, **Rotation and flips**, **Text**, **Format**, **Selection** and **Deletion**. Each change is one undo step; see [3.13](03-drawing.md#protection) for what each one does |
 
 You can drag a field's label sideways to change its value by scrubbing.
 
 **Several shapes:** the header reads *n shapes*; the Fill, Line and Text sections show the first
-shape's values and a change applies to every selected shape.
+shape's values and a change applies to every selected shape. *Protection* shows a dash in a box
+where the selected shapes differ; a click sets that lock for all of them.
 
 ### Linking data to shapes {#link-data}
 

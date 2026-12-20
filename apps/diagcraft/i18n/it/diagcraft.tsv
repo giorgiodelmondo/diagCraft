@@ -574,6 +574,13 @@
 	Layer name	Nome del livello
 	Visible	Visibile
 	Lock	Blocca
+	Protection	Protezione
+	Protect from changes to	Proteggi da modifiche a
+	Aspect ratio	Proporzioni
+	X position	Posizione X
+	Y position	Posizione Y
+	Rotation and flips	Rotazione e ribaltamento
+	Deletion	Eliminazione
 	New layer	Nuovo livello
 	New layer name, then Enter	Nome del nuovo livello, poi Invio
 	Layer	Livello

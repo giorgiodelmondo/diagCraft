@@ -17,6 +17,7 @@ pub mod group;
 pub mod layer;
 mod page;
 pub mod patterns;
+pub mod protection;
 pub mod runs;
 pub mod scale;
 mod shape;

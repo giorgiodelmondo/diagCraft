@@ -26,6 +26,7 @@ mod layers;
 pub mod layout;
 pub mod ops;
 pub mod pages;
+mod protection;
 mod router;
 mod segments;
 mod session;
