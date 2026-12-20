@@ -5,6 +5,7 @@
 mod autoconnect;
 mod commands;
 mod connect;
+mod controls;
 mod edit;
 mod editor;
 mod ops;

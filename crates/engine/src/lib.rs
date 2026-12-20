@@ -1,6 +1,7 @@
 //! DiagCraft editing engine.
 //!
 //! - [`edit`]: the Edit and Arrange operations as plain functions on a page;
+//! - [`controls`]: control handles (the Controls section of VSDX shapes) and moving them;
 //! - [`pages`]: page commands;
 //! - [`Session`]: the document being edited, with snapshot undo/redo and live previews;
 //! - [`Editor`]: the page shown, the selection and the Pointer tool's gestures;
@@ -15,6 +16,7 @@ pub mod boolean;
 pub mod commands;
 mod connect;
 pub mod containers;
+pub mod controls;
 pub mod datalink;
 pub mod edit;
 mod editor;

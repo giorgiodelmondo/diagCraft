@@ -44,6 +44,7 @@ they print and export to PDF, SVG and PNG. Pictures a file holds in a format Dia
 | Nudge | arrow keys: 1 mm; <kbd>Shift</kbd>+arrow: 0.1 mm |
 | Resize | drag one of the handles around the selection; the moved sides snap to the grid (<kbd>Alt</kbd>: free); the smallest size is 1 mm |
 | Rotate | drag the round rotation handle above the selection |
+| Reshape | drag a yellow diamond control handle of the one selected shape (see below) |
 | Rotate 90° | <kbd>Ctrl</kbd>+<kbd>R</kbd> (right), <kbd>Ctrl</kbd>+<kbd>L</kbd> (left) |
 | Flip | <kbd>Ctrl</kbd>+<kbd>H</kbd> (horizontal), <kbd>Ctrl</kbd>+<kbd>J</kbd> (vertical) |
 | Exact position, size and angle | Inspector → *Size & Position* (X and Y are the centre) |
@@ -57,6 +58,20 @@ be locked against selection ([2.7](02-workspace.md#inspector)).
 Every gesture and command is one undo step (<kbd>Ctrl</kbd>+<kbd>Z</kbd>, redo
 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>). The undo history lasts for the session and starts
 over when another drawing is opened.
+
+**Control handles.** Some shapes have yellow diamond handles of their own when they are the only
+shape selected: the corner radius of the *Rounded Rectangle*, where the head of the *Right Arrow* and
+*Left Arrow* starts and how thick their shaft is, the pointer of the *Rectangular Callout*, and the
+handles of shapes from VSDX files (their Controls section). Dragging one reshapes the shape as you
+go: the parts of the outline that depend on the handle follow it. Pointing at a handle shows what it
+does, when the shape says so. The handle snaps to the grid (<kbd>Alt</kbd>: free), <kbd>Esc</kbd>
+during the drag cancels, and the whole drag is one undo step. A control handle is reached before the
+resize handles it may sit on.
+
+A handle remembers how it follows a resize: some move in proportion to the shape, others keep their
+distance from an edge or from the centre (a block arrow's head keeps its length); some move along
+one direction only. Handles a shape hides (VSDX shapes with *NoCtlHandles* set, or rows marked
+hidden) are not shown.
 
 ## 3.3 Text
 

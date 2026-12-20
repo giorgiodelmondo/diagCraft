@@ -22,6 +22,12 @@
 //   weight: line weight, mm      conns: "box" (edge midpoints) or [[x, y], [x, y, dirx, diry], ...]
 //   lock: true (keep the aspect ratio when resized)       angle: degrees clockwise
 //   label: [cx, cy, w, h]  the text block in shape-local mm (may lie outside the shape, e.g. below)
+//   controls: [#{ x, y, xcon, ycon, prompt }, ...]  control handles of a Path shape (Controls rows
+//     Row_1, Row_2...): x and y are coordinates as for geometry rows (a number moves in proportion,
+//     an anchored string keeps its distance from the edge); xcon / ycon the VSDX behaviour codes
+//     (0 proportional, 1 locked, 2 from the left / bottom, 3 from the centre, 4 from the right /
+//     top; default from the coordinate); prompt the handle's tip. Geometry formulas refer to them
+//     as Controls.Row_1 (X) and Controls.Row_1.Y.
 // Connectors: begin / end (arrow heads: 0 none, 1 filled triangle, 2 open arrow, 3 open triangle,
 //   5 wide filled, 10 open circle, 20 filled circle, 22 filled diamond, 23 open diamond),
 //   route: "orthogonal" | "straight", via: [[x, y], ...] waypoints, text, size, dash.
@@ -165,7 +171,37 @@ fn path(x, y, w, h, sections, o) {
         secs.push(out);
     }
     s.geometry = #{ refWidth: S::r(w), refHeight: S::r(h), sections: secs };
+    if has(o, "controls") { s.cells = control_cells(s.cells, o.controls, w, h) }
     s
+}
+
+// The behaviour code of an anchored coordinate: from its edge, else proportional.
+private fn con_of(v) {
+    if type_of(v) != "string" { return 0 }
+    switch v.sub_string(0, 1) { "L" => 2, "B" => 2, "C" => 3, "R" => 4, "T" => 4, _ => 0 }
+}
+
+// The Controls rows of `list` (see `controls` above) as `Control.Row_<n>.<cell>` cells: positions
+// in inches from the bottom-left corner, y up.
+private fn control_cells(c, list, w, h) {
+    let n = 0;
+    for k in list {
+        n += 1;
+        let row = `Control.Row_${n}.`;
+        let x = coord(k.x, true, w, h);
+        let y = coord(k.y, false, w, h);
+        let fx = if x[1] != () { x[1] } else { "Width*" + fnum(x[0] / w) };
+        let fy = if y[1] != () { y[1] } else { "Height*" + fnum((h - y[0]) / h) };
+        c[row + "X"] = #{ v: inch(x[0]), f: fx };
+        c[row + "Y"] = #{ v: inch(h - y[0]), f: fy };
+        c[row + "XDyn"] = #{ v: inch(x[0]), f: `Controls.Row_${n}` };
+        c[row + "YDyn"] = #{ v: inch(h - y[0]), f: `Controls.Row_${n}.Y` };
+        c[row + "XCon"] = opt(k, "xcon", con_of(k.x));
+        c[row + "YCon"] = opt(k, "ycon", con_of(k.y));
+        c[row + "CanGlue"] = 0;
+        c[row + "Prompt"] = opt(k, "prompt", "");
+    }
+    c
 }
 
 // --- geometry ------------------------------------------------------------------------------------
@@ -204,6 +240,20 @@ fn rounded_rows(r) {
         L(`L+${r}`, "B"), A(0, `B-${r}`, b), L(0, `T+${r}`), A(`L+${r}`, 0, b),
     ]
 }
+
+// A rounded rectangle (w x h) whose corner radius is control handle 1 (`radius_control(r)`), at
+// most half the width and the height: rows, clockwise from the top-left.
+fn rounded_control_rows(r, w, h) {
+    let k = "MIN(Controls.Row_1,Width*0.5,Height*0.5)";
+    let b = #{ v: S::r(-r * 0.2929), f: "-" + k + "*0.2929" };
+    let left = #{ v: r, f: k };
+    let right = #{ v: w - r, f: "Width-" + k };
+    let top = #{ v: r, f: "Height-" + k };
+    let bottom = #{ v: h - r, f: k };
+    [M(left, 0), L(right, 0), A("R", top, b), L("R", bottom), A(right, "B", b), L(left, "B"), A(0, bottom, b), L(0, top), A(left, 0, b)]
+}
+// The control handle of `rounded_control_rows`: on the top edge, r from the left corner.
+fn radius_control(r) { #{ x: `L+${r}`, y: "T", ycon: 1, prompt: "Drag to change the corner radius" } }
 
 private fn fnum(v) {
     let t = tostring(S::r(v));

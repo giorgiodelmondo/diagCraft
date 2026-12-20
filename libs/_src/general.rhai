@@ -120,7 +120,8 @@ let BS = C_cat("basic", "Basic Shapes");
 BS.add(#{ id: "rectangle", name: "Rectangle", keywords: "rectangle box block square shape",
     description: "A rectangle", shapes: [D::rect(0, 0, 30, 20)] });
 BS.add(shape1("rounded_rectangle", "Rounded Rectangle", "rounded rectangle box round corners",
-    "A rectangle with rounded corners", 30, 20, [D::sec(D::rounded_rows(3))], #{}));
+    "A rectangle with rounded corners", 30, 20, [D::sec(D::rounded_control_rows(3, 30, 20))],
+    #{ controls: [D::radius_control(3)] }));
 BS.add(#{ id: "square", name: "Square", keywords: "square box",
     description: "A square", shapes: [D::rect(0, 0, 20, 20, #{ lock: true })] });
 BS.add(#{ id: "ellipse", name: "Ellipse", keywords: "ellipse oval",
@@ -173,10 +174,19 @@ BS.add(shape1("snip_rectangle", "Snipped Rectangle", "snipped corner rectangle c
 
 let BA = C_cat("arrows", "Block Arrows");
 
+// The head and shaft of a left or right arrow follow control handle 1: the head's start (kept from
+// the tip's edge on resize) and the shaft's top edge (in proportion to the height).
+let HEAD = #{ v: 30, f: "Controls.Row_1" };
+let TAIL = #{ v: 10, f: "Controls.Row_1" };
+let SHAFT_TOP = #{ v: 5, f: "Controls.Row_1.Y" };
+let SHAFT_BOTTOM = #{ v: 15, f: "Height-Controls.Row_1.Y" };
+let HEAD_PROMPT = "Drag to change the head and the shaft";
 BA.add(poly1("arrow_right", "Right Arrow", "block arrow right direction next forward",
-    "A thick arrow pointing right", 40, 20, [0, 5, "R-10", 5, "R-10", 0, "R", 10, "R-10", "B", "R-10", 15, 0, 15], #{ margin: [1, 5, 10, 5] }));
+    "A thick arrow pointing right", 40, 20, [0, SHAFT_TOP, HEAD, SHAFT_TOP, HEAD, 0, "R", 10, HEAD, "B", HEAD, SHAFT_BOTTOM, 0, SHAFT_BOTTOM],
+    #{ margin: [1, 5, 10, 5], controls: [#{ x: "R-10", y: 5, prompt: HEAD_PROMPT }] }));
 BA.add(poly1("arrow_left", "Left Arrow", "block arrow left direction back previous",
-    "A thick arrow pointing left", 40, 20, ["R", 5, "L+10", 5, "L+10", 0, 0, 10, "L+10", "B", "L+10", 15, "R", 15], #{ margin: [10, 5, 1, 5] }));
+    "A thick arrow pointing left", 40, 20, ["R", SHAFT_TOP, TAIL, SHAFT_TOP, TAIL, 0, 0, 10, TAIL, "B", TAIL, SHAFT_BOTTOM, "R", SHAFT_BOTTOM],
+    #{ margin: [10, 5, 1, 5], controls: [#{ x: "L+10", y: 5, prompt: HEAD_PROMPT }] }));
 BA.add(poly1("arrow_up", "Up Arrow", "block arrow up direction rise increase",
     "A thick arrow pointing up", 20, 40, [5, "B", 5, "T+10", 0, "T+10", 10, 0, "R", "T+10", 15, "T+10", 15, "B"], #{ margin: [5, 10, 5, 1] }));
 BA.add(poly1("arrow_down", "Down Arrow", "block arrow down direction fall decrease",
@@ -228,8 +238,9 @@ CC.add(shape1("frame_titled", "Frame", "frame titled frame boundary region tag",
         D::open([D::M(0, "T+6"), D::L("L+20", "T+6"), D::L("L+23", "T+3"), D::L("L+23", 0)]),
     ], #{ fill: "none", text: "Frame", align: "l", valign: "t", margin: [1.5, 0.8, 1, 1] }));
 CC.add(shape1("callout_rect", "Rectangular Callout", "callout speech balloon bubble comment rectangular pointer",
-    "A callout with a pointer", 40, 28, [D::sec(D::poly_rows([0, 0, "R", 0, "R", "B-8", 16, "B-8", 6, "B", 10, "B-8", 0, "B-8"]))],
-    #{ margin: [1, 1, 1, 9] }));
+    "A callout with a pointer", 40, 28, [D::sec(D::poly_rows([0, 0, "R", 0, "R", "B-8", 16, "B-8",
+        #{ v: 6, f: "Controls.Row_1" }, #{ v: 28, f: "Controls.Row_1.Y" }, 10, "B-8", 0, "B-8"]))],
+    #{ margin: [1, 1, 1, 9], controls: [#{ x: 6, y: "B", prompt: "Drag to move the pointer" }] }));
 CC.add(shape1("callout_rounded", "Rounded Callout", "callout speech balloon bubble comment rounded pointer",
     "A rounded callout with a pointer", 40, 28, [D::sec([
         D::M("L+3", 0), D::L("R-3", 0), D::A("R", "T+3", "=-0.8787"), D::L("R", "B-11"), D::A("R-3", "B-8", "=-0.8787"),

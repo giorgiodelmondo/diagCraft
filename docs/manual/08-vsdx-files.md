@@ -24,6 +24,9 @@ line. DiagCraft reads:
   `LockRotate`, `LockTextEdit`, `LockFormat`, `LockSelect` and `LockDelete` cells of a shape (or of
   its master) protect it in DiagCraft as they do in VSDX editors ([3.13](03-drawing.md#protection)),
   and are written back when you save.
+* **Control handles** (the Controls section): the yellow handles of a shape reshape it as in the
+  application that made it ([3.2](03-drawing.md)); every cell of the section is kept and saved
+  back, with the new positions after a drag.
 
 What DiagCraft cannot show is not thrown away: it is kept with the drawing and written back when
 you save as `.vsdx` again. This includes the parts of the file DiagCraft does not use, the cells and

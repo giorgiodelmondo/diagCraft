@@ -605,3 +605,83 @@ fn templates_are_drawings_of_their_own_type() {
     assert_eq!(back.pages.len(), doc.pages.len());
     assert_eq!(back.pages[0].shapes.len(), doc.pages[0].shapes.len());
 }
+
+/// The first page's part of a written package, wherever the package keeps it.
+fn page_xml(bytes: &[u8]) -> String {
+    let pkg = open(bytes);
+    let name = pkg.names().find(|n| n.ends_with("/pages/page1.xml")).unwrap().to_owned();
+    part(&pkg, &name)
+}
+
+/// A 2 x 1 in block arrow whose head starts at control row `Row_1` (10 mm from the right edge,
+/// the shaft's top at three quarters of the height), with a cell the reader does not know.
+const CONTROLS_PAGE: &str = "<Shapes>\
+     <Shape ID='1' NameU='Arrow' Type='Shape'><Cell N='PinX' V='2'/><Cell N='PinY' V='2'/>\
+     <Cell N='Width' V='2'/><Cell N='Height' V='1'/><Cell N='LocPinX' V='1'/><Cell N='LocPinY' V='0.5'/>\
+     <Cell N='NoCtlHandles' V='0'/>\
+     <Section N='Control'><Row N='Row_1'><Cell N='X' V='1.5' F='Width-0.5 in'/>\
+     <Cell N='Y' V='0.75' F='Height*0.75'/><Cell N='XDyn' V='1.5' F='Controls.Row_1'/>\
+     <Cell N='YDyn' V='0.75' F='Controls.Row_1.Y'/><Cell N='XCon' V='4'/><Cell N='YCon' V='0'/>\
+     <Cell N='CanGlue' V='0'/><Cell N='Prompt' V='Head and shaft' U='STR'/><Cell N='Future' V='7'/></Row></Section>\
+     <Section N='Geometry' IX='0'>\
+     <Row T='MoveTo' IX='1'><Cell N='X' V='0'/><Cell N='Y' V='0.75' F='Controls.Row_1.Y'/></Row>\
+     <Row T='LineTo' IX='2'><Cell N='X' V='1.5' F='Controls.Row_1'/><Cell N='Y' V='0.75' F='Controls.Row_1.Y'/></Row>\
+     <Row T='LineTo' IX='3'><Cell N='X' V='1.5' F='Controls.Row_1'/><Cell N='Y' V='1'/></Row>\
+     <Row T='LineTo' IX='4'><Cell N='X' V='2'/><Cell N='Y' V='0.5'/></Row>\
+     <Row T='LineTo' IX='5'><Cell N='X' V='1.5' F='Controls.Row_1'/><Cell N='Y' V='0'/></Row>\
+     <Row T='LineTo' IX='6'><Cell N='X' V='1.5' F='Controls.Row_1'/><Cell N='Y' V='0.25' F='Height-Controls.Row_1.Y'/></Row>\
+     <Row T='LineTo' IX='7'><Cell N='X' V='0'/><Cell N='Y' V='0.25' F='Height-Controls.Row_1.Y'/></Row>\
+     <Row T='LineTo' IX='8'><Cell N='X' V='0'/><Cell N='Y' V='0.75' F='Controls.Row_1.Y'/></Row>\
+     </Section></Shape></Shapes>";
+
+#[test]
+fn controls_section_round_trip() {
+    let mut doc = read(&crate::read::synthetic(CONTROLS_PAGE)).unwrap().document;
+    let formula = |s: &Shape, n: &str| s.cell(n).map(|c| c.formula.clone()).unwrap_or_default();
+    {
+        let s = &doc.pages[0].shapes[0];
+        assert!(near(s.number("Control.Row_1.X"), 1.5, 1e-9));
+        assert_eq!(formula(s, "Control.Row_1.X"), "Width-0.5 in");
+        assert_eq!(formula(s, "Control.Row_1.Y"), "Height*0.75");
+        assert_eq!(formula(s, "Control.Row_1.XDyn"), "Controls.Row_1");
+        assert_eq!(s.number("Control.Row_1.XCon"), 4.0);
+        assert_eq!(s.text_value("Control.Row_1.Prompt"), "Head and shaft");
+        assert_eq!(s.number("Control.Row_1.Future"), 7.0);
+        assert_eq!(s.number("NoCtlHandles"), 0.0);
+        assert_eq!(s.geometry[0].rows[1].formulas.get("X").map(String::as_str), Some("Controls.Row_1"));
+    }
+    let engine = Engine::attach(&mut doc);
+    assert!(engine.diagnostics().is_empty(), "{:?}", engine.diagnostics());
+
+    // the section is written back whole, and a second save is byte for byte the first
+    let (bytes, _) = write(&doc).unwrap();
+    let page1 = page_xml(&bytes);
+    for cell in ["X", "Y", "XDyn", "YDyn", "XCon", "YCon", "CanGlue", "Prompt", "Future"] {
+        assert!(page1.contains(&format!("N=\"{cell}\"")), "{cell} lost: {page1}");
+    }
+    assert!(page1.contains("N=\"Control\""));
+    assert!(page1.contains("F=\"Width-0.5 in\""));
+    let back = read(&bytes).unwrap().document;
+    compare_docs(&doc, &back, true);
+    let (again, _) = write(&back).unwrap();
+    assert_eq!(page_xml(&again), page1);
+
+    // a moved handle (new formulas) is saved and read back
+    let mut moved = back.clone();
+    {
+        let s = &mut moved.pages[0].shapes[0];
+        s.set_cell("Control.Row_1.X", Cell::with_formula(1.25, "Width-0.75 in"));
+        s.set_cell("Control.Row_1.Y", Cell::with_formula(0.9, "Height*0.9"));
+    }
+    Engine::attach(&mut moved);
+    let s = &moved.pages[0].shapes[0];
+    // geometry row 2 follows: 1.25 in from the left, 0.1 in below the top
+    assert!(near(s.geometry[0].rows[1].x * s.size().width / s.ref_size.width.max(1e-9), 31.75, 1e-6));
+    let back = round_trip(&moved);
+    let b = &back.pages[0].shapes[0];
+    assert_eq!(formula(b, "Control.Row_1.X"), "Width-0.75 in");
+    assert_eq!(formula(b, "Control.Row_1.Y"), "Height*0.9");
+    assert!(near(b.number("Control.Row_1.X"), 1.25, 1e-9));
+    assert_eq!(b.text_value("Control.Row_1.Prompt"), "Head and shaft");
+    assert_eq!(b.geometry[0].rows[1].formulas.get("Y").map(String::as_str), Some("Controls.Row_1.Y"));
+}

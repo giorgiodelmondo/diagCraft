@@ -242,6 +242,71 @@ fn anchored_geometry_keeps_its_size_when_resized() {
     assert!((bow(&after) - bow(&before)).abs() < 1e-6, "{} vs {}", bow(&after), bow(&before));
 }
 
+/// Places `id` at (100, 100) in an editor with it selected.
+fn editor_with(cat: &Catalog, id: &str) -> (diagcraft_engine::Editor, diagcraft_model::ShapeId) {
+    let mut doc = Document::default();
+    doc.pages[0].shapes = place(cat, cat.find(id).unwrap(), Point::new(100.0, 100.0));
+    let shape = doc.pages[0].shapes[0].id;
+    let mut e = diagcraft_engine::Editor::new(Session::new(doc));
+    e.set_selection(&[shape]);
+    (e, shape)
+}
+
+fn drag(e: &mut diagcraft_engine::Editor, from: Point, to: Point) {
+    use diagcraft_engine::PointerAt;
+    e.press(PointerAt::at(from));
+    e.drag(PointerAt::at(to));
+    e.release(PointerAt::at(to));
+}
+
+#[test]
+fn control_handles_reshape_built_in_shapes() {
+    let cat = load().0;
+    let near = |a: Point, b: Point| (a - b).hypot() < 1e-3;
+
+    // rounded rectangle 30 x 20: the handle on the top edge, 3 mm from the left corner
+    let (mut e, id) = editor_with(&cat, "general:rounded_rectangle");
+    let h = e.control_handles();
+    assert_eq!(h.len(), 1);
+    assert!(near(h[0].point, Point::new(88.0, 90.0)), "{:?}", h[0].point);
+    assert_eq!(h[0].prompt, "Drag to change the corner radius");
+    // dragged right (and down: the handle stays on the edge), the radius grows to 6 mm
+    drag(&mut e, Point::new(88.0, 90.0), Point::new(91.0, 95.0));
+    assert!(near(e.control_handles()[0].point, Point::new(91.0, 90.0)));
+    let s = e.page().unwrap().shape(id).unwrap();
+    assert!((row_x(s, 0) - 91.0).abs() < 1e-6 && (row_x(s, 1) - 109.0).abs() < 1e-6, "{}", row_x(s, 1));
+    // past half the height the radius stops at 10 mm
+    drag(&mut e, Point::new(91.0, 90.0), Point::new(110.0, 90.0));
+    let s = e.page().unwrap().shape(id).unwrap();
+    assert!((row_x(s, 0) - 95.0).abs() < 1e-6, "{}", row_x(s, 0));
+    assert!(e.undo() && e.undo());
+    let s = e.page().unwrap().shape(id).unwrap();
+    assert!((row_x(s, 0) - 88.0).abs() < 1e-6);
+
+    // right arrow 40 x 20: the head starts 10 mm from the tip, the shaft 5 mm below the top
+    let (mut e, id) = editor_with(&cat, "general:arrow_right");
+    let h = e.control_handles();
+    assert!(near(h[0].point, Point::new(110.0, 95.0)), "{:?}", h[0].point);
+    drag(&mut e, Point::new(110.0, 95.0), Point::new(100.0, 93.0));
+    let s = e.page().unwrap().shape(id).unwrap();
+    let corner = |s: &Shape, i: usize| s.local_to_page() * Point::new(s.geometry[0].rows[i].x, s.geometry[0].rows[i].y);
+    assert!(near(corner(s, 1), Point::new(100.0, 93.0)), "{:?}", corner(s, 1));
+    // the shaft's bottom edge mirrors the top one
+    assert!(near(corner(s, 5), Point::new(100.0, 107.0)), "{:?}", corner(s, 5));
+
+    // left arrow: the head starts 10 mm from the left tip
+    let (e, _) = editor_with(&cat, "general:arrow_left");
+    assert!(near(e.control_handles()[0].point, Point::new(90.0, 95.0)), "{:?}", e.control_handles()[0].point);
+
+    // rectangular callout 40 x 28: the pointer's tip moves anywhere
+    let (mut e, id) = editor_with(&cat, "general:callout_rect");
+    let tip = e.control_handles()[0].point;
+    assert!(near(tip, Point::new(86.0, 114.0)), "{tip:?}");
+    drag(&mut e, tip, Point::new(70.0, 125.0));
+    let s = e.page().unwrap().shape(id).unwrap();
+    assert!(near(corner(s, 4), Point::new(70.0, 125.0)), "{:?}", corner(s, 4));
+}
+
 /// Writes one drawing per shape library with every master laid out (for looking at them):
 /// `DIAGCRAFT_MASTER_SHEETS=<dir> cargo test -p diagcraft-library --test it master_sheets -- --ignored`.
 #[test]

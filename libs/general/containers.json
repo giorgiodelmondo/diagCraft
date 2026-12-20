@@ -459,6 +459,26 @@
                         "BottomMargin": 0.35433071,
                         "CharColor": "#1f2329",
                         "CharSize": 10,
+                        "Control.Row_1.CanGlue": 0,
+                        "Control.Row_1.Prompt": "Drag to move the pointer",
+                        "Control.Row_1.X": {
+                            "f": "Width*0.15",
+                            "v": 0.23622047
+                        },
+                        "Control.Row_1.XCon": 0,
+                        "Control.Row_1.XDyn": {
+                            "f": "Controls.Row_1",
+                            "v": 0.23622047
+                        },
+                        "Control.Row_1.Y": {
+                            "f": "0 mm",
+                            "v": 0
+                        },
+                        "Control.Row_1.YCon": 2,
+                        "Control.Row_1.YDyn": {
+                            "f": "Controls.Row_1.Y",
+                            "v": 0
+                        },
                         "FillForegnd": "#ffffff",
                         "FillPattern": 1,
                         "Height": 28,
@@ -510,7 +530,8 @@
                                     },
                                     {
                                         "f": {
-                                            "Y": "0 mm"
+                                            "X": "Controls.Row_1",
+                                            "Y": "Controls.Row_1.Y"
                                         },
                                         "t": "LineTo",
                                         "x": 6,

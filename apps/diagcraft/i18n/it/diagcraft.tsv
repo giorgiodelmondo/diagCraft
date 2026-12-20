@@ -132,6 +132,9 @@
 	done	completato
 	Dotted	Punteggiata
 	Drag paints · 0 1 x z p = . | set values · type on a bus to label · drag a transition to retime or link · Esc done	Trascina per dipingere · 0 1 x z p = . | imposta i valori · digita su un bus per etichettarlo · trascina una transizione per spostarla o collegarla · Esc per finire
+	Drag to change the corner radius	Trascina per cambiare il raggio degli angoli
+	Drag to change the head and the shaft	Trascina per cambiare la punta e il fusto
+	Drag to move the pointer	Trascina per spostare la punta del fumetto
 	Drawings	Disegni
 	Duplicate	Duplica
 	Duplicate Page	Duplica pagina
