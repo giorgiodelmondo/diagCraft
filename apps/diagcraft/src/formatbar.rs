@@ -3,11 +3,10 @@
 //! It shows the first selected shape's format and applies to the whole selection, one undo step
 //! per change (a colour being picked shows live).
 
+use crate::colorwell::hex;
 use crate::commands::DiagCommand;
 use crate::i18n::tr;
 use craft::behavior::EditEvent;
-use craft::color_ui::ui::{ColorPopover, PickedColor};
-use craft::theme::Srgba;
 use craft::ui::bars::{Bar, BarItem, BarItems, BarKind};
 use craft::ui::contract::{Bind, Entry, Props as _, Show as _, ShowContainer as _};
 use craft::ui::display::Divider;
@@ -55,16 +54,6 @@ impl Fonts {
     }
 }
 
-fn srgba(c: Color) -> Srgba {
-    let f = |v: u8| f32::from(v) / 255.0;
-    Srgba::new(f(c.r), f(c.g), f(c.b), f(c.a))
-}
-
-fn hex(c: Srgba) -> CellValue {
-    let b = |v: f32| (v.clamp(0.0, 1.0) * 255.0).round() as u8;
-    CellValue::from(Color::rgb(b(c.r), b(c.g), b(c.b)).to_string())
-}
-
 /// A colour well titled `title` over cell `name`: drags preview, a commit lands as `label`.
 fn color(
     ui: &mut Ui,
@@ -74,9 +63,7 @@ fn color(
     on: bool,
     actions: &mut Vec<Action>,
 ) {
-    let picked = Bind::given(PickedColor::rgb(srgba(now)));
-    let out = ui.add_enabled_ui(on, |ui| ColorPopover::new(title, picked).show(ui)).inner;
-    for event in out.events.iter() {
+    for event in &crate::colorwell::show(ui, title, now, on) {
         match event {
             EditEvent::Update { value, .. } => actions.push(Action::Preview { name, value: hex(value.color) }),
             EditEvent::Commit { after, .. } => {
@@ -100,7 +87,7 @@ fn pick<T: craft::behavior::Value>(
     entries: &[Entry<T>],
     on: bool,
 ) -> Option<T> {
-    Select::new(label, Bind::given(now), entries).enabled(on).show(ui).events.committed().cloned()
+    Select::new(label, Bind::given(now), entries).enabled(on).tooltip(label).show(ui).events.committed().cloned()
 }
 
 /// `entries` with `now` added in order when it is not among them.

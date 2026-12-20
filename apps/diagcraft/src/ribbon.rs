@@ -13,6 +13,7 @@ use craft::menu::{Ribbon, RibbonGroup, RibbonMenuRequest, RibbonRow, RibbonTab};
 use craft::ui::buttons::{Arrangement, Button, IconButton, SplitButton, SplitMenu, ToggleButton};
 use craft::ui::canvas::ViewCommands;
 use craft::ui::contract::{Bind, BodyCx, Gap, Show as _, ShowContainer as _};
+use craft::ui::display::Text;
 use craft::ui::layout_components::Stack;
 use craft::ui::menu::MenuItem;
 use craft::ui::runtime::commands::{CommandSet, EditCommands};
@@ -610,8 +611,11 @@ fn item(ui: &mut Ui, item: &Item, format: &mut Format<'_>) {
                     ui.horizontal(|ui| formatbar::text_style_controls(ui, shape, *on, actions));
                 }
                 Custom::ShapeStyle => {
+                    // the wells are named, as their tooltips are
                     ui.horizontal(|ui| {
+                        Text::new(tr("Fill")).show(ui);
                         formatbar::fill_control(ui, shape, *on, actions);
+                        Text::new(tr("Line")).show(ui);
                         formatbar::line_color_control(ui, shape, *on, actions);
                     });
                     formatbar::line_shape_controls(ui, shape, *on, actions);

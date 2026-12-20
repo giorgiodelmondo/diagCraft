@@ -7,6 +7,7 @@ mod agents;
 mod app;
 mod assistant;
 mod canvas;
+mod colorwell;
 mod commands;
 mod connectors;
 mod datagraphics;

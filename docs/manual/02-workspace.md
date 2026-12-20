@@ -66,7 +66,8 @@ versions instead of the ribbon. DiagCraft remembers the tab shown and both choic
 
 The format controls of the *Home* tab (Font, Paragraph, Shape Style) and of the *Connector* tab show the format of the **first selected shape** and applies a change to the
 **whole selection**, one undo step per change. While you drag in a colour picker the drawing shows
-the colour live; it becomes one step when you let go.
+the colour live; it becomes one step when you let go. In *Shape Style*, the two colour wells are
+labelled *Fill* and *Line*; resting the pointer on any well or list names what it sets.
 
 | Control | Shortcut | Values |
 |---|---|---|
@@ -166,7 +167,7 @@ and each shape's `LayerMember` cell).
 | Shape Data | the shape's data fields (`Prop.*` cells: *Reference*, *Value*, then the others by name), each editable; the bin beside a field removes it, and *New field* adds one: type its name and press <kbd>Enter</kbd> (spaces become underscores) |
 | Hyperlink | the shape's link (an address — a web page or a file — and a description, kept in the `Hyperlink` section of a VSDX file); type an address to add one; the open button follows it and the bin removes it. A shape with a link also offers *Open Hyperlink* in its right-click menu |
 | Comment | a note on the shape, several lines; it is kept in the shape's `Comment` cell (the screen tip of a VSDX file). Shapes with a comment carry a small yellow mark at their top right corner, and resting the pointer on a shape shows its comment and hyperlink as a tip |
-| Fill | **Show** (fill on or off), **Pattern**, **Colour** and **Transparency (%)**. A pattern other than *Solid* draws lines, grids or dots in the colour over a **Background** colour: horizontal, vertical and diagonal lines and grids, each fine, wide or dense, and three sizes of dots; the pattern keeps to the page, so neighbouring shapes line up, and `.vsdx` files keep it as their `FillPattern` (2 to 24; older drawings' patterns 25 to 40 are read as gradients). **Gradient** blends the colour into an **End Colour**, **Linear** at an **Angle (°)** (0 = left to right, 90 = top to bottom, turning with the shape) or **Radial** from the centre outwards. Gradients are drawn on the canvas and in PDF, SVG and PNG, and kept in `.vsdx` files. Not shown for lines and connectors |
+| Fill | **Show** (fill on or off), **Pattern**, **Colour** and **Transparency (%)** (a slider from 0 to 100 with the value beside it; dragging shows it live, and you can type the value too). A pattern other than *Solid* draws lines, grids or dots in the colour over a **Background** colour: horizontal, vertical and diagonal lines and grids, each fine, wide or dense, and three sizes of dots; the pattern keeps to the page, so neighbouring shapes line up, and `.vsdx` files keep it as their `FillPattern` (2 to 24; older drawings' patterns 25 to 40 are read as gradients). **Gradient** blends the colour into an **End Colour**, **Linear** at an **Angle (°)** (0 = left to right, 90 = top to bottom, turning with the shape) or **Radial** from the centre outwards. Gradients are drawn on the canvas and in PDF, SVG and PNG, and kept in `.vsdx` files. Not shown for lines and connectors |
 | Shadow | **Show** a drop shadow 2 mm right and down of the shape, its **Colour** and **Transparency (%)**. Not shown for lines and connectors |
 | Line | **Pattern**, **Colour**, **Weight** (mm), **Transparency (%)**; for lines and connectors also the **Begin** and **End** arrows |
 | Text | **Colour** and **Size (pt)** |

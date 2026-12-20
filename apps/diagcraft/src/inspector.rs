@@ -2,17 +2,16 @@
 //! one or several), or of the page when nothing is selected. Typed values are one undo step each; a
 //! colour being picked shows live and lands as one step.
 
+use crate::colorwell::hex;
 use crate::formatbar::style_name;
 use crate::i18n::{tr, trf};
 use craft::behavior::{EditEvent, IconId, Mixed};
-use craft::color_ui::ui::{ColorPopover, PickedColor};
-use craft::theme::Srgba;
 use craft::ui::buttons::{IconButton, ToggleButton};
 use craft::ui::choice::{Checkbox, Switch};
 use craft::ui::contract::{
     Bind, Entry, GlyphLabel, LabelKind, LabelScheme, Props as _, Show as _, ShowContainer as _, SideLabel,
 };
-use craft::ui::form::{Field, FieldGroup};
+use craft::ui::form::{Field, FieldGroup, SliderField};
 use craft::ui::layout_components::Row;
 use craft::ui::patterns::panels::Inspector;
 use craft::ui::pickers::Select;
@@ -127,16 +126,6 @@ fn group(ui: &mut Ui, title: &str, mut body: impl FnMut(&mut Ui)) {
     let _ = FieldGroup::new(Label::from(title.to_owned())).labels(LabelScheme::Inspector).show(ui, |ui, _| body(ui));
 }
 
-fn srgba(c: Color) -> Srgba {
-    let f = |v: u8| f32::from(v) / 255.0;
-    Srgba::new(f(c.r), f(c.g), f(c.b), f(c.a))
-}
-
-fn hex(c: Srgba) -> CellValue {
-    let b = |v: f32| (v.clamp(0.0, 1.0) * 255.0).round() as u8;
-    CellValue::from(Color::rgb(b(c.r), b(c.g), b(c.b)).to_string())
-}
-
 /// A colour well titled `title` over cell `name`: the picker's drags preview, its commits land as
 /// `label`.
 fn color(
@@ -146,8 +135,7 @@ fn color(
     now: Color,
     actions: &mut Vec<Action>,
 ) {
-    let out = ColorPopover::new(title, Bind::given(PickedColor::rgb(srgba(now)))).show(ui);
-    for event in out.events.iter() {
+    for event in &crate::colorwell::show(ui, title, now, true) {
         match event {
             EditEvent::Update { value, .. } => actions.push(Action::PreviewCell { name, value: hex(value.color) }),
             EditEvent::Commit { after, .. } => {
@@ -257,11 +245,41 @@ fn format_rows(ui: &mut Ui, first: &diagcraft_model::Shape, actions: &mut Vec<Ac
     });
 }
 
-/// A transparency field in percent over the 0 to 1 cell `name`.
+/// A transparency slider in percent, 0 to 100, over the 0 to 1 cell `name`: a drag previews, its
+/// release lands as `label`.
 fn transparency(ui: &mut Ui, first: &Shape, (label, name): (&'static str, &'static str), actions: &mut Vec<Action>) {
-    let now = (first.number_or(name, 0.0) * 100.0).round();
-    if let Some(percent) = number(ui, tr("Transparency (%)"), now) {
-        actions.push(Action::Cell { label, name, value: (percent.clamp(0.0, 100.0) / 100.0).into() });
+    let stored = first.number_or(name, 0.0) * 100.0;
+    // The value the slider last emitted while the cell still holds it: the cell's float, a hair
+    // off, would read to the slider as a change under its drag and end it.
+    let key = egui::Id::NULL.with(("transparency", name));
+    let mine: Option<f64> = ui.data(|d| d.get_temp(key));
+    let now = mine.filter(|m| (m - stored).abs() < 1e-6).unwrap_or(stored);
+    let cell = |percent: f64| CellValue::from(percent.clamp(0.0, 100.0) / 100.0);
+    let out = SliderField::new(tr("Transparency (%)"), Bind::given(now), 0.0..=100.0).step(1.0).show(ui);
+    for event in out.edit.events.iter() {
+        let last = match event {
+            EditEvent::Update { value, .. } => {
+                actions.push(Action::PreviewCell { name, value: cell(*value) });
+                Some(*value)
+            }
+            EditEvent::Commit { after, .. } => {
+                actions.push(Action::PreviewCell { name, value: cell(*after) });
+                actions.push(Action::Commit(label));
+                Some(*after)
+            }
+            EditEvent::Set { after, .. } => {
+                actions.push(Action::Cell { label, name, value: cell(*after) });
+                Some(*after)
+            }
+            EditEvent::Cancel { .. } => {
+                actions.push(Action::Cancel);
+                None
+            }
+            _ => None,
+        };
+        if let Some(last) = last {
+            ui.data_mut(|d| d.insert_temp(key, last.clamp(0.0, 100.0)));
+        }
     }
 }
 
