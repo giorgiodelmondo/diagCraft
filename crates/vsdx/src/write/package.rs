@@ -4,8 +4,9 @@
 use super::page::{NS_MAIN, NS_REL};
 use super::sheet::{RawCell, RawRow, RawSection, RawSheet, sheet_from_xml, write_cells, write_section};
 use super::templates::{DOCUMENT_SHEET, FACE_NAMES, NO_STYLE_SHEET};
-use super::util::{MM_PER_INCH, esc_attr_single, num, pt_bytes, pt_str};
+use super::util::{MM_PER_INCH, esc_attr_single, num, pt_bytes, pt_str, quoted};
 use super::{Rel, Writer};
+use crate::tags;
 use craft::xml::Writer as Xml;
 use diagcraft_model::kurbo::Size;
 use diagcraft_model::text::CHAR_FONT;
@@ -152,6 +153,7 @@ impl Writer<'_> {
         sheet.cells.insert("DrawingResizeType".into(), RawCell::value(resize));
         set_tile_rows(&mut sheet, p.tile_size());
         set_layer_rows(&mut sheet, &p.layers);
+        set_data_rows(&mut sheet, p);
         // drawing scale: one paper millimetre is `scale` millimetres of drawing (left as it is on
         // unscaled pages, unless an imported sheet still holds another scale)
         let ratio = |n: &str| sheet.cells.get(n).and_then(RawCell::number).unwrap_or(1.0);
@@ -254,6 +256,48 @@ fn set_tile_rows(sheet: &mut RawSheet, tile: Size) {
         r.cells.insert("Value".into(), RawCell::new(num(v / MM_PER_INCH), "", "MM"));
         r.cells.insert("Prompt".into(), RawCell::default());
         user.rows.push(r);
+    }
+}
+
+/// DiagCraft's own page data VSDX files have no place for: the linked tables and the data graphics,
+/// as JSON in User rows (chunked like other long `ld*` payloads); no rows when there is none.
+fn set_data_rows(sheet: &mut RawSheet, p: &Page) {
+    const CHUNK: usize = 2000;
+    let payloads = [
+        (tags::DATA_LINKS, (!p.data_links.is_empty()).then(|| serde_json::to_string(&p.data_links).ok()).flatten()),
+        (
+            tags::DATA_GRAPHICS,
+            (!p.data_graphics.is_default()).then(|| serde_json::to_string(&p.data_graphics).ok()).flatten(),
+        ),
+    ];
+    let is_part = |name: &str, base: &str| {
+        name == base
+            || name
+                .strip_prefix(base)
+                .and_then(|rest| rest.strip_prefix('_'))
+                .is_some_and(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()))
+    };
+    for section in sheet.sections.iter_mut().filter(|s| s.n == "User") {
+        section.rows.retain(|r| !payloads.iter().any(|(base, _)| is_part(&r.n, base)));
+    }
+    for (base, json) in payloads {
+        let Some(json) = json else { continue };
+        let i = match sheet.sections.iter().rposition(|s| s.n == "User") {
+            Some(i) => i,
+            None => {
+                sheet.sections.push(RawSection::new("User", -1));
+                sheet.sections.len() - 1
+            }
+        };
+        let chars: Vec<char> = json.chars().collect();
+        for (k, chunk) in chars.chunks(CHUNK).enumerate() {
+            let chunk: String = chunk.iter().collect();
+            let name = if k == 0 { base.to_owned() } else { format!("{base}_{}", k + 1) };
+            let mut r = RawRow { n: name, ..RawRow::default() };
+            r.cells.insert("Value".into(), RawCell::new(chunk.clone(), quoted(&chunk), "STR"));
+            r.cells.insert("Prompt".into(), RawCell::default());
+            sheet.sections[i].rows.push(r);
+        }
     }
 }
 

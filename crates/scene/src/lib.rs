@@ -7,7 +7,10 @@
 //!
 //! Connector routes come from a [`Routes`] provider (the editor's route cache; [`straight_route`]
 //! joins the ends through the manual waypoints) and their line jumps from [`Options::jumps`].
+//!
+//! The page's data graphics ([`datagraphic`]) are drawn with the shapes whose data they show.
 
+pub mod datagraphic;
 pub mod gradient;
 pub mod hatch;
 pub mod picture;
@@ -322,7 +325,11 @@ fn item(
                 prims.push(Prim::Stroke { path: moved * paths.stroke.clone(), stroke });
             }
         }
-        if fill_visible(s) && !paths.fill.elements().is_empty() {
+        // colour by value (data graphics) paints over the shape's own fill, without changing it
+        let data_fill = page.data_graphics.fill_of(s).filter(|_| !paths.fill.elements().is_empty());
+        if let Some(color) = data_fill {
+            prims.push(Prim::Fill { path: paths.fill.clone(), color });
+        } else if fill_visible(s) && !paths.fill.elements().is_empty() {
             match (gradient::Gradient::of(s), s.fill_hatch()) {
                 (Some(gradient), _) => prims.push(Prim::GradientFill { path: paths.fill, gradient }),
                 (None, Some(h)) => prims.extend(hatch::prims(&paths.fill, &h)),
@@ -351,7 +358,12 @@ fn item(
             }));
         }
     }
-    let bounds = prims.iter().map(prim_bounds).reduce(union)?;
+    let mut bounds = prims.iter().map(prim_bounds).reduce(union)?;
+    let data = datagraphic::prims(&page.data_graphics, s, bounds);
+    if !data.is_empty() {
+        bounds = data.iter().map(prim_bounds).fold(bounds, union);
+        prims.extend(data);
+    }
     Some(Item { shape: s.id, prims, bounds })
 }
 

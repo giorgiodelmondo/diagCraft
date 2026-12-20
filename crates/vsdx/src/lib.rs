@@ -21,7 +21,8 @@ mod units;
 
 pub use read::StencilMaster;
 
-/// User-row names written by [`write`] so that [`read`] restores DiagCraft glue exactly.
+/// User-row names written by [`write`] so that [`read`] restores DiagCraft glue and page data
+/// exactly.
 pub mod tags {
     /// On a connector: the perimeter parameter t of its glued begin.
     pub const PERIMETER_BEGIN: &str = "ldPerimBeginT";
@@ -35,6 +36,10 @@ pub mod tags {
     pub const GENERATED_ROWS: &str = "ldGenConnRows";
     /// The DiagCraft shape kind of shapes the format has no equivalent geometry for (Diamond, Text).
     pub const KIND: &str = "ldKind";
+    /// On a page: the tables its shape data was linked from (JSON, chunked `ldDataLinks_2`...).
+    pub const DATA_LINKS: &str = "ldDataLinks";
+    /// On a page: its data graphics (JSON, chunked `ldDataGraphics_2`...).
+    pub const DATA_GRAPHICS: &str = "ldDataGraphics";
 }
 
 /// Errors reading or writing VSDX files.

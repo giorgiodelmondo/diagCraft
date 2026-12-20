@@ -24,7 +24,7 @@ the command palette (2.4).
 | Tab | Groups |
 |---|---|
 | Home | Clipboard (Paste, Cut, Copy, Format Painter); Tools (Pointer, Connector, Text, Rectangle, Ellipse, Diamond, Line, Polyline, Arc, Freeform); Font; Paragraph (text alignment and bullets); Shape Style (fill and line colour, line weight and pattern); Editing (Duplicate, Delete, Select All, Find…, Replace…) |
-| Insert | Pages (Insert Page); Illustrations (Insert Picture…); Diagram Parts (Container, Callout); Data (Link Data to Shapes…); Diagrams (Insert Waveform); Symbols (Shapes panel, Open Stencil…, Import KiCad Symbol Library…, Reload Symbol Libraries, Add to My Shapes…) |
+| Insert | Pages (Insert Page); Illustrations (Insert Picture…); Diagram Parts (Container, Callout); Data (Link Data to Shapes…, Refresh Linked Data, Data Graphics…, Show Data Graphics); Diagrams (Insert Waveform); Symbols (Shapes panel, Open Stencil…, Import KiCad Symbol Library…, Reload Symbol Libraries, Add to My Shapes…) |
 | Design | Pages (Page Setup…, duplicate, delete, move and go to pages); Themes; Quick Styles; Symbol Style (IEC 60617, ANSI / IEEE 315) |
 | Arrange | Group (Group, Ungroup); Layout (Layout Top to Bottom, Layout Left to Right); Operations (Union, Combine, Fragment, Intersect, Subtract); Order (Bring to Front, Send to Back, and in their menus Bring Forward, Send Backward); Align; Distribute; Rotate and Flip |
 | Schematic | Wiring (Wire, Bus); Net Symbols; Check (Electrical Rules Check, Annotate, Clean Up Junctions, Line Jumps, Schematic Panel); Export (netlists, bill of materials) |
@@ -191,9 +191,47 @@ tab, found from the text). The first row names the columns.
 * Every column becomes a data field named after it (spaces become underscores), the key column
   included; numbers written plainly are stored as numbers. Empty cells leave a field as it is.
 * It acts on the selected shapes, or on the whole page when nothing is selected, in one step
-  *Undo* takes back. Run it again after the table changes to refresh the data.
+  *Undo* takes back.
 * The status bar says how many rows were linked, to how many shapes, by which column, and how
   many rows matched no shape.
+
+**Refreshing.** The page remembers the table it was linked from: the file, the sheet read, the
+key column and the shapes it was linked to (the selection at the time, or the whole page). The
+link is saved with the drawing, in `.diagcraft` files and in VSDX files (as DiagCraft's own page
+data, which other programs ignore). Linking the same table again replaces the link.
+
+*Insert → Refresh Linked Data* (also in the *Tools* menu and the command palette) reads every
+linked table of the drawing again, on every page, and copies its rows into the same shapes by the
+same key column, in one step *Undo* takes back. The status bar says how many shapes changed. When
+a table cannot be read (moved, renamed, deleted, or the sheet is gone), a message names the file
+and nothing changes. The command is enabled only when a page has linked data.
+
+### Data graphics {#data-graphics}
+
+Data graphics show the shapes' data on the drawing. They belong to the page and apply to every
+shape of the page that has the field they name; the shapes themselves are not changed. They show
+on the canvas, in print, and in PDF, SVG, PNG, JPEG and web page exports.
+
+*Insert → Data Graphics…* lists the page's data graphics. Type a shape data field in **Field**
+and press **Add**, or pick an item and press **Edit** or **Delete**; the note under the list
+names the fields the page's shapes have. Each item shows one field one way (**Show as**):
+
+| Show as | What it draws | Settings |
+|---|---|---|
+| Text | the value as a small label under the shape | *Label with the field name*: `Field: value` |
+| Color by value | the shape's fill in a colour chosen by the value | *Colours by value*: `Up=#2e9e44; Down=#d93025` (case ignored); left empty, numbers are coloured between *Colour at the minimum* and *Colour at the maximum* over *Minimum*..*Maximum* |
+| Data bar | a small bar under the shape, filled as far as the number lies between *Minimum* and *Maximum* | *Colour at the maximum, bar colour* |
+| Icon | a coloured dot at the shape's top right corner | below the *First threshold* the first colour, below the *Second threshold* the second, else the third |
+
+Labels and bars stack under the shape in the order of the list; icons line up leftwards from the
+top right corner. A colour by value paints over the shape's own fill: turning the data graphics
+off, or deleting the item, shows the shape's fill again. Shapes without the field, or whose value
+is not a number where one is needed, draw as they are.
+
+*Insert → Show Data Graphics* shows or hides the page's data graphics without deleting them.
+Every change is one step *Undo* takes back. Data graphics are saved with the drawing, in
+`.diagcraft` files and in VSDX files (as DiagCraft's own page data: other programs do not draw
+them).
 
 ## 2.8 Canvas navigation {#canvas-navigation}
 

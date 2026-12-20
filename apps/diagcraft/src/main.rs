@@ -9,6 +9,7 @@ mod assistant;
 mod canvas;
 mod commands;
 mod connectors;
+mod datagraphics;
 mod docfile;
 mod drawings;
 mod export;

@@ -123,5 +123,8 @@ pub fn duplicate_page(doc: &Document, index: usize, name: Option<&str>) -> Optio
     page.auto_size = src.auto_size;
     page.pass_through = src.pass_through.clone();
     page.shapes = with_new_ids(src.shapes.clone(), Some(src));
+    // the data graphics, and the links of the whole page (a link to some shapes names their old ids)
+    page.data_graphics = src.data_graphics.clone();
+    page.data_links = src.data_links.iter().filter(|l| l.shapes.is_empty()).cloned().collect();
     Some(page)
 }

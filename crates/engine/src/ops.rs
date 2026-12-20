@@ -4,6 +4,7 @@
 
 use crate::edit::{self, Align, Axis, ZOrder};
 use crate::{Editor, pages};
+use diagcraft_model::data::{DataGraphics, DataLink};
 use diagcraft_model::kurbo::{Point, Rect, Size, Vec2};
 use diagcraft_model::protection::{Lock, is_locked};
 use diagcraft_model::{CellValue, Shape, ShapeId, ShapeKind, names};
@@ -216,16 +217,62 @@ impl Editor {
     }
 
     /// Links table rows to the shapes they describe: the selected shapes, or every shape of the
-    /// page when none is selected (one undo step, none when nothing matched).
-    pub fn link_data(&mut self, columns: &[String], rows: &[Vec<String>]) -> crate::datalink::LinkReport {
+    /// page when none is selected (one undo step, none when nothing matched). The page remembers
+    /// the table (`path`, `sheet`), the key column and the shapes, for Refresh Linked Data.
+    pub fn link_data(
+        &mut self,
+        path: &str,
+        sheet: Option<&str>,
+        columns: &[String],
+        rows: &[Vec<String>],
+    ) -> crate::datalink::LinkReport {
+        use crate::datalink::{link_rows, remember_link};
         let scope = self.selection();
         let Some(page) = self.page() else { return crate::datalink::LinkReport::default() };
         // a trial run on a copy says whether anything would change
-        let trial = crate::datalink::link_rows(&mut page.clone(), &scope, columns, rows);
+        let trial = link_rows(&mut page.clone(), &scope, columns, rows);
         if trial.shapes == 0 {
             return trial;
         }
-        self.edit_page("Link Data", |p| crate::datalink::link_rows(p, &scope, columns, rows)).unwrap_or(trial)
+        self.edit_page("Link Data", |p| {
+            let report = link_rows(p, &scope, columns, rows);
+            let link = DataLink {
+                path: path.to_owned(),
+                sheet: sheet.map(str::to_owned),
+                key: report.key.clone(),
+                shapes: scope.clone(),
+            };
+            remember_link(p, link);
+            report
+        })
+        .unwrap_or(trial)
+    }
+
+    /// Whether a page of the document remembers a linked table.
+    pub fn has_linked_data(&self) -> bool {
+        self.session.document().pages.iter().any(|p| !p.data_links.is_empty())
+    }
+
+    /// Reads every linked table again with `read` and copies its rows into the shapes it was
+    /// linked to, on every page, as one undo step (none when nothing changed). A table that cannot
+    /// be read changes nothing and is the error.
+    pub fn refresh_linked_data(
+        &mut self,
+        read: &dyn Fn(&DataLink) -> Result<crate::datalink::TableRows, String>,
+    ) -> Result<crate::datalink::RefreshReport, crate::datalink::RefreshError> {
+        let tables = crate::datalink::read_links(self.session.document(), read)?;
+        if tables.is_empty() {
+            return Ok(crate::datalink::RefreshReport::default());
+        }
+        self.cancel();
+        Ok(self.session.edit("Refresh Linked Data", |doc| crate::datalink::refresh_links(doc, &tables)))
+    }
+
+    /// Sets the shown page's data graphics (one undo step, none when they are the same).
+    pub fn set_data_graphics(&mut self, graphics: DataGraphics) {
+        if self.page().is_some_and(|p| p.data_graphics != graphics) {
+            self.edit_page("Data Graphics", |p| p.data_graphics = graphics);
+        }
     }
 
     /// Puts a container behind the selection (around it), or of `size` at `center` when nothing

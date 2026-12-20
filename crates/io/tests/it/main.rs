@@ -171,3 +171,65 @@ fn drawing_scale_round_trips() {
     assert_eq!(back, doc);
     assert!(diagcraft::to_json(&sample_document())["pages"][0].get("scale").is_none());
 }
+
+/// A page with a data link and data graphics of every kind.
+pub fn with_data(mut doc: Document) -> Document {
+    use diagcraft_model::Color;
+    use diagcraft_model::data::{DataGraphicItem, DataGraphicKind, DataGraphics, DataLink, ValueColor};
+    let id = doc.pages[0].shapes[0].id;
+    doc.pages[0].data_links = vec![DataLink {
+        path: "C:/data/devices.xlsx".into(),
+        sheet: Some("Switches".into()),
+        key: "Host Name".into(),
+        shapes: vec![id],
+    }];
+    let mut color = DataGraphicItem::new("Status", DataGraphicKind::Color);
+    color.colors = vec![ValueColor { value: "Down".into(), color: Color::rgb(255, 0, 0) }];
+    let mut text = DataGraphicItem::new("Model", DataGraphicKind::Text);
+    text.show_name = true;
+    doc.pages[0].data_graphics = DataGraphics {
+        show: false,
+        items: vec![
+            text,
+            color,
+            DataGraphicItem::new("Load", DataGraphicKind::Bar),
+            DataGraphicItem::new("Load", DataGraphicKind::Icon),
+        ],
+    };
+    doc
+}
+
+#[test]
+fn data_links_and_graphics_round_trip() {
+    let doc = with_data(sample_document());
+    let json = diagcraft::to_json(&doc);
+    assert_eq!(json["pages"][0]["dataLinks"][0]["sheet"], "Switches");
+    let back = diagcraft::from_json(json).expect("reads its own file");
+    assert_eq!(back, doc);
+    let plain = diagcraft::to_json(&sample_document());
+    assert!(plain["pages"][0].get("dataLinks").is_none() && plain["pages"][0].get("dataGraphics").is_none());
+    // a damaged entry is dropped, not the page
+    let mut json = diagcraft::to_json(&doc);
+    json["pages"][0]["dataLinks"] = serde_json::json!([42, {"path": "a.csv", "key": "Name"}]);
+    json["pages"][0]["dataGraphics"] = serde_json::json!("nonsense");
+    let back = diagcraft::from_json(json).expect("still reads");
+    assert_eq!(back.pages[0].data_links.len(), 1);
+    assert_eq!(back.pages[0].data_links[0].path, "a.csv");
+    assert!(back.pages[0].data_graphics.is_default());
+    assert_eq!(back.pages[0].shapes, doc.pages[0].shapes);
+}
+
+#[test]
+fn tables_read_a_named_sheet() {
+    use diagcraft_io::table::read_table_sheet;
+    let one = r#"<row r="1"><c r="A1" t="s"><v>0</v></c></row>"#;
+    let two = r#"<row r="1"><c r="A1" t="s"><v>1</v></c></row><row r="2"><c r="A2" t="s"><v>2</v></c></row>"#;
+    let bytes = craft::xlsx::testing::workbook(&[("First", one), ("Second", two)], &["A", "B", "x"]).unwrap();
+    let t = read_table_sheet(&bytes, "xlsx", Some("second")).unwrap();
+    assert_eq!(t.columns, ["B"]);
+    assert_eq!(t.rows, [vec!["x"]]);
+    assert_eq!(t.sheet.as_deref(), Some("Second"));
+    assert_eq!(read_table_sheet(&bytes, "xlsx", None).unwrap().sheet.as_deref(), Some("First"));
+    assert!(read_table_sheet(&bytes, "xlsx", Some("Third")).is_err());
+    assert_eq!(read_table_sheet(b"a,b\n1,2\n", "csv", Some("ignored")).unwrap().sheet, None);
+}

@@ -213,7 +213,15 @@ impl TabDef {
                     "frame_placeholder",
                     &[Item::Big(D(Dc::InsertContainer)), Item::Big(D(Dc::InsertCallout))],
                 ),
-                group("data", "Data", "link", &[Item::Big(D(Dc::LinkData))]),
+                group(
+                    "data",
+                    "Data",
+                    "link",
+                    &[
+                        Item::Big(D(Dc::LinkData)),
+                        Item::Column(&[D(Dc::RefreshLinkedData), D(Dc::DataGraphics), D(Dc::ShowDataGraphics)]),
+                    ],
+                ),
                 group("diagrams", "Diagrams", "audio", &[Item::Big(D(Dc::InsertWaveform))]),
                 group(
                     "symbols",

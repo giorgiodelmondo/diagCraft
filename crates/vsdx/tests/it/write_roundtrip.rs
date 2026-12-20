@@ -685,3 +685,44 @@ fn controls_section_round_trip() {
     assert_eq!(b.text_value("Control.Row_1.Prompt"), "Head and shaft");
     assert_eq!(b.geometry[0].rows[1].formulas.get("Y").map(String::as_str), Some("Controls.Row_1.Y"));
 }
+
+#[test]
+fn data_links_and_graphics_survive_as_page_user_rows() {
+    use diagcraft_model::Color;
+    use diagcraft_model::data::{DataGraphicItem, DataGraphicKind, DataGraphics, DataLink, ValueColor};
+    let mut doc = native_doc();
+    let id = doc.pages[0].shapes[0].id;
+    doc.pages[0].data_links = vec![DataLink {
+        path: "D:/tables/devices \"2026\".xlsx".into(),
+        sheet: Some("Switches".into()),
+        key: "Host Name".into(),
+        shapes: vec![id],
+    }];
+    let mut color = DataGraphicItem::new("Status", DataGraphicKind::Color);
+    // long enough to be written in several chunks
+    color.colors =
+        (0..200).map(|i| ValueColor { value: format!("state number {i}"), color: Color::rgb(i as u8, 0, 0) }).collect();
+    doc.pages[0].data_graphics = DataGraphics {
+        show: false,
+        items: vec![
+            color,
+            DataGraphicItem::new("Load", DataGraphicKind::Bar),
+            DataGraphicItem::new("Load", DataGraphicKind::Icon),
+        ],
+    };
+    let (bytes, _) = write(&doc).unwrap();
+    let pages = part(&open(&bytes), "visio/pages/pages.xml");
+    assert!(pages.contains(tags::DATA_GRAPHICS) && pages.contains(&format!("{}_2", tags::DATA_GRAPHICS)));
+    let back = read(&bytes).unwrap().document;
+    assert_eq!(back.pages[0].data_links, doc.pages[0].data_links);
+    assert_eq!(back.pages[0].data_graphics, doc.pages[0].data_graphics);
+    // written again from the imported page sheet: still once, and gone once cleared
+    let mut again = round_trip(&back);
+    assert_eq!(again.pages[0].data_graphics, doc.pages[0].data_graphics);
+    again.pages[0].data_graphics = DataGraphics::default();
+    again.pages[0].data_links.clear();
+    let (bytes, _) = write(&again).unwrap();
+    assert!(!part(&open(&bytes), "visio/pages/pages.xml").contains("ldData"));
+    let cleared = read(&bytes).unwrap().document;
+    assert!(cleared.pages[0].data_links.is_empty() && cleared.pages[0].data_graphics.is_default());
+}

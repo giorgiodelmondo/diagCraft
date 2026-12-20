@@ -162,3 +162,64 @@ fn waveforms_draw_their_display_list() {
     let id = page.insert(s, None);
     assert!(build(&page, &Options::default()).item(id).is_some());
 }
+
+#[test]
+fn data_graphics_draw_labels_bars_icons_and_colour_the_fill() {
+    use diagcraft_model::data::{DataGraphicItem, DataGraphicKind, DataGraphics, ValueColor};
+    let mut page = Page::default();
+    let a = rect(&mut page, (50.0, 50.0), (40.0, 20.0));
+    let plain = rect(&mut page, (150.0, 50.0), (40.0, 20.0));
+    let fill = Color::rgb(10, 20, 30);
+    for id in [a, plain] {
+        page.shape_mut(id).unwrap().set_value(names::FILL_FOREGND, fill.to_string());
+    }
+    let before = build(&page, &Options::default());
+    {
+        let s = page.shape_mut(a).unwrap();
+        s.set_value("Prop.Status", "Down");
+        s.set_value("Prop.Load", 75.0);
+    }
+    let mut status = DataGraphicItem::new("Status", DataGraphicKind::Color);
+    status.colors = vec![ValueColor { value: "down".into(), color: Color::rgb(255, 0, 0) }];
+    let mut label = DataGraphicItem::new("Status", DataGraphicKind::Text);
+    label.show_name = true;
+    let mut bar = DataGraphicItem::new("Load", DataGraphicKind::Bar);
+    bar.high = Color::rgb(0, 0, 255);
+    page.data_graphics = DataGraphics {
+        show: true,
+        items: vec![status, label, bar, DataGraphicItem::new("Load", DataGraphicKind::Icon)],
+    };
+    let scene = build(&page, &Options::default());
+    let item = scene.item(a).unwrap();
+    // the fill takes the value's colour; the stored fill is unchanged
+    let Prim::Fill { color, .. } = &item.prims[0] else { panic!("fill expected") };
+    assert_eq!(*color, Color::rgb(255, 0, 0));
+    assert_eq!(page.shape(a).unwrap().fill_paint(), fill);
+    // the label under the shape
+    let label = item.prims.iter().find_map(|p| if let Prim::Text(t) = p { Some(t) } else { None }).unwrap();
+    assert_eq!(label.text, "Status: Down");
+    assert!(label.center.y > 60.0 && near(label.center.x, 50.0));
+    // the bar: its track and three quarters of it filled, under the label
+    let fills: Vec<(Rect, Color)> = item
+        .prims
+        .iter()
+        .filter_map(|p| if let Prim::Fill { path, color } = p { Some((path.bounding_box(), *color)) } else { None })
+        .collect();
+    let filled = fills.iter().find(|(_, c)| *c == Color::rgb(0, 0, 255)).unwrap().0;
+    let track = fills
+        .iter()
+        .find(|(r, c)| *c != Color::rgb(255, 0, 0) && near(r.x0, filled.x0) && r.width() > filled.width())
+        .unwrap()
+        .0;
+    assert!(near(filled.width(), track.width() * 0.75));
+    assert!(track.y0 > label.center.y);
+    // the icon at the top right corner, in the colour above the second threshold
+    let icon = fills.iter().find(|(_, c)| *c == page.data_graphics.items[3].icons[2]).unwrap().0;
+    assert!((icon.center().x - 70.0).abs() < 0.5 && (icon.center().y - 40.0).abs() < 0.5, "{icon:?}");
+    assert!(item.bounds.contains_rect(track) && item.bounds.contains_rect(icon));
+    // a shape without the fields draws as before
+    assert_eq!(scene.item(plain), before.item(plain));
+    // hidden, every shape draws as before
+    page.data_graphics.show = false;
+    assert_eq!(build(&page, &Options::default()), before);
+}

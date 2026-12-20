@@ -1,4 +1,5 @@
 use crate::cell::names;
+use crate::data::{DataGraphics, DataLink};
 use crate::geom::{bounds_of, union};
 use crate::glue::connector_waypoints;
 use crate::shape::{GlueMode, Shape, ShapeId};
@@ -57,6 +58,10 @@ pub struct Page {
     pub background: bool,
     /// The background page drawn behind this one (which may have a background of its own).
     pub back_page: Option<PageId>,
+    /// The tables the page's shape data was linked from (read again by Refresh Linked Data).
+    pub data_links: Vec<DataLink>,
+    /// How the page shows its shapes' data.
+    pub data_graphics: DataGraphics,
     /// Opaque data kept from imported files (the raw VSDX PageSheet).
     pub pass_through: PassThrough,
 }
@@ -83,6 +88,8 @@ impl Page {
             units: Unit::Millimetre,
             background: false,
             back_page: None,
+            data_links: Vec::new(),
+            data_graphics: DataGraphics::default(),
             pass_through: PassThrough::new(),
         }
     }

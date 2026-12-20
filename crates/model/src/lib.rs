@@ -9,6 +9,7 @@
 mod anchors;
 mod cell;
 mod color;
+pub mod data;
 mod document;
 pub mod drawing;
 pub mod geom;

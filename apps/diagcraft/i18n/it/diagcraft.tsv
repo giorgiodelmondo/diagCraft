@@ -689,3 +689,37 @@
 	Close Drawing	Chiudi disegno
 	Next Drawing	Disegno successivo
 	Previous Drawing	Disegno precedente
+	Refresh Linked Data	Aggiorna dati collegati
+	Data Graphics…	Grafica dati…
+	Data Graphics	Grafica dati
+	Show Data Graphics	Mostra grafica dati
+	No data is linked to the shapes of this drawing	Nessun dato è collegato alle forme di questo disegno
+	Refreshed linked data: {shapes} shapes changed	Dati collegati aggiornati: {shapes} forme modificate
+	Add	Aggiungi
+	Close	Chiudi
+	Field:	Campo:
+	Fields on this page: {fields}	Campi in questa pagina: {fields}
+	The shapes of this page have no shape data yet.	Le forme di questa pagina non hanno ancora dati forma.
+	No data graphics yet: type a shape data field and press Add.	Nessuna grafica dati: digitare un campo dei dati forma e premere Aggiungi.
+	Color by value	Colore per valore
+	Data bar	Barra dati
+	Icon	Icona
+	The value as a label under the shape.	Il valore come etichetta sotto la forma.
+	The shape's fill coloured by the value (the shape keeps its own fill).	Il riempimento della forma colorato in base al valore (la forma mantiene il proprio riempimento).
+	A bar under the shape showing the number between the minimum and the maximum.	Una barra sotto la forma che mostra il numero tra il minimo e il massimo.
+	A coloured dot at the shape's top right corner, chosen by the thresholds.	Un punto colorato nell'angolo in alto a destra della forma, scelto in base alle soglie.
+	Add Data Graphic	Aggiungi grafica dati
+	Edit Data Graphic	Modifica grafica dati
+	Shape data field	Campo dei dati forma
+	Show as	Mostra come
+	Label with the field name	Etichetta con il nome del campo
+	Colours by value (Up=#2e9e44; Down=#d93025; empty: by range)	Colori per valore (Up=#2e9e44; Down=#d93025; vuoto: per intervallo)
+	Minimum	Minimo
+	Maximum	Massimo
+	Colour at the minimum	Colore al minimo
+	Colour at the maximum, bar colour	Colore al massimo, colore della barra
+	First threshold	Prima soglia
+	Second threshold	Seconda soglia
+	Icon below the first threshold	Icona sotto la prima soglia
+	Icon between the thresholds	Icona tra le soglie
+	Icon above the second threshold	Icona sopra la seconda soglia

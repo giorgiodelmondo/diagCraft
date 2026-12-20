@@ -53,3 +53,17 @@ impl fmt::Display for Color {
         }
     }
 }
+
+/// Colours are stored as their text (`#rrggbb`, `#aarrggbb`).
+impl serde::Serialize for Color {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.collect_str(self)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for Color {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let text = String::deserialize(deserializer)?;
+        Color::parse(&text).ok_or_else(|| serde::de::Error::custom(format!("not a colour: {text}")))
+    }
+}

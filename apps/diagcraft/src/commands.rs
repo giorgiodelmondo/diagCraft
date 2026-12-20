@@ -268,6 +268,14 @@ pub enum DiagCommand {
     InsertCallout,
     #[command(icon = "link", label = "Link Data to Shapes…")]
     LinkData,
+    /// Reads the linked tables again into the shapes they were linked to.
+    #[command(icon = "refresh", label = "Refresh Linked Data")]
+    RefreshLinkedData,
+    /// Edits the page's data graphics: labels, colours, bars and icons from the shapes' data.
+    #[command(icon = "gauge", label = "Data Graphics…")]
+    DataGraphics,
+    #[command(icon = "eye", label = "Show Data Graphics", kind = "toggle")]
+    ShowDataGraphics,
     #[command(icon = "code", label = "WaveJSON Source", kind = "toggle")]
     WaveSource,
     /// Shows or hides the ribbon's command groups (the tabs stay).

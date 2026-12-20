@@ -315,6 +315,12 @@ fn page_to_json(p: &Page) -> Value {
     if let Some(back) = p.back_page {
         o.insert("backPage".into(), json!(back.0.to_string()));
     }
+    if !p.data_links.is_empty() {
+        o.insert("dataLinks".into(), serde_json::to_value(&p.data_links).unwrap_or(Value::Null));
+    }
+    if !p.data_graphics.is_default() {
+        o.insert("dataGraphics".into(), serde_json::to_value(&p.data_graphics).unwrap_or(Value::Null));
+    }
     if !p.pass_through.is_empty() {
         o.insert("passThrough".into(), Value::Object(p.pass_through.clone()));
     }
@@ -352,6 +358,9 @@ fn page_from_json(o: &Obj) -> Page {
     page.units = Unit::from_symbol(text(o, "units")).unwrap_or_default();
     page.background = o.get("background").and_then(Value::as_bool).unwrap_or(false);
     page.back_page = uuid(o, "backPage").map(PageId);
+    // linked data and data graphics: a damaged entry is dropped, not the page
+    page.data_links = arr(o, "dataLinks").iter().filter_map(|v| serde_json::from_value(v.clone()).ok()).collect();
+    page.data_graphics = o.get("dataGraphics").and_then(|v| serde_json::from_value(v.clone()).ok()).unwrap_or_default();
     page
 }
 

@@ -6,6 +6,7 @@ mod autoconnect;
 mod commands;
 mod connect;
 mod controls;
+mod datalink;
 mod edit;
 mod editor;
 mod ops;

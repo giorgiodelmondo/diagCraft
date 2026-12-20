@@ -3,6 +3,7 @@
 #![allow(clippy::unwrap_used, reason = "test helpers fail loudly")]
 
 mod core;
+mod data;
 mod drawing;
 mod group;
 mod protection;

@@ -123,6 +123,7 @@ pub struct DiagCraft {
     about: Option<crate::about::About>,
     export: crate::export::Export,
     page_setup: crate::pagesetup::PageSetupDialog,
+    data_graphics: crate::datagraphics::DataGraphicsDialog,
     find: crate::findreplace::FindReplace,
     printing: crate::print::Printing,
     /// The font families of the format bar, read when it first shows.
@@ -207,6 +208,7 @@ impl DiagCraft {
             about: None,
             export: crate::export::Export::default(),
             page_setup: crate::pagesetup::PageSetupDialog::default(),
+            data_graphics: crate::datagraphics::DataGraphicsDialog::default(),
             find: crate::findreplace::FindReplace::default(),
             printing: crate::print::Printing::default(),
             fonts: None,
@@ -680,25 +682,18 @@ impl DiagCraft {
         }
     }
 
-    /// Reads a WaveJSON file into the waveform the source panel shows (or a new one).
     /// Links the rows of a table file to the shapes they describe: the selected shapes, or every
-    /// shape of the page when none is selected.
+    /// shape of the page when none is selected. The page remembers the table for Refresh.
     fn link_data(&mut self, path: &std::path::Path) {
-        const LARGEST: u64 = 64 << 20;
-        let extension = path.extension().map(|e| e.to_string_lossy().to_lowercase()).unwrap_or_default();
-        let read = std::fs::metadata(path)
-            .map_err(|e| e.to_string())
-            .and_then(|m| if m.len() > LARGEST { Err(tr("The file is too large").to_owned()) } else { Ok(()) })
-            .and_then(|()| std::fs::read(path).map_err(|e| e.to_string()))
-            .and_then(|bytes| diagcraft_io::table::read_table(&bytes, &extension).map_err(|e| e.to_string()));
-        let table = match read {
+        let table = match read_table_file(path, None) {
             Ok(table) => table,
             Err(error) => {
                 self.files.tell_error(tr("Link Data to Shapes"), format!("{}: {error}", path.display()));
                 return;
             }
         };
-        let report = self.editor.link_data(&table.columns, &table.rows);
+        let shown = path.to_string_lossy();
+        let report = self.editor.link_data(&shown, table.sheet.as_deref(), &table.columns, &table.rows);
         self.status = Some(if report.shapes == 0 {
             trf("No row of {path} names a shape on this page", &[("path", &path.display().to_string())])
         } else {
@@ -714,6 +709,33 @@ impl DiagCraft {
         });
     }
 
+    /// Reads the linked tables again into the shapes they were linked to.
+    fn refresh_linked_data(&mut self) {
+        let read = |link: &diagcraft_model::data::DataLink| {
+            read_table_file(std::path::Path::new(&link.path), link.sheet.as_deref()).map(|t| (t.columns, t.rows))
+        };
+        match self.editor.refresh_linked_data(&read) {
+            Ok(report) if report.links == 0 => {
+                self.status = Some(tr("No data is linked to the shapes of this drawing").to_owned());
+            }
+            Ok(report) => {
+                self.status = Some(trf(
+                    "Refreshed linked data: {shapes} shapes changed",
+                    &[("shapes", &report.shapes.to_string())],
+                ));
+            }
+            Err(error) => self.files.tell_error(tr("Refresh Linked Data"), error.to_string()),
+        }
+    }
+
+    /// Shows or hides the shown page's data graphics.
+    fn toggle_data_graphics(&mut self) {
+        let Some(mut graphics) = self.editor.page().map(|p| p.data_graphics.clone()) else { return };
+        graphics.show = !graphics.show;
+        self.editor.set_data_graphics(graphics);
+    }
+
+    /// Reads a WaveJSON file into the waveform the source panel shows (or a new one).
     fn import_wave(&mut self, path: &std::path::Path) {
         let read = std::fs::read(path).map_err(|e| e.to_string()).and_then(|bytes| {
             diagcraft_wave::parse_wave_json(&String::from_utf8_lossy(&bytes)).map_err(|e| e.to_string())
@@ -1024,6 +1046,9 @@ impl DiagCraft {
             DiagCommand::InsertWaveform => self.insert_waveform(),
             DiagCommand::InsertPicture => self.files.ask_insert_picture(),
             DiagCommand::LinkData => self.files.ask_link_data(),
+            DiagCommand::RefreshLinkedData => self.refresh_linked_data(),
+            DiagCommand::DataGraphics => self.data_graphics.open(),
+            DiagCommand::ShowDataGraphics => self.toggle_data_graphics(),
             DiagCommand::InsertContainer => {
                 let view = self.canvas.view.visible();
                 self.editor.insert_container(view.center(), Size::new(120.0, 80.0));
@@ -1205,6 +1230,7 @@ impl DiagCraft {
             (DiagCommand::AssistantPanel, self.show_assistant),
             (DiagCommand::LineJumps, editor.router_options().jumps),
             (DiagCommand::BackgroundPage, editor.page().is_some_and(|p| p.background)),
+            (DiagCommand::ShowDataGraphics, editor.page().is_some_and(|p| p.data_graphics.show)),
         ];
         for (command, on) in toggles {
             s.set(command, CommandState::new().checked(on));
@@ -1218,6 +1244,7 @@ impl DiagCraft {
         }
         s.set(DiagCommand::Group, CommandState::new().enabled(selected > 1));
         s.set(DiagCommand::InsertCallout, CommandState::new().enabled(selected == 1));
+        s.set(DiagCommand::RefreshLinkedData, CommandState::new().enabled(editor.has_linked_data()));
         let shape_ops = selected > 1 && editor.can_shape_op();
         for command in SHAPE_OPS.map(|(c, _)| c) {
             s.set(command, CommandState::new().enabled(shape_ops));
@@ -1515,6 +1542,28 @@ fn is_view_command(command: DiagCommand) -> bool {
             | UserManual
             | About
     )
+}
+
+/// The Data Graphics dialogs over the shown page; a change is applied as one step.
+fn show_data_graphics(ui: &mut Ui, app: &mut DiagCraft) {
+    let shown_page = app.editor.page();
+    let graphics = shown_page.map(|p| p.data_graphics.clone()).unwrap_or_default();
+    let fields = shown_page.map(crate::datagraphics::page_fields).unwrap_or_default();
+    if let Some(changed) = app.data_graphics.show(ui, &graphics, &fields) {
+        app.editor.set_data_graphics(changed);
+    }
+}
+
+/// Reads a table file (the workbook sheet `sheet`, else its first): its columns, rows and the
+/// sheet read.
+fn read_table_file(path: &std::path::Path, sheet: Option<&str>) -> Result<diagcraft_io::table::Table, String> {
+    const LARGEST: u64 = 64 << 20;
+    let extension = path.extension().map(|e| e.to_string_lossy().to_lowercase()).unwrap_or_default();
+    std::fs::metadata(path)
+        .map_err(|e| e.to_string())
+        .and_then(|m| if m.len() > LARGEST { Err(tr("The file is too large").to_owned()) } else { Ok(()) })
+        .and_then(|()| std::fs::read(path).map_err(|e| e.to_string()))
+        .and_then(|bytes| diagcraft_io::table::read_table_sheet(&bytes, &extension, sheet).map_err(|e| e.to_string()))
 }
 
 fn signature(shapes: &[Shape]) -> String {
@@ -1963,6 +2012,10 @@ fn title_bar(ui: &mut Ui, app: &DiagCraft) -> Option<MenuPick> {
                     }
                     MenuItem::command(DiagCommand::InsertPicture).show(ui);
                     MenuItem::command(DiagCommand::LinkData).show(ui);
+                    MenuItem::command(DiagCommand::RefreshLinkedData).enabled(editor.has_linked_data()).show(ui);
+                    MenuItem::command(DiagCommand::DataGraphics).show(ui);
+                    let shown = editor.page().is_some_and(|p| p.data_graphics.show);
+                    MenuItem::command(DiagCommand::ShowDataGraphics).check(shown).show(ui);
                     MenuItem::command(DiagCommand::InsertContainer).show(ui);
                     MenuItem::command(DiagCommand::InsertCallout).enabled(selected == 1).show(ui);
                     Divider::horizontal().show(ui);
@@ -2280,6 +2333,7 @@ fn body(ui: &mut Ui, cx: &mut BodyCx<'_>, app: &mut DiagCraft) {
     if let Some(asked) = app.find.show(ui) {
         app.status = Some(app.found(asked));
     }
+    show_data_graphics(ui, app);
     if let Some(chosen) = app.page_setup.show(ui) {
         if chosen.all_pages {
             app.editor.page_setup_all(chosen.setup);

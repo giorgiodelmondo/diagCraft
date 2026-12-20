@@ -342,6 +342,7 @@ impl Reader {
                             _ => {}
                         }
                     }
+                    read_page_data(&ps, &mut page);
                     // Drawing scale: coordinates are in drawing units, DrawingScale of them per
                     // PageScale of paper; DrawingScale's unit is the one lengths are shown in.
                     if let (Some(a), Some(b)) = (ps.cell("PageScale"), ps.cell("DrawingScale")) {
@@ -484,6 +485,33 @@ impl Reader {
 
 /// The page's layers from the PageSheet's Layer section, in row order; the rows' IX values (what
 /// shapes' `LayerMember` cells name).
+/// The JSON payload DiagCraft wrote in the PageSheet's User rows `base`, `base_2`, `base_3`...
+fn user_payload(ps: &RawShape, base: &str) -> Option<String> {
+    let mut parts: BTreeMap<u64, String> = BTreeMap::new();
+    for r in ps.sections.iter().filter(|s| s.n == "User").flat_map(|s| &s.rows) {
+        let part = if r.n == base {
+            Some(1)
+        } else {
+            r.n.strip_prefix(base).and_then(|rest| rest.strip_prefix('_')).and_then(|n| n.parse::<u64>().ok())
+        };
+        if let Some(part) = part {
+            parts.insert(part, r.cell("Value").map(|c| c.v.clone()).unwrap_or_default());
+        }
+    }
+    (!parts.is_empty()).then(|| parts.into_values().collect())
+}
+
+/// The linked tables and data graphics DiagCraft keeps in the PageSheet (damaged ones are left
+/// out).
+fn read_page_data(ps: &RawShape, page: &mut Page) {
+    if let Some(links) = user_payload(ps, crate::tags::DATA_LINKS).and_then(|j| serde_json::from_str(&j).ok()) {
+        page.data_links = links;
+    }
+    if let Some(graphics) = user_payload(ps, crate::tags::DATA_GRAPHICS).and_then(|j| serde_json::from_str(&j).ok()) {
+        page.data_graphics = graphics;
+    }
+}
+
 fn read_layers(ps: &RawShape, page: &mut Page) -> Vec<i32> {
     let mut rows: Vec<&crate::sheet::RawRow> =
         ps.sections.iter().filter(|s| s.n == "Layer" && !s.del).flat_map(|s| &s.rows).filter(|r| !r.del).collect();

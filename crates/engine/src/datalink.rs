@@ -2,8 +2,12 @@
 //! describe. A row describes a shape when its value in the key column equals the shape's text, its
 //! reference (`Prop.RefDes`) or its data field of that column's name (case and surrounding spaces
 //! ignored). The key column is the one that matches the most shapes.
+//!
+//! The page remembers each table it was linked from ([`DataLink`]): Refresh reads them again
+//! ([`read_links`]) and copies their rows anew ([`refresh_links`]), by the same key column.
 
-use diagcraft_model::{CellValue, Page, Shape, ShapeId, format_number};
+use diagcraft_model::data::DataLink;
+use diagcraft_model::{CellValue, Document, Page, Shape, ShapeId, format_number};
 
 /// The prefix of shape data cells.
 const DATA: &str = "Prop.";
@@ -69,9 +73,25 @@ fn matches(page: &Page, scope: &[ShapeId], columns: &[String], rows: &[Vec<Strin
 /// page when it is empty): one field per column, named after the column, the key column included.
 /// Empty values clear nothing. The key column is the one whose values describe the most shapes.
 pub fn link_rows(page: &mut Page, scope: &[ShapeId], columns: &[String], rows: &[Vec<String>]) -> LinkReport {
-    let best = (0..columns.len())
-        .map(|k| (k, matches(page, scope, columns, rows, k)))
-        .max_by_key(|(k, m)| (m.iter().filter(|ids| !ids.is_empty()).count(), std::cmp::Reverse(*k)));
+    link_rows_by(page, scope, columns, rows, None)
+}
+
+/// Like [`link_rows`], with the key column named `key` when the table has a column of that name
+/// (case and surrounding spaces ignored); else the key column is found as there.
+pub fn link_rows_by(
+    page: &mut Page,
+    scope: &[ShapeId],
+    columns: &[String],
+    rows: &[Vec<String>],
+    key: Option<&str>,
+) -> LinkReport {
+    let named = key.and_then(|k| columns.iter().position(|c| same(c, k)));
+    let best = match named {
+        Some(k) => Some((k, matches(page, scope, columns, rows, k))),
+        None => (0..columns.len())
+            .map(|k| (k, matches(page, scope, columns, rows, k)))
+            .max_by_key(|(k, m)| (m.iter().filter(|ids| !ids.is_empty()).count(), std::cmp::Reverse(*k))),
+    };
     let Some((key, found)) = best.filter(|(_, m)| m.iter().any(|ids| !ids.is_empty())) else {
         return LinkReport { unmatched_rows: rows.len(), ..LinkReport::default() };
     };
@@ -98,6 +118,83 @@ pub fn link_rows(page: &mut Page, scope: &[ShapeId], columns: &[String], rows: &
         unmatched_rows: rows.len() - matched_rows,
         shapes: touched.len(),
     }
+}
+
+/// Remembers `link` on `page` in place of a link to the same table.
+pub fn remember_link(page: &mut Page, link: DataLink) {
+    page.data_links.retain(|l| !l.same_source(&link));
+    page.data_links.push(link);
+}
+
+/// A table read for a link: its column names and rows.
+pub type TableRows = (Vec<String>, Vec<Vec<String>>);
+
+/// What refreshing linked data did.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct RefreshReport {
+    /// The links read again (on every page).
+    pub links: usize,
+    /// The shapes whose data changed.
+    pub shapes: usize,
+}
+
+/// A linked table that could not be read again.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct RefreshError {
+    /// The table file.
+    pub path: String,
+    /// Why it could not be read.
+    pub message: String,
+}
+
+impl std::fmt::Display for RefreshError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}: {}", self.path, self.message)
+    }
+}
+
+impl std::error::Error for RefreshError {}
+
+/// Reads every table the pages of `doc` link to with `read` (each table once). The first that
+/// cannot be read is the error.
+pub fn read_links(
+    doc: &Document,
+    read: &dyn Fn(&DataLink) -> Result<TableRows, String>,
+) -> Result<Vec<(DataLink, TableRows)>, RefreshError> {
+    let mut tables: Vec<(DataLink, TableRows)> = Vec::new();
+    for link in doc.pages.iter().flat_map(|p| &p.data_links) {
+        if tables.iter().any(|(l, _)| l.same_source(link)) {
+            continue;
+        }
+        let table = read(link).map_err(|message| RefreshError { path: link.path.clone(), message })?;
+        tables.push((link.clone(), table));
+    }
+    Ok(tables)
+}
+
+/// Copies the rows of the tables read by [`read_links`] into the shapes each page links them to,
+/// by the key column each link used; returns the report.
+pub fn refresh_links(doc: &mut Document, tables: &[(DataLink, TableRows)]) -> RefreshReport {
+    let mut report = RefreshReport::default();
+    for page in &mut doc.pages {
+        let before = page.shapes.clone();
+        let mut links = std::mem::take(&mut page.data_links);
+        for link in &mut links {
+            let Some((_, (columns, rows))) = tables.iter().find(|(l, _)| l.same_source(link)) else { continue };
+            let done = link_rows_by(page, &link.shapes, columns, rows, Some(&link.key));
+            if !done.key.is_empty() {
+                link.key = done.key;
+            }
+            report.links += 1;
+        }
+        page.data_links = links;
+        report.shapes += page
+            .shapes
+            .iter()
+            .filter(|s| before.iter().find(|b| b.id == s.id).is_none_or(|b| b.cells != s.cells))
+            .count();
+    }
+    report
 }
 
 #[cfg(test)]

@@ -15,6 +15,8 @@ pub const MAX_COLUMNS: usize = 256;
 pub struct Table {
     pub columns: Vec<String>,
     pub rows: Vec<Vec<String>>,
+    /// The workbook sheet read; `None` for delimited text.
+    pub sheet: Option<String>,
 }
 
 impl Table {
@@ -36,14 +38,21 @@ impl Table {
                 r
             })
             .collect();
-        Ok(Table { columns, rows })
+        Ok(Table { columns, rows, sheet: None })
     }
 }
 
-/// Reads a table from a file's bytes; `extension` (lower case, no dot) tells the kind.
+/// Reads a table from a file's bytes; `extension` (lower case, no dot) tells the kind. A workbook's
+/// first sheet is read.
 pub fn read_table(bytes: &[u8], extension: &str) -> Result<Table, Error> {
+    read_table_sheet(bytes, extension, None)
+}
+
+/// Like [`read_table`], reading the workbook sheet named `sheet` (case ignored; the first sheet
+/// when `None`). Delimited text has no sheets: `sheet` is ignored.
+pub fn read_table_sheet(bytes: &[u8], extension: &str, sheet: Option<&str>) -> Result<Table, Error> {
     match extension {
-        "xlsx" | "xlsm" | "xlsb" => read_workbook(bytes),
+        "xlsx" | "xlsm" | "xlsb" => read_workbook(bytes, sheet),
         _ => {
             let text = craft::csv::decode_text(bytes);
             let delimiter =
@@ -63,12 +72,22 @@ fn text_of(v: &Value) -> String {
     }
 }
 
-fn read_workbook(bytes: &[u8]) -> Result<Table, Error> {
+fn read_workbook(bytes: &[u8], sheet: Option<&str>) -> Result<Table, Error> {
     let fail = |e: craft::xlsx::Error| Error::Format(e.to_string());
     let mut package = Package::open(bytes, &Limits::default()).map_err(fail)?;
     let workbook = package.workbook().map_err(fail)?;
     let strings = package.shared_strings().map_err(fail)?;
-    let Some(first) = workbook.sheets.first() else { return Err(Error::Format("the workbook has no sheet".into())) };
+    let chosen = match sheet {
+        Some(name) => workbook.sheets.iter().find(|s| s.name.trim().eq_ignore_ascii_case(name.trim())),
+        None => workbook.sheets.first(),
+    };
+    let Some(first) = chosen else {
+        return Err(Error::Format(match sheet {
+            Some(name) => format!("the workbook has no sheet named \"{name}\""),
+            None => "the workbook has no sheet".into(),
+        }));
+    };
+    let name = first.name.clone();
     let mut records: Vec<Vec<String>> = Vec::new();
     package
         .sheet(first, |row| {
@@ -95,7 +114,9 @@ fn read_workbook(bytes: &[u8]) -> Result<Table, Error> {
         .map_err(fail)?;
     // the table starts at its first non-empty row
     let start = records.iter().position(|r| r.iter().any(|f| !f.is_empty())).unwrap_or(0);
-    Table::from_records(records.split_off(start))
+    let mut table = Table::from_records(records.split_off(start))?;
+    table.sheet = Some(name);
+    Ok(table)
 }
 
 #[cfg(test)]
@@ -119,5 +140,6 @@ mod tests {
         let t = read_table(&bytes, "xlsx").unwrap();
         assert_eq!(t.columns, ["Name", "Ports"]);
         assert_eq!(t.rows, [vec!["SW1", "24"]]);
+        assert_eq!(t.sheet.as_deref(), Some("Devices"));
     }
 }
